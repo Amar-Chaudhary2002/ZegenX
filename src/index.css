@@ -1,0 +1,11 @@
+@import "tailwindcss";
+:root {
+  --font-garamond: "EB Garamond", Georgia, serif;
+  --font-sans: "Helvetica Neue", "Nunito", Arial, sans-serif;
+  --font-display: "Playfair Display", "EB Garamond", serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
