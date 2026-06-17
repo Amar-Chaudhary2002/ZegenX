@@ -7,6 +7,8 @@ import ServicesSection from "../components/sections/ServicesSection";
 import AdvantagesSection from "../components/sections/AdvantagesSection";
 import CTASection from "../components/sections/CTASection";
 import TestimonialsSection from "../components/sections/TestimonialsSection";
+import FaqSection from "../components/sections/FaqSection";
+import CaseStudiesSection from "../components/sections/CaseStudiesSection";
 
 export default function Home() {
   return (
@@ -18,6 +20,8 @@ export default function Home() {
       <AdvantagesSection />
       <CTASection />
       <TestimonialsSection />
+      <FaqSection />
+      <CaseStudiesSection />
       <Footer />
     </>
   );

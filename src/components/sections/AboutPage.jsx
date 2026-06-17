@@ -227,11 +227,12 @@ export default function AboutPage() {
           </div>
 
           {/* stat cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-[minmax(140px,auto)]">
+          {/* stat cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 auto-rows-fr">
             {stats.map((s) => (
               <div
                 key={s.value}
-                className={`rounded-2xl p-6 flex flex-col justify-between ${s.tint || "bg-purple-50"} ${s.span || ""}`}
+                className={`rounded-2xl p-6 min-h-[260px] flex flex-col justify-between ${s.tint || "bg-purple-50"}`}
               >
                 <div>
                   <p
