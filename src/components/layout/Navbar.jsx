@@ -11,7 +11,6 @@ const navLinks = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-
   return (
     <nav className="absolute top-0 left-0 right-0 z-50 px-8 md:px-16 lg:px-18 pt-5 pb-3">
       <div className="py-2 border-t-2 border-white/80" />

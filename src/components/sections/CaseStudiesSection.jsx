@@ -33,7 +33,7 @@ export default function CaseStudiesSection() {
           {cases.map((c) => (
             <div
               key={c.brand}
-              className="relative rounded-2xl overflow-hidden aspect-[3/4] flex flex-col justify-between p-5"
+              className="relative rounded-[5px] overflow-hidden aspect-[3/4] flex flex-col justify-between p-5"
             >
               {/* Background — replace with <img src={...} className="absolute inset-0 w-full h-full object-cover" /> */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#1F0235] via-[#3a0a5c] to-[#9333ea]" />
