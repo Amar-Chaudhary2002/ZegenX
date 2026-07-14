@@ -3,19 +3,14 @@ import exeImg from "../../assets/exe-img.webp";
 export default function CTASection() {
   return (
     <section
-      className="relative w-full h-screen overflow-hidden"
+      className="relative w-full h-screen overflow-hidden pt-4 md:pt-6"
       style={{ backgroundColor: "#eeeaf6" }}
     >
-      {/* Wave line image — on top of bg color, full cover */}
+      {/* Wave line image — offset slightly from the top edge */}
       <img
         src={exeImg}
         alt="wave"
-        className="absolute inset-0 w-full h-full"
-        style={{
-          objectFit: "cover",
-          objectPosition: "center",
-          mixBlendMode: "multiply",
-        }}
+        className="absolute top-20 md:top-20 left-0 right-0 bottom-0 w-full"
       />
 
       {/* Text — top left */}

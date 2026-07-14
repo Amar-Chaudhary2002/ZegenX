@@ -148,12 +148,9 @@ export default function ServicesSection() {
           </div>
 
           {/* Right: 4 stats */}
-          <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6 border-l border-gray-200 md:pl-10">
+          <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center text-center border-r border-gray-200 last:border-r-0 px-4"
-              >
+              <div key={i} className="flex flex-col items-center text-center">
                 <span
                   className="text-black font-medium mb-1"
                   style={{

@@ -32,7 +32,7 @@ export default function FaqSection() {
     <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         {/* Left: title card + CTA card */}
-        <div className="rounded-3xl bg-purple-50 p-7 sm:p-9">
+        <div className="rounded-3xl bg-[#D776FF33] p-7 sm:p-9">
           <h2
             className="text-gray-900 text-2xl sm:text-3xl md:text-4xl leading-snug mb-8"
             style={{ fontFamily: "var(--font-garamond)" }}

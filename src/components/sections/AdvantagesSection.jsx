@@ -55,12 +55,11 @@ export default function AdvantagesSection() {
       </div>
 
       {/* ── Full-width image with text overlay ── */}
-      <div className="relative w-full rounded-xl overflow-hidden mb-10">
+      <div className="relative w-full h-[300px] md:h-[580px] rounded-xl overflow-hidden mb-10">
         <img
           src={casaImg}
           alt="Advantages"
-          className="w-full object-cover"
-          style={{ height: "clamp(320px, 45vw, 500px)" }}
+          className="w-full h-full object-cover"
         />
         <div
           className="absolute inset-0"
@@ -79,7 +78,7 @@ export default function AdvantagesSection() {
       </div>
 
       {/* ── 5 features — always horizontal row with dividers ── */}
-      <div className="flex flex-row items-start pt-8 border-t border-gray-100 overflow-x-auto">
+      <div className="flex flex-row items-start pt-8 overflow-x-auto">
         {features.map((f, i) => (
           <div
             key={i}
