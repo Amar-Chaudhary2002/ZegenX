@@ -45,17 +45,17 @@ export default function Footer() {
   return (
     <footer
       style={{ backgroundColor: "#23004F" }}
-      className="w-full text-white"
+      className="w-full text-white overflow-x-hidden"
     >
       {" "}
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-8xl mx-auto">
         {/* Top Section */}{" "}
-        <div className="px-6 sm:px-8 md:px-14 pt-14 md:pt-20 pb-10 md:pb-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
+        <div className="px-4 sm:px-8 md:px-14 pt-14 md:pt-20 pb-10 md:pb-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
           {/* Logo & Description */}{" "}
-          <div className="lg:w-[34%]">
-            <div className="flex items-center gap-3 mb-6">
+          <div className="lg:w-[34%] min-w-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6">
               <span
-                className="text-white text-4xl sm:text-5xl"
+                className="text-white text-3xl sm:text-4xl md:text-5xl"
                 style={{
                   fontFamily: "var(--font-garamond)",
                   letterSpacing: "-0.02em",
@@ -66,23 +66,25 @@ export default function Footer() {
               <img
                 src={zegenxLogo}
                 alt="ZeGenX logo"
-                className="h-9 sm:h-10 md:h-11 w-auto select-none flex-shrink-0"
+                className="h-8 sm:h-9 md:h-11 w-auto select-none flex-shrink-0"
                 draggable={false}
               />
             </div>
             <p
-              className="text-white/55 text-sm leading-7 max-w-sm"
+              className="text-white/80 text-sm leading-7 max-w-sm break-words"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              ZeGenX is a next-generation marketing and IT company helping
-              brands build powerful digital identities, scalable tech solutions,
-              and high-performing online experiences.
+              ZeGenX is a next-generation digital marketing and IT company
+              helping businesses build powerful brands, develop scalable
+              technology solutions, and create exceptional online experiences.
+              From strategy and design to development and marketing, we turn
+              ideas into measurable growth.
             </p>
           </div>
           {/* Right Columns */}
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-8 lg:gap-x-12">
+          <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-10 gap-x-8 lg:gap-x-12">
             {/* Quick Links */}
-            <div className="lg:border-l border-white/15 lg:pl-12">
+            <div className="min-w-0 lg:border-l border-[#EBEBEB]/25 lg:pl-10">
               <h4
                 className="text-white text-[13px] font-semibold tracking-wide mb-6"
                 style={{ fontFamily: "var(--font-sans)" }}
@@ -95,7 +97,7 @@ export default function Footer() {
                   <li key={label}>
                     <a
                       href="#"
-                      className="text-white/55 text-sm hover:text-white transition-colors duration-200"
+                      className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {label}
@@ -106,7 +108,7 @@ export default function Footer() {
             </div>
 
             {/* Services */}
-            <div className="lg:border-l border-white/15 lg:pl-12">
+            <div className="min-w-0 lg:border-l  border-[#EBEBEB]/25 lg:pl-10">
               <h4
                 className="text-white text-[13px] font-semibold tracking-wide mb-6"
                 style={{ fontFamily: "var(--font-sans)" }}
@@ -119,7 +121,7 @@ export default function Footer() {
                   <li key={label}>
                     <a
                       href="#"
-                      className="text-white/55 text-sm hover:text-white transition-colors duration-200"
+                      className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {label}
@@ -130,7 +132,7 @@ export default function Footer() {
             </div>
 
             {/* Sales Enquiry */}
-            <div className="lg:border-l border-white/15 lg:pl-12">
+            <div className="min-w-0 lg:border-l border-[#EBEBEB]/25 lg:pl-10 sm:col-span-2 lg:col-span-1">
               <h4
                 className="text-white text-[13px] font-semibold tracking-wide mb-6"
                 style={{ fontFamily: "var(--font-sans)" }}
@@ -140,45 +142,45 @@ export default function Footer() {
 
               <div className="flex flex-col gap-4">
                 <a
-                  href="tel:+971547826143"
-                  className="text-white/55 text-sm hover:text-white transition-colors duration-200"
+                  href="tel:+917235878241"
+                  className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  +971 54 782 6143
+                  +91 7235878241
                 </a>
 
                 <a
                   href="mailto:hello@zegenx.com"
-                  className="text-white/55 text-sm hover:text-white transition-colors duration-200"
+                  className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-all sm:break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   hello@zegenx.com
                 </a>
 
                 <p
-                  className="text-white/55 text-sm leading-6"
+                  className="text-white/80 text-sm leading-6 break-words max-w-sm"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  Office 210, Al Saqr Business Tower, Sheikh Zayed Road, Dubai,
-                  UAE 25314, Building Next-Generation Digital Experiences.
+                  Office Address - ZEGENX Pvt Ltd, Nawadih, 8 lane road, near
+                  Birsa munda Park. Dhanbad. Pin-826001
                 </p>
               </div>
             </div>
           </div>
         </div>
         {/* Divider */}
-        <div className="mx-6 sm:mx-8 md:mx-14 border-t border-white/10" />
+        <div className="mx-4 sm:mx-8 md:mx-14 border-t border-[#EBEBEB]/25" />
         {/* Social Links */}
-        <div className="px-6 sm:px-8 md:px-14 py-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-1">
+        <div className="px-4 sm:px-8 md:px-14 py-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 md:gap-x-10 gap-y-1">
           {socials.map((s) => (
             <a
               key={s.name}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between group py-3.5 border-b border-white/10 hover:border-white/30 transition-colors duration-300"
+              className="flex items-center justify-between gap-3 group py-3.5 border-b border-[#EBEBEB]/25 hover:border-white/30 transition-colors duration-300"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
+              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                 <span className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center flex-shrink-0 overflow-hidden transition-colors duration-300">
                   <img
                     src={s.icon}
@@ -201,21 +203,13 @@ export default function Footer() {
             </a>
           ))}
         </div>
-        {/* Divider */}
-        <div className="mx-6 sm:mx-8 md:mx-14 border-t border-white/10" />
         {/* Bottom Bar */}
-        <div className="px-6 sm:px-8 md:px-14 py-7 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <p
-            className="text-white/45 text-xs"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            © 2026, ZeGenX Ltd. All rights reserved.
-          </p>
-
-          <div className="flex items-center gap-4">
+        <div className="px-4 sm:px-8 md:px-14 py-7 flex flex-col md:flex-row items-center justify-between gap-4">
+          {/* Left Side */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <a
               href="#"
-              className="text-white/45 text-xs hover:text-white transition-colors duration-200"
+              className="text-white/80 text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Terms and Conditions
@@ -225,12 +219,20 @@ export default function Footer() {
 
             <a
               href="#"
-              className="text-white/45 text-xs hover:text-white transition-colors duration-200"
+              className="text-white/80 text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Privacy Policy
             </a>
           </div>
+
+          {/* Right Side */}
+          <p
+            className="text-white/80 text-xs text-center"
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            © 2026, ZeGenX Ltd. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

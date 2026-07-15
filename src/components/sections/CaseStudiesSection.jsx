@@ -24,7 +24,12 @@ const cases = [
     label: "Reduced Revision Rounds",
     img: dribbbleImg,
   },
-  { brand: "pepsi", value: "5+", label: "Teams Collaborations", img: pepsiImg },
+  {
+    brand: "pepsi",
+    value: "5+",
+    label: "Teams Collaborations",
+    img: pepsiImg,
+  },
   {
     brand: "oppo",
     value: "3x",
@@ -35,18 +40,18 @@ const cases = [
 
 export default function CaseStudiesSection() {
   return (
-    <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full box-border overflow-x-hidden px-4 sm:px-6 md:px-10 lg:px-16 py-14 md:py-20">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Heading */}
         <h2
-          className="text-gray-900 text-center text-2xl sm:text-3xl md:text-4xl mb-3"
-          style={{ fontFamily: "var(--font-garamond)" }}
+          className="text-black text-center text-2xl sm:text-3xl md:text-4xl mb-3"
+          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
         >
           Trusted By leaders from various industries
         </h2>
         <p
-          className="text-gray-500 text-sm text-center max-w-2xl mx-auto mb-10"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="text-[#676767] text-sm text-center max-w-2xl mx-auto mb-10 px-2"
+          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
         >
           At ZeGenX, we merge creativity, technology, and strategy to build
           futuristic brand experiences that help businesses grow, stand out, and
@@ -58,13 +63,15 @@ export default function CaseStudiesSection() {
           {cases.map((c) => (
             <div
               key={c.brand}
-              className="relative rounded-[5px] overflow-hidden aspect-[3/4] flex flex-col justify-between p-4 md:p-5"
+              className="relative min-w-0 w-full rounded-[5px] overflow-hidden aspect-[3/4] flex flex-col justify-between p-4 md:p-5"
             >
               {/* Real background image per card */}
               <img
                 src={c.img}
                 alt={c.brand}
                 className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+                draggable={false}
               />
               {/* Dark gradient overlay so text stays readable */}
               <div
@@ -77,22 +84,22 @@ export default function CaseStudiesSection() {
 
               {/* Brand */}
               <span
-                className="relative z-10 text-white text-base md:text-lg font-semibold"
+                className="relative z-10 text-white text-sm sm:text-base md:text-lg font-semibold truncate"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 {c.brand}
               </span>
 
               {/* Stat */}
-              <div className="relative z-10">
+              <div className="relative z-10 min-w-0">
                 <p
-                  className="text-white text-2xl sm:text-3xl md:text-4xl font-semibold mb-1"
+                  className="text-white text-xl sm:text-2xl md:text-4xl font-semibold mb-1 break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {c.value}
                 </p>
                 <p
-                  className="text-white/80 text-xs md:text-sm"
+                  className="text-white/80 text-[11px] sm:text-xs md:text-sm break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {c.label}
@@ -103,9 +110,9 @@ export default function CaseStudiesSection() {
         </div>
 
         {/* Button */}
-        <div className="flex justify-center mt-10">
+        <div className="flex justify-center mt-8 md:mt-10">
           <button
-            className="bg-black text-white text-sm font-medium px-7 py-3 rounded-full hover:bg-gray-900 transition-colors duration-200"
+            className="bg-black text-white text-xs sm:text-sm font-medium px-5 py-2 sm:px-6 sm:py-2.5 rounded-full hover:bg-gray-900 transition-colors duration-200 whitespace-nowrap"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             View All Case Studies

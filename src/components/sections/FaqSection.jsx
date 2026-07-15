@@ -32,27 +32,27 @@ export default function FaqSection() {
     <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         {/* Left: title card + CTA card */}
-        <div className="rounded-3xl bg-[#D776FF33] p-7 sm:p-9">
+        <div className="rounded-[10px] bg-[#D776FF33] p-7 sm:p-9">
           <h2
-            className="text-gray-900 text-2xl sm:text-3xl md:text-4xl leading-snug mb-8"
-            style={{ fontFamily: "var(--font-garamond)" }}
+            className="text-black text-2xl sm:text-3xl md:text-4xl leading-snug mb-8"
+            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
           >
             Frequently Asked Questions
           </h2>
 
           <div
-            className="rounded-2xl p-6 sm:p-7"
+            className="rounded-[10px] p-6 sm:p-7"
             style={{ backgroundColor: "#23004F" }}
           >
             <h3
               className="text-white text-lg sm:text-xl font-semibold mb-2"
-              style={{ fontFamily: "var(--font-sans)" }}
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               Do you have any other thoughts?
             </h3>
             <p
-              className="text-white/55 text-sm leading-6 mb-6"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-white/80 text-sm leading-6 mb-6"
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               Get in touch with our experts to clear doubts, ensuring safety and
               efficiency for your next project.
@@ -60,7 +60,7 @@ export default function FaqSection() {
             <Link
               to="/contact"
               className="inline-block bg-white text-[#23004F] text-sm font-medium px-6 py-2.5 rounded-full hover:bg-white/90 transition-colors duration-200"
-              style={{ fontFamily: "var(--font-sans)" }}
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               Contact Us
             </Link>
@@ -79,36 +79,21 @@ export default function FaqSection() {
                   className="w-full flex items-center justify-between gap-4 py-5 text-left"
                 >
                   <span
-                    className="text-gray-900 text-sm sm:text-base font-medium"
-                    style={{ fontFamily: "var(--font-sans)" }}
+                    className="text-black text-sm sm:text-base font-medium"
+                    style={{ fontFamily: "var(--font-Helvetica Neue)" }}
                   >
                     {faq.q}
                   </span>
-                  <span
-                    className={`flex-shrink-0 w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 transition-transform duration-300 ${
-                      isOpen ? "rotate-45" : ""
-                    }`}
-                  >
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19" />
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
+                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-[#23004F] text-[#23004F] text-[15px] font-normal leading-none">
+                    {isOpen ? "−" : "+"}
                   </span>
                 </button>
                 <div
                   className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-40 pb-5" : "max-h-0"}`}
                 >
                   <p
-                    className="text-gray-500 text-sm leading-6 pr-4"
-                    style={{ fontFamily: "var(--font-sans)" }}
+                    className="text-[#676767] text-sm leading-6 pr-4"
+                    style={{ fontFamily: "var(--font-Helvetica Neue)" }}
                   >
                     {faq.a}
                   </p>
