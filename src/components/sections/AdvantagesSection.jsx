@@ -35,18 +35,19 @@ export default function AdvantagesSection() {
         <h2
           className="text-black mb-3"
           style={{
-            fontFamily: "var(--font-garamond)",
-            fontWeight: 500,
-            fontSize: "clamp(28px, 3vw, 44px)",
-            letterSpacing: "-0.02em",
-            lineHeight: 1.1,
+            fontFamily: '"Helvetica Neue", sans-serif',
+            fontWeight: 400,
+            fontStyle: "normal",
+            fontSize: "clamp(26px, 5vw, 40px)",
+            lineHeight: "1.1",
+            letterSpacing: "0",
           }}
         >
           Advantages You Get
         </h2>
         <p
-          className="text-gray-500 text-sm leading-relaxed"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10"
+          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
         >
           At ZeGenX, we merge creativity, technology, and strategy to build
           futuristic brand experiences that help businesses grow, stand out, and
@@ -70,7 +71,7 @@ export default function AdvantagesSection() {
         />
         <p
           className="absolute bottom-6 left-6 right-6 text-white text-sm md:text-base leading-relaxed"
-          style={{ fontFamily: "var(--font-sans)", color: "#FFFFFF" }}
+          style={{ fontFamily: "var(--font-Helvetica Neue)", color: "#FFFFFF" }}
         >
           To become a trusted technology partner that enables businesses of all
           sizes to innovate, adapt, and thrive in an increasingly digital world.
@@ -84,18 +85,18 @@ export default function AdvantagesSection() {
             key={i}
             className="flex flex-col items-center text-center gap-2 px-6 flex-1 min-w-[160px]"
             style={{
-              borderLeft: i !== 0 ? "1px solid #e5e7eb" : "none",
+              borderLeft: i !== 0 ? "1px solid #CFD5E3" : "none",
             }}
           >
             <h3
               className="text-black text-sm md:text-base font-medium"
-              style={{ fontFamily: "var(--font-sans)" }}
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               {f.title}
             </h3>
             <p
-              className="text-gray-500 text-xs leading-relaxed"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#676767] text-xs leading-relaxed"
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               {f.description}
             </p>

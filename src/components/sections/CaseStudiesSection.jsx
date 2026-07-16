@@ -43,9 +43,17 @@ export default function CaseStudiesSection() {
     <section className="w-full box-border overflow-x-hidden px-4 sm:px-6 md:px-10 lg:px-16 py-14 md:py-20">
       <div className="w-full max-w-7xl mx-auto">
         {/* Heading */}
+
         <h2
-          className="text-black text-center text-2xl sm:text-3xl md:text-4xl mb-3"
-          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+          className="text-black mb-3 text-center"
+          style={{
+            fontFamily: '"Helvetica Neue", sans-serif',
+            fontWeight: 400,
+            fontStyle: "normal",
+            fontSize: "clamp(28px, 4vw, 40px)",
+            lineHeight: "1",
+            letterSpacing: "0",
+          }}
         >
           Trusted By leaders from various industries
         </h2>

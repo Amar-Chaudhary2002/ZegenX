@@ -23,16 +23,26 @@ const faqs = [
     q: "Do you provide ongoing support after project completion?",
     a: "Yes. We offer maintenance, updates, and growth support packages so your product keeps performing after launch.",
   },
+  {
+    q: "Why choose ZeGenX?",
+    a: [
+      "Client-first approach tailored to your business goals.",
+      "Creative design that leaves a lasting impression.",
+      "Scalable technology built for future growth.",
+      "Transparent communication throughout every project.",
+      "Results-driven strategies focused on measurable business success.",
+    ],
+  },
 ];
 
 export default function FaqSection() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
-    <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+    <section className="px-4 sm:px-8 md:px-14 lg:px-20 pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 items-start">
         {/* Left: title card + CTA card */}
-        <div className="rounded-[10px] bg-[#D776FF33] p-7 sm:p-9">
+        <div className="rounded-[10px] bg-[#D776FF33] p-7 sm:p-9 flex flex-col">
           <h2
             className="text-black text-2xl sm:text-3xl md:text-4xl leading-snug mb-8"
             style={{ fontFamily: "var(--font-Helvetica Neue)" }}
@@ -71,15 +81,22 @@ export default function FaqSection() {
         <div className="flex flex-col">
           {faqs.map((faq, i) => {
             const isOpen = openFaq === i;
+            const isList = Array.isArray(faq.a);
+
+            const isLast = i === faqs.length - 1;
+
             return (
-              <div key={faq.q} className="border-b border-gray-200">
+              <div
+                key={faq.q}
+                className={isLast ? "" : "border-b border-gray-200"}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? -1 : i)}
                   className="w-full flex items-center justify-between gap-4 py-5 text-left"
                 >
                   <span
-                    className="text-black text-sm sm:text-base font-medium"
+                    className="text-black text-sm sm:text-base font-medium min-w-0"
                     style={{ fontFamily: "var(--font-Helvetica Neue)" }}
                   >
                     {faq.q}
@@ -89,14 +106,37 @@ export default function FaqSection() {
                   </span>
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-40 pb-5" : "max-h-0"}`}
+                  className={`overflow-hidden transition-all duration-300 ${
+                    isOpen
+                      ? isList
+                        ? "max-h-60 pb-5"
+                        : "max-h-40 pb-5"
+                      : "max-h-0"
+                  }`}
                 >
-                  <p
-                    className="text-[#676767] text-sm leading-6 pr-4"
-                    style={{ fontFamily: "var(--font-Helvetica Neue)" }}
-                  >
-                    {faq.a}
-                  </p>
+                  {isList ? (
+                    <ul className="pr-4 space-y-2">
+                      {faq.a.map((point) => (
+                        <li
+                          key={point}
+                          className="text-[#676767] text-sm leading-6 flex gap-2"
+                          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                        >
+                          <span className="text-[#23004F] flex-shrink-0">
+                            •
+                          </span>
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p
+                      className="text-[#676767] text-sm leading-6 pr-4"
+                      style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                    >
+                      {faq.a}
+                    </p>
+                  )}
                 </div>
               </div>
             );

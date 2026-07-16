@@ -67,18 +67,19 @@ export default function ServicesSection() {
             <h2
               className="text-black mb-2"
               style={{
-                fontFamily: "var(--font-garamond)",
-                fontWeight: 500,
-                fontSize: "clamp(28px, 3.5vw, 48px)",
-                lineHeight: 1.1,
-                letterSpacing: "-0.02em",
+                fontFamily: '"Helvetica Neue", sans-serif',
+                fontWeight: 400,
+                fontStyle: "normal",
+                fontSize: "clamp(26px, 5vw, 40px)",
+                lineHeight: "1.1",
+                letterSpacing: "0",
               }}
             >
               Explore all the services
             </h2>
             <p
-              className="text-gray-500 text-sm max-w-xs leading-relaxed"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10"
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               Discover a range of premium picks—explore our categories and find
               what suits your needs the best
