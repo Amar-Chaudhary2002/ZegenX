@@ -47,7 +47,7 @@ export default function AdvantagesSection() {
         </h2>
         <p
           className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10"
-          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+          style={{ fontFamily: "var(--font-sans)" }}
         >
           At ZeGenX, we merge creativity, technology, and strategy to build
           futuristic brand experiences that help businesses grow, stand out, and

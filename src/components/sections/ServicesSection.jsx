@@ -2,50 +2,50 @@ const services = [
   {
     title: "UI/UX",
     description:
-      "Designing intuitive, user-centered digital experiences that enhance engagement, improve usability, and leave a lasting impression on your audience.",
-    bg: "#f5f5f0",
+      "We design digital experiences that feel natural and enjoyable, making it easier for your customers to connect with your brand while helping your business grow with confidence.",
+    bg: "#FFFDF4",
   },
   {
     title: "Web Development",
     description:
-      "Creating modern, high-performance websites that combine functionality, scalability, and seamless user experiences to support your business goals.",
-    bg: "#f9d6e8",
+      "We build fast, secure, and responsive websites designed to perform beautifully on every device, giving your visitors a smooth experience that inspires confidence and action",
+    bg: "#FFE3F1",
   },
   {
     title: "Digital Branding",
     description:
-      "Building strong and memorable brand identities that communicate your values, strengthen customer trust, and differentiate you from competitors.",
-    bg: "#fef7c3",
+      "Your brand tells a story. We create memorable identities that reflect your values, connect with your audience, and leave a lasting impression wherever your business appears.",
+    bg: "#FFF69E",
   },
   {
     title: "Social Media",
     description:
-      "Helping brands connect with their audience through strategic content, creative campaigns, and meaningful engagement across social platforms.",
-    bg: "#fddcb5",
+      "We help your brand start meaningful conversations through creative content and smart strategies that grow your audience, build trust, and turn followers into loyal customers.",
+    bg: "#FFBFA3",
   },
   {
     title: "SEO Optimization",
     description:
-      "Helping brands grow through creative marketing, modern technology, and impactful digital experiences.",
-    bg: "#d4edda",
+      "We help your business get found by the right audience through practical SEO strategies that improve search rankings, increase organic traffic, and support long-term business growth",
+    bg: "#D8FFA5",
   },
   {
     title: "AI Solutions",
     description:
-      "Leveraging advanced artificial intelligence technologies to solve complex challenges, optimize decision-making & unlock new opportunities.",
-    bg: "#d0eaf8",
+      "We help businesses use AI to automate everyday tasks, gain valuable insights, and make smarter decisions, so you can save time, improve efficiency, and focus on sustainable growth.",
+    bg: "#DEF6FF",
   },
   {
     title: "App Development",
     description:
-      "Building innovative mobile applications that combine intuitive design, powerful functionality, and reliable performance across devices.",
-    bg: "#fef9c3",
+      "Every great app starts with a great idea. We transform your vision into a reliable, user-friendly mobile application that people enjoy using and businesses trust to grow.",
+    bg: "#FFE6CF",
   },
   {
     title: "E-Commerce",
     description:
-      "Developing secure and conversion-focused online stores that deliver seamless shopping experiences and drive business growth.",
-    bg: "#ede0f8",
+      "Your online store should work as hard as you do. We build secure, high-performing eCommerce websites that make shopping effortless and turn visitors into loyal customers",
+    bg: "#E9D9FE",
   },
 ];
 
@@ -60,9 +60,9 @@ export default function ServicesSection() {
   return (
     <>
       {/* ── Services Section ── */}
-      <section className="bg-white w-full px-8 md:px-14 py-14">
+      <section className="bg-white w-full px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-14">
         {/* Header row */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-8">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <h2
               className="text-black mb-2"
@@ -70,7 +70,7 @@ export default function ServicesSection() {
                 fontFamily: '"Helvetica Neue", sans-serif',
                 fontWeight: 400,
                 fontStyle: "normal",
-                fontSize: "clamp(26px, 5vw, 40px)",
+                fontSize: "clamp(24px, 6vw, 40px)",
                 lineHeight: "1.1",
                 letterSpacing: "0",
               }}
@@ -78,8 +78,8 @@ export default function ServicesSection() {
               Explore all the services
             </h2>
             <p
-              className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10"
-              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+              className="text-[#676767] text-sm max-w-2xl mb-0 md:mb-2"
+              style={{ fontFamily: "var(--font-sans)" }}
             >
               Discover a range of premium picks—explore our categories and find
               what suits your needs the best
@@ -95,17 +95,17 @@ export default function ServicesSection() {
           </button>
         </div>
 
-        {/* 4×2 Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* Responsive grid: 1 col on phones, 2 on small tablets, 3 on tablets/laptops, 4 on large screens */}
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {services.map((service, i) => (
             <div
               key={i}
-              className="rounded-xl p-5 flex flex-col justify-end min-h-[220px] md:min-h-[260px]"
+              className="rounded-[12px] p-5 flex flex-col justify-end min-h-[180px] sm:min-h-[220px] md:min-h-[260px]"
               style={{ backgroundColor: service.bg }}
             >
               <h3
                 className="text-black font-medium text-base md:text-lg mb-2"
-                style={{ fontFamily: "var(--font-garamond)" }}
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 {service.title}
               </h3>
@@ -121,25 +121,30 @@ export default function ServicesSection() {
       </section>
 
       {/* ── Stats Section ── */}
-      <section className="bg-white w-full px-8 md:px-14 py-14 border-t border-gray-100">
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-10">
+      <section className="bg-white w-full px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-14 border-t border-gray-100">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-10">
           {/* Left: headline + description */}
-          <div className="md:w-[35%]">
+          <div className="w-full lg:w-[35%]">
             <h2
-              className="text-black mb-3"
+              className="text-black mb-3 sm:mb-4"
               style={{
-                fontFamily: "var(--font-garamond)",
-                fontWeight: 500,
-                fontSize: "clamp(24px, 3vw, 42px)",
-                lineHeight: 1.15,
-                letterSpacing: "-0.02em",
+                fontFamily: '"Helvetica Neue", sans-serif',
+                fontWeight: 400,
+                fontStyle: "normal",
+                fontSize: "clamp(22px, 5vw, 38px)",
+                lineHeight: "1.2",
+                letterSpacing: "0.5px",
               }}
             >
-              ZeGenX- where creativity meets technology.
+              ZeGenX – Empowering Brands with Creativity and Technology.
             </h2>
             <p
-              className="text-gray-500 text-sm leading-relaxed"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#676767] text-sm max-w-2xl mb-0"
+              style={{
+                fontFamily: "var(--font-sans)",
+                letterSpacing: "0.2px",
+                lineHeight: "1.5",
+              }}
             >
               ZeGenX is a next-generation marketing and IT company helping
               brands build powerful digital identities, scalable tech solutions,
@@ -149,21 +154,21 @@ export default function ServicesSection() {
           </div>
 
           {/* Right: 4 stats */}
-          <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="w-full flex-1 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-6">
             {stats.map((stat, i) => (
               <div key={i} className="flex flex-col items-center text-center">
                 <span
                   className="text-black font-medium mb-1"
                   style={{
-                    fontFamily: "var(--font-garamond)",
-                    fontSize: "clamp(28px, 3vw, 44px)",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "clamp(26px, 5vw, 44px)",
                     lineHeight: 1,
                   }}
                 >
                   {stat.value}
                 </span>
                 <span
-                  className="text-gray-500 text-xs text-center leading-relaxed whitespace-pre-line"
+                  className="text-[#676767] text-xs text-center leading-relaxed whitespace-pre-line"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {stat.label}

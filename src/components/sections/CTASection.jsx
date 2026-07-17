@@ -21,8 +21,8 @@ export default function CTASection() {
             fontFamily: '"Helvetica Neue", sans-serif',
             fontWeight: 400,
             fontStyle: "normal",
-            fontSize: "clamp(26px, 5vw, 40px)",
-            lineHeight: "1.1",
+            fontSize: "clamp(28px, 4vw, 40px)",
+            lineHeight: "1",
             letterSpacing: "0",
           }}
         >
