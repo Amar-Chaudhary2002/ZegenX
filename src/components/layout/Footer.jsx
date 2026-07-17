@@ -16,9 +16,21 @@ const services = [
 
 const socials = [
   { name: "WhatsApp", icon: whatsappIcon, href: "#" },
-  { name: "Instagram", icon: instagramIcon, href: "#" },
-  { name: "Facebook", icon: facebookIcon, href: "#" },
-  { name: "LinkedIn", icon: linkedinIcon, href: "#" },
+  {
+    name: "Instagram",
+    icon: instagramIcon,
+    href: "https://www.instagram.com/zegenx9977/?utm_source=ig_web_button_share_sheet",
+  },
+  {
+    name: "Facebook",
+    icon: facebookIcon,
+    href: "https://www.facebook.com/share/1CvSPgMRxg/",
+  },
+  {
+    name: "LinkedIn",
+    icon: linkedinIcon,
+    href: "https://www.linkedin.com/company/zegenx-solution-pvt-ltd/",
+  },
 ];
 
 function ArrowIcon() {
