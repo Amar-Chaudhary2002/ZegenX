@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import zegenxLogo from "../../assets/side-logo.webp";
+import zegenxLogo from "../../assets/zegenx-logo.webp";
 
 const navLinks = [
   { label: "Home", to: "/" },

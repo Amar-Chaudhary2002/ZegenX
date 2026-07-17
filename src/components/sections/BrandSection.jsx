@@ -104,11 +104,10 @@ export default function BrandSection() {
             className="text-[#676767] text-sm max-w-2xl mb-0"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            Experience the purity your family deserves. From home essentials to
-            bulk water needs, we've got you covered. Delivered fresh, fast, and
-            with trusted quality. Experience the purity your family deserves.
-            From home essentials to bulk water needs, we've got you covered.
-            Delivered fresh, fast. Experience the purity your family deserves.
+            At ZeGenX, we transform ideas into impactful digital experiences
+            through creative design, intelligent technology, and strategic
+            solutions that help businesses grow, connect with customers, and
+            stay ahead.
           </p>
 
           <button
