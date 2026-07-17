@@ -85,8 +85,8 @@ export default function Hero() {
             </button>
 
             <button
-              className="border border-white/30 text-white text-sm font-medium px-8 py-3.5 rounded-full
-                         hover:bg-white/10 hover:border-white/60 hover:-translate-y-0.5
+              className="border border-white/30 text-white text-sm font-medium px-6 py-3.5 rounded-full
+                         hover:bg-white/20 hover:border-white/70 hover:-translate-y-0.5
                          transition-all duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >

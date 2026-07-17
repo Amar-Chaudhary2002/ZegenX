@@ -39,7 +39,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 px-2 sm:px-2 md:px-5 lg:px-8 pt-5 pb-3 transition-all duration-500 ease-in-out ${
+      className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-5 pb-3 transition-all duration-500 ease-in-out ${
         scrolled
           ? "bg-[#1a0533]/85 backdrop-blur-md shadow-lg shadow-black/20"
           : "bg-transparent"
