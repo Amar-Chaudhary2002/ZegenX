@@ -1,5 +1,5 @@
 import React from "react";
-import zegenxLogo from "../../assets/zegenx-logo.webp";
+import zegenxLogo from "../../assets/logo.png";
 import whatsappIcon from "../../assets/whatsaap.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
@@ -50,25 +50,25 @@ export default function Footer() {
       {" "}
       <div className="max-w-8xl mx-auto">
         {/* Top Section */}{" "}
-        <div className="px-4 sm:px-8 md:px-14 pt-14 md:pt-20 pb-10 md:pb-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
-          {/* Logo & Description */}{" "}
+        <div className="px-4 sm:px-8 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
+          {/* Logo & Description */} {/* Logo & Description */}
           <div className="lg:w-[34%] min-w-0">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6">
+            <div className="flex items-center gap-2 sm:gap-3 mb-6">
+              <img
+                src={zegenxLogo}
+                alt="ZeGenX"
+                className="h-9 sm:h-10 md:h-12 w-auto select-none flex-shrink-0"
+                draggable={false}
+              />
               <span
-                className="text-white text-3xl sm:text-4xl md:text-5xl"
+                className="text-white text-3xl sm:text-4xl md:text-[2.75rem] leading-none"
                 style={{
                   fontFamily: "var(--font-garamond)",
                   letterSpacing: "-0.02em",
                 }}
               >
-                ZeGen
+                ZeGenx
               </span>
-              <img
-                src={zegenxLogo}
-                alt="ZeGenX logo"
-                className="h-8 sm:h-9 md:h-11 w-auto select-none flex-shrink-0"
-                draggable={false}
-              />
             </div>
             <p
               className="text-white/80 text-sm leading-7 max-w-sm break-words"
