@@ -1,8 +1,15 @@
 @import "tailwindcss";
+
 :root {
   --font-garamond: "EB Garamond";
   --font-sans: "Helvetica Neue", sans-serif;
   --font-display: "Playfair Display", "EB Garamond", serif;
+}
+
+html,
+body {
+  background-color: #1a0533;
+  overscroll-behavior-y: none;
 }
 
 * {

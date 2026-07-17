@@ -52,27 +52,6 @@ export default function Hero() {
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto px-6 md:px-16 lg:px-20 pt-28 pb-20">
         <div className="max-w-2xl flex flex-col items-center text-center lg:items-start lg:text-left animate-hero-rise">
-          {/* Monogram mark — small custom brand signature, no image dependency */}
-          <div className="mb-8 flex items-center gap-3">
-            <div
-              className="w-11 h-11 rounded-full flex items-center justify-center border"
-              style={{ borderColor: "#F2A93B" }}
-            >
-              <span
-                className="text-lg"
-                style={{ fontFamily: "var(--font-garamond)", color: "#F2A93B" }}
-              >
-                Z
-              </span>
-            </div>
-            <span
-              className="text-white/50 text-[11px] font-medium uppercase tracking-[0.25em]"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              ZeGenX Solutions
-            </span>
-          </div>
-
           {/* Headline */}
           <h1
             className="text-white font-normal leading-[1.05] tracking-[-0.01em] mb-6
