@@ -59,9 +59,7 @@ export default function Hero() {
             style={{ fontFamily: "var(--font-garamond)" }}
           >
             Growth, built with{" "}
-            <span style={{ color: "#F2A93B" }} className="italic">
-              intention.
-            </span>
+            <span style={{ color: "#F2A93B" }}>intention.</span>
           </h1>
 
           {/* Subtext — short */}
