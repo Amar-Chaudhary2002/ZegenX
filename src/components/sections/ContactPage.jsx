@@ -8,6 +8,7 @@ import youtubeIcon from "../../assets/youtube.webp";
 import linkedinIcon from "../../assets/linkedin.webp";
 import xIcon from "../../assets/x.webp";
 import pinterestIcon from "../../assets/pinterest.webp";
+import { submitLeadForm } from "../../services/leadApi";
 
 const socials = [
   { name: "Instagram", icon: instagramIcon, href: "#" },
@@ -119,6 +120,8 @@ export default function ContactPage() {
   const [errors, setErrors] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -156,20 +159,38 @@ export default function ContactPage() {
     return errs;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate(form);
     setErrors(validationErrors);
+    setSubmitError("");
 
     if (Object.keys(validationErrors).length > 0) {
       setSubmitted(false);
       return;
     }
 
-    console.log("Contact form:", form);
-    // TODO: Connect API here
-    setSubmitted(true);
-    setForm(initialForm);
+    const payload = {
+      name: `${form.firstName.trim()} ${form.lastName.trim()}`.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      message: `[${form.lookingFor}] ${form.message.trim()}`,
+    };
+
+    try {
+      setIsSubmitting(true);
+      await submitLeadForm(payload);
+      setSubmitted(true);
+      setForm(initialForm);
+    } catch (err) {
+      console.error("Lead form submission error:", err);
+      setSubmitted(false);
+      setSubmitError(
+        "Something went wrong while sending your message. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const getInputClass = (field) =>
@@ -347,6 +368,7 @@ export default function ContactPage() {
                 <option value="branding">Branding &amp; Identity</option>
                 <option value="website">Website Development</option>
                 <option value="seo">SEO Optimization</option>
+                <option value="website">Android Development</option>
                 <option value="social">Social Media Marketing</option>
                 <option value="other">Other</option>
               </select>
@@ -393,12 +415,19 @@ export default function ContactPage() {
               </p>
             )}
 
+            {submitError && (
+              <p className="text-red-500 text-sm font-medium" role="alert">
+                {submitError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="self-start px-8 py-2.5 rounded-full bg-black text-white text-sm font-medium hover:bg-gray-900 active:scale-[0.98] transition-all duration-200"
+              disabled={isSubmitting}
+              className="self-start px-8 py-2.5 rounded-full bg-black text-white text-sm font-medium hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Submit
+              {isSubmitting ? "Sending..." : "Submit"}
             </button>
           </form>
         </div>

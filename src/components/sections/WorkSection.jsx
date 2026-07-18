@@ -1,46 +1,50 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "../layout/Navbar";
-
 const services = [
   {
     title: "Website Design & Development",
-    short: "Web Design & Dev",
-    desc: "We design responsive, fast, and user-friendly websites that strengthen your online presence and convert visitors into customers.",
+    short: "Web Development",
+    desc: "Responsive, fast, and modern websites tailored to your business needs.",
+  },
+  {
+    title: "Application Development",
+    short: "App Development",
+    desc: "Custom Android, iOS, and cross-platform apps built for performance and growth.",
   },
   {
     title: "Search Engine Optimization",
     short: "SEO",
-    desc: "We improve your website's visibility on search engines through technical optimization, keyword strategies, and high-quality content.",
+    desc: "Improve search rankings and drive quality organic traffic to your website.",
   },
   {
     title: "Social Media Marketing",
     short: "Social Media",
-    desc: "We create engaging content and targeted campaigns that help brands build awareness, increase engagement, and generate leads.",
+    desc: "Grow your brand with engaging content and targeted social campaigns.",
   },
   {
     title: "Google & Meta Ads",
     short: "Google & Meta Ads",
-    desc: "Our performance marketing campaigns are optimized to maximize ROI through strategic targeting, compelling creatives, and continuous optimization.",
+    desc: "High-converting ad campaigns designed to maximize your return on investment.",
   },
   {
     title: "Branding & Creative Design",
     short: "Branding",
-    desc: "From logos and brand identity to marketing creatives, we help businesses establish a memorable and professional brand image.",
+    desc: "Build a memorable brand with creative design and visual identity.",
   },
   {
     title: "Content Marketing",
-    short: "Content Marketing",
-    desc: "We develop valuable, SEO-friendly content that informs, engages, and converts your target audience.",
+    short: "Content",
+    desc: "Create valuable content that attracts, engages, and converts customers.",
   },
   {
     title: "Business Automation",
     short: "Automation",
-    desc: "We streamline business processes with smart digital solutions, helping organizations improve efficiency and productivity.",
+    desc: "Automate workflows to improve efficiency and business productivity.",
   },
   {
     title: "IT Consulting & Digital Solutions",
     short: "IT Consulting",
-    desc: "Our team provides customized technology solutions that support business growth, digital transformation, and long-term success.",
+    desc: "Strategic technology solutions that support digital growth and innovation.",
   },
 ];
 
@@ -112,24 +116,24 @@ function HeroBanner() {
             Capabilities
           </span>
 
-          <h1
+          <h2
             className="text-black mb-4"
             style={{
-              fontFamily: "var(--font-garamond)",
+              fontFamily: '"Helvetica Neue", sans-serif',
               fontWeight: 400,
-              fontSize: "clamp(32px, 5vw, 58px)",
-              lineHeight: "1.08",
-              letterSpacing: "-0.01em",
+              fontStyle: "normal",
+              fontSize: "clamp(24px, 6vw, 40px)",
+              lineHeight: "1.1",
+              letterSpacing: "0",
             }}
           >
             Everything you need,
             <br />
             under one roof.
-          </h1>
-
+          </h2>
           <p
             className="text-[#676767] text-sm sm:text-base leading-6 max-w-md mb-8"
-            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+            style={{ fontFamily: "var(--font-sans)" }}
           >
             Eight disciplines, one team &mdash; from first sketch to long-term
             growth, ZeGenX handles the full digital journey.
@@ -247,7 +251,7 @@ export default function WorkSection() {
                 } hover:bg-[#23004F]/[0.035]`}
               >
                 <span
-                  className="text-xs sm:text-sm text-gray-300 tabular-nums tracking-widest"
+                  className="text-xs sm:text-sm text-gray-400 tabular-nums tracking-widest"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -256,9 +260,9 @@ export default function WorkSection() {
                 <h3
                   className="text-black group-hover:text-[#23004F] transition-colors duration-300 relative w-fit"
                   style={{
-                    fontFamily: "var(--font-garamond)",
+                    fontFamily: "var(--font-sans)",
                     fontWeight: 400,
-                    fontSize: "clamp(24px, 3.4vw, 40px)",
+                    fontSize: "clamp(23px, 3.2vw, 38px)",
                     lineHeight: "1.15",
                     letterSpacing: "-0.01em",
                   }}
@@ -272,7 +276,7 @@ export default function WorkSection() {
 
                 <p
                   className="text-[#676767] text-sm leading-6 sm:text-right"
-                  style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {service.desc}
                 </p>
