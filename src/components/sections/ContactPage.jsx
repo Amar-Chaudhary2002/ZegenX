@@ -21,8 +21,8 @@ const socials = [
 const contactInfo = [
   {
     label: "Email",
-    value: "support@zegenx.com",
-    href: "mailto:support@zegenx.com",
+    value: "info@zegenx.com",
+    href: "mailto:info@zegenx.com",
     icon: (
       <svg
         width="18"
@@ -60,7 +60,8 @@ const contactInfo = [
   },
   {
     label: "Address",
-    value: "Office 210, Al Saqr Business Tower, Dubai, UAE",
+    value:
+      "ZEGENX Pvt Ltd, Nawadih, 8 lane road, near Birsa munda Park. Dhanbad - 826001",
     href: "#",
     icon: (
       <svg
@@ -115,7 +116,9 @@ const initialForm = {
 
 export default function ContactPage() {
   const [form, setForm] = useState(initialForm);
+  const [errors, setErrors] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -123,21 +126,70 @@ export default function ContactPage() {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+    // Clear the error for a field as soon as the user starts fixing it
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const validate = (data) => {
+    const errs = {};
+    if (!data.firstName.trim()) errs.firstName = "First name is required";
+    if (!data.lastName.trim()) errs.lastName = "Last name is required";
+
+    if (!data.email.trim()) {
+      errs.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+      errs.email = "Enter a valid email address";
+    }
+
+    if (!data.phone.trim()) {
+      errs.phone = "Phone number is required";
+    } else if (!/^[0-9+\-\s()]{7,15}$/.test(data.phone.trim())) {
+      errs.phone = "Enter a valid phone number";
+    }
+
+    if (!data.lookingFor) errs.lookingFor = "Please select an option";
+    if (!data.message.trim()) errs.message = "Message cannot be empty";
+    if (!data.consent) errs.consent = "Please accept to continue";
+
+    return errs;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const validationErrors = validate(form);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      setSubmitted(false);
+      return;
+    }
+
     console.log("Contact form:", form);
     // TODO: Connect API here
+    setSubmitted(true);
+    setForm(initialForm);
   };
 
-  const inputClass =
-    "w-full bg-transparent border-b border-gray-300 py-3 text-sm text-gray-800 placeholder-gray-400 focus:border-[#23004F] focus:outline-none transition-colors";
+  const getInputClass = (field) =>
+    `w-full bg-transparent border-b py-2.5 sm:py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-colors ${
+      errors[field]
+        ? "border-red-400 focus:border-red-500"
+        : "border-gray-300 focus:border-[#23004F]"
+    }`;
+
+  const ErrorText = ({ field }) =>
+    errors[field] ? (
+      <p className="text-red-500 text-xs mt-1.5" role="alert">
+        {errors[field]}
+      </p>
+    ) : null;
 
   return (
-    <div className="w-full bg-white">
+    <div className="w-full bg-white overflow-x-hidden">
       {/* ── Hero Section ── */}
-      <section className="relative w-full min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+      <section className="relative w-full min-h-[50vh] sm:min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
         <img
           src={contactBg}
           alt=""
@@ -150,7 +202,7 @@ export default function ContactPage() {
           <Navbar />
         </div>
         <h1
-          className="relative z-10 text-white text-center text-5xl sm:text-6xl md:text-7xl px-4"
+          className="relative z-10 text-white text-center text-4xl sm:text-6xl md:text-7xl px-4"
           style={{
             fontFamily: "var(--font-garamond)",
             letterSpacing: "-0.02em",
@@ -161,21 +213,28 @@ export default function ContactPage() {
       </section>
 
       {/* ── Get In Touch + Form ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <section className="px-5 sm:px-8 md:px-14 lg:px-20 py-10 sm:py-14 md:py-20">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-20">
           {/* Left Side */}
           <div>
             <h2
-              className="text-gray-900 text-2xl sm:text-3xl md:text-4xl leading-snug mb-5"
-              style={{ fontFamily: "var(--font-garamond)" }}
+              className="text-black mb-3"
+              style={{
+                fontFamily: '"Helvetica Neue", sans-serif',
+                fontWeight: 400,
+                fontStyle: "normal",
+                fontSize: "clamp(24px, 5vw, 40px)",
+                lineHeight: "1.15",
+                letterSpacing: "0",
+              }}
             >
               Get In Touch with ZeGenX&mdash;
-              <br />
+              <br className="hidden sm:block" />
               where creativity meets technology.
             </h2>
             <p
-              className="text-gray-500 text-sm leading-7 max-w-md mb-6"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#676767] text-sm max-w-xl"
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               ZeGenX is a next-generation marketing and IT company helping
               brands build powerful digital identities, scalable tech solutions,
@@ -183,7 +242,7 @@ export default function ContactPage() {
               development, SEO, and digital growth.
             </p>
             <p
-              className="text-[#23004F] text-sm font-medium mb-6"
+              className="text-[#23004F] text-sm font-medium mb-6 mt-3"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Email:{" "}
@@ -199,7 +258,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.name}
-                  className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-[#23004F] hover:bg-[#23004F] group transition-colors duration-300"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-[#23004F] hover:bg-[#23004F] group transition-colors duration-300"
                 >
                   <img
                     src={s.icon}
@@ -214,90 +273,129 @@ export default function ContactPage() {
           </div>
 
           {/* Right Side Form */}
-          <form onSubmit={handleSubmit} className="flex flex-col gap-7">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-              <input
-                type="text"
-                name="firstName"
-                placeholder="First Name"
-                value={form.firstName}
-                onChange={handleChange}
-                className={inputClass}
-                style={{ fontFamily: "var(--font-sans)" }}
-              />
-              <input
-                type="text"
-                name="lastName"
-                placeholder="Last Name"
-                value={form.lastName}
-                onChange={handleChange}
-                className={inputClass}
-                style={{ fontFamily: "var(--font-sans)" }}
-              />
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col gap-5 sm:gap-6 bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+              <div>
+                <input
+                  type="text"
+                  name="firstName"
+                  placeholder="First Name"
+                  value={form.firstName}
+                  onChange={handleChange}
+                  className={getInputClass("firstName")}
+                  style={{ fontFamily: "var(--font-sans)" }}
+                />
+                <ErrorText field="firstName" />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  name="lastName"
+                  placeholder="Last Name"
+                  value={form.lastName}
+                  onChange={handleChange}
+                  className={getInputClass("lastName")}
+                  style={{ fontFamily: "var(--font-sans)" }}
+                />
+                <ErrorText field="lastName" />
+              </div>
             </div>
-            <input
-              type="email"
-              name="email"
-              placeholder="Email Address"
-              value={form.email}
-              onChange={handleChange}
-              className={inputClass}
-              style={{ fontFamily: "var(--font-sans)" }}
-            />
-            <input
-              type="tel"
-              name="phone"
-              placeholder="Phone Number"
-              value={form.phone}
-              onChange={handleChange}
-              className={inputClass}
-              style={{ fontFamily: "var(--font-sans)" }}
-            />
-            <select
-              name="lookingFor"
-              value={form.lookingFor}
-              onChange={handleChange}
-              className={`${inputClass} ${form.lookingFor ? "text-gray-800" : "text-gray-400"}`}
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              <option value="" disabled>
-                Looking For
-              </option>
-              <option value="branding">Branding &amp; Identity</option>
-              <option value="website">Website Development</option>
-              <option value="seo">SEO Optimization</option>
-              <option value="social">Social Media Marketing</option>
-              <option value="other">Other</option>
-            </select>
-            <textarea
-              name="message"
-              placeholder="Message"
-              rows={3}
-              value={form.message}
-              onChange={handleChange}
-              className={`${inputClass} resize-none`}
-              style={{ fontFamily: "var(--font-sans)" }}
-            />
-            <label className="flex items-start gap-3 cursor-pointer">
+
+            <div>
               <input
-                type="checkbox"
-                name="consent"
-                checked={form.consent}
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                value={form.email}
                 onChange={handleChange}
-                className="mt-0.5 w-4 h-4 accent-[#23004F] flex-shrink-0"
+                className={getInputClass("email")}
+                style={{ fontFamily: "var(--font-sans)" }}
               />
-              <span
-                className="text-gray-500 text-xs leading-5"
+              <ErrorText field="email" />
+            </div>
+
+            <div>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+                value={form.phone}
+                onChange={handleChange}
+                className={getInputClass("phone")}
+                style={{ fontFamily: "var(--font-sans)" }}
+              />
+              <ErrorText field="phone" />
+            </div>
+
+            <div>
+              <select
+                name="lookingFor"
+                value={form.lookingFor}
+                onChange={handleChange}
+                className={`${getInputClass("lookingFor")} ${
+                  form.lookingFor ? "text-gray-800" : "text-gray-400"
+                }`}
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                By submitting this form, you consent to receive updates from
-                ZeGenX via email, WhatsApp, and other digital channels. We
-                respect your privacy.
-              </span>
-            </label>
+                <option value="" disabled>
+                  Looking For
+                </option>
+                <option value="branding">Branding &amp; Identity</option>
+                <option value="website">Website Development</option>
+                <option value="seo">SEO Optimization</option>
+                <option value="social">Social Media Marketing</option>
+                <option value="other">Other</option>
+              </select>
+              <ErrorText field="lookingFor" />
+            </div>
+
+            <div>
+              <textarea
+                name="message"
+                placeholder="Message"
+                rows={3}
+                value={form.message}
+                onChange={handleChange}
+                className={`${getInputClass("message")} resize-none`}
+                style={{ fontFamily: "var(--font-sans)" }}
+              />
+              <ErrorText field="message" />
+            </div>
+
+            <div>
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  checked={form.consent}
+                  onChange={handleChange}
+                  className="mt-0.5 w-4 h-4 accent-[#23004F] flex-shrink-0"
+                />
+                <span
+                  className="text-gray-500 text-xs leading-5"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  By submitting this form, you consent to receive updates from
+                  ZeGenX via email, WhatsApp, and other digital channels. We
+                  respect your privacy.
+                </span>
+              </label>
+              <ErrorText field="consent" />
+            </div>
+
+            {submitted && (
+              <p className="text-green-600 text-sm font-medium">
+                Thanks! Your message has been sent.
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full bg-black text-white text-sm font-medium py-4 rounded-full hover:bg-gray-900 transition-colors duration-200"
+              className="self-start px-8 py-2.5 rounded-full bg-black text-white text-sm font-medium hover:bg-gray-900 active:scale-[0.98] transition-all duration-200"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Submit
@@ -307,22 +405,22 @@ export default function ContactPage() {
       </section>
 
       {/* ── Purple info card ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 pb-14 md:pb-20">
+      <section className="px-5 sm:px-8 md:px-14 lg:px-20 pb-10 sm:pb-14 md:pb-20">
         <div
-          className="max-w-7xl mx-auto rounded-2xl px-7 sm:px-10 md:px-14 py-10 md:py-12"
+          className="max-w-7xl mx-auto rounded-2xl px-6 sm:px-10 md:px-14 py-8 sm:py-10 md:py-12"
           style={{ backgroundColor: "#23004F" }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-8 sm:gap-10 lg:gap-12 items-center">
             {/* heading */}
             <div>
               <h3
-                className="text-white text-2xl sm:text-3xl leading-snug mb-4"
-                style={{ fontFamily: "var(--font-garamond)" }}
+                className="text-white text-xl sm:text-2xl md:text-3xl leading-snug mb-4"
+                style={{ fontFamily: "var(--font-sans)" }}
               >
                 ZeGenX &mdash; where creativity meets technology.
               </h3>
               <p
-                className="text-white/55 text-sm leading-7 max-w-sm"
+                className="text-white/80 text-sm leading-7 max-w-sm"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 ZeGenX is a next-generation marketing and IT company helping
@@ -332,14 +430,14 @@ export default function ContactPage() {
             </div>
 
             {/* info items */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
               {contactInfo.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   className="flex items-start gap-4 group"
                 >
-                  <span className="w-11 h-11 rounded-full bg-white/10 group-hover:bg-white/20 text-white flex items-center justify-center flex-shrink-0 transition-colors duration-300">
+                  <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 group-hover:bg-white/20 text-white flex items-center justify-center flex-shrink-0 transition-colors duration-300">
                     {item.icon}
                   </span>
 
@@ -352,7 +450,7 @@ export default function ContactPage() {
                     </p>
 
                     <p
-                      className="text-white/55 text-xs leading-5 break-words"
+                      className="text-white/80 text-xs leading-5 break-words"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {item.value}
@@ -366,17 +464,24 @@ export default function ContactPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 pb-16 md:pb-24">
+      <section className="px-5 sm:px-8 md:px-14 lg:px-20 pb-14 sm:pb-16 md:pb-24">
         <div className="max-w-3xl mx-auto">
           <h2
-            className="text-gray-900 text-center text-3xl sm:text-4xl mb-3"
-            style={{ fontFamily: "var(--font-garamond)" }}
+            className="text-black mb-3 text-center"
+            style={{
+              fontFamily: '"Helvetica Neue", sans-serif',
+              fontWeight: 400,
+              fontStyle: "normal",
+              fontSize: "clamp(24px, 5vw, 40px)",
+              lineHeight: "1.15",
+              letterSpacing: "0",
+            }}
           >
             Frequently Asked Questions
           </h2>
           <p
-            className="text-gray-500 text-sm text-center mb-10"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10 text-center"
+            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
           >
             Discover our story of design and purpose &mdash; crafted with
             precision, built on trust, and driven by results.
@@ -390,37 +495,26 @@ export default function ContactPage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : i)}
-                    className="w-full flex items-center justify-between gap-4 py-5 text-left"
+                    className="w-full flex items-center justify-between gap-4 py-4 sm:py-5 text-left"
                   >
                     <span
-                      className="text-gray-900 text-sm sm:text-base font-medium"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="text-black text-sm sm:text-base font-medium min-w-0"
+                      style={{ fontFamily: "var(--font-Helvetica Neue)" }}
                     >
                       {faq.q}
                     </span>
-                    <span
-                      className={`flex-shrink-0 w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}
-                    >
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      >
-                        <line x1="12" y1="5" x2="12" y2="19" />
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                      </svg>
+                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-[#23004F] text-[#23004F] text-[15px] font-normal leading-none">
+                      {isOpen ? "−" : "+"}
                     </span>
                   </button>
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-40 pb-5" : "max-h-0"}`}
+                    className={`overflow-hidden transition-all duration-300 ${
+                      isOpen ? "max-h-40 pb-5" : "max-h-0"
+                    }`}
                   >
                     <p
-                      className="text-gray-500 text-sm leading-6 pr-8"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="text-[#676767] text-sm leading-6 pr-4"
+                      style={{ fontFamily: "var(--font-Helvetica Neue)" }}
                     >
                       {faq.a}
                     </p>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "../layout/Navbar";
 import Footer from "../layout/Footer";
+import StatsSection from "./StatsSection";
 
 // You already have this one — replace path if needed
 import aboutBg from "../../assets/about-bg.webp";
@@ -18,38 +19,6 @@ const brands = [
   "Pepsi",
   "Slack",
   "Oppo",
-];
-
-const stats = [
-  {
-    value: "9x",
-    text: "ROI on Research, maximizing outcomes for every client.",
-    chart: true,
-    span: "lg:row-span-2",
-  },
-  {
-    value: "96%",
-    text: "Client success rate's reliability through data-driven solutions.",
-    tint: "bg-purple-50",
-    note: "Client Success Rate",
-  },
-  {
-    value: "87%",
-    text: "Client retention rate built on accuracy, trust & insights.",
-    tint: "bg-[#23004F] text-white",
-    small: true,
-  },
-  {
-    value: "$52Cr",
-    text: "Saved annually through data-driven strategies.",
-    tint: "bg-purple-100",
-  },
-  {
-    value: "400+",
-    text: "Data specialists support available in-house for you.",
-    tint: "bg-gray-50",
-    span: "lg:row-span-2",
-  },
 ];
 
 const team = Array.from({ length: 4 }, () => ({
@@ -175,13 +144,13 @@ export default function AboutPage() {
             About Us
           </h1>
           <p
-            className="text-white/70 text-sm sm:text-base leading-7 max-w-xl mx-auto"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="text-white text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10"
+            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
           >
-            ZeGenX is a virtual concierge that helps beauty brands create
-            smarter, more personal shopping experiences, by turning product
-            discovery into insightful, human-centred conversations that drive
-            data-driven decisions.
+            ZeGenX empowers businesses with innovative technology and digital
+            marketing solutions, from websites and AI to branding and
+            performance marketing. We build scalable, results-driven digital
+            experiences that help brands grow with confidence.
           </p>
         </div>
       </section>
@@ -192,14 +161,21 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
             <div>
               <h2
-                className="text-gray-900 text-2xl sm:text-3xl md:text-4xl mb-2"
-                style={{ fontFamily: "var(--font-garamond)" }}
+                className="text-black mb-3"
+                style={{
+                  fontFamily: '"Helvetica Neue", sans-serif',
+                  fontWeight: 400,
+                  fontStyle: "normal",
+                  fontSize: "clamp(26px, 5vw, 40px)",
+                  lineHeight: "1.1",
+                  letterSpacing: "0",
+                }}
               >
                 Explore all the services
               </h2>
               <p
-                className="text-gray-500 text-sm max-w-md"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="text-[#676767] text-sm max-w-1xl mx-auto"
+                style={{ fontFamily: "var(--font-Helvetica Neue)" }}
               >
                 Discover a range of premium picks &mdash; explore our categories
                 and find what suits your needs the best.
@@ -226,55 +202,8 @@ export default function AboutPage() {
             ))}
           </div>
 
-          {/* stat cards */}
-          {/* stat cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 auto-rows-fr">
-            {stats.map((s) => (
-              <div
-                key={s.value}
-                className={`rounded-2xl p-6 min-h-[260px] flex flex-col justify-between ${s.tint || "bg-purple-50"}`}
-              >
-                <div>
-                  <p
-                    className={`text-3xl sm:text-4xl font-semibold mb-2 ${s.tint?.includes("text-white") ? "text-white" : "text-gray-900"}`}
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    {s.value}
-                  </p>
-                  <p
-                    className={`text-xs sm:text-sm leading-6 ${s.tint?.includes("text-white") ? "text-white/70" : "text-gray-500"}`}
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    {s.text}
-                  </p>
-                </div>
-                {s.chart && (
-                  <svg
-                    viewBox="0 0 200 80"
-                    className="w-full h-16 mt-4"
-                    fill="none"
-                  >
-                    <polyline
-                      points="0,70 40,55 70,60 110,30 150,40 200,5"
-                      stroke="#9333ea"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <circle cx="200" cy="5" r="4" fill="#9333ea" />
-                  </svg>
-                )}
-                {s.note && (
-                  <p
-                    className="text-[11px] text-gray-400 mt-4 text-right"
-                    style={{ fontFamily: "var(--font-sans)" }}
-                  >
-                    8k {s.note}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+          {/* stat cards — bottom-aligned, staggered heights, gradient tints */}
+          <StatsSection />
         </div>
       </section>
 
@@ -285,22 +214,23 @@ export default function AboutPage() {
       >
         <div className="max-w-3xl mx-auto text-center">
           <h2
-            className="text-white text-2xl sm:text-3xl md:text-4xl leading-snug mb-5"
-            style={{ fontFamily: "var(--font-garamond)" }}
+            className="text-white text-2xl sm:text-3xl md:text-4xl leading-snug mb-8"
+            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
           >
-            Our <span style={{ color: "#E0A23C" }}>vision</span> is to inspire
+            Our <span style={{ color: "#EEAD58" }}>vision</span> is to inspire
             innovation,
             <br className="hidden sm:block" /> and{" "}
-            <span style={{ color: "#E0A23C" }}>mission</span> is to refine every
+            <span style={{ color: "#EEAD58" }}>mission</span> is to refine every
             detail.
           </h2>
           <p
-            className="text-white/55 text-sm leading-7 max-w-xl mx-auto"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="text-white/80 text-sm leading-6 mb-6 text-center leading-7 max-w-xl mx-auto"
+            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
           >
-            At ZeGenX, every idea begins with a bold vision and takes shape
-            through thoughtful design. We merge creativity with craftsmanship to
-            elevate everyday living.
+            At ZeGenX, we don't just design websites or develop technology—we
+            create digital experiences that reflect your vision, earn customer
+            trust, and help your business thrive in a competitive digital
+            landscape.
           </p>
         </div>
       </section>
@@ -309,11 +239,19 @@ export default function AboutPage() {
       <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
         <div className="max-w-7xl mx-auto">
           <h2
-            className="text-gray-900 text-center text-2xl sm:text-3xl md:text-4xl mb-10"
-            style={{ fontFamily: "var(--font-garamond)" }}
+            className="text-black mb-8 text-center"
+            style={{
+              fontFamily: '"Helvetica Neue", sans-serif',
+              fontWeight: 400,
+              fontStyle: "normal",
+              fontSize: "clamp(26px, 5vw, 40px)",
+              lineHeight: "1.1",
+              letterSpacing: "0",
+            }}
           >
             Meet the core team
           </h2>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {team.map((m, i) => (
               <div
@@ -351,14 +289,14 @@ export default function AboutPage() {
         >
           <div>
             <h3
-              className="text-white text-2xl sm:text-3xl mb-3"
-              style={{ fontFamily: "var(--font-garamond)" }}
+              className="text-white text-2xl sm:text-3xl md:text-4xl leading-snug mb-2"
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               Wanna Join Us?
             </h3>
             <p
-              className="text-white/55 text-sm leading-7 max-w-md"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-white/80 text-sm leading-6 mb-6 text-start leading-7 max-w-xl mx-auto"
+              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
               We handle all the logistics &mdash; scheduling around complex
               calendars, providing background information, ensuring
@@ -378,13 +316,20 @@ export default function AboutPage() {
       <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <h2
-            className="text-gray-900 text-center text-2xl sm:text-3xl md:text-4xl mb-3"
-            style={{ fontFamily: "var(--font-garamond)" }}
+            className="text-black mb-5 text-center"
+            style={{
+              fontFamily: '"Helvetica Neue", sans-serif',
+              fontWeight: 400,
+              fontStyle: "normal",
+              fontSize: "clamp(26px, 5vw, 40px)",
+              lineHeight: "1.1",
+              letterSpacing: "0",
+            }}
           >
             Trusted By leaders from various industries
           </h2>
           <p
-            className="text-gray-500 text-sm text-center max-w-2xl mx-auto mb-10"
+            className="text-[#676767] text-sm text-center max-w-2xl mx-auto mb-5 sm:mb-8"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             At ZeGenX, we merge creativity, technology, and strategy to build
@@ -434,62 +379,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* ── Purple contact info card ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
-        <div
-          className="max-w-7xl mx-auto rounded-2xl px-7 sm:px-10 md:px-14 py-10 md:py-12"
-          style={{ backgroundColor: "#23004F" }}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-10 lg:gap-12 items-center">
-            <div>
-              <h3
-                className="text-white text-2xl sm:text-3xl leading-snug mb-4"
-                style={{ fontFamily: "var(--font-garamond)" }}
-              >
-                ZeGenX &mdash; where creativity meets technology.
-              </h3>
-              <p
-                className="text-white/55 text-sm leading-7 max-w-sm"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                ZeGenX is a next-generation marketing and IT company helping
-                brands build powerful digital identities, scalable tech
-                solutions, and high-performing online experiences. From branding
-                and UI/UX to development, SEO, and digital growth.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-              {contactInfo.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-start gap-4 group"
-                >
-                  <span className="w-11 h-11 rounded-full bg-white/10 group-hover:bg-white/20 text-white flex items-center justify-center flex-shrink-0 transition-colors duration-300">
-                    {item.icon}
-                  </span>
-                  <div className="min-w-0">
-                    <p
-                      className="text-white text-sm font-semibold mb-1"
-                      style={{ fontFamily: "var(--font-sans)" }}
-                    >
-                      {item.label}
-                    </p>
-                    <p
-                      className="text-white/55 text-xs leading-5 break-words"
-                      style={{ fontFamily: "var(--font-sans)" }}
-                    >
-                      {item.value}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <Footer />
     </div>
   );
