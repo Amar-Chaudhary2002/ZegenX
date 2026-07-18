@@ -113,7 +113,7 @@ export default function Navbar() {
           className="hidden md:inline-block bg-white text-[#1a0533] text-sm font-medium px-5 lg:px-6 py-2.5 lg:py-2 rounded-full hover:bg-white/90 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          Contact Us
+          Let's connect
         </Link>
 
         {/* Mobile hamburger / close */}

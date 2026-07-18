@@ -18,7 +18,6 @@ export default function Home() {
       <Hero />
       <BrandSection />
       <ServicesSection />
-      <WorkSection />
       <AdvantagesSection />
       <CTASection />
       <TestimonialsSection />
