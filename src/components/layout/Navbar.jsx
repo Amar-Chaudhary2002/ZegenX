@@ -192,7 +192,7 @@ export default function Navbar() {
               className="block text-center bg-white text-[#1a0533] text-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 active:scale-95 transition-all duration-200"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Contact Us
+              Let's connect
             </Link>
           </li>
         </ul>
