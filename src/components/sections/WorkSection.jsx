@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import Navbar from "../layout/Navbar";
 const services = [
   {
     title: "Website Design & Development",
@@ -89,8 +88,12 @@ function HeroBanner() {
         }}
       />
 
-      {/* Dark band behind the navbar strip only — keeps nav text readable
-          without darkening the rest of the light hero background */}
+      {/* Dark band behind the navbar strip only — keeps the (globally
+          rendered) navbar text readable over this light hero background,
+          without darkening the rest of the section. The Navbar itself is
+          no longer rendered here — Layout.jsx renders it once for every
+          route, and it's already `fixed`, so it floats above this section
+          automatically. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[150px] sm:h-[190px] z-30"
@@ -99,11 +102,6 @@ function HeroBanner() {
             "linear-gradient(to bottom, #1a0533 0%, rgba(26,5,51,0.75) 45%, rgba(26,5,51,0) 100%)",
         }}
       />
-
-      {/* Navbar embedded directly on the gradient, not floating over white */}
-      <div className="absolute top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] items-center gap-10 px-5 sm:px-8 md:px-14 lg:px-20 pt-36 sm:pt-40 md:pt-44 pb-16 sm:pb-20 min-h-[85vh] sm:min-h-[80vh]">

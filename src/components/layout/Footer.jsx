@@ -4,18 +4,35 @@ import whatsappIcon from "../../assets/whatsaap.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
 import linkedinIcon from "../../assets/linkedin.webp";
+import { Link } from "react-router-dom";
 
-const quickLinks = ["About Us", "Services", "Projects", "Contact Us"];
-
-const services = [
-  "Branding and Identity",
-  "Website Development",
-  "SEO Optimization",
-  "Social Media Marketing",
+const quickLinks = [
+  { label: "Home", to: "/" },
+  // { label: "Services", to: "/services" },
+  { label: "Work", to: "/work" },
+  { label: "Industry", to: "/industry" },
+  { label: "Insights", to: "/insights" },
+  { label: "Our Story", to: "/our-story" },
+  { label: "Contact Us", to: "/contact" },
 ];
 
+const services = [
+  { label: "Branding and Identity", to: "/services" },
+  { label: "Website Development", to: "/services" },
+  { label: "SEO Optimization", to: "/services" },
+  { label: "Social Media Marketing", to: "/services" },
+];
+
+// WhatsApp number derived from the Sales Enquiry number below.
+// Update WHATSAPP_NUMBER if a different number should be used for chat.
+const WHATSAPP_NUMBER = "917235878241";
+
 const socials = [
-  { name: "WhatsApp", icon: whatsappIcon, href: "#" },
+  {
+    name: "WhatsApp",
+    icon: whatsappIcon,
+    href: `https://wa.me/${WHATSAPP_NUMBER}`,
+  },
   {
     name: "Instagram",
     icon: instagramIcon,
@@ -63,7 +80,7 @@ export default function Footer() {
       <div className="max-w-8xl mx-auto">
         {/* Top Section */}{" "}
         <div className="px-4 sm:px-8 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
-          {/* Logo & Description */} {/* Logo & Description */}
+          {/* Logo & Description */}
           <div className="lg:w-[34%] min-w-0">
             <div className="flex items-center gap-2 sm:gap-3 mb-6">
               <img
@@ -105,15 +122,15 @@ export default function Footer() {
               </h4>
 
               <ul className="flex flex-col gap-4">
-                {quickLinks.map((label) => (
-                  <li key={label}>
-                    <a
-                      href="#"
-                      className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
+                {quickLinks.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="text-white/80 text-sm hover:text-white transition-colors duration-200"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
-                      {label}
-                    </a>
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -129,15 +146,15 @@ export default function Footer() {
               </h4>
 
               <ul className="flex flex-col gap-4">
-                {services.map((label) => (
-                  <li key={label}>
-                    <a
-                      href="#"
+                {services.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
                       className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
-                      {label}
-                    </a>
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -219,23 +236,23 @@ export default function Footer() {
         <div className="px-4 sm:px-8 md:px-14 py-7 flex flex-col md:flex-row items-center justify-between gap-4">
           {/* Left Side */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <a
-              href="#"
+            <Link
+              to="/terms-and-conditions"
               className="text-white/80 text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Terms and Conditions
-            </a>
+            </Link>
 
             <span className="text-white/25 text-xs">|</span>
 
-            <a
-              href="#"
+            <Link
+              to="/privacy-policy"
               className="text-white/80 text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Privacy Policy
-            </a>
+            </Link>
           </div>
 
           {/* Right Side */}

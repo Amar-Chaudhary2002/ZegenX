@@ -2,49 +2,72 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
 import zegenxLogo from "../../assets/logo.png";
 
+// const navLinks = [
+//   { label: "Home", to: "/" },
+//   { label: "Our Story", to: "/our-story" },
+//   { label: "Work", to: "/work" },
+//   { label: "Our Services", to: "/services" },
+// ];
+
 const navLinks = [
   { label: "Home", to: "/" },
-  { label: "Our Story", to: "/our-story" },
+  { label: "Services", to: "/services" },
   { label: "Work", to: "/work" },
-  { label: "Our Services", to: "/services" },
-  // { label: "Contact Us", to: "/contact" },
+  { label: "Industry", to: "/industry" },
+  { label: "Insights", to: "/insights" },
+  { label: "Our Story", to: "/our-story" },
 ];
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastScrollY = useRef(0);
 
+  // useEffect(() => {
+  //   const onScroll = () => {
+  //     const currentY = window.scrollY;
+
+  //     setScrolled(currentY > 20);
+
+  //     // Don't hide while the mobile menu is open
+  //     if (!open) {
+  //       if (currentY > lastScrollY.current && currentY > 120) {
+  //         setHidden(true); // scrolling down
+  //       } else {
+  //         setHidden(false); // scrolling up
+  //       }
+  //     }
+
+  //     lastScrollY.current = currentY;
+  //   };
+
+  //   window.addEventListener("scroll", onScroll, { passive: true });
+  //   return () => window.removeEventListener("scroll", onScroll);
+  // }, [open]);
+
   useEffect(() => {
     const onScroll = () => {
-      const currentY = window.scrollY;
-
-      setScrolled(currentY > 20);
-
-      // Don't hide while the mobile menu is open
-      if (!open) {
-        if (currentY > lastScrollY.current && currentY > 120) {
-          setHidden(true); // scrolling down
-        } else {
-          setHidden(false); // scrolling up
-        }
-      }
-
-      lastScrollY.current = currentY;
+      setScrolled(window.scrollY > 20);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [open]);
-
+  }, []);
   return (
+    // <nav
+    //   className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-5 pb-3 transition-all duration-500 ease-in-out ${
+    //     scrolled
+    //       ? "bg-[#1a0533]/85 backdrop-blur-md shadow-lg shadow-black/20"
+    //       : "bg-transparent"
+    //   } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
+    // >
+
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-5 pb-3 transition-all duration-500 ease-in-out ${
+      className={`fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-5 pb-3 transition-all duration-500 ${
         scrolled
           ? "bg-[#1a0533]/85 backdrop-blur-md shadow-lg shadow-black/20"
           : "bg-transparent"
-      } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
+      }`}
     >
       {/* Divider — fixed position, never shifts */}
       <div
@@ -69,7 +92,7 @@ export default function Navbar() {
           <span
             className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-none transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             style={{
-              fontFamily: "var(--font-garamond)",
+              fontFamily: "var(--font-Jedira)",
               letterSpacing: "-0.02em",
             }}
           >
@@ -114,7 +137,7 @@ export default function Navbar() {
           className="hidden md:inline-block bg-white text-[#1a0533] text-sm font-medium px-5 lg:px-6 py-2.5 lg:py-2 rounded-full hover:bg-white/90 hover:scale-105 active:scale-95 transition-all duration-200 shadow-sm"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          Let's connect
+          Schedule a call
         </Link>
 
         {/* Mobile hamburger / close */}
@@ -193,7 +216,7 @@ export default function Navbar() {
               className="block text-center bg-white text-[#1a0533] text-sm font-medium px-6 py-3 rounded-full hover:bg-white/90 active:scale-95 transition-all duration-200"
               style={{ fontFamily: "var(--font-sans)" }}
             >
-              Let's connect
+              Schedule a call
             </Link>
           </li>
         </ul>

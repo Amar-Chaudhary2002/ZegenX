@@ -1,6 +1,3 @@
-// src/pages/Home.jsx
-import Navbar from "../components/layout/Navbar";
-import Footer from "../components/layout/Footer";
 import Hero from "../components/sections/Hero";
 import BrandSection from "../components/sections/BrandSection";
 import ServicesSection from "../components/sections/ServicesSection";
@@ -14,7 +11,6 @@ import WorkSection from "../components/sections/WorkSection";
 export default function Home() {
   return (
     <>
-      <Navbar />
       <Hero />
       <BrandSection />
       <ServicesSection />
@@ -23,7 +19,6 @@ export default function Home() {
       <TestimonialsSection />
       <FaqSection />
       <CaseStudiesSection />
-      <Footer />
     </>
   );
 }
