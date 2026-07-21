@@ -19,7 +19,7 @@ export default function Home() {
       <BrandSection />
       <ServicesSection />
       <AdvantagesSection />
-      <CTASection />
+      {/* <CTASection /> */}
       <TestimonialsSection />
       <FaqSection />
       <CaseStudiesSection />

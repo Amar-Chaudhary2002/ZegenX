@@ -1,51 +1,75 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Palette,
+  Code2,
+  Sparkles,
+  Share2,
+  Search,
+  Cpu,
+  Smartphone,
+  ShoppingCart,
+  ArrowUpRight,
+  ChevronDown,
+} from "lucide-react";
+
 const services = [
   {
     title: "UI/UX",
     description:
       "We design digital experiences that feel natural and enjoyable, making it easier for your customers to connect with your brand while helping your business grow with confidence.",
-    bg: "#FFFDF4",
+    icon: Palette,
+    color: "#7C3AED",
   },
   {
     title: "Web Development",
     description:
-      "We build fast, secure, and responsive websites designed to perform beautifully on every device, giving your visitors a smooth experience that inspires confidence and action",
-    bg: "#FFE3F1",
+      "We build fast, secure, and responsive websites designed to perform beautifully on every device, giving your visitors a smooth experience that inspires confidence and action.",
+    icon: Code2,
+    color: "#2563EB",
   },
   {
     title: "Digital Branding",
     description:
       "Your brand tells a story. We create memorable identities that reflect your values, connect with your audience, and leave a lasting impression wherever your business appears.",
-    bg: "#FFF69E",
+    icon: Sparkles,
+    color: "#D97706",
   },
   {
     title: "Social Media",
     description:
       "We help your brand start meaningful conversations through creative content and smart strategies that grow your audience, build trust, and turn followers into loyal customers.",
-    bg: "#FFBFA3",
+    icon: Share2,
+    color: "#DB2777",
   },
   {
     title: "SEO Optimization",
     description:
-      "We help your business get found by the right audience through practical SEO strategies that improve search rankings, increase organic traffic, and support long-term business growth",
-    bg: "#D8FFA5",
+      "We help your business get found by the right audience through practical SEO strategies that improve search rankings, increase organic traffic, and support long-term business growth.",
+    icon: Search,
+    color: "#059669",
   },
   {
     title: "AI Solutions",
     description:
       "We help businesses use AI to automate everyday tasks, gain valuable insights, and make smarter decisions, so you can save time, improve efficiency, and focus on sustainable growth.",
-    bg: "#DEF6FF",
+    icon: Cpu,
+    color: "#4F46E5",
   },
   {
     title: "App Development",
     description:
       "Every great app starts with a great idea. We transform your vision into a reliable, user-friendly mobile application that people enjoy using and businesses trust to grow.",
-    bg: "#FFE6CF",
+    icon: Smartphone,
+    color: "#EA580C",
   },
   {
     title: "E-Commerce",
     description:
-      "Your online store should work as hard as you do. We build secure, high-performing eCommerce websites that make shopping effortless and turn visitors into loyal customers",
-    bg: "#E9D9FE",
+      "Your online store should work as hard as you do. We build secure, high-performing eCommerce websites that make shopping effortless and turn visitors into loyal customers.",
+    icon: ShoppingCart,
+    color: "#0891B2",
   },
 ];
 
@@ -56,9 +80,99 @@ const stats = [
   { value: "24/7", label: "Creative & Tech\nSupport" },
 ];
 
+const VISIBLE_COUNT = 4;
+
+// Converts a hex color to an rgba() string at the given alpha, used for the
+// icon circle's tinted background before hover.
+function hexToRgba(hex, alpha) {
+  const clean = hex.replace("#", "");
+  const r = parseInt(clean.substring(0, 2), 16);
+  const g = parseInt(clean.substring(2, 4), 16);
+  const b = parseInt(clean.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function ServiceCard({ service, index, isNew }) {
+  const Icon = service.icon;
+
+  return (
+    <div
+      className="group relative rounded-[16px] border border-black/10 p-6
+                 flex flex-col justify-between min-h-[220px] sm:min-h-[260px]
+                 cursor-pointer overflow-hidden
+                 transition-[background-color,border-color,transform] duration-300 ease-out
+                 hover:-translate-y-1 hover:border-[#1e3a8a] hover:bg-[#1e3a8a]"
+      style={{
+        "--accent": service.color,
+        ...(isNew
+          ? {
+              animation: `fadeSlideIn 0.45s ease-out both`,
+              animationDelay: `${(index % VISIBLE_COUNT) * 70}ms`,
+            }
+          : {}),
+      }}
+    >
+      {/* Icon */}
+      <div
+        className="w-11 h-11 rounded-full flex items-center justify-center
+                   border transition-colors duration-300
+                   group-hover:border-white/25 group-hover:bg-white/10"
+        style={{
+          borderColor: hexToRgba(service.color, 0.3),
+          backgroundColor: hexToRgba(service.color, 0.1),
+        }}
+      >
+        <Icon
+          size={18}
+          strokeWidth={1.75}
+          className="text-[var(--accent)] transition-colors duration-300 group-hover:text-white"
+        />
+      </div>
+
+      {/* Text */}
+      <div className="mt-8">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <h3
+            className="text-black font-medium text-base md:text-lg transition-colors duration-300 group-hover:text-white"
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            {service.title}
+          </h3>
+          <ArrowUpRight
+            size={16}
+            strokeWidth={1.5}
+            className="text-[var(--accent)] shrink-0 -translate-x-1 -translate-y-1 opacity-0
+                       transition-all duration-300 ease-out
+                       group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100
+                       group-hover:text-white"
+          />
+        </div>
+        <p
+          className="text-gray-600 text-xs leading-relaxed transition-colors duration-300 group-hover:text-white/70"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          {service.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function ServicesSection() {
+  const [expanded, setExpanded] = useState(false);
+  const visibleServices = expanded
+    ? services
+    : services.slice(0, VISIBLE_COUNT);
+
   return (
     <>
+      <style>{`
+        @keyframes fadeSlideIn {
+          from { opacity: 0; transform: translateY(16px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+
       {/* ── Services Section ── */}
       <section className="bg-white w-full px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-14">
         {/* Header row */}
@@ -95,28 +209,37 @@ export default function ServicesSection() {
           </button>
         </div>
 
-        {/* Responsive grid: 1 col on phones, 2 on small tablets, 3 on tablets/laptops, 4 on large screens */}
+        {/* Responsive grid */}
         <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {services.map((service, i) => (
-            <div
-              key={i}
-              className="rounded-[12px] p-5 flex flex-col justify-end min-h-[180px] sm:min-h-[220px] md:min-h-[260px]"
-              style={{ backgroundColor: service.bg }}
-            >
-              <h3
-                className="text-black font-medium text-base md:text-lg mb-2"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {service.title}
-              </h3>
-              <p
-                className="text-gray-600 text-xs leading-relaxed"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {service.description}
-              </p>
-            </div>
+          {visibleServices.map((service, i) => (
+            <ServiceCard
+              key={service.title}
+              service={service}
+              index={i}
+              isNew={expanded && i >= VISIBLE_COUNT}
+            />
           ))}
+        </div>
+
+        {/* View more / View less toggle */}
+        <div className="flex justify-center mt-10">
+          <button
+            onClick={() => setExpanded((prev) => !prev)}
+            className="group flex items-center gap-2 text-sm font-medium text-black
+                       border border-black/15 rounded-full px-6 py-2.5
+                       hover:bg-black hover:text-white hover:border-black
+                       transition-colors duration-300"
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            {expanded ? "View less" : "View more"}
+            <ChevronDown
+              size={16}
+              strokeWidth={1.5}
+              className={`transition-transform duration-300 ${
+                expanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
         </div>
       </section>
 
