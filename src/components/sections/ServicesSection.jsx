@@ -3,66 +3,77 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 
+import aiIcon from "../../assets/ai.webp";
+import appDevelopmentIcon from "../../assets/app-development.webp";
+import worldWideWebIcon from "../../assets/world-wide-web.webp";
+import erpSystemIcon from "../../assets/erp-system.webp";
+import webDesignIcon from "../../assets/web-design.webp";
+import socialMediaIcon from "../../assets/social-media.webp";
+import manufacturingIcon from "../../assets/manufacturing.webp";
+import seoIcon from "../../assets/seo.webp";
+import contentMarketingIcon from "../../assets/content-marketing.webp";
+import lmsSolutionIcon from "../../assets/lms-solution.webp";
+
 const services = [
   {
     title: "AI Development Services",
     description:
       "Custom AI Solutions | Artificial Intelligence Development | AI Software...",
-    iconSrc: "src/assets/ai.webp",
+    iconSrc: aiIcon,
   },
   {
     title: "Custom App Development",
     description:
       "Custom Mobile App Development | Enterprise Mobile App Development | App Solutions...",
-    iconSrc: "src/assets/app-development.webp",
+    iconSrc: appDevelopmentIcon,
   },
   {
     title: "Web Development Services",
     description:
       "Custom Web Development | Website Development Services | Web Application...",
-    iconSrc: "src/assets/world-wide-web.webp",
+    iconSrc: worldWideWebIcon,
   },
   {
     title: "ERP Software Development",
     description:
       "Custom ERP Development | Enterprise ERP Solutions | ERP Application...",
-    iconSrc: "src/assets/erp-system.webp",
+    iconSrc: erpSystemIcon,
   },
   {
     title: "Design Services",
     description:
       "UI/UX Design Services | Web Design Services | Mobile App Design...",
-    iconSrc: "src/assets/web-design.webp",
+    iconSrc: webDesignIcon,
   },
   {
     title: "Digital Marketing Services",
     description:
       "Online Marketing Services | Digital Marketing Agency | Internal Marketing...",
-    iconSrc: "src/assets/social-media.webp",
+    iconSrc: socialMediaIcon,
   },
   {
     title: "Automated Testing",
     description:
       "Test Automation Services | Software Test Automation | QA Automation...",
-    iconSrc: "src/assets/manufacturing.webp",
+    iconSrc: manufacturingIcon,
   },
   {
     title: "SEO Optimization",
     description:
       "We help your business get found by the right audience through practical SEO strategies that improve search rankings, increase organic traffic, and support long-term business growth.",
-    iconSrc: "src/assets/seo.webp",
+    iconSrc: seoIcon,
   },
   {
     title: "Digital Branding",
     description:
       "Your brand tells a story. We create memorable identities that reflect your values, connect with your audience, and leave a lasting impression wherever your business appears.",
-    iconSrc: "src/assets/content-marketing.webp",
+    iconSrc: contentMarketingIcon,
   },
   {
     title: "LMS Solution",
     description:
       "Empower education and workforce training with scalable LMS solutions featuring course management, assessments, progress tracking, and an engaging learning experience.",
-    iconSrc: "src/assets/lms-solution.webp",
+    iconSrc: lmsSolutionIcon,
   },
 ];
 
