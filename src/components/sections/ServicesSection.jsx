@@ -289,77 +289,62 @@ import manufacturingIcon from "../../assets/manufacturing.webp";
 import seoIcon from "../../assets/seo.webp";
 import contentMarketingIcon from "../../assets/content-marketing.webp";
 import lmsSolutionIcon from "../../assets/lms-solution.webp";
-
 const services = [
   {
     slug: "ai-development-services",
     title: "AI Development Services",
     description:
-      "Custom AI Solutions | Artificial Intelligence Development | AI Software...",
+      "Custom AI Solutions | Artificial Intelligence Development | Machine Learning | AI Software Development...",
     iconSrc: aiIcon,
-  },
-  {
-    slug: "custom-app-development",
-    title: "Custom App Development",
-    description:
-      "Custom Mobile App Development | Enterprise Mobile App Development | App Solutions...",
-    iconSrc: appDevelopmentIcon,
-  },
-  {
-    slug: "web-development-services",
-    title: "Web Development Services",
-    description:
-      "Custom Web Development | Website Development Services | Web Application...",
-    iconSrc: worldWideWebIcon,
-  },
-  {
-    slug: "erp-software-development",
-    title: "ERP Software Development",
-    description:
-      "Custom ERP Development | Enterprise ERP Solutions | ERP Application...",
-    iconSrc: erpSystemIcon,
-  },
-  {
-    slug: "design-services",
-    title: "Design Services",
-    description:
-      "UI/UX Design Services | Web Design Services | Mobile App Design...",
-    iconSrc: webDesignIcon,
-  },
-  {
-    slug: "digital-marketing-services",
-    title: "Digital Marketing Services",
-    description:
-      "Online Marketing Services | Digital Marketing Agency | Internal Marketing...",
-    iconSrc: socialMediaIcon,
   },
   {
     slug: "automated-testing",
     title: "Automated Testing",
     description:
-      "Test Automation Services | Software Test Automation | QA Automation...",
+      "Test Automation Services | Software Test Automation | QA Automation | Continuous Testing...",
     iconSrc: manufacturingIcon,
   },
   {
-    slug: "seo-optimization",
-    title: "SEO Optimization",
+    slug: "custom-app-development",
+    title: "Custom App Development",
     description:
-      "We help your business get found by the right audience through practical SEO strategies that improve search rankings, increase organic traffic, and support long-term business growth.",
-    iconSrc: seoIcon,
+      "Custom Mobile App Development | Enterprise Mobile Apps | Android & iOS App Solutions...",
+    iconSrc: appDevelopmentIcon,
   },
   {
-    slug: "digital-branding",
-    title: "Digital Branding",
+    slug: "design-services",
+    title: "Design Services",
     description:
-      "Your brand tells a story. We create memorable identities that reflect your values, connect with your audience, and leave a lasting impression wherever your business appears.",
-    iconSrc: contentMarketingIcon,
+      "UI/UX Design Services | Web Design | Mobile App Design | Brand Identity...",
+    iconSrc: webDesignIcon,
+  },
+  {
+    slug: "digital-marketing-services",
+    title: "Digital Marketing",
+    description:
+      "SEO Services | Social Media Marketing | PPC Campaigns | Content Marketing...",
+    iconSrc: socialMediaIcon,
+  },
+  {
+    slug: "erp-software-development",
+    title: "ERP Software Development",
+    description:
+      "Custom ERP Development | Enterprise ERP Solutions | Business Process Automation...",
+    iconSrc: erpSystemIcon,
   },
   {
     slug: "lms-solution",
-    title: "LMS Solution",
+    title: "LMS Solutions",
     description:
-      "Empower education and workforce training with scalable LMS solutions featuring course management, assessments, progress tracking, and an engaging learning experience.",
+      "Scalable Learning Management Systems | Course Management | Assessments | Progress Tracking...",
     iconSrc: lmsSolutionIcon,
+  },
+  {
+    slug: "web-development-services",
+    title: "Web Development Services",
+    description:
+      "Custom Website Development | Web Applications | Responsive Websites | E-commerce Solutions...",
+    iconSrc: worldWideWebIcon,
   },
 ];
 
