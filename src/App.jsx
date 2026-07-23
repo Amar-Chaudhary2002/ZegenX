@@ -6,6 +6,7 @@ import IndustryPage from "./pages/IndustryPage";
 import InsightsPage from "./pages/InsightsPage";
 import TermsPage from "./pages/TermsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import ServiceDetailPage from "./pages/ServiceDetailPage";
 
 import ContactPage from "./components/sections/ContactPage";
 import AboutPage from "./components/sections/AboutPage";
@@ -26,6 +27,7 @@ function App() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/industry" element={<IndustryPage />} />
           <Route path="/insights" element={<InsightsPage />} />
+          <Route path="/services/:slug" element={<ServiceDetailPage />} />
         </Route>
 
         {/* Standalone routes — no Navbar or Footer */}
