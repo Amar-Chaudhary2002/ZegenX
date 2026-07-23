@@ -89,14 +89,15 @@ export default function Footer() {
                 className="h-9 sm:h-10 md:h-12 w-auto select-none flex-shrink-0"
                 draggable={false}
               />
+
               <span
-                className="text-white text-3xl sm:text-4xl md:text-[2.75rem] leading-none"
+                className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-none transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 style={{
-                  fontFamily: "var(--font-garamond)",
+                  fontFamily: "var(--font-Jedira)",
                   letterSpacing: "-0.02em",
                 }}
               >
-                ZeGenx
+                ZeGenX
               </span>
             </div>
             <p

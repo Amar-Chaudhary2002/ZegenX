@@ -5,7 +5,6 @@ export default function IndustryPage() {
   return (
     <>
       <IndustrySection />
-      <Footer />
     </>
   );
 }

@@ -5,7 +5,6 @@ export default function InsightsPage() {
   return (
     <>
       <InsightsSection />
-      <Footer />
     </>
   );
 }

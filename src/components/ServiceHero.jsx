@@ -27,7 +27,7 @@ export default function ServiceHero({
   heroImage,
 }) {
   return (
-    <section className="relative w-full bg-[#FBF3EE] overflow-hidden px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-16">
+    <section className="relative w-full bg-[#FBF3EE] overflow-hidden px-5 sm:px-8 md:px-14 pt-28 lg:pt-36 pb-16">
       <style>{`
         @keyframes heroFadeUp {
           from { opacity: 0; transform: translateY(18px); }

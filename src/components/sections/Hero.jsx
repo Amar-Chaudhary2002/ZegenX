@@ -1,10 +1,3 @@
-const stats = [
-  { value: "120+", label: "Projects Delivered" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "50+", label: "Brands Scaled" },
-  { value: "24/7", label: "Creative Support" },
-];
-
 export default function Hero() {
   return (
     <section
@@ -92,30 +85,6 @@ export default function Hero() {
             >
               View Our Work
             </button>
-          </div>
-
-          {/* Stat strip — minimal horizontal row, distinct from a floating card */}
-          <div className="flex flex-wrap justify-center lg:justify-start gap-x-10 gap-y-5 pt-8 border-t border-white/10 w-full">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center lg:text-left">
-                <span
-                  className="block text-white font-medium mb-0.5"
-                  style={{
-                    fontFamily: "var(--font-garamond)",
-                    fontSize: "clamp(22px, 2.4vw, 28px)",
-                    lineHeight: 1,
-                  }}
-                >
-                  {stat.value}
-                </span>
-                <span
-                  className="block text-white/50 text-[11px] uppercase tracking-[0.1em]"
-                  style={{ fontFamily: "var(--font-sans)" }}
-                >
-                  {stat.label}
-                </span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
