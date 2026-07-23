@@ -10,17 +10,6 @@ import aboutBg from "../../assets/about-bg.webp";
 const HERO_GRADIENT =
   "linear-gradient(180deg, #0D0016 0%, #1F0235 91.7%, #48027C 100%), linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4))";
 
-const brands = [
-  "Google",
-  "Ford",
-  "Coinbase",
-  "Asian Paints",
-  "Dribbble",
-  "Pepsi",
-  "Slack",
-  "Oppo",
-];
-
 const team = Array.from({ length: 4 }, () => ({
   name: "John Doe",
   role: "Founder of ZeGenX",
@@ -187,19 +176,6 @@ export default function AboutPage() {
             >
               View All
             </button>
-          </div>
-
-          {/* brand logos */}
-          <div className="flex flex-wrap items-center justify-between gap-6 sm:gap-8 py-8 border-y border-gray-100 mb-12 opacity-60">
-            {brands.map((b) => (
-              <span
-                key={b}
-                className="text-gray-400 text-base sm:text-lg font-semibold"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                {b}
-              </span>
-            ))}
           </div>
 
           {/* stat cards — bottom-aligned, staggered heights, gradient tints */}

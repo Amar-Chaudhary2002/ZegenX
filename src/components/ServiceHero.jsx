@@ -9,8 +9,8 @@ import { Link } from "react-router-dom";
  * ServiceHero
  * Left: eyebrow tag → headline (with gradient-underlined highlight) →
  * description → checklist → CTAs.
- * Right: hero image, capped to a fixed frame, on a soft layered
- * background with a floating trust badge for depth.
+ * Right: hero image, now scales up responsively (was capped at max-w-sm),
+ * on a soft layered background with a floating trust badge for depth.
  *
  * Props:
  *  - title       (string) plain part of the headline
@@ -85,16 +85,6 @@ export default function ServiceHero({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* ── Left: text content ── */}
           <div>
-            <div
-              className="hero-fade-2 inline-flex items-center gap-2 rounded-full bg-white border border-black/10 px-4 py-1.5 mb-5 shadow-sm"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              <Sparkles size={14} className="text-[#2E7BEE]" />
-              <span className="text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-black/70">
-                ZeGenX Services
-              </span>
-            </div>
-
             <h1
               className="hero-fade-3 text-black font-bold mb-2"
               style={{
@@ -129,8 +119,8 @@ export default function ServiceHero({
                       x2="1"
                       y2="0"
                     >
-                      <stop offset="0%" stopColor="#2E7BEE" />
-                      <stop offset="100%" stopColor="#F2A65A" />
+                      {/* <stop offset="0%" stopColor="#2E7BEE" /> */}
+                      <stop offset="100%" stopColor="#71ae45" />
                     </linearGradient>
                   </defs>
                 </svg>
@@ -187,19 +177,23 @@ export default function ServiceHero({
             </div>
           </div>
 
-          {/* ── Right: image mockup ── */}
+          {/* ── Right: image mockup ──
+              max-w now steps up through more breakpoints (sm → xl) instead
+              of capping at max-w-sm (384px), so the image keeps growing on
+              larger screens. aspect ratio loosens slightly on lg+ so it
+              doesn't get too tall as it widens. */}
           <div className="hero-image-in relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[320px] sm:max-w-sm">
+            <div className="relative w-full max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-xl">
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#2E7BEE]/15 to-[#F2A65A]/10 blur-2xl" />
 
               {heroImage ? (
                 <img
                   src={heroImage}
                   alt={`${title} ${highlight}`}
-                  className="relative z-10 w-full aspect-[4/5] object-cover rounded-3xl shadow-xl"
+                  className="relative z-10 w-full aspect-[4/3] object-contain rounded-[5px]"
                 />
               ) : (
-                <div className="relative z-10 w-full aspect-[4/5] rounded-3xl bg-white/70 border border-black/5 flex items-center justify-center">
+                <div className="relative z-10 w-full aspect-[4/3] rounded-3xl bg-white/70 border border-black/5 flex items-center justify-center">
                   <span
                     className="text-gray-400 text-sm text-center px-8"
                     style={{ fontFamily: "var(--font-sans)" }}

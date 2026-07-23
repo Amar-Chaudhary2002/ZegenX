@@ -4,20 +4,16 @@
 // in ServicesSection.jsx for the small icons). Each `heroImage` below is a
 // placeholder import path — swap it for your actual asset.
 //
-import seoHero from "../assets/ai-developmnt.webp";
-// import erpHero from "../assets/hero/erp-hero.webp";
-// ...etc
+import ErpHero from "../assets/ERP.webp";
+import socialHero from "../assets/socia.webp";
+import digitalHero from "../assets/digital-marketing.webp";
+import webdevelopmentHero from "../assets/web-development.webp";
+import designserviceHero from "../assets/design-services.webp";
+import appdevelopmentHero from "../assets/custom-app-development.webp";
+import aidevelopmentHero from "../assets/AI-Development-Services.webp";
+import automatedtestingHero from "../assets/Automated-testing.webp";
 
 const servicesData = [
-  {
-    slug: "seo-optimization",
-    title: "Empowering Brand with Innovative",
-    highlight: "Digital Marketing Services",
-    description:
-      "Unlock the power of Artificial Intelligence with tailored solutions from Zegenx Solutions Pvt. Ltd. From ideation to deployment, we specialize in building scalable AI products that drive business transformation.",
-    features: [],
-    heroImage: seoHero,
-  },
   {
     slug: "erp-software-development",
     title: "Streamline Your Business With",
@@ -25,7 +21,7 @@ const servicesData = [
     description:
       "Our Custom ERP Software Development Company specializes in designing and delivering personalized ERP solutions that perfectly align with your unique business needs. Partner with us to transform your enterprise processes with cutting-edge technology crafted just for you.",
     features: [],
-    heroImage: seoHero,
+    heroImage: ErpHero,
   },
   {
     slug: "automated-testing",
@@ -39,7 +35,7 @@ const servicesData = [
       "Advanced Testing Tools",
       "Agile & DevOps Ready",
     ],
-    heroImage: seoHero,
+    heroImage: automatedtestingHero,
   },
   {
     slug: "web-development-services",
@@ -48,7 +44,7 @@ const servicesData = [
     description:
       "Looking for a reliable custom web app development company to bring your unique ideas to life? At our custom web app development company, we don't just write code — we build digital experiences tailored to your vision. Let's connect and create something powerful together.",
     features: [],
-    heroImage: seoHero,
+    heroImage: webdevelopmentHero,
   },
   {
     slug: "digital-marketing-services",
@@ -57,7 +53,7 @@ const servicesData = [
     description:
       "Unlock the power of Artificial Intelligence with tailored solutions from Zegenx Solutions Pvt. Ltd. From ideation to deployment, we specialize in building scalable AI products that drive business transformation.",
     features: [],
-    heroImage: seoHero,
+    heroImage: digitalHero,
   },
   {
     slug: "design-services",
@@ -66,7 +62,7 @@ const servicesData = [
     description:
       "Experience the power of personalized design with our Custom Design Services. We work closely with you to understand your goals and deliver innovative, tailor-made solutions that perfectly capture your brand's identity and style.",
     features: [],
-    heroImage: seoHero,
+    heroImage: designserviceHero,
   },
   {
     slug: "ai-development-services",
@@ -75,7 +71,7 @@ const servicesData = [
     description:
       "Unlock the power of Artificial Intelligence with tailored solutions from Zegenx Solutions Pvt. Ltd. From ideation to deployment, we specialize in building scalable AI products that drive business transformation.",
     features: [],
-    heroImage: seoHero,
+    heroImage: aidevelopmentHero,
   },
   {
     slug: "custom-app-development",
@@ -84,26 +80,18 @@ const servicesData = [
     description:
       "Whether you're launching a startup, modernizing your business, or creating a customer-focused platform, we build feature-rich mobile applications that combine seamless functionality, modern design, and reliable performance across every device.",
     features: [],
-    heroImage: seoHero,
+    heroImage: appdevelopmentHero,
   },
-  {
-    slug: "digital-branding",
-    title: "Create a",
-    highlight: "Brand That Stands Out",
-    description:
-      "Build a brand that people recognize, trust, and remember. We combine creativity, strategy, and innovation to create impactful branding that helps your business grow with confidence.",
-    features: [],
-    heroImage: seoHero,
-  },
-  {
-    slug: "lms-solution",
-    title: "Transform the Way You",
-    highlight: "Teach and Train",
-    description:
-      "From online courses and virtual classrooms to assessments and certifications, we create secure, user-friendly LMS platforms that help educators and businesses deliver knowledge anytime, anywhere, on any device.",
-    features: [],
-    heroImage: seoHero,
-  },
+
+  // {
+  //   slug: "lms-solution",
+  //   title: "Transform the Way You",
+  //   highlight: "Teach and Train",
+  //   description:
+  //     "From online courses and virtual classrooms to assessments and certifications, we create secure, user-friendly LMS platforms that help educators and businesses deliver knowledge anytime, anywhere, on any device.",
+  //   features: [],
+  //   heroImage: seoHero,
+  // },
 ];
 
 export default servicesData;
