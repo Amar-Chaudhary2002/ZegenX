@@ -7,31 +7,26 @@ import oppoImg from "../../assets/case-oppo.webp";
 
 const cases = [
   {
-    brand: "coinbase",
     value: "50 hrs",
     label: "Saved Per Project",
     img: coinbaseImg,
   },
   {
-    brand: "Coca-Cola",
     value: "10x",
     label: "Faster Productivity",
     img: cocaColaImg,
   },
   {
-    brand: "dribbble",
     value: "40%",
     label: "Reduced Revision Rounds",
     img: dribbbleImg,
   },
   {
-    brand: "pepsi",
     value: "5+",
     label: "Teams Collaborations",
     img: pepsiImg,
   },
   {
-    brand: "oppo",
     value: "3x",
     label: "Project Turnaround Time",
     img: oppoImg,
@@ -69,10 +64,7 @@ export default function CaseStudiesSection() {
         {/* Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
           {cases.map((c) => (
-            <div
-              key={c.brand}
-              className="relative min-w-0 w-full rounded-[5px] overflow-hidden aspect-[3/4] flex flex-col justify-between p-4 md:p-5"
-            >
+            <div className="relative min-w-0 w-full rounded-[5px] overflow-hidden aspect-[3/4] flex flex-col justify-between p-4 md:p-5">
               {/* Real background image per card */}
               <img
                 src={c.img}
