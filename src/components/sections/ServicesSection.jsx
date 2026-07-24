@@ -13,7 +13,7 @@ import contentMarketingIcon from "../../assets/content-marketing.webp";
 import lmsSolutionIcon from "../../assets/lms-solution.webp";
 
 // ── Stat icons — swap these 4 paths/names for your real webp files ──
-import projectsIcon from "../../assets/for-creative-Projects.webp";
+import projectsIcon from "../../assets/creative.webp";
 import satisfactionIcon from "../../assets/Client-satisfaction.webp";
 import brandsIcon from "../../assets/brands-scaled.webp";
 import supportIcon from "../../assets/creative-&-tech.webp";
