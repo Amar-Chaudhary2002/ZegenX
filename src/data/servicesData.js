@@ -12,6 +12,7 @@ import designserviceHero from "../assets/design-services.webp";
 import appdevelopmentHero from "../assets/custom-app-development.webp";
 import aidevelopmentHero from "../assets/AI-Development-Services.webp";
 import automatedtestingHero from "../assets/Automated-testing.webp";
+import lmsHero from "../assets/lms-web.webp";
 
 const servicesData = [
   {
@@ -83,15 +84,15 @@ const servicesData = [
     heroImage: appdevelopmentHero,
   },
 
-  // {
-  //   slug: "lms-solution",
-  //   title: "Transform the Way You",
-  //   highlight: "Teach and Train",
-  //   description:
-  //     "From online courses and virtual classrooms to assessments and certifications, we create secure, user-friendly LMS platforms that help educators and businesses deliver knowledge anytime, anywhere, on any device.",
-  //   features: [],
-  //   heroImage: seoHero,
-  // },
+  {
+    slug: "lms-solution",
+    title: "Transform the Way You",
+    highlight: "Teach and Train",
+    description:
+      "From online courses and virtual classrooms to assessments and certifications, we create secure, user-friendly LMS platforms that help educators and businesses deliver knowledge anytime, anywhere, on any device.",
+    features: [],
+    heroImage: lmsHero,
+  },
 ];
 
 export default servicesData;

@@ -202,21 +202,6 @@ export default function ServiceHero({
                   </span>
                 </div>
               )}
-
-              {/* Floating trust badge */}
-              <div className="hero-badge-float absolute -bottom-4 -left-4 sm:-left-6 z-20 bg-white rounded-2xl shadow-lg border border-black/5 px-3.5 py-2.5 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#2E7BEE]/10 flex items-center justify-center shrink-0">
-                  <CheckCircle2 size={16} className="text-[#2E7BEE]" />
-                </div>
-                <div style={{ fontFamily: "var(--font-sans)" }}>
-                  <p className="text-black text-xs font-bold leading-tight">
-                    98% Satisfaction
-                  </p>
-                  <p className="text-gray-400 text-[11px] leading-tight">
-                    Trusted by 50+ brands
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
