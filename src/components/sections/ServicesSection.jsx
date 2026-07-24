@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import aiIcon from "../../assets/ai.webp";
 import appDevelopmentIcon from "../../assets/app-development.webp";
@@ -11,6 +11,13 @@ import manufacturingIcon from "../../assets/manufacturing.webp";
 import seoIcon from "../../assets/seo.webp";
 import contentMarketingIcon from "../../assets/content-marketing.webp";
 import lmsSolutionIcon from "../../assets/lms-solution.webp";
+
+// ── Stat icons — swap these 4 paths/names for your real webp files ──
+import projectsIcon from "../../assets/for-creative-Projects.webp";
+import satisfactionIcon from "../../assets/Client-satisfaction.webp";
+import brandsIcon from "../../assets/brands-scaled.webp";
+import supportIcon from "../../assets/creative-&-tech.webp";
+
 const services = [
   {
     slug: "ai-development-services",
@@ -71,10 +78,26 @@ const services = [
 ];
 
 const stats = [
-  { value: "120+", label: "Creative Projects\nDelivered" },
-  { value: "98%", label: "Client\nSatisfaction Rate" },
-  { value: "50+", label: "Brands Scaled\nDigitally" },
-  { value: "24/7", label: "Creative & Tech\nSupport" },
+  {
+    value: "120+",
+    label: "Creative Projects\nDelivered",
+    iconSrc: projectsIcon,
+  },
+  {
+    value: "98%",
+    label: "Client\nSatisfaction Rate",
+    iconSrc: satisfactionIcon,
+  },
+  {
+    value: "50+",
+    label: "Brands Scaled\nDigitally",
+    iconSrc: brandsIcon,
+  },
+  {
+    value: "24/7",
+    label: "Creative & Tech\nSupport",
+    iconSrc: supportIcon,
+  },
 ];
 
 const VISIBLE_COUNT = 4;
@@ -137,6 +160,7 @@ function ServiceCard({ service, index, isNew }) {
 }
 
 export default function ServicesSection() {
+  const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
   const visibleServices = expanded
     ? services
@@ -148,6 +172,47 @@ export default function ServicesSection() {
         @keyframes fadeSlideIn {
           from { opacity: 0; transform: translateY(16px); }
           to { opacity: 1; transform: translateY(0); }
+        }
+        /* Glow pulse for the "Start your project" button on hover */
+        .zx-start-btn {
+          box-shadow: 0 6px 20px rgba(231, 178, 76, 0.28);
+        }
+        .zx-start-btn:hover {
+          transform: translateY(-2px);
+          box-shadow:
+            0 10px 28px rgba(231, 178, 76, 0.5),
+            0 0 22px rgba(244, 215, 154, 0.65);
+        }
+        .zx-start-btn .zx-start-arrow {
+          transition: transform 0.3s ease-out;
+        }
+        .zx-start-btn:hover .zx-start-arrow {
+          transform: translate(2px, -2px);
+        }
+
+        /* Stat icon hover — lifts and gently rocks when you hover the stat */
+        .zx-stat {
+          cursor: default;
+        }
+        .zx-stat-icon {
+          transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                      filter 0.35s ease;
+          will-change: transform;
+        }
+        .zx-stat:hover .zx-stat-icon {
+          transform: translateY(-6px) scale(1.12) rotate(-4deg);
+          filter: drop-shadow(0 8px 14px rgba(231, 178, 76, 0.35));
+        }
+        .zx-stat:hover .zx-stat-value {
+          color: #E7B24C;
+        }
+        .zx-stat-value {
+          transition: color 0.3s ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .zx-start-btn:hover { transform: none; }
+          .zx-stat:hover .zx-stat-icon { transform: none; }
         }
       `}</style>
 
@@ -213,7 +278,7 @@ export default function ServicesSection() {
       {/* ── Stats Section ── */}
       <section className="bg-white w-full px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-14 border-t border-gray-100">
         <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-10">
-          <div className="w-full lg:w-[35%]">
+          <div className="w-full lg:w-[38%]">
             <h2
               className="text-black mb-3 sm:mb-4"
               style={{
@@ -225,28 +290,60 @@ export default function ServicesSection() {
                 letterSpacing: "0.5px",
               }}
             >
-              ZeGenX – Empowering Brands with Creativity and Technology.
+              ZeGenX – Transforming Businesses with Intelligent Technology &
+              Performance-Driven Marketing
             </h2>
             <p
-              className="text-[#676767] text-sm max-w-2xl mb-0"
+              className="text-[#676767] text-sm max-w-2xl mb-5 sm:mb-6"
               style={{
                 fontFamily: "var(--font-sans)",
                 letterSpacing: "0.2px",
                 lineHeight: "1.5",
               }}
             >
-              ZeGenX is a next-generation marketing and IT company helping
-              brands build powerful digital identities, scalable tech solutions,
-              and high-performing online experiences. From branding and UI/UX to
-              development, SEO, and digital growth.
+              We build scalable digital products, high-performing websites, and
+              growth-focused marketing strategies that help businesses innovate,
+              attract customers, and achieve measurable results.
             </p>
+
+            <button
+              type="button"
+              onClick={() => navigate("/contact")}
+              className="zx-start-btn inline-flex items-center gap-2 text-sm font-semibold
+                         rounded-full px-6 py-3 transition-all duration-300"
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: "#2A1E05",
+                background: "linear-gradient(135deg, #F4D79A, #E7B24C)",
+              }}
+            >
+              Start your project
+              <ArrowUpRight
+                size={17}
+                strokeWidth={2}
+                className="zx-start-arrow"
+              />
+            </button>
           </div>
 
           <div className="w-full flex-1 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-6">
             {stats.map((stat, i) => (
-              <div key={i} className="flex flex-col items-center text-center">
+              <div
+                key={i}
+                className="zx-stat group flex flex-col items-center text-center"
+              >
+                {stat.iconSrc ? (
+                  <img
+                    src={stat.iconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    className="zx-stat-icon w-10 h-10 sm:w-11 sm:h-11 object-contain mb-3"
+                  />
+                ) : (
+                  <div className="zx-stat-icon w-10 h-10 rounded-full bg-gray-100 mb-3" />
+                )}
                 <span
-                  className="text-black font-medium mb-1"
+                  className="zx-stat-value text-black font-medium mb-1"
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontSize: "clamp(26px, 5vw, 44px)",

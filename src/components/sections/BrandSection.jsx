@@ -3,7 +3,7 @@ import techImg from "../../assets/tech.webp";
 import img1 from "../../assets/img-1.webp";
 import img2 from "../../assets/img-2.webp";
 import img3 from "../../assets/img-3.webp";
-
+import { useNavigate } from "react-router-dom";
 // logos
 import vnk from "../../assets/vnk.webp";
 import flowrich from "../../assets/flowrich.webp";
@@ -20,6 +20,7 @@ const logos = [
 ];
 
 export default function BrandSection() {
+  const navigate = useNavigate();
   return (
     <section className="w-full overflow-hidden">
       {/* ── 1. Collaborating text ── */}
@@ -111,6 +112,7 @@ export default function BrandSection() {
           </p>
 
           <button
+            onClick={() => navigate("/our-story")}
             className="mt-auto bg-[#0a0a0a] text-white text-sm font-medium
                        px-5 py-2.5 rounded-full hover:bg-black/80 transition-colors duration-200 whitespace-nowrap self-start"
             style={{ fontFamily: "var(--font-sans)" }}

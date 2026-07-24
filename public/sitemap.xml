@@ -1,56 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+    <!-- Home -->
     <url>
         <loc>https://www.zegenx.com/</loc>
-        <lastmod>2026-07-17</lastmod>
+        <lastmod>2026-07-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
 
-    <!-- Add one <url> block per real page you publish. Examples below —
-       delete any that don't exist yet, add more as you build them. -->
-
+    <!-- Top-level pages (match these to your <Route path="..."> exactly) -->
     <url>
-        <loc>https://www.zegenx.com/website-development</loc>
-        <lastmod>2026-07-17</lastmod>
+        <loc>https://www.zegenx.com/services</loc>
+        <lastmod>2026-07-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <url>
-        <loc>https://www.zegenx.com/ui-ux-design</loc>
-        <lastmod>2026-07-17</lastmod>
+        <loc>https://www.zegenx.com/work</loc>
+        <lastmod>2026-07-24</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://www.zegenx.com/seo-services</loc>
-        <lastmod>2026-07-17</lastmod>
+        <loc>https://www.zegenx.com/industry</loc>
+        <lastmod>2026-07-24</lastmod>
         <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://www.zegenx.com/google-ads-management</loc>
-        <lastmod>2026-07-17</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
+        <loc>https://www.zegenx.com/insights</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
     </url>
 
     <url>
-        <loc>https://www.zegenx.com/about</loc>
-        <lastmod>2026-07-17</lastmod>
-        <changefreq>monthly</changefreq>
+        <loc>https://www.zegenx.com/our-story</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
 
     <url>
         <loc>https://www.zegenx.com/contact</loc>
-        <lastmod>2026-07-17</lastmod>
+        <lastmod>2026-07-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.5</priority>
+    </url>
+
+    <!-- Service detail pages — these match the "to" values in your Navbar dropdown.
+       Delete any that aren't live yet. -->
+    <url>
+        <loc>https://www.zegenx.com/services/ai-development-services</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/automated-testing</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/custom-app-development</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/design-services</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/digital-marketing-services</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/erp-software-development</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/lms-solution</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://www.zegenx.com/services/web-development-services</loc>
+        <lastmod>2026-07-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
     </url>
 
 </urlset>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 // Swap this path/filename for your actual image in src/assets
 import heroImage from "../../assets/hero-image.webp";
-
+import { useNavigate } from "react-router-dom";
 /**
  * ZeGenX — Hero
  *
@@ -20,6 +20,7 @@ import heroImage from "../../assets/hero-image.webp";
  */
 export default function Hero() {
   const sectionRef = useRef(null);
+  const navigate = useNavigate();
   const [p, setP] = useState(0); // 0..1 scroll progress through the hero
 
   useEffect(() => {
@@ -94,8 +95,19 @@ export default function Hero() {
             Scale Your Business Online
           </p>
           <div className="zx-cta">
-            <button className="zx-btn zx-btn--gold">Get started</button>
-            <button className="zx-btn zx-btn--ghost">View our work</button>
+            <button
+              className="zx-btn zx-btn--gold"
+              onClick={() => navigate("/contact")}
+            >
+              Get started
+            </button>
+
+            <button
+              className="zx-btn zx-btn--ghost"
+              onClick={() => navigate("/work")}
+            >
+              View our work
+            </button>
           </div>
         </div>
 
