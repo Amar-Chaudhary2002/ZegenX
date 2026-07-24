@@ -21,7 +21,7 @@ const logos = [
 
 export default function BrandSection() {
   return (
-    <section className="bg-white w-full overflow-hidden">
+    <section className="w-full overflow-hidden">
       {/* ── 1. Collaborating text ── */}
 
       <h2

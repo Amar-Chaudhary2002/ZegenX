@@ -428,7 +428,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
-import zegenxLogo from "../../assets/logo.png";
+import zegenxLogo from "../../assets/zegenx-logo.webp";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -551,14 +551,14 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           to="/"
-          className="group flex items-center gap-2 sm:gap-3 shrink-0"
+          className="group  flex items-center gap-2 sm:gap-3 shrink-0"
           aria-label="ZeGenX home"
           onClick={() => setOpen(false)}
         >
           <img
             src={zegenxLogo}
             alt="ZeGenX"
-            className="h-9 sm:h-10 md:h-12 lg:h-14 w-auto select-none transition-transform duration-300 ease-out group-hover:scale-105"
+            className="h-9 sm:h-10 md:h-12 lg:h-14 w-auto rounded-lg  select-none transition-transform duration-300 ease-out group-hover:scale-105"
             draggable={false}
           />
           <span

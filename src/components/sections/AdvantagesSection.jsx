@@ -29,7 +29,7 @@ const features = [
 
 export default function AdvantagesSection() {
   return (
-    <section className="bg-white w-full px-8 md:px-14 py-14">
+    <section className="w-full px-8 md:px-14 py-14">
       {/* ── Title + subtitle ── */}
       <div className="text-center mb-8 max-w-2xl mx-auto">
         <h2

@@ -22,14 +22,92 @@
   --font-garamond: "EB Garamond";
   --font-sans: "Helvetica Neue", sans-serif;
   --font-display: "Playfair Display", "EB Garamond", serif;
-
-  /* Add this */
   --font-Jedira: "Jedira", sans-serif;
+
+  /* ===========================
+     Brand palette (shared everywhere)
+  =========================== */
+  --paper: #f4f8fd; /* near-white cool base */
+  --sky: #dceaf8; /* pale blue wash */
+  --steel: #c3daf0; /* deeper pale blue for depth */
+  --gold: #e7b24c; /* warm accent */
+  --gold-lt: #f4d79a; /* soft gold highlight */
+  --ink: #12224a; /* deep navy for type */
+
+  /* Shimmer state — resting values, driven by GlobalBackground on scroll */
+  --bg-gx: 62%;
+  --bg-gy: 30%;
+  --bg-ga: 0.55;
+  --bg-sheen: -20%;
 }
 
 html,
 body {
   overscroll-behavior-y: none;
+}
+
+/* ===========================
+   Global brand background
+   Pale-blue field lives on <body>; the drifting gold pool + shimmer
+   are fixed layers rendered once by <GlobalBackground /> so every page
+   sits on one continuous field with no hard color breaks.
+=========================== */
+
+body {
+  min-height: 100%;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 90% at 18% 8%, #ffffff 0%, transparent 55%),
+    linear-gradient(165deg, var(--paper) 0%, var(--sky) 46%, var(--steel) 100%);
+  background-attachment: fixed;
+}
+
+.zx-bg-glow,
+.zx-bg-sheen,
+.zx-bg-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1; /* behind all app content */
+}
+
+.zx-bg-glow {
+  background: radial-gradient(
+    42% 42% at var(--bg-gx) var(--bg-gy),
+    rgba(244, 215, 154, calc(var(--bg-ga) * 0.9)) 0%,
+    rgba(231, 178, 76, calc(var(--bg-ga) * 0.42)) 30%,
+    rgba(231, 178, 76, 0) 70%
+  );
+  mix-blend-mode: soft-light;
+  filter: saturate(1.05);
+  transition: background 120ms linear;
+}
+
+.zx-bg-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent calc(var(--bg-sheen) - 18%),
+    rgba(255, 249, 232, 0.5) var(--bg-sheen),
+    rgba(244, 215, 154, 0.28) calc(var(--bg-sheen) + 6%),
+    transparent calc(var(--bg-sheen) + 22%),
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  transition: background 120ms linear;
+}
+
+.zx-bg-grain {
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zx-bg-glow,
+  .zx-bg-sheen {
+    transition: none;
+  }
 }
 
 * {
