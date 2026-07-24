@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
+// Swap this path/filename for your actual image in src/assets
+import heroImage from "../../assets/hero-image.webp";
 
 /**
  * ZeGenX — Hero
  *
- * Direction: a light, airy field of pale blue with a warm golden light that
- * doesn't "switch on" — it drifts. As the visitor scrolls, the shimmer's
- * position and warmth shift by a few percent, so the section always feels
- * like the same room in slightly different light. No hard color breaks.
+ * Two-column layout: copy on the left, product image on the right (larger).
+ * Fully responsive — the image scales down smoothly and stacks below the copy
+ * on small screens. All background styling is scoped to .zx-hero, so index.css
+ * is untouched and the rest of the app keeps its own background.
  *
- * Palette
- *   --paper   #F4F8FD  near-white cool base
- *   --sky     #DCEAF8  pale blue wash
- *   --steel   #C3DAF0  deeper pale blue for depth
+ * Palette (hero-local)
+ *   --paper   #FBFDFF  near-white center
+ *   --sky     #D2E4F6  soft blue wash (upper-left)
+ *   --steel   #BAD4F0  slightly deeper blue
  *   --gold    #E7B24C  warm accent
  *   --gold-lt #F4D79A  soft gold highlight
  *   --ink     #12224A  deep navy for type
@@ -48,9 +50,9 @@ export default function Hero() {
   }, []);
 
   // Small, continuous shifts — never more than a few percent of travel.
-  const glowX = 62 + p * 14; // % — the gold pool eases rightward
-  const glowY = 30 + p * 22; // %
-  const glowA = 0.55 + p * 0.28; // gold gets a touch warmer, not louder
+  const glowX = 18 + p * 12; // % — gold pool sits lower-left, eases gently
+  const glowY = 82 - p * 16; // %
+  const glowA = 0.5 + p * 0.22; // gold gets a touch warmer, not louder
   const sheen = -20 + p * 140; // diagonal sheen sweeps slowly across
 
   return (
@@ -64,8 +66,7 @@ export default function Hero() {
         "--sheen": `${sheen}%`,
       }}
     >
-      {/* Layer 1 — the pale-blue field. Base gradient is fixed so the palette
-          never lurches; only the gold pool on top moves. */}
+      {/* Layer 1 — the field: white center, blue upper-left, gold lower corners */}
       <div className="zx-field" aria-hidden="true" />
 
       {/* Layer 2 — the drifting golden pool, positioned from scroll vars */}
@@ -83,24 +84,37 @@ export default function Hero() {
       </span>
 
       <div className="zx-content">
-        <p className="zx-eyebrow">Technology &amp; digital marketing</p>
-        <h1 className="zx-title">
-          Growth, built with <span className="zx-accent">intention.</span>
-        </h1>
-        <p className="zx-sub">
-          Technology and digital marketing, built around your business goals.
-        </p>
-        <div className="zx-cta">
-          <button className="zx-btn zx-btn--gold">Get started</button>
-          <button className="zx-btn zx-btn--ghost">View our work</button>
+        {/* Left column — copy */}
+        <div className="zx-copy">
+          <h1 className="zx-title">
+            Growth, built with <span className="zx-accent">intention.</span>
+          </h1>
+          <p className="zx-sub">
+            From AI Development to Digital Marketing — We Build, Optimize &
+            Scale Your Business Online
+          </p>
+          <div className="zx-cta">
+            <button className="zx-btn zx-btn--gold">Get started</button>
+            <button className="zx-btn zx-btn--ghost">View our work</button>
+          </div>
+        </div>
+
+        {/* Right column — product image */}
+        <div className="zx-visual">
+          <img
+            src={heroImage}
+            alt="ZeGenX analytics dashboard"
+            className="zx-img"
+          />
         </div>
       </div>
 
       <style>{`
         .zx-hero {
-          --paper: #F4F8FD;
-          --sky:   #DCEAF8;
-          --steel: #C3DAF0;
+          /* Hero-local palette */
+          --paper: #FBFDFF;
+          --sky:   #D2E4F6;
+          --steel: #BAD4F0;
           --gold:  #E7B24C;
           --gold-lt:#F4D79A;
           --ink:   #12224A;
@@ -117,12 +131,18 @@ export default function Hero() {
           isolation: isolate;
         }
 
-        /* Fixed pale-blue field — the palette anchor that never jumps */
+        /* The field:
+           - near-white center
+           - soft blue wash upper-left + upper-right
+           - warm gold wash pooling in the lower corners */
         .zx-field {
           position: absolute; inset: 0; z-index: 0;
           background:
-            radial-gradient(120% 90% at 18% 8%, #FFFFFF 0%, transparent 55%),
-            linear-gradient(165deg, var(--paper) 0%, var(--sky) 46%, var(--steel) 100%);
+            radial-gradient(72% 62% at 0% 0%, rgba(210,228,246,0.98) 0%, rgba(210,228,246,0) 60%),
+            radial-gradient(58% 58% at 100% 10%, rgba(186,212,240,0.82) 0%, rgba(186,212,240,0) 60%),
+            radial-gradient(60% 55% at 0% 100%, rgba(244,215,154,0.55) 0%, rgba(244,215,154,0) 62%),
+            radial-gradient(55% 55% at 100% 100%, rgba(231,178,76,0.32) 0%, rgba(231,178,76,0) 60%),
+            linear-gradient(180deg, #FDFEFF 0%, var(--paper) 55%, #F4F8FD 100%);
         }
 
         /* Drifting warm pool — moved via CSS vars, blended so edges dissolve */
@@ -130,9 +150,9 @@ export default function Hero() {
           position: absolute; inset: -10%; z-index: 1;
           pointer-events: none;
           background: radial-gradient(
-            42% 42% at var(--gx) var(--gy),
-            rgba(244, 215, 154, calc(var(--ga) * 0.9)) 0%,
-            rgba(231, 178, 76, calc(var(--ga) * 0.42)) 30%,
+            40% 40% at var(--gx) var(--gy),
+            rgba(244, 215, 154, calc(var(--ga) * 0.85)) 0%,
+            rgba(231, 178, 76, calc(var(--ga) * 0.38)) 32%,
             rgba(231, 178, 76, 0) 70%
           );
           mix-blend-mode: soft-light;
@@ -148,8 +168,8 @@ export default function Hero() {
             115deg,
             transparent 0%,
             transparent calc(var(--sheen) - 18%),
-            rgba(255, 249, 232, 0.5) var(--sheen),
-            rgba(244, 215, 154, 0.28) calc(var(--sheen) + 6%),
+            rgba(255, 249, 232, 0.45) var(--sheen),
+            rgba(244, 215, 154, 0.24) calc(var(--sheen) + 6%),
             transparent calc(var(--sheen) + 22%),
             transparent 100%
           );
@@ -159,7 +179,7 @@ export default function Hero() {
 
         .zx-grain {
           position: absolute; inset: 0; z-index: 2;
-          pointer-events: none; opacity: 0.05;
+          pointer-events: none; opacity: 0.04;
           mix-blend-mode: multiply;
           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
@@ -170,7 +190,7 @@ export default function Hero() {
           font-family: "Cormorant Garamond", Georgia, serif;
           font-size: 60vh; line-height: 1; font-weight: 500;
           color: var(--gold);
-          opacity: 0.09;
+          opacity: 0.08;
         }
         @media (max-width: 1024px) { .zx-ghost { display: none; } }
 
@@ -181,23 +201,28 @@ export default function Hero() {
           background: linear-gradient(90deg, var(--gold) 0%, var(--gold-lt) 42%, transparent 100%);
         }
 
+        /* Two-column grid: copy left, image right (image gets a bit more room) */
         .zx-content {
           position: relative; z-index: 10;
-          flex: 1; display: flex; flex-direction: column; justify-content: center;
-          max-width: 1200px; width: 100%; margin: 0 auto;
-          padding: 0 clamp(20px, 5vw, 80px);
-          padding-bottom: clamp(60px, 10vh, 120px);
+          flex: 1; width: 100%;
+          max-width: 1320px; margin: 0 auto;
+          padding: clamp(80px, 12vh, 120px) clamp(20px, 5vw, 72px) clamp(40px, 6vh, 72px);
+          display: grid;
+          grid-template-columns: 1fr 1.15fr;
+          align-items: center;
+          gap: clamp(24px, 4vw, 64px);
         }
-        .zx-eyebrow {
-          font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
-          color: rgba(18,34,74,0.55); margin: 0 0 18px;
-          font-weight: 600;
+
+        /* Left column — flush to the container edge */
+        .zx-copy {
+          padding-left: 0;
+          min-width: 0;
         }
         .zx-title {
           font-family: "Cormorant Garamond", Georgia, serif;
-          font-weight: 500; line-height: 1.02; letter-spacing: -0.01em;
-          margin: 0 0 20px; max-width: 15ch;
-          font-size: clamp(46px, 8.5vw, 104px);
+          font-weight: 500; line-height: 1.1; letter-spacing: -0.01em;
+          margin: 0 0 18px; max-width: 13ch;
+          font-size: clamp(43px, 5.5vw, 81px);
           color: var(--ink);
         }
         .zx-accent {
@@ -207,13 +232,13 @@ export default function Hero() {
           -webkit-text-fill-color: transparent;
         }
         .zx-sub {
-          font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6;
-          color: rgba(18,34,74,0.70); max-width: 44ch; margin: 0 0 36px;
+          font-size: clamp(14px, 1.1vw, 16px); line-height: 1.6;
+          color: rgba(18,34,74,0.70); max-width: 40ch; margin: 0 0 30px;
         }
-        .zx-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+        .zx-cta { display: flex; flex-wrap: wrap; gap: 12px; }
         .zx-btn {
-          font-size: 15px; font-weight: 500; cursor: pointer;
-          padding: 14px 30px; border-radius: 999px;
+          font-size: 14px; font-weight: 500; cursor: pointer;
+          padding: 12px 26px; border-radius: 999px;
           transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
         }
         .zx-btn--gold {
@@ -229,10 +254,77 @@ export default function Hero() {
         }
         .zx-btn--ghost:hover { transform: translateY(-2px); background: rgba(255,255,255,0.85); border-color: rgba(18,34,74,0.4); }
 
+        /* Right column — image, blended into the field */
+        .zx-visual {
+          display: flex; align-items: center; justify-content: center;
+          min-width: 0;
+          animation: zxFloat 6s ease-in-out infinite;
+        }
+        .zx-img {
+          /* bigger: fills its column, capped generously, scales with the viewport */
+          width: 100%; height: auto;
+          max-width: min(100%, 860px);
+          object-fit: contain;
+          border-radius: 20px;
+          filter: drop-shadow(0 18px 40px rgba(18,34,74,0.12));
+          /* feather every edge so the photo's own box dissolves into the field */
+          -webkit-mask-image:
+            radial-gradient(120% 120% at 50% 50%, #000 62%, transparent 100%),
+            linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+            linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+          -webkit-mask-composite: source-in;
+          mask-image:
+            radial-gradient(120% 120% at 50% 50%, #000 62%, transparent 100%),
+            linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
+            linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+          mask-composite: intersect;
+        }
+        @keyframes zxFloat {
+          0%, 100% { transform: translateY(0); }
+          50%      { transform: translateY(-8px); }
+        }
+
+        /* ── Responsive ─────────────────────────────────────────────── */
+
+        /* Large desktops: let the image grow a little more */
+        @media (min-width: 1441px) {
+          .zx-img { max-width: min(100%, 960px); }
+        }
+
+        /* Tablet landscape: tighten the gap, keep two columns */
+        @media (max-width: 1100px) and (min-width: 901px) {
+          .zx-content { grid-template-columns: 1fr 1.05fr; gap: clamp(20px, 3vw, 40px); }
+          .zx-title { font-size: clamp(38px, 5vw, 60px); }
+        }
+
+        /* Tablet portrait & mobile: stack, copy first, image below (full width) */
+        @media (max-width: 900px) {
+          .zx-content {
+            grid-template-columns: 1fr;
+            gap: clamp(28px, 5vw, 44px);
+            padding-top: clamp(96px, 15vh, 140px);
+            text-align: left;
+          }
+          .zx-copy { padding-left: 0; }
+          .zx-title { max-width: 16ch; }
+          .zx-visual { order: 2; }
+          /* image goes big on mobile too — nearly full width, centered */
+          .zx-img { width: 100%; max-width: 680px; margin: 0 auto; }
+        }
+
+        /* Small phones */
+        @media (max-width: 520px) {
+          .zx-title { font-size: clamp(34px, 10vw, 46px); max-width: none; }
+          .zx-cta { gap: 10px; }
+          .zx-btn { flex: 1 1 auto; text-align: center; }
+          .zx-img { max-width: 100%; border-radius: 16px; }
+        }
+
         :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
         @media (prefers-reduced-motion: reduce) {
           .zx-glow, .zx-sheen { transition: none; }
+          .zx-img { animation: none; }
         }
       `}</style>
     </section>

@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Navbar from "../layout/Navbar";
-import Footer from "../layout/Footer";
 import contactBg from "../../assets/contact-bg.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
@@ -554,8 +553,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </div>
   );
 }

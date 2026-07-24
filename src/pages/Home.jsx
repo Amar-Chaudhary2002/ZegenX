@@ -18,7 +18,7 @@ export default function Home() {
       {/* <CTASection /> */}
       <TestimonialsSection />
       <FaqSection />
-      <CaseStudiesSection />
+      {/* <CaseStudiesSection /> */}
     </>
   );
 }

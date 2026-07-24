@@ -1,9 +1,6 @@
 import React, { useState } from "react";
 import Navbar from "../layout/Navbar";
-import Footer from "../layout/Footer";
 import StatsSection from "./StatsSection";
-
-// You already have this one — replace path if needed
 import aboutBg from "../../assets/about-bg.webp";
 
 // Hero gradient you provided
@@ -355,7 +352,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <Footer />
     </div>
   );
 }
