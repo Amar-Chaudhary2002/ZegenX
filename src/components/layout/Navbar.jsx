@@ -49,7 +49,7 @@ const services = [
     to: "/services/lms-solution",
   },
   {
-    title: "Web Development Services",
+    title: "WEB Development Services",
     desc: "Websites & Web Applications",
     to: "/services/web-development-services",
   },

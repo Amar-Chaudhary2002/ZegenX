@@ -17,7 +17,6 @@ import projectsIcon from "../../assets/creative.webp";
 import satisfactionIcon from "../../assets/Client-satisfaction.webp";
 import brandsIcon from "../../assets/brands-scaled.webp";
 import supportIcon from "../../assets/creative-&-tech.webp";
-
 const services = [
   {
     slug: "ai-development-services",
@@ -70,7 +69,7 @@ const services = [
   },
   {
     slug: "web-development-services",
-    title: "Web Development Services",
+    title: "WEB Development Services",
     description:
       "Custom Website Development | Web Applications | Responsive Websites | E-commerce Solutions...",
     iconSrc: worldWideWebIcon,
