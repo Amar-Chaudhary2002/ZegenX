@@ -144,31 +144,6 @@ export default function TestimonialsSection() {
 
   return (
     <section className="w-full py-40 overflow-hidden">
-      {/* Transforming Ideas */}
-      <div className="text-center px-6 mb-40">
-        <h2
-          className="text-black mb-3"
-          style={{
-            fontFamily: '"Helvetica Neue", sans-serif',
-            fontWeight: 400,
-            fontStyle: "normal",
-            fontSize: "clamp(28px, 4vw, 40px)",
-            lineHeight: "1",
-            letterSpacing: "0",
-          }}
-        >
-          Transforming Ideas Into Digital Impact
-        </h2>
-        <p
-          className="text-[#676767] text-sm text-center max-w-2xl mx-auto mb-10 px-2"
-          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
-        >
-          At ZeGenX, we merge creativity, technology, and strategy to build
-          futuristic brand experiences that help businesses grow, stand out, and
-          scale in the modern digital world.
-        </p>
-      </div>
-
       {/* Testimonials title */}
       <div className="text-center mb-10">
         <h2

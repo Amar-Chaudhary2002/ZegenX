@@ -43,7 +43,7 @@ export default function AdvantagesSection() {
             letterSpacing: "0",
           }}
         >
-          Advantages You Get
+          Advantages at ZeGenX
         </h2>
         <p
           className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10"
