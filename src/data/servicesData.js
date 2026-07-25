@@ -1,9 +1,3 @@
-// src/data/servicesData.js
-//
-// Import your per-service hero images here (same pattern you already use
-// in ServicesSection.jsx for the small icons). Each `heroImage` below is a
-// placeholder import path — swap it for your actual asset.
-//
 import ErpHero from "../assets/ERP.webp";
 import socialHero from "../assets/socia.webp";
 import digitalHero from "../assets/digital-marketing.webp";

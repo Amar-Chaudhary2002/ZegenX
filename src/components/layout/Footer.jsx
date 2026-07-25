@@ -17,10 +17,38 @@ const quickLinks = [
 ];
 
 const services = [
-  { label: "Branding and Identity", to: "/services" },
-  { label: "Website Development", to: "/services" },
-  { label: "SEO Optimization", to: "/services" },
-  { label: "Social Media Marketing", to: "/services" },
+  {
+    label: "AI Development Services",
+    to: "/services/ai-development-services",
+  },
+  {
+    label: "Automated Testing",
+    to: "/services/automated-testing",
+  },
+  {
+    label: "Custom App Development",
+    to: "/services/custom-app-development",
+  },
+  {
+    label: "Design Services",
+    to: "/services/design-services",
+  },
+  {
+    label: "Digital Marketing",
+    to: "/services/digital-marketing-services",
+  },
+  {
+    label: "ERP Software Development",
+    to: "/services/erp-software-development",
+  },
+  {
+    label: "LMS Solutions",
+    to: "/services/lms-solution",
+  },
+  {
+    label: "WEB Development Services",
+    to: "/services/web-development-services",
+  },
 ];
 
 // WhatsApp number derived from the Sales Enquiry number below.

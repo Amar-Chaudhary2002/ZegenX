@@ -187,11 +187,13 @@ export default function ServiceHero({
               <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#2E7BEE]/15 to-[#F2A65A]/10 blur-2xl" />
 
               {heroImage ? (
-                <img
-                  src={heroImage}
-                  alt={`${title} ${highlight}`}
-                  className="relative z-10 w-full aspect-[4/3] object-contain rounded-[5px]"
-                />
+                <div className="relative z-10 w-full rounded-[10px] overflow-hidden">
+                  <img
+                    src={heroImage}
+                    alt={`${title} ${highlight}`}
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                </div>
               ) : (
                 <div className="relative z-10 w-full aspect-[4/3] rounded-3xl bg-white/70 border border-black/5 flex items-center justify-center">
                   <span

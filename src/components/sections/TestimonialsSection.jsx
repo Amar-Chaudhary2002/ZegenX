@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
   const dotActive = active % LEN;
 
   return (
-    <section className="w-full py-40 overflow-hidden">
+    <section className="w-full py-6 overflow-hidden">
       {/* Testimonials title */}
       <div className="text-center mb-10">
         <h2
