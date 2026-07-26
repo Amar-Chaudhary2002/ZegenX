@@ -110,7 +110,7 @@ export default function Footer() {
         <div className="px-4 sm:px-8 md:px-10 pt-14 md:pt-20 pb-10 md:pb-12 flex flex-col lg:flex-row gap-12 lg:gap-16">
           {/* Logo & Description */}
           <div className="lg:w-[34%] min-w-0">
-            <div className="flex items-center gap-2 sm:gap-3 mb-6">
+            <div className="flex items-center gap-2 sm:gap-3 mb-10">
               <img
                 src={zegenxLogo}
                 alt="ZeGenX"
@@ -119,7 +119,7 @@ export default function Footer() {
               />
 
               <span
-                className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-none transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                className="text-white font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-none transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 style={{
                   fontFamily: "var(--font-Jedira)",
                   letterSpacing: "-0.02em",
@@ -129,7 +129,7 @@ export default function Footer() {
               </span>
             </div>
             <p
-              className="text-white/80 text-sm leading-7 max-w-sm break-words"
+              className="text-white/80 text-sm font-semibold leading-7 max-w-sm break-words"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               ZeGenX is a next-generation digital marketing and IT company
