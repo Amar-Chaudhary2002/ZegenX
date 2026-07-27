@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-
 import casaImg from "../../assets/casaImg.webp";
 
 // feature thumbnails
