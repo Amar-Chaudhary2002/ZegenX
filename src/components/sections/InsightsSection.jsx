@@ -62,15 +62,20 @@ const articles = [
 
 const VISIBLE_COUNT = 3; // number of side-list articles shown before "View more"
 
+// ── Palette pulled straight from index.css tokens ──
+const INK = "#12224a"; // --ink  (deep navy, primary type)
+const INK_MUTED = "#5c6a86"; // muted navy for descriptions (readable on pale bg)
+const GOLD = "#e7b24c"; // --gold (accent)
+
 function ArticleCard({ article, index, isNew }) {
   return (
     <Link
       to={`/insights/${article.slug}`}
-      className="group relative rounded-2xl border border-black/10 bg-black/[0.03] p-6 shadow-sm
+      className="group relative rounded-2xl border border-[#12224a]/10 bg-white/60 p-6 shadow-sm
                  flex flex-col justify-between min-h-[230px] sm:min-h-[260px]
                  cursor-pointer overflow-hidden backdrop-blur-sm
                  transition-all duration-300 ease-out
-                 hover:-translate-y-1 hover:border-black/25 hover:bg-black/[0.06]"
+                 hover:-translate-y-1 hover:border-[#e7b24c]/50 hover:bg-white/80 hover:shadow-md"
       style={{
         ...(isNew
           ? {
@@ -84,32 +89,36 @@ function ArticleCard({ article, index, isNew }) {
       <div className="flex items-start justify-between">
         <div
           className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider"
-          style={{ fontFamily: "var(--font-sans)", color: "#E7B24C" }}
+          style={{ fontFamily: "var(--font-sans)", color: GOLD }}
         >
           <span>{article.tag}</span>
-          <span className="h-1 w-1 rounded-full bg-black/30" />
-          <span style={{ color: "#9A93A6" }}>{article.read}</span>
+          <span
+            className="h-1 w-1 rounded-full"
+            style={{ background: "rgba(18,34,74,0.3)" }}
+          />
+          <span style={{ color: INK_MUTED }}>{article.read}</span>
         </div>
 
         <ArrowUpRight
           size={20}
           strokeWidth={1.75}
-          className="text-black/80 shrink-0 transition-transform duration-300 ease-out
-                     group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-black"
+          className="shrink-0 transition-transform duration-300 ease-out
+                     group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          style={{ color: INK }}
         />
       </div>
 
       {/* Text */}
       <div className="mt-6">
         <h3
-          className="text-black font-bold text-lg md:text-xl mb-2"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="font-bold text-lg md:text-xl mb-2"
+          style={{ fontFamily: "var(--font-sans)", color: INK }}
         >
           {article.title}
         </h3>
         <p
           className="text-sm leading-relaxed line-clamp-2"
-          style={{ fontFamily: "var(--font-sans)", color: "#9A93A6" }}
+          style={{ fontFamily: "var(--font-sans)", color: INK_MUTED }}
         >
           {article.excerpt}
         </p>
@@ -138,9 +147,9 @@ export default function InsightsSection() {
           transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
         .zx-view-btn:hover {
-          background: #E7B24C;
+          background: #e7b24c;
           color: #2A1E05;
-          border-color: #E7B24C;
+          border-color: #e7b24c;
         }
         @media (prefers-reduced-motion: reduce) {
           .zx-featured:hover { transform: none; }
@@ -149,13 +158,13 @@ export default function InsightsSection() {
 
       <section
         className="w-full px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-14"
-        style={{ color: "#ffffff" }}
+        style={{ color: INK }}
       >
         {/* Header — matches services heading system exactly */}
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <h2
-              className="text-black mb-2"
+              className="mb-2"
               style={{
                 fontFamily: '"Helvetica Neue", sans-serif',
                 fontWeight: 400,
@@ -163,13 +172,14 @@ export default function InsightsSection() {
                 fontSize: "clamp(24px, 6vw, 40px)",
                 lineHeight: "1.1",
                 letterSpacing: "0",
+                color: INK,
               }}
             >
               Insights &amp; ideas
             </h2>
             <p
               className="text-sm max-w-2xl mb-0 md:mb-2"
-              style={{ fontFamily: "var(--font-sans)", color: "#9A93A6" }}
+              style={{ fontFamily: "var(--font-sans)", color: INK_MUTED }}
             >
               Read our latest articles, design thoughts, AI updates, development
               tips and digital marketing insights.
@@ -182,18 +192,18 @@ export default function InsightsSection() {
           {/* Featured */}
           <Link
             to={`/insights/${featured.slug}`}
-            className="zx-featured group relative rounded-2xl border border-black/10 bg-black/[0.03] p-6 sm:p-8
-                       flex flex-col justify-end overflow-hidden backdrop-blur-sm
+            className="zx-featured group relative rounded-2xl border border-[#12224a]/10 bg-white/60 p-6 sm:p-8
+                       flex flex-col justify-end overflow-hidden backdrop-blur-sm shadow-sm
                        min-h-[300px] sm:min-h-[360px] lg:col-span-3
                        cursor-pointer transition-all duration-300 ease-out
-                       hover:-translate-y-1 hover:border-black/25 hover:bg-black/[0.06]"
+                       hover:-translate-y-1 hover:border-[#e7b24c]/50 hover:bg-white/80 hover:shadow-md"
           >
             <div
               aria-hidden
               className="zx-featured-glow pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(120% 90% at 100% 0%, rgba(231,178,76,0.22), transparent 60%)",
+                  "radial-gradient(120% 90% at 100% 0%, rgba(231,178,76,0.28), transparent 60%)",
               }}
             />
             <div className="relative">
@@ -204,24 +214,28 @@ export default function InsightsSection() {
                 <span
                   className="rounded-full px-3 py-1"
                   style={{
-                    background: "rgba(231,178,76,0.15)",
-                    color: "#E7B24C",
+                    background: "rgba(231,178,76,0.18)",
+                    color: "#8a6414",
                   }}
                 >
                   {featured.tag}
                 </span>
-                <span style={{ color: "#9A93A6" }}>{featured.date}</span>
-                <span className="h-1 w-1 rounded-full bg-black/30" />
-                <span style={{ color: "#9A93A6" }}>{featured.read} read</span>
+                <span style={{ color: INK_MUTED }}>{featured.date}</span>
+                <span
+                  className="h-1 w-1 rounded-full"
+                  style={{ background: "rgba(18,34,74,0.3)" }}
+                />
+                <span style={{ color: INK_MUTED }}>{featured.read} read</span>
               </div>
 
               <h3
-                className="text-black font-bold max-w-lg mb-3"
+                className="font-bold max-w-lg mb-3"
                 style={{
                   fontFamily: '"Helvetica Neue", sans-serif',
                   fontWeight: 400,
                   fontSize: "clamp(22px, 4vw, 34px)",
                   lineHeight: "1.15",
+                  color: INK,
                 }}
               >
                 {featured.title}
@@ -229,14 +243,14 @@ export default function InsightsSection() {
 
               <p
                 className="max-w-md text-sm sm:text-base leading-relaxed"
-                style={{ fontFamily: "var(--font-sans)", color: "#9A93A6" }}
+                style={{ fontFamily: "var(--font-sans)", color: INK_MUTED }}
               >
                 {featured.excerpt}
               </p>
 
               <div
                 className="mt-6 inline-flex items-center gap-2 text-sm font-semibold"
-                style={{ fontFamily: "var(--font-sans)", color: "#E7B24C" }}
+                style={{ fontFamily: "var(--font-sans)", color: "#8a6414" }}
               >
                 Read article
                 <ArrowUpRight
@@ -270,9 +284,13 @@ export default function InsightsSection() {
           <div className="flex justify-center mt-10">
             <button
               onClick={() => setExpanded((prev) => !prev)}
-              className="zx-view-btn group flex items-center gap-2 text-sm font-medium text-black
-                         border border-black/20 rounded-full px-6 py-2.5"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="zx-view-btn group flex items-center gap-2 text-sm font-medium
+                         border rounded-full px-6 py-2.5"
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: INK,
+                borderColor: "rgba(18,34,74,0.2)",
+              }}
             >
               {expanded ? "View less" : "View more"}
               <ChevronDown

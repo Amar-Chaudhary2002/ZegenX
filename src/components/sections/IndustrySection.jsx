@@ -1,16 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * IndustrySection — LIGHT THEME (no section background, no boxes)
- * Typography matched to the Advantages section reference:
- *   - Heading:      "Helvetica Neue", weight 400, clamp(26px, 5vw, 40px), line-height 1.1
- *   - Subtitle:     text-sm (14px), #676767, var(--font-sans)
- *   - Card title:   "Helvetica Neue", weight 600, text-2xl md:text-3xl
- *   - Card desc:    "Helvetica Neue", text-base md:text-lg, #676767
- *   - Small label:  text-xs, font-semibold, tracking-widest
- * Sits on YOUR existing background (transparent).
- *
- * Usage: <IndustrySection />
+ * IndustrySection — LIGHT THEME (transparent, sits on global background)
+ * Typography locked to the shared ZeGenX system (index.css tokens):
+ *   - Heading:    var(--font-sans), weight 400, clamp(24px, 6vw, 40px), line-height 1.1
+ *   - Subtitle:   14px, #676767, var(--font-sans)
+ *   - Card title: var(--font-sans), weight 600, 1.5rem → 1.875rem @768px
+ *   - Card desc:  var(--font-sans), 1rem → 1.125rem @768px, #676767
  */
 
 const PILLARS = [
@@ -185,37 +181,34 @@ export default function IndustrySection() {
           background: transparent;
           color: #16233a;
           padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem);
-          font-family: "Helvetica Neue", sans-serif;
+          font-family: var(--font-sans);
         }
 
         .zx-wrap { max-width: 1180px; margin: 0 auto; }
 
         .zx-head { max-width: 780px; opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
         .zx-head.zx-in { opacity: 1; transform: none; }
-        .zx-eyebrow {
-          display: inline-flex; align-items: center; gap: 0.55rem;
-          font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-          color: #5b4bd1; font-weight: 600;
-          padding: 0.5rem 0.9rem; border: 1px solid rgba(124,92,255,0.22);
-          border-radius: 999px; background: rgba(124,92,255,0.06);
-        }
-        .zx-dot { width: 7px; height: 7px; border-radius: 50%; background: #0ea5b7; box-shadow: 0 0 10px rgba(14,165,183,0.6); animation: zx-pulse 2.4s ease-in-out infinite; }
-        @keyframes zx-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
 
+        /* Heading — locked to shared system: var(--font-sans), 400, clamp(24px,6vw,40px) */
         .zx-title {
-          margin: 1.4rem 0 0;
-          font-family: "Helvetica Neue", sans-serif;
+          margin: 0;
+          font-family: var(--font-sans);
           font-weight: 400;
-          font-size: clamp(26px, 5vw, 40px);
-          line-height: 1.1; letter-spacing: 0;
+          font-style: normal;
+          font-size: clamp(24px, 6vw, 40px);
+          line-height: 1.1;
+          letter-spacing: 0;
           color: #000000;
         }
         .zx-title-accent {
           background: linear-gradient(100deg, #0ea5b7, #7c5cff 55%, #e08a1e);
           -webkit-background-clip: text; background-clip: text; color: transparent;
         }
+
+        /* Subtitle — 14px / #676767 / var(--font-sans) */
         .zx-lede {
           margin: 0.75rem 0 0; max-width: 640px;
+          font-family: var(--font-sans);
           font-size: 14px; line-height: 1.7;
           color: #676767;
         }
@@ -236,27 +229,33 @@ export default function IndustrySection() {
         .zx-card-media { position: relative; height: 170px; overflow: hidden; border-radius: 16px; }
         .zx-card-badge {
           position: absolute; top: 0.9rem; left: 0.9rem;
+          font-family: var(--font-sans);
           font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
           padding: 0.3rem 0.6rem; border-radius: 8px;
           border: 1px solid; background: rgba(255,255,255,0.9); backdrop-filter: blur(4px);
         }
         .zx-card-body { padding: 1.25rem 0 0; }
         .zx-card-line { display: block; width: 34px; height: 3px; border-radius: 3px; margin-bottom: 1rem; }
+
+        /* Card title — matches ServicesSection card: text-lg md:text-xl, bold, #000 */
         .zx-card-title {
           margin: 0;
-          font-family: "Helvetica Neue", sans-serif;
-          font-weight: 600;
-          font-size: 1.5rem;
-          line-height: 1.2;
+          font-family: var(--font-sans);
+          font-weight: 700;
+          font-size: 1.125rem;   /* text-lg (18px) */
+          line-height: 1.4;
           color: #000000;
         }
-        @media (min-width: 768px) { .zx-card-title { font-size: 1.875rem; } }
+        @media (min-width: 768px) { .zx-card-title { font-size: 1.25rem; } } /* md:text-xl (20px) */
+
+        /* Card desc — matches ServicesSection card: text-sm (14px), #676767 */
         .zx-card-text {
-          margin: 0.6rem 0 0;
-          font-family: "Helvetica Neue", sans-serif;
-          font-size: 1rem; line-height: 1.65; color: #676767;
+          margin: 0.5rem 0 0;
+          font-family: var(--font-sans);
+          font-size: 0.875rem;   /* text-sm (14px) */
+          line-height: 1.6;
+          color: #676767;
         }
-        @media (min-width: 768px) { .zx-card-text { font-size: 1.125rem; } }
 
         .zx-foot {
           margin-top: clamp(3rem, 6vw, 5rem);
@@ -269,11 +268,11 @@ export default function IndustrySection() {
         @media (min-width: 860px) { .zx-foot { grid-template-columns: 1.4fr 1fr; } }
         .zx-foot-text {
           margin: 0;
-          font-family: "Helvetica Neue", sans-serif;
+          font-family: var(--font-sans);
           font-weight: 400;
-          font-size: clamp(20px, 3vw, 28px);
-          line-height: 1.3; letter-spacing: 0;
-          color: #000000;
+          font-size: clamp(16px, 2.2vw, 20px);
+          line-height: 1.5; letter-spacing: 0;
+          color: #16233a;
         }
         .zx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
         .zx-stat {
@@ -284,16 +283,20 @@ export default function IndustrySection() {
         .zx-stat:first-child { border-left: none; }
         .zx-stat-value {
           display: block;
-          font-family: "Helvetica Neue", sans-serif;
+          font-family: var(--font-sans);
           font-weight: 600;
           font-size: clamp(24px, 4vw, 32px);
           background: linear-gradient(120deg, #0ea5b7, #7c5cff);
           -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-        .zx-stat-label { display: block; margin-top: 0.35rem; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #676767; }
+        .zx-stat-label {
+          display: block; margin-top: 0.35rem;
+          font-family: var(--font-sans);
+          font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+          text-transform: uppercase; color: #676767;
+        }
 
         @media (prefers-reduced-motion: reduce) {
-          .zx-dot { animation: none !important; }
           .zx-head, .zx-card, .zx-foot { transition: none !important; opacity: 1 !important; transform: none !important; }
         }
       `}</style>
