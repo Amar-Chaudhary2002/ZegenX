@@ -167,12 +167,6 @@ export default function AboutPage() {
                 and find what suits your needs the best.
               </p>
             </div>
-            <button
-              className="self-start sm:self-auto bg-black text-white text-sm font-medium px-6 py-2.5 rounded-full hover:bg-gray-900 transition"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              View All
-            </button>
           </div>
 
           {/* stat cards — bottom-aligned, staggered heights, gradient tints */}
