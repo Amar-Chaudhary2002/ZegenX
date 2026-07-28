@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import Navbar from "../layout/Navbar";
 import StatsSection from "./StatsSection";
 import aboutBg from "../../assets/about-bg.webp";
 
@@ -104,7 +103,7 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-white">
       {/* ── Hero ── */}
-      <section className="relative w-full min-h-[80vh] md:min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <section className="relative w-full min-h-[80vh] md:min-h-[90vh] flex items-end justify-center overflow-hidden pb-16 md:pb-20 pt-38">
         <img
           src={aboutBg}
           alt=""
@@ -116,12 +115,10 @@ export default function AboutPage() {
           className="absolute inset-0"
           style={{ background: HERO_GRADIENT, opacity: 0.9 }}
         />
-        <div className="absolute top-0 left-0 right-0 z-50">
-          <Navbar />
-        </div>
-        <div className="relative z-10 text-center px-6 max-w-3xl">
+
+        <div className="relative z-10 text-center px-4 max-w-5xl">
           <h1
-            className="text-white text-6xl sm:text-7xl md:text-8xl mb-6"
+            className="text-white text-6xl sm:text-7xl md:text-8xl mb-8"
             style={{
               fontFamily: "var(--font-garamond)",
               letterSpacing: "-0.02em",
@@ -130,13 +127,21 @@ export default function AboutPage() {
             About Us
           </h1>
           <p
-            className="text-white text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-10"
+            className="text-white text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-5xl mx-auto mb-10 sm:mb-10"
             style={{ fontFamily: "var(--font-Helvetica Neue)" }}
           >
-            ZeGenX empowers businesses with innovative technology and digital
-            marketing solutions, from websites and AI to branding and
-            performance marketing. We build scalable, results-driven digital
-            experiences that help brands grow with confidence.
+            Zegenx IT Solutions and Marketing Pvt. Ltd. is a forward-thinking
+            company dedicated to delivering innovative IT solutions and
+            strategic digital marketing services. We help startups, small
+            businesses, and enterprises accelerate growth through custom
+            software development, website and mobile app development, cloud
+            solutions, SEO, branding, and digital marketing. Our client-focused
+            approach combines technology, creativity, and data-driven strategies
+            to deliver measurable results. Committed to quality, innovation, and
+            customer satisfaction, we build reliable, scalable, and future-ready
+            solutions that empower businesses to strengthen their digital
+            presence, improve operational efficiency, and achieve long-term
+            success in an ever-evolving digital world.
           </p>
         </div>
       </section>
