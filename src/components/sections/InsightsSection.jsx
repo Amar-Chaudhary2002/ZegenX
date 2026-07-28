@@ -7,7 +7,7 @@ import scalableProductImg from "../../assets/Scalable-Product.webp";
 import performanceMarketingImg from "../../assets/Performance-Marketing.webp";
 import brandingImg from "../../assets/Branding.webp";
 import cloudSolutionsImg from "../../assets/Cloud-Solutions.webp";
-import cybersecurityImg from "../../assets/Cybersecurity.webp";
+import cybersecurityImg from "../../assets/cybersecurit.webp";
 
 const articles = [
   {
