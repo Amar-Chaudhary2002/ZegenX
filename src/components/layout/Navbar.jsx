@@ -327,7 +327,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMobileServicesOpen((v) => !v)}
-                  className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm text-[#0E1233]/80 font-normal hover:bg-[#F6F7FB] transition-colors"
+                  className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-base text-[#0E1233]/80 font-normal hover:bg-[#F6F7FB] transition-colors"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {link.label}
@@ -361,7 +361,7 @@ export default function Navbar() {
                             setOpen(false);
                             setMobileServicesOpen(false);
                           }}
-                          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-[#0E1233]/65 hover:text-[#0E1233] hover:bg-[#F6F7FB] transition-colors"
+                          className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-sm text-[#0E1233]/65 hover:text-[#0E1233] hover:bg-[#F6F7FB] transition-colors"
                           style={{ fontFamily: "var(--font-sans)" }}
                         >
                           <span className="w-1 h-1 rounded-full bg-[#F2A93B] shrink-0" />
@@ -387,7 +387,7 @@ export default function Navbar() {
                   end={link.to === "/"}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `block px-4 py-3 rounded-xl text-sm transition-colors ${
+                    `block px-4 py-3.5 rounded-xl text-base transition-colors ${
                       isActive
                         ? "text-[#0E1233] font-semibold bg-[#F6F7FB]"
                         : "text-[#0E1233]/80 font-normal hover:bg-[#F6F7FB]"
@@ -404,7 +404,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="block text-center bg-[#0E1233] text-white text-sm font-medium px-6 py-3 rounded-full hover:shadow-[0_10px_24px_rgba(14,18,51,0.25)] active:scale-95 transition-all duration-200"
+              className="block text-center bg-[#0E1233] text-white text-base font-medium px-6 py-3.5 rounded-full hover:shadow-[0_10px_24px_rgba(14,18,51,0.25)] active:scale-95 transition-all duration-200"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Schedule a call

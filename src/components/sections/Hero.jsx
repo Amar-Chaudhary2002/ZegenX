@@ -318,7 +318,19 @@ export default function Hero() {
             text-align: left;
           }
           .zx-copy { padding-left: 0; }
-          .zx-title { max-width: 16ch; }
+          .zx-title {
+            max-width: 16ch;
+            font-size: clamp(48px, 7vw, 68px);
+          }
+          .zx-sub {
+            font-size: 17px;
+            line-height: 1.65;
+            max-width: 46ch;
+          }
+          .zx-btn {
+            font-size: 15px;
+            padding: 13px 28px;
+          }
           .zx-visual { order: 2; }
           /* image goes big on mobile too — nearly full width, centered */
           .zx-img { width: 100%; max-width: 680px; margin: 0 auto; }
@@ -326,9 +338,10 @@ export default function Hero() {
 
         /* Small phones */
         @media (max-width: 520px) {
-          .zx-title { font-size: clamp(34px, 10vw, 46px); max-width: none; }
+          .zx-title { font-size: clamp(38px, 11vw, 52px); max-width: none; }
+          .zx-sub { font-size: 16px; line-height: 1.6; }
           .zx-cta { gap: 10px; }
-          .zx-btn { flex: 1 1 auto; text-align: center; }
+          .zx-btn { flex: 1 1 auto; text-align: center; font-size: 15px; padding: 13px 24px; }
           .zx-img { max-width: 100%; border-radius: 16px; }
         }
 
