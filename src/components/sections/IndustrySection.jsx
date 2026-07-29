@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
  * IndustrySection — LIGHT THEME (transparent, sits on global background)
  * Typography locked to the shared ZeGenX system (index.css tokens):
  *   - Heading:    var(--font-sans), weight 400, clamp(24px, 6vw, 40px), line-height 1.1
- *   - Subtitle:   14px, #676767, var(--font-sans)
- *   - Card title: var(--font-sans), weight 600, 1.5rem → 1.875rem @768px
- *   - Card desc:  var(--font-sans), 1rem → 1.125rem @768px, #676767
+ *   - Subtitle:   16px (fixed), #676767, var(--font-sans)
+ *   - Card title: var(--font-sans), weight 700, 20px (fixed)
+ *   - Card desc:  var(--font-sans), 16px (fixed), #676767
  */
 
 const PILLARS = [
@@ -205,11 +205,11 @@ export default function IndustrySection() {
           -webkit-background-clip: text; background-clip: text; color: transparent;
         }
 
-        /* Subtitle — 14px / #676767 / var(--font-sans) */
+        /* Subtitle — fixed 16px / #676767 / var(--font-sans) */
         .zx-lede {
           margin: 0.75rem 0 0; max-width: 640px;
           font-family: var(--font-sans);
-          font-size: 14px; line-height: 1.7;
+          font-size: 16px; line-height: 1.7;
           color: #676767;
         }
 
@@ -237,22 +237,21 @@ export default function IndustrySection() {
         .zx-card-body { padding: 1.25rem 0 0; }
         .zx-card-line { display: block; width: 34px; height: 3px; border-radius: 3px; margin-bottom: 1rem; }
 
-        /* Card title — matches ServicesSection card: text-lg md:text-xl, bold, #000 */
+        /* Card title — fixed 20px heading */
         .zx-card-title {
           margin: 0;
           font-family: var(--font-sans);
           font-weight: 700;
-          font-size: 1.125rem;   /* text-lg (18px) */
+          font-size: 20px;
           line-height: 1.4;
           color: #000000;
         }
-        @media (min-width: 768px) { .zx-card-title { font-size: 1.25rem; } } /* md:text-xl (20px) */
 
-        /* Card desc — matches ServicesSection card: text-sm (14px), #676767 */
+        /* Card desc — fixed 16px, #676767 */
         .zx-card-text {
           margin: 0.5rem 0 0;
           font-family: var(--font-sans);
-          font-size: 0.875rem;   /* text-sm (14px) */
+          font-size: 16px;
           line-height: 1.6;
           color: #676767;
         }
@@ -270,7 +269,7 @@ export default function IndustrySection() {
           margin: 0;
           font-family: var(--font-sans);
           font-weight: 400;
-          font-size: clamp(16px, 2.2vw, 20px);
+          font-size: 16px;
           line-height: 1.5; letter-spacing: 0;
           color: #16233a;
         }

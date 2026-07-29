@@ -9,6 +9,10 @@ import brandingImg from "../../assets/Branding.webp";
 import cloudSolutionsImg from "../../assets/Cloud-Solutions.webp";
 import cybersecurityImg from "../../assets/cybersecurit.webp";
 
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // subtitle + excerpts
+const BTN_PX = "15px"; // button
+
 const articles = [
   {
     slug: "building-smarter-businesses-with-applied-ai",
@@ -136,8 +140,12 @@ function ArticleCard({ article, index, isNew }) {
           {article.title}
         </h3>
         <p
-          className="text-sm leading-relaxed line-clamp-2"
-          style={{ fontFamily: "var(--font-sans)", color: INK_MUTED }}
+          className="leading-relaxed line-clamp-2"
+          style={{
+            fontFamily: "var(--font-sans)",
+            color: INK_MUTED,
+            fontSize: BODY_PX,
+          }}
         >
           {article.excerpt}
         </p>
@@ -194,8 +202,12 @@ export default function InsightsSection() {
               Insights &amp; ideas
             </h2>
             <p
-              className="text-sm max-w-2xl mb-0 md:mb-2"
-              style={{ fontFamily: "var(--font-sans)", color: INK_MUTED }}
+              className="max-w-2xl mb-0 md:mb-2"
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: INK_MUTED,
+                fontSize: BODY_PX,
+              }}
             >
               Read our latest articles, design thoughts, AI updates, development
               tips and digital marketing insights.
@@ -272,8 +284,8 @@ export default function InsightsSection() {
               </h3>
 
               <p
-                className="max-w-md text-sm sm:text-base leading-relaxed text-white/85"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="max-w-md leading-relaxed text-white/85"
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               >
                 {featured.excerpt}
               </p>
@@ -302,12 +314,13 @@ export default function InsightsSection() {
           <div className="flex justify-center mt-10">
             <button
               onClick={() => setExpanded((prev) => !prev)}
-              className="zx-view-btn group flex items-center gap-2 text-sm font-medium
+              className="zx-view-btn group flex items-center gap-2 font-medium
                          border rounded-full px-6 py-2.5"
               style={{
                 fontFamily: "var(--font-sans)",
                 color: INK,
                 borderColor: "rgba(18,34,74,0.2)",
+                fontSize: BTN_PX,
               }}
             >
               {expanded ? "View less" : "View more"}

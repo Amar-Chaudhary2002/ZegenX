@@ -49,9 +49,10 @@ export default function StatsSection() {
         }
         .statValue--white { color: #ffffff; }
 
+        /* Card description — fixed 16px on every screen */
         .statText {
           font-family: var(--font-sans);
-          font-size: 0.8rem;
+          font-size: 16px;
           line-height: 1.5;
           color: #6B6470;
           margin: 0;

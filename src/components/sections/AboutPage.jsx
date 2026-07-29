@@ -6,6 +6,10 @@ import aboutBg from "../../assets/about-bg.webp";
 const HERO_GRADIENT =
   "linear-gradient(180deg, #0D0016 0%, #1F0235 91.7%, #48027C 100%), linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4))";
 
+// Shared type scale — fixed size on every screen. Font families are left untouched.
+const BODY_PX = "16px"; // subtitles, descriptions, body paragraphs, name labels
+const BTN_PX = "15px"; // buttons
+
 const team = Array.from({ length: 4 }, () => ({
   name: "John Doe",
   role: "Founder of ZeGenX",
@@ -127,8 +131,11 @@ export default function AboutPage() {
             About Us
           </h1>
           <p
-            className="text-white text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-5xl mx-auto mb-10 sm:mb-10"
-            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+            className="text-white font-normal leading-relaxed max-w-5xl mx-auto mb-10 sm:mb-10"
+            style={{
+              fontFamily: "var(--font-Helvetica Neue)",
+              fontSize: BODY_PX,
+            }}
           >
             Zegenx IT Solutions and Marketing Pvt. Ltd. is a forward-thinking
             company dedicated to delivering innovative IT solutions and
@@ -165,8 +172,11 @@ export default function AboutPage() {
                 Explore all the services
               </h2>
               <p
-                className="text-[#676767] text-sm max-w-1xl mx-auto"
-                style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                className="text-[#676767] max-w-1xl mx-auto"
+                style={{
+                  fontFamily: "var(--font-Helvetica Neue)",
+                  fontSize: BODY_PX,
+                }}
               >
                 Discover a range of premium picks &mdash; explore our categories
                 and find what suits your needs the best.
@@ -196,8 +206,11 @@ export default function AboutPage() {
             detail.
           </h2>
           <p
-            className="text-white/80 text-sm leading-6 mb-6 text-center leading-7 max-w-xl mx-auto"
-            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+            className="text-white/80 leading-6 mb-6 text-center leading-7 max-w-xl mx-auto"
+            style={{
+              fontFamily: "var(--font-Helvetica Neue)",
+              fontSize: BODY_PX,
+            }}
           >
             At ZeGenX, we don't just design websites or develop technology—we
             create digital experiences that reflect your vision, earn customer
@@ -235,14 +248,20 @@ export default function AboutPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4">
                   <p
-                    className="text-white text-sm font-semibold"
-                    style={{ fontFamily: "var(--font-sans)" }}
+                    className="text-white font-semibold"
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: BODY_PX,
+                    }}
                   >
                     {m.name}
                   </p>
                   <p
-                    className="text-white/70 text-xs"
-                    style={{ fontFamily: "var(--font-sans)" }}
+                    className="text-white/70"
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: BODY_PX,
+                    }}
                   >
                     {m.role}
                   </p>
@@ -267,8 +286,11 @@ export default function AboutPage() {
               Wanna Join Us?
             </h3>
             <p
-              className="text-white/80 text-sm leading-6 mb-6 text-start leading-7 max-w-xl mx-auto"
-              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+              className="text-white/80 leading-6 mb-6 text-start leading-7 max-w-xl mx-auto"
+              style={{
+                fontFamily: "var(--font-Helvetica Neue)",
+                fontSize: BODY_PX,
+              }}
             >
               We handle all the logistics &mdash; scheduling around complex
               calendars, providing background information, ensuring
@@ -276,8 +298,8 @@ export default function AboutPage() {
             </p>
           </div>
           <button
-            className="self-start md:self-auto bg-white text-[#23004F] text-sm font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
+            style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
             Explore Career
           </button>
@@ -301,8 +323,8 @@ export default function AboutPage() {
             Trusted By leaders from various industries
           </h2>
           <p
-            className="text-[#676767] text-sm text-center max-w-2xl mx-auto mb-5 sm:mb-8"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="text-[#676767] text-center max-w-2xl mx-auto mb-5 sm:mb-8"
+            style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
           >
             At ZeGenX, we merge creativity, technology, and strategy to build
             futuristic brand experiences that help businesses grow, stand out,
@@ -332,16 +354,19 @@ export default function AboutPage() {
                   </span>
                 </div>
                 <p
-                  className="text-gray-600 text-xs leading-6 mb-3"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="text-gray-600 leading-6 mb-3"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
                 >
                   {t.quote}
                 </p>
                 <div className="flex items-center gap-2">
                   <span className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-300 to-purple-500 flex-shrink-0" />
                   <span
-                    className="text-gray-900 text-sm font-medium"
-                    style={{ fontFamily: "var(--font-sans)" }}
+                    className="text-gray-900 font-medium"
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: BODY_PX,
+                    }}
                   >
                     {t.name}
                   </span>

@@ -2,6 +2,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // descriptions, questions, answers, list items
+const BTN_PX = "15px"; // button
+
 const faqs = [
   {
     q: "What services does ZeGenX offer?",
@@ -61,16 +65,22 @@ export default function FaqSection() {
               Do you have any other thoughts?
             </h3>
             <p
-              className="text-white/80 text-sm leading-6 mb-6"
-              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+              className="text-white/80 leading-6 mb-6"
+              style={{
+                fontFamily: "var(--font-Helvetica Neue)",
+                fontSize: BODY_PX,
+              }}
             >
               Get in touch with our experts to clear doubts, ensuring safety and
               efficiency for your next project.
             </p>
             <Link
               to="/contact"
-              className="inline-block bg-white text-[#23004F] text-sm font-medium px-6 py-2.5 rounded-full hover:bg-white/90 transition-colors duration-200"
-              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+              className="inline-block bg-white text-[#23004F] font-medium px-6 py-2.5 rounded-full hover:bg-white/90 transition-colors duration-200"
+              style={{
+                fontFamily: "var(--font-Helvetica Neue)",
+                fontSize: BTN_PX,
+              }}
             >
               Contact Us
             </Link>
@@ -96,8 +106,11 @@ export default function FaqSection() {
                   className="w-full flex items-center justify-between gap-4 py-5 text-left"
                 >
                   <span
-                    className="text-black text-sm sm:text-base font-medium min-w-0"
-                    style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                    className="text-black font-medium min-w-0"
+                    style={{
+                      fontFamily: "var(--font-Helvetica Neue)",
+                      fontSize: BODY_PX,
+                    }}
                   >
                     {faq.q}
                   </span>
@@ -119,8 +132,11 @@ export default function FaqSection() {
                       {faq.a.map((point) => (
                         <li
                           key={point}
-                          className="text-[#676767] text-sm leading-6 flex gap-2"
-                          style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                          className="text-[#676767] leading-6 flex gap-2"
+                          style={{
+                            fontFamily: "var(--font-Helvetica Neue)",
+                            fontSize: BODY_PX,
+                          }}
                         >
                           <span className="text-[#23004F] flex-shrink-0">
                             •
@@ -131,8 +147,11 @@ export default function FaqSection() {
                     </ul>
                   ) : (
                     <p
-                      className="text-[#676767] text-sm leading-6 pr-4"
-                      style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                      className="text-[#676767] leading-6 pr-4"
+                      style={{
+                        fontFamily: "var(--font-Helvetica Neue)",
+                        fontSize: BODY_PX,
+                      }}
                     >
                       {faq.a}
                     </p>

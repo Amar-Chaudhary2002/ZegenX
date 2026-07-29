@@ -17,6 +17,11 @@ import projectsIcon from "../../assets/creative.webp";
 import satisfactionIcon from "../../assets/Client-satisfaction.webp";
 import brandsIcon from "../../assets/brands-scaled.webp";
 import supportIcon from "../../assets/creative-&-tech.webp";
+
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // subtitles, descriptions, stat labels
+const BTN_PX = "15px"; // buttons
+
 const services = [
   {
     slug: "ai-development-services",
@@ -148,8 +153,8 @@ function ServiceCard({ service, index, isNew }) {
           {service.title}
         </h3>
         <p
-          className="text-gray-500 text-sm leading-relaxed line-clamp-2"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="text-gray-500 leading-relaxed line-clamp-2"
+          style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
         >
           {service.description}
         </p>
@@ -233,8 +238,8 @@ export default function ServicesSection() {
               Explore all the services
             </h2>
             <p
-              className="text-[#676767] text-sm max-w-2xl mb-0 md:mb-2"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#676767] max-w-2xl mb-0 md:mb-2"
+              style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
             >
               Discover a range of premium picks—explore our categories and find
               what suits your needs the best
@@ -256,11 +261,11 @@ export default function ServicesSection() {
         <div className="flex justify-center mt-10">
           <button
             onClick={() => setExpanded((prev) => !prev)}
-            className="group flex items-center gap-2 text-sm font-medium text-black
+            className="group flex items-center gap-2 font-medium text-black
                        border border-black/15 rounded-full px-6 py-2.5
                        hover:bg-black hover:text-white hover:border-black
                        transition-colors duration-300"
-            style={{ fontFamily: "var(--font-sans)" }}
+            style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
             {expanded ? "View less" : "View more"}
             <ChevronDown
@@ -293,11 +298,12 @@ export default function ServicesSection() {
               Performance-Driven Marketing
             </h2>
             <p
-              className="text-[#676767] text-sm max-w-2xl mb-5 sm:mb-6"
+              className="text-[#676767] max-w-2xl mb-5 sm:mb-6"
               style={{
                 fontFamily: "var(--font-sans)",
                 letterSpacing: "0.2px",
                 lineHeight: "1.5",
+                fontSize: BODY_PX,
               }}
             >
               We build scalable digital products, high-performing websites, and
@@ -308,12 +314,13 @@ export default function ServicesSection() {
             <button
               type="button"
               onClick={() => navigate("/contact")}
-              className="zx-start-btn inline-flex items-center gap-2 text-sm font-semibold
+              className="zx-start-btn inline-flex items-center gap-2 font-semibold
                          rounded-full px-6 py-3 transition-all duration-300"
               style={{
                 fontFamily: "var(--font-sans)",
                 color: "#2A1E05",
                 background: "linear-gradient(135deg, #F4D79A, #E7B24C)",
+                fontSize: BTN_PX,
               }}
             >
               Start your project
@@ -352,8 +359,8 @@ export default function ServicesSection() {
                   {stat.value}
                 </span>
                 <span
-                  className="text-[#676767] text-xs text-center leading-relaxed whitespace-pre-line"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="text-[#676767] text-center leading-relaxed whitespace-pre-line"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
                 >
                   {stat.label}
                 </span>

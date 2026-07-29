@@ -11,6 +11,10 @@ import taviar from "../../assets/taviar.webp";
 import qrchats from "../../assets/qrchats.webp";
 import redeemfly from "../../assets/redeemfly.webp";
 
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // brand label + description
+const BTN_PX = "15px"; // button
+
 const logos = [
   { name: "VNK", logo: vnk },
   { name: "FlowRich", logo: flowrich },
@@ -53,8 +57,8 @@ export default function BrandSection() {
                 className="h-7 sm:h-8 md:h-9 w-auto max-w-[40px] object-contain shrink-0"
               />
               <span
-                className="text-black font-medium text-sm sm:text-base whitespace-nowrap shrink-0"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="text-black font-medium whitespace-nowrap shrink-0"
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               >
                 {brand.name}
               </span>
@@ -102,8 +106,8 @@ export default function BrandSection() {
         {/* Center: text + CTA button only */}
         <div className="flex-[1.2] flex flex-col justify-between gap-1 py-0">
           <p
-            className="text-[#676767] text-sm max-w-2xl mb-0"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="text-[#676767] max-w-2xl mb-0"
+            style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
           >
             At ZeGenX, we transform ideas into impactful digital experiences
             through creative design, intelligent technology, and strategic
@@ -113,9 +117,9 @@ export default function BrandSection() {
 
           <button
             onClick={() => navigate("/our-story")}
-            className="mt-auto bg-[#0a0a0a] text-white text-sm font-medium
+            className="mt-auto bg-[#0a0a0a] text-white font-medium
                        px-5 py-2.5 rounded-full hover:bg-black/80 transition-colors duration-200 whitespace-nowrap self-start"
-            style={{ fontFamily: "var(--font-sans)" }}
+            style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
             Know More about us
           </button>

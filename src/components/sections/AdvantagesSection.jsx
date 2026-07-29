@@ -8,6 +8,9 @@ import multiskilledfrom from "../../assets/multi-skilled.webp";
 import consultantImg from "../../assets/consultant.webp";
 import constructImg from "../../assets/construct.webp";
 
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // subtitle + card description
+
 const features = [
   {
     image: appdevelopmentImg,
@@ -113,8 +116,8 @@ export default function AdvantagesSection() {
           Advantages at ZeGenX
         </h2>
         <p
-          className="text-[#676767] text-sm max-w-2xl mx-auto"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="text-[#676767] max-w-2xl mx-auto"
+          style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
         >
           At ZeGenX, we merge creativity, technology, and strategy to build
           futuristic brand experiences that help businesses grow, stand out, and
@@ -223,8 +226,11 @@ export default function AdvantagesSection() {
               </div>
               <p
                 key={`desc-${active}`}
-                className="adv-text-in text-[#676767] text-base md:text-lg leading-relaxed"
-                style={{ fontFamily: '"Helvetica Neue", sans-serif' }}
+                className="adv-text-in text-[#676767] leading-relaxed"
+                style={{
+                  fontFamily: '"Helvetica Neue", sans-serif',
+                  fontSize: BODY_PX,
+                }}
               >
                 {current.description}
               </p>

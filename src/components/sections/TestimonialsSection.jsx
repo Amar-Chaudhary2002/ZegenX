@@ -1,5 +1,8 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // quote, body, name, role
+
 const base = [
   {
     name: "Tyson",
@@ -236,19 +239,21 @@ export default function TestimonialsSection() {
                     <QuoteMark isActive={isActive} />
                     <Stars isActive={isActive} />
                     <p
-                      className="font-semibold mb-2 text-sm"
+                      className="font-semibold mb-2"
                       style={{
                         fontFamily: "var(--font-sans)",
                         color: isActive ? "#fff" : "#1a1a1a",
+                        fontSize: BODY_PX,
                       }}
                     >
                       {t.text}
                     </p>
                     <p
-                      className="text-xs leading-relaxed"
+                      className="leading-relaxed"
                       style={{
                         fontFamily: "var(--font-sans)",
                         color: isActive ? "rgba(255,255,255,0.8)" : "#6b7280",
+                        fontSize: BODY_PX,
                       }}
                     >
                       {t.body}
@@ -272,19 +277,20 @@ export default function TestimonialsSection() {
                     </div>
                     <div>
                       <p
-                        className="text-sm font-medium"
+                        className="font-medium"
                         style={{
                           fontFamily: "var(--font-sans)",
                           color: isActive ? "#fff" : "#1a1a1a",
+                          fontSize: BODY_PX,
                         }}
                       >
                         {t.name}
                       </p>
                       <p
-                        className="text-xs"
                         style={{
                           fontFamily: "var(--font-sans)",
                           color: isActive ? "rgba(255,255,255,0.7)" : "#9ca3af",
+                          fontSize: BODY_PX,
                         }}
                       >
                         {t.role}

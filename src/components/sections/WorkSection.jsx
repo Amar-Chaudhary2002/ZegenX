@@ -1,4 +1,9 @@
 import React, { useState, useEffect } from "react";
+
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // hero subtitle + service descriptions
+const BTN_PX = "15px"; // button
+
 const services = [
   {
     title: "Website Design & Development",
@@ -130,8 +135,8 @@ function HeroBanner() {
             under one roof.
           </h2>
           <p
-            className="text-[#676767] text-sm sm:text-base leading-6 max-w-md mb-8"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="text-[#676767] leading-6 max-w-md mb-8"
+            style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
           >
             Eight disciplines, one team &mdash; from first sketch to long-term
             growth, ZeGenX handles the full digital journey.
@@ -139,8 +144,8 @@ function HeroBanner() {
 
           <a
             href="/contact"
-            className="inline-flex items-center gap-2 bg-black text-white text-sm font-medium px-7 py-3 rounded-full hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 w-fit"
-            style={{ fontFamily: "var(--font-sans)" }}
+            className="inline-flex items-center gap-2 bg-black text-white font-medium px-7 py-3 rounded-full hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 w-fit"
+            style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
             Start a Project
             <svg
@@ -260,7 +265,7 @@ export default function WorkSection() {
                   style={{
                     fontFamily: "var(--font-sans)",
                     fontWeight: 400,
-                    fontSize: "clamp(23px, 3.2vw, 38px)",
+                    fontSize: "clamp(22px, 3.1vw, 36px)",
                     lineHeight: "1.15",
                     letterSpacing: "-0.01em",
                   }}
@@ -273,8 +278,8 @@ export default function WorkSection() {
                 </h3>
 
                 <p
-                  className="text-[#676767] text-sm leading-6 sm:text-right"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="text-[#676767] leading-6 sm:text-right"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
                 >
                   {service.desc}
                 </p>

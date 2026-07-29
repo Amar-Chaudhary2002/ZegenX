@@ -19,6 +19,11 @@ import { Link } from "react-router-dom";
  *  - features    (string[]) optional checklist items
  *  - heroImage   (string) imported image path for the right-side visual
  */
+
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // description, features, placeholder
+const BTN_PX = "15px"; // buttons
+
 export default function ServiceHero({
   title,
   highlight,
@@ -128,8 +133,8 @@ export default function ServiceHero({
             </h1>
 
             <p
-              className="hero-fade-3 text-gray-500 text-sm sm:text-base leading-relaxed max-w-xl mt-4 mb-6"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="hero-fade-3 text-gray-500 leading-relaxed max-w-xl mt-4 mb-6"
+              style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
             >
               {description}
             </p>
@@ -145,8 +150,11 @@ export default function ServiceHero({
                       <CheckCircle2 size={14} className="text-[#2E7BEE]" />
                     </span>
                     <span
-                      className="text-black text-sm font-medium"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="text-black font-medium"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: BODY_PX,
+                      }}
                     >
                       {feature}
                     </span>
@@ -158,8 +166,8 @@ export default function ServiceHero({
             <div className="hero-fade-5 flex flex-wrap items-center gap-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 bg-black text-white text-sm font-semibold rounded-full px-5 py-3 transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="group inline-flex items-center gap-2 bg-black text-white font-semibold rounded-full px-5 py-3 transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
               >
                 Get a Free Consultation
                 <ArrowRight
@@ -169,8 +177,8 @@ export default function ServiceHero({
               </Link>
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 border border-black/15 text-black text-sm font-semibold rounded-full px-5 py-3 transition-colors duration-300 hover:bg-black hover:text-white"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="inline-flex items-center gap-2 border border-black/15 text-black font-semibold rounded-full px-5 py-3 transition-colors duration-300 hover:bg-black hover:text-white"
+                style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
               >
                 View Our Work
               </Link>
@@ -197,8 +205,11 @@ export default function ServiceHero({
               ) : (
                 <div className="relative z-10 w-full aspect-[4/3] rounded-3xl bg-white/70 border border-black/5 flex items-center justify-center">
                   <span
-                    className="text-gray-400 text-sm text-center px-8"
-                    style={{ fontFamily: "var(--font-sans)" }}
+                    className="text-gray-400 text-center px-8"
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: BODY_PX,
+                    }}
                   >
                     Add heroImage in servicesData.js
                   </span>

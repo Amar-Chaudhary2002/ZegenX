@@ -9,6 +9,10 @@ import xIcon from "../../assets/x.webp";
 import pinterestIcon from "../../assets/pinterest.webp";
 import { submitLeadForm } from "../../services/leadApi";
 
+// Shared type scale — fixed size on every screen. Font families untouched.
+const BODY_PX = "16px"; // descriptions, body, form fields, labels
+const BTN_PX = "15px"; // buttons
+
 const socials = [
   { name: "Instagram", icon: instagramIcon, href: "#" },
   { name: "Facebook", icon: facebookIcon, href: "#" },
@@ -193,7 +197,7 @@ export default function ContactPage() {
   };
 
   const getInputClass = (field) =>
-    `w-full bg-transparent border-b py-2.5 sm:py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none transition-colors ${
+    `w-full bg-transparent border-b py-2.5 sm:py-3 text-gray-800 placeholder-gray-400 focus:outline-none transition-colors ${
       errors[field]
         ? "border-red-400 focus:border-red-500"
         : "border-gray-300 focus:border-[#23004F]"
@@ -253,8 +257,11 @@ export default function ContactPage() {
               where creativity meets technology.
             </h2>
             <p
-              className="text-[#676767] text-sm max-w-xl"
-              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+              className="text-[#676767] max-w-xl"
+              style={{
+                fontFamily: "var(--font-Helvetica Neue)",
+                fontSize: BODY_PX,
+              }}
             >
               ZeGenX is a next-generation marketing and IT company helping
               brands build powerful digital identities, scalable tech solutions,
@@ -262,8 +269,8 @@ export default function ContactPage() {
               development, SEO, and digital growth.
             </p>
             <p
-              className="text-[#23004F] text-sm font-medium mb-6 mt-3"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-[#23004F] font-medium mb-6 mt-3"
+              style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
             >
               Email:{" "}
               <a href="mailto:zegenx@gmail.com" className="hover:underline">
@@ -307,7 +314,7 @@ export default function ContactPage() {
                   value={form.firstName}
                   onChange={handleChange}
                   className={getInputClass("firstName")}
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
                 />
                 <ErrorText field="firstName" />
               </div>
@@ -319,7 +326,7 @@ export default function ContactPage() {
                   value={form.lastName}
                   onChange={handleChange}
                   className={getInputClass("lastName")}
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
                 />
                 <ErrorText field="lastName" />
               </div>
@@ -333,7 +340,7 @@ export default function ContactPage() {
                 value={form.email}
                 onChange={handleChange}
                 className={getInputClass("email")}
-                style={{ fontFamily: "var(--font-sans)" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               />
               <ErrorText field="email" />
             </div>
@@ -346,7 +353,7 @@ export default function ContactPage() {
                 value={form.phone}
                 onChange={handleChange}
                 className={getInputClass("phone")}
-                style={{ fontFamily: "var(--font-sans)" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               />
               <ErrorText field="phone" />
             </div>
@@ -359,7 +366,7 @@ export default function ContactPage() {
                 className={`${getInputClass("lookingFor")} ${
                   form.lookingFor ? "text-gray-800" : "text-gray-400"
                 }`}
-                style={{ fontFamily: "var(--font-sans)" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               >
                 <option value="" disabled>
                   Looking For
@@ -382,7 +389,7 @@ export default function ContactPage() {
                 value={form.message}
                 onChange={handleChange}
                 className={`${getInputClass("message")} resize-none`}
-                style={{ fontFamily: "var(--font-sans)" }}
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               />
               <ErrorText field="message" />
             </div>
@@ -397,8 +404,8 @@ export default function ContactPage() {
                   className="mt-0.5 w-4 h-4 accent-[#23004F] flex-shrink-0"
                 />
                 <span
-                  className="text-gray-500 text-xs leading-5"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="text-gray-500 leading-5"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
                 >
                   By submitting this form, you consent to receive updates from
                   ZeGenX via email, WhatsApp, and other digital channels. We
@@ -409,13 +416,20 @@ export default function ContactPage() {
             </div>
 
             {submitted && (
-              <p className="text-green-600 text-sm font-medium">
+              <p
+                className="text-green-600 font-medium"
+                style={{ fontSize: BODY_PX }}
+              >
                 Thanks! Your message has been sent.
               </p>
             )}
 
             {submitError && (
-              <p className="text-red-500 text-sm font-medium" role="alert">
+              <p
+                className="text-red-500 font-medium"
+                role="alert"
+                style={{ fontSize: BODY_PX }}
+              >
                 {submitError}
               </p>
             )}
@@ -423,8 +437,8 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="self-start px-8 py-2.5 rounded-full bg-black text-white text-sm font-medium hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="self-start px-8 py-2.5 rounded-full bg-black text-white font-medium hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+              style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
             >
               {isSubmitting ? "Sending..." : "Submit"}
             </button>
@@ -448,8 +462,8 @@ export default function ContactPage() {
                 ZeGenX &mdash; where creativity meets technology.
               </h3>
               <p
-                className="text-white/80 text-sm leading-7 max-w-sm"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="text-white/80 leading-7 max-w-sm"
+                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
               >
                 ZeGenX is a next-generation marketing and IT company helping
                 brands build powerful digital identities, scalable tech
@@ -471,15 +485,21 @@ export default function ContactPage() {
 
                   <div className="min-w-0">
                     <p
-                      className="text-white text-sm font-semibold mb-1"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="text-white font-semibold mb-1"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: BODY_PX,
+                      }}
                     >
                       {item.label}
                     </p>
 
                     <p
-                      className="text-white/80 text-xs leading-5 break-words"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="text-white/80 leading-5 break-words"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: BODY_PX,
+                      }}
                     >
                       {item.value}
                     </p>
@@ -508,8 +528,11 @@ export default function ContactPage() {
             Frequently Asked Questions
           </h2>
           <p
-            className="text-[#676767] text-sm max-w-2xl mx-auto mb-8 sm:mb-10 text-center"
-            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+            className="text-[#676767] max-w-2xl mx-auto mb-8 sm:mb-10 text-center"
+            style={{
+              fontFamily: "var(--font-Helvetica Neue)",
+              fontSize: BODY_PX,
+            }}
           >
             Discover our story of design and purpose &mdash; crafted with
             precision, built on trust, and driven by results.
@@ -526,8 +549,11 @@ export default function ContactPage() {
                     className="w-full flex items-center justify-between gap-4 py-4 sm:py-5 text-left"
                   >
                     <span
-                      className="text-black text-sm sm:text-base font-medium min-w-0"
-                      style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                      className="text-black font-medium min-w-0"
+                      style={{
+                        fontFamily: "var(--font-Helvetica Neue)",
+                        fontSize: BODY_PX,
+                      }}
                     >
                       {faq.q}
                     </span>
@@ -541,8 +567,11 @@ export default function ContactPage() {
                     }`}
                   >
                     <p
-                      className="text-[#676767] text-sm leading-6 pr-4"
-                      style={{ fontFamily: "var(--font-Helvetica Neue)" }}
+                      className="text-[#676767] leading-6 pr-4"
+                      style={{
+                        fontFamily: "var(--font-Helvetica Neue)",
+                        fontSize: BODY_PX,
+                      }}
                     >
                       {faq.a}
                     </p>
