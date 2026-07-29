@@ -41,9 +41,11 @@
   --bg-sheen: -20%;
 }
 
+/* Allow native pull-to-refresh on mobile.
+   (was `none`, which disabled the browser's pull-to-refresh gesture) */
 html,
 body {
-  overscroll-behavior-y: none;
+  overscroll-behavior-y: auto;
 }
 
 /* ===========================

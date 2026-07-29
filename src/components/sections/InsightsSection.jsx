@@ -181,7 +181,7 @@ export default function InsightsSection() {
       `}</style>
 
       <section
-        className="w-full px-5 sm:px-8 md:px-14 py-10 sm:py-12 md:py-14"
+        className="w-full px-5 sm:px-8 md:px-14 pt-28 sm:pt-32 md:pt-14 pb-10 sm:pb-12 md:pb-14"
         style={{ color: INK }}
       >
         {/* Header */}

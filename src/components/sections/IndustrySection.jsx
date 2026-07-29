@@ -180,7 +180,9 @@ export default function IndustrySection() {
           isolation: isolate;
           background: transparent;
           color: #16233a;
-          padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+          /* Top padding has a larger floor so the heading always clears the
+             fixed navbar on small screens; sides & bottom unchanged. */
+          padding: clamp(7rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem) clamp(4rem, 9vw, 8rem);
           font-family: var(--font-sans);
         }
 
