@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import casaImg from "../../assets/casaImg.webp";
+import casaImg from "../../assets/advantages.webp";
 
 // feature thumbnails
 import aitechnology from "../../assets/ai-technology.webp";
@@ -128,7 +128,7 @@ export default function AdvantagesSection() {
       {/* ── Two-column: fixed image left / carousel right ── */}
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch max-w-6xl mx-auto">
         {/* Fixed image — left */}
-        <div className="relative w-full lg:w-1/2 h-[320px] md:h-[500px] rounded-3xl overflow-hidden bg-gray-100 shadow-sm">
+        <div className="relative w-full lg:w-1/2 aspect-[18/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
           <img
             src={casaImg}
             alt="Advantages at ZeGenX"

@@ -1,43 +1,23 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 
 // Shared type scale — fixed size on every screen. Font families untouched.
-const BODY_PX = "16px"; // quote, body, name, role
+const QUOTE_PX = "16px"; // testimonial quote text
 
 const base = [
   {
-    name: "Tyson",
-    role: "Designer",
-    text: '"Affordable and reliable for small business"',
-    body: "At Zegenx, we are committed to pushing the boundaries.",
-    avatar: "https://i.pravatar.cc/40?img=12",
+    body: "We came to Zegenx with a rough idea for our website, and they turned it into something our customers genuinely enjoy using. The communication was clear, deadlines were met, and the final product exceeded what we had envisioned.",
   },
   {
-    name: "Sarah",
-    role: "Developer",
-    text: '"Best agency we have worked with"',
-    body: "At Zegenx, we are committed to pushing the boundaries.",
-    avatar: "https://i.pravatar.cc/40?img=5",
+    body: "The team didn't just build what we asked for—they suggested improvements we hadn't even considered. Their attention to detail and willingness to solve problems made the entire process smooth.",
   },
   {
-    name: "James",
-    role: "CEO",
-    text: '"Incredible results in just weeks"',
-    body: "At Zegenx, we are committed to pushing the boundaries.",
-    avatar: "https://i.pravatar.cc/40?img=8",
+    body: "Within weeks of launching our new digital campaigns, we noticed better-quality inquiries and stronger online engagement. Zegenx focused on results instead of just delivering reports.",
   },
   {
-    name: "Mia",
-    role: "Marketer",
-    text: '"Our brand identity transformed completely"',
-    body: "At Zegenx, we are committed to pushing the boundaries.",
-    avatar: "https://i.pravatar.cc/40?img=20",
+    body: "What stood out was their responsiveness. Whenever we had questions or needed changes, the team was quick to respond and always offered practical solutions instead of complicated explanations.",
   },
   {
-    name: "Alex",
-    role: "Founder",
-    text: '"Delivered beyond our expectations"',
-    body: "At Zegenx, we are committed to pushing the boundaries.",
-    avatar: "https://i.pravatar.cc/40?img=3",
+    body: "Working with Zegenx felt like having an extension of our own team. From branding to development, every decision was made with our business goals in mind, and that made a real difference.",
   },
 ];
 
@@ -47,16 +27,16 @@ const LEN = base.length;
 const START = LEN; // start in middle set
 
 const Stars = ({ isActive }) => (
-  <div className="flex gap-1 mb-3">
+  <div className="flex gap-1 mb-4">
     {[...Array(5)].map((_, i) => (
       <svg
         key={i}
         width="16"
         height="16"
         viewBox="0 0 20 20"
-        fill={isActive ? "#facc15" : "#f59e0b"}
+        fill={isActive ? "#facc15" : "#c4b5fd"}
         style={{
-          transition: "transform 0.3s ease",
+          transition: "transform 0.3s ease, fill 0.3s ease",
           transitionDelay: `${i * 40}ms`,
         }}
       >
@@ -68,23 +48,23 @@ const Stars = ({ isActive }) => (
 
 const QuoteMark = ({ isActive }) => (
   <svg
-    width="28"
-    height="22"
+    width="40"
+    height="30"
     viewBox="0 0 32 24"
     fill="none"
-    className="mb-2"
-    style={{ opacity: isActive ? 0.35 : 0.15 }}
+    className="mb-3"
+    style={{ opacity: isActive ? 0.9 : 0.25, transition: "opacity 0.4s ease" }}
   >
     <path
       d="M13.6 0C6.4 3.2 2 9.2 2 15.6 2 20.4 5.2 24 9.6 24c4 0 7.2-3.2 7.2-7.2 0-3.6-2.4-6-5.6-6.4C12 6.4 14.8 3.6 18.4 2L13.6 0zm18 0c-7.2 3.2-11.6 9.2-11.6 15.6 0 4.8 3.2 8.4 7.6 8.4 4 0 7.2-3.2 7.2-7.2 0-3.6-2.4-6-5.6-6.4C30 6.4 32.8 3.6 36.4 2L31.6 0z"
-      fill={isActive ? "#ffffff" : "#6d28d9"}
+      fill={isActive ? "#ffffff" : "#a78bfa"}
     />
   </svg>
 );
 
-const CARD_W = 280;
-const GAP = 16;
-const AUTOPLAY_MS = 4200;
+const CARD_W = 340;
+const GAP = 24;
+const AUTOPLAY_MS = 4800;
 
 export default function TestimonialsSection() {
   const [active, setActive] = useState(START + 2);
@@ -146,8 +126,16 @@ export default function TestimonialsSection() {
   const dotActive = active % LEN;
 
   return (
-    <section className="w-full py-6 overflow-hidden">
-      {/* Testimonials title */}
+    <section className="w-full py-10 overflow-hidden">
+      {/* Heading */}
+      <div className="text-center mb-3">
+        <span
+          className="inline-block text-[#6d28d9] text-xs font-semibold uppercase tracking-[0.2em] mb-3"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          What clients say
+        </span>
+      </div>
       <div className="text-center mb-10">
         <h2
           className="text-black mb-3"
@@ -171,8 +159,8 @@ export default function TestimonialsSection() {
         onMouseLeave={() => setPaused(false)}
       >
         {/* Edge fade masks */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-32 z-10 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-32 z-10 bg-gradient-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-40 z-10 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-40 z-10 bg-gradient-to-l from-white to-transparent" />
 
         <div
           className="w-full overflow-hidden cursor-grab active:cursor-grabbing select-none"
@@ -180,17 +168,16 @@ export default function TestimonialsSection() {
           onMouseUp={onMouseUp}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          style={{ perspective: "1200px" }}
         >
           <div
-            className="flex items-center"
+            className="flex items-stretch"
             style={{
               gap: `${GAP}px`,
               transform: `translateX(calc(50vw - ${offset + CARD_W / 2}px))`,
               transition: animated
                 ? "transform 0.55s cubic-bezier(0.22,1,0.36,1)"
                 : "none",
-              paddingBlock: "24px",
+              paddingBlock: "28px",
             }}
           >
             {testimonials.map((t, i) => {
@@ -202,100 +189,64 @@ export default function TestimonialsSection() {
                 <div
                   key={i}
                   onClick={() => goTo(i)}
-                  className="flex-shrink-0 rounded-2xl p-5 flex flex-col justify-between cursor-pointer relative overflow-hidden"
+                  className="flex-shrink-0 rounded-3xl p-7 flex flex-col cursor-pointer relative overflow-hidden"
                   style={{
                     width: `${CARD_W}px`,
-                    minHeight: "220px",
+                    minHeight: "300px",
                     background: isActive
-                      ? "linear-gradient(145deg, #6d28d9 0%, #8b5cf6 50%, #7c3aed 100%)"
-                      : "linear-gradient(145deg, #f3f0ff 0%, #ede9fe 100%)",
-                    opacity: absDiff > 2 ? 0 : absDiff === 2 ? 0.55 : 1,
-                    transform: `scale(${isActive ? 1.06 : 1 - Math.min(absDiff, 2) * 0.06}) rotateY(${
-                      diff * -6
-                    }deg) translateZ(${isActive ? 0 : -absDiff * 20}px)`,
-                    transformStyle: "preserve-3d",
+                      ? "linear-gradient(150deg, #6d28d9 0%, #7c3aed 55%, #8b5cf6 100%)"
+                      : "#ffffff",
+                    opacity: absDiff > 2 ? 0 : absDiff === 2 ? 0.5 : 1,
+                    transform: `scale(${isActive ? 1.04 : 0.92})`,
+                    transformOrigin: "center",
                     transition:
-                      "transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.55s ease, box-shadow 0.4s ease",
+                      "transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.55s ease, box-shadow 0.4s ease, background 0.4s ease",
                     boxShadow: isActive
-                      ? "0 20px 40px -12px rgba(109,40,217,0.4)"
-                      : "0 4px 12px rgba(0,0,0,0.04)",
+                      ? "0 24px 50px -16px rgba(109,40,217,0.45)"
+                      : "0 6px 20px rgba(17,34,74,0.06)",
                     border: isActive
-                      ? "1px solid rgba(255,255,255,0.15)"
-                      : "1px solid rgba(109,40,217,0.06)",
+                      ? "1px solid rgba(255,255,255,0.18)"
+                      : "1px solid rgba(109,40,217,0.10)",
                   }}
                 >
-                  {/* subtle shine sweep on active card */}
+                  {/* soft accent glow inside active card */}
                   {isActive && (
                     <div
-                      className="pointer-events-none absolute inset-0"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-16 -right-16 w-52 h-52 rounded-full"
                       style={{
                         background:
-                          "linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.12) 35%, transparent 50%)",
+                          "radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%)",
                       }}
                     />
                   )}
 
-                  <div className="relative">
+                  <div className="relative flex flex-col h-full">
                     <QuoteMark isActive={isActive} />
                     <Stars isActive={isActive} />
                     <p
-                      className="font-semibold mb-2"
+                      className="leading-relaxed flex-1"
                       style={{
                         fontFamily: "var(--font-sans)",
-                        color: isActive ? "#fff" : "#1a1a1a",
-                        fontSize: BODY_PX,
-                      }}
-                    >
-                      {t.text}
-                    </p>
-                    <p
-                      className="leading-relaxed"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        color: isActive ? "rgba(255,255,255,0.8)" : "#6b7280",
-                        fontSize: BODY_PX,
+                        color: isActive ? "rgba(255,255,255,0.95)" : "#374151",
+                        fontSize: QUOTE_PX,
                       }}
                     >
                       {t.body}
                     </p>
-                  </div>
 
-                  <div className="flex items-center gap-2 mt-4 relative">
-                    <div
-                      className="rounded-full p-[2px]"
+                    {/* bottom accent bar */}
+                    <span
+                      aria-hidden="true"
+                      className="mt-6 block h-1 rounded-full"
                       style={{
+                        width: isActive ? "56px" : "32px",
                         background: isActive
-                          ? "linear-gradient(135deg, #fff, rgba(255,255,255,0.4))"
-                          : "transparent",
+                          ? "rgba(255,255,255,0.85)"
+                          : "#c4b5fd",
+                        transition: "width 0.4s ease, background 0.4s ease",
                       }}
-                    >
-                      <img
-                        src={t.avatar}
-                        alt={t.name}
-                        className="w-9 h-9 rounded-full object-cover block"
-                      />
-                    </div>
-                    <div>
-                      <p
-                        className="font-medium"
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                          color: isActive ? "#fff" : "#1a1a1a",
-                          fontSize: BODY_PX,
-                        }}
-                      >
-                        {t.name}
-                      </p>
-                      <p
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                          color: isActive ? "rgba(255,255,255,0.7)" : "#9ca3af",
-                          fontSize: BODY_PX,
-                        }}
-                      >
-                        {t.role}
-                      </p>
-                    </div>
+                    />
                   </div>
                 </div>
               );
@@ -307,7 +258,7 @@ export default function TestimonialsSection() {
         <button
           onClick={() => goTo(active - 1)}
           aria-label="Previous testimonial"
-          className="hidden sm:flex absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md items-center justify-center text-[#6d28d9] hover:bg-[#6d28d9] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300"
+          className="hidden sm:flex absolute left-4 md:left-10 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-md items-center justify-center text-[#6d28d9] hover:bg-[#6d28d9] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300"
         >
           <svg
             width="18"
@@ -324,7 +275,7 @@ export default function TestimonialsSection() {
         <button
           onClick={() => goTo(active + 1)}
           aria-label="Next testimonial"
-          className="hidden sm:flex absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-md items-center justify-center text-[#6d28d9] hover:bg-[#6d28d9] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300"
+          className="hidden sm:flex absolute right-4 md:right-10 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white shadow-md items-center justify-center text-[#6d28d9] hover:bg-[#6d28d9] hover:text-white hover:scale-110 active:scale-95 transition-all duration-300"
         >
           <svg
             width="18"
@@ -341,7 +292,7 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Dots — based on base array position */}
-      <div className="flex justify-center gap-2 mt-6">
+      <div className="flex justify-center gap-2 mt-8">
         {base.map((_, i) => (
           <button
             key={i}
@@ -349,7 +300,7 @@ export default function TestimonialsSection() {
             aria-label={`Go to testimonial ${i + 1}`}
             className="rounded-full transition-all duration-500 ease-out"
             style={{
-              width: dotActive === i ? "24px" : "8px",
+              width: dotActive === i ? "26px" : "8px",
               height: "8px",
               background: dotActive === i ? "#6d28d9" : "#d1d5db",
             }}

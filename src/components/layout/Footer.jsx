@@ -129,7 +129,7 @@ export default function Footer() {
               </span>
             </div>
             <p
-              className="text-white/80 text-sm font-semibold leading-7 max-w-sm break-words"
+              className="text-white/80 text-[15px] sm:text-sm font-semibold leading-7 max-w-sm break-words"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               ZeGenX is a next-generation digital marketing and IT company
@@ -144,7 +144,7 @@ export default function Footer() {
             {/* Quick Links */}
             <div className="min-w-0 lg:border-l border-[#EBEBEB]/25 lg:pl-10">
               <h4
-                className="text-white text-[13px] font-semibold tracking-wide mb-6"
+                className="text-white text-sm sm:text-[13px] font-semibold tracking-wide mb-6"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 Quick Links
@@ -155,7 +155,7 @@ export default function Footer() {
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-white/80 text-sm hover:text-white transition-colors duration-200"
+                      className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {item.label}
@@ -168,7 +168,7 @@ export default function Footer() {
             {/* Services */}
             <div className="min-w-0 lg:border-l  border-[#EBEBEB]/25 lg:pl-10">
               <h4
-                className="text-white text-[13px] font-semibold tracking-wide mb-6"
+                className="text-white text-sm sm:text-[13px] font-semibold tracking-wide mb-6"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 Services
@@ -179,7 +179,7 @@ export default function Footer() {
                   <li key={item.label}>
                     <Link
                       to={item.to}
-                      className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
+                      className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-words"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {item.label}
@@ -192,7 +192,7 @@ export default function Footer() {
             {/* Sales Enquiry */}
             <div className="min-w-0 lg:border-l border-[#EBEBEB]/25 lg:pl-10 sm:col-span-2 lg:col-span-1">
               <h4
-                className="text-white text-[13px] font-semibold tracking-wide mb-6"
+                className="text-white text-sm sm:text-[13px] font-semibold tracking-wide mb-6"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
                 Sales Enquiry
@@ -201,7 +201,7 @@ export default function Footer() {
               <div className="flex flex-col gap-4">
                 <a
                   href="tel:+917235878241"
-                  className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-words"
+                  className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   +91 7235878241
@@ -209,14 +209,14 @@ export default function Footer() {
 
                 <a
                   href="mailto:hello@zegenx.com"
-                  className="text-white/80 text-sm hover:text-white transition-colors duration-200 break-all sm:break-words"
+                  className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-all sm:break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   hello@zegenx.com
                 </a>
 
                 <p
-                  className="text-white/80 text-sm leading-6 break-words max-w-sm"
+                  className="text-white/80 text-[15px] sm:text-sm leading-6 break-words max-w-sm"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   Office Address - ZEGENX Pvt Ltd, Nawadih, 8 lane road, near
@@ -250,7 +250,7 @@ export default function Footer() {
                 </span>
 
                 <span
-                  className="text-white text-sm truncate"
+                  className="text-white text-[15px] sm:text-sm truncate"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {s.name}
@@ -267,17 +267,17 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link
               to="/terms-and-conditions"
-              className="text-white/80 text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
+              className="text-white/80 text-[13px] sm:text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Terms and Conditions
             </Link>
 
-            <span className="text-white/25 text-xs">|</span>
+            <span className="text-white/25 text-[13px] sm:text-xs">|</span>
 
             <Link
               to="/privacy-policy"
-              className="text-white/80 text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
+              className="text-white/80 text-[13px] sm:text-xs hover:text-white transition-colors duration-200 whitespace-nowrap"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               Privacy Policy
@@ -286,7 +286,7 @@ export default function Footer() {
 
           {/* Right Side */}
           <p
-            className="text-white/80 text-xs text-center"
+            className="text-white/80 text-[13px] sm:text-xs text-center"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             © 2026, ZeGenX Ltd. All rights reserved.
