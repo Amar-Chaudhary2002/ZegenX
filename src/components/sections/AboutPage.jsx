@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import StatsSection from "./StatsSection";
 import aboutBg from "../../assets/about-bg.webp";
+import { useNavigate } from "react-router-dom";
 
 // Hero gradient you provided
 const HERO_GRADIENT =
@@ -102,6 +103,7 @@ const contactInfo = [
 ];
 
 export default function AboutPage() {
+  const navigate = useNavigate();
   const [activeReview, setActiveReview] = useState(0);
 
   return (
@@ -220,60 +222,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Meet the core team ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
-        <div className="max-w-7xl mx-auto">
-          <h2
-            className="text-black mb-8 text-center"
-            style={{
-              fontFamily: '"Helvetica Neue", sans-serif',
-              fontWeight: 400,
-              fontStyle: "normal",
-              fontSize: "clamp(26px, 5vw, 40px)",
-              lineHeight: "1.1",
-              letterSpacing: "0",
-            }}
-          >
-            Meet the core team
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {team.map((m, i) => (
-              <div
-                key={i}
-                className="relative rounded-2xl overflow-hidden aspect-[3/4] group"
-              >
-                {/* Replace this block with <img src={...} className="w-full h-full object-cover" /> */}
-                <div className="w-full h-full bg-gradient-to-br from-gray-300 to-gray-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4">
-                  <p
-                    className="text-white font-semibold"
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: BODY_PX,
-                    }}
-                  >
-                    {m.name}
-                  </p>
-                  <p
-                    className="text-white/70"
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: BODY_PX,
-                    }}
-                  >
-                    {m.role}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Wanna Join Us CTA ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 pb-14 md:pb-20">
+      <section className="px-6 sm:px-8 md:px-14 lg:px-20 pb-14 md:pb-20 pt-15">
         <div
           className="max-w-7xl mx-auto rounded-2xl px-7 sm:px-10 md:px-14 py-10 md:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6"
           style={{ backgroundColor: "#23004F" }}
@@ -298,10 +248,11 @@ export default function AboutPage() {
             </p>
           </div>
           <button
+            onClick={() => navigate("/contact")}
             className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
             style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
-            Explore Career
+            Hire us
           </button>
         </div>
       </section>
