@@ -117,6 +117,10 @@ export default function Hero() {
             src={heroImage}
             alt="ZeGenX analytics dashboard"
             className="zx-img"
+            width="860"
+            height="573"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       </div>

@@ -54,6 +54,10 @@ export default function BrandSection() {
               <img
                 src={brand.logo}
                 alt={brand.name}
+                width="40"
+                height="36"
+                loading="lazy"
+                decoding="async"
                 className="h-7 sm:h-8 md:h-9 w-auto max-w-[40px] object-contain shrink-0"
               />
               <span
@@ -87,6 +91,10 @@ export default function BrandSection() {
           <img
             src={techImg}
             alt="Tech"
+            width="760"
+            height="300"
+            loading="lazy"
+            decoding="async"
             className="w-full h-[170px] sm:h-[230px] md:h-[300px] object-cover rounded-sm"
           />
         </div>
@@ -99,6 +107,10 @@ export default function BrandSection() {
           <img
             src={casaImg}
             alt="Casa"
+            width="760"
+            height="500"
+            loading="lazy"
+            decoding="async"
             className="w-full h-[200px] sm:h-[260px] md:h-full object-cover rounded-[2px]"
           />
         </div>
@@ -133,6 +145,10 @@ export default function BrandSection() {
                 key={i}
                 src={src}
                 alt={`project ${i + 1}`}
+                width="105"
+                height="125"
+                loading="lazy"
+                decoding="async"
                 className="w-[64px] h-[76px] xs:w-[80px] xs:h-[92px] sm:w-[90px] sm:h-[100px] md:w-[105px] md:h-[125px] object-cover rounded-[2px] shrink-0"
               />
             ))}
