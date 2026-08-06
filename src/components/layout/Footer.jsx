@@ -1,5 +1,5 @@
 import React from "react";
-import zegenxLogo from "../../assets/logo.png";
+import zegenxLogo from "../../assets/logo.webp";
 import whatsappIcon from "../../assets/whatsaap.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
