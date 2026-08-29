@@ -24,8 +24,9 @@
   <meta name="keywords"
     content="website development company, web development, UI UX design agency, SEO services, Google Ads agency, Meta Ads agency, AI automation, branding agency, ecommerce development, digital marketing company" />
 
-  <!-- Robots: explicit directives so snippets/previews aren't unexpectedly limited -->
+  <!-- Robots -->
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
   <meta name="googlebot" content="index, follow" />
 
   <meta name="author" content="ZeGenX Solutions" />
@@ -33,13 +34,15 @@
 
   <!-- Canonical + language targeting -->
   <link rel="canonical" href="https://www.zegenx.com/" />
+
   <link rel="alternate" hreflang="en-in" href="https://www.zegenx.com/" />
+
   <link rel="alternate" hreflang="x-default" href="https://www.zegenx.com/" />
 
-  <!-- Sitemap discovery hint (in addition to submitting via Search Console + robots.txt) -->
+  <!-- Sitemap -->
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.zegenx.com/sitemap.xml" />
 
-  <!-- Geo / local business signals (supports Dhanbad as a location signal, per strategy §10) -->
+  <!-- Geo / Local Business Signals -->
   <meta name="geo.region" content="IN-JH" />
   <meta name="geo.placename" content="Dhanbad, Jharkhand" />
   <meta name="geo.position" content="23.7957;86.4304" />
@@ -48,11 +51,16 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ZeGenX Solutions" />
+
   <meta property="og:title" content="ZeGenX Solutions | Website Development, SEO & Digital Marketing Agency" />
+
   <meta property="og:description"
     content="Technology and digital marketing company helping businesses grow through Website Development, UI/UX Design, SEO, AI Solutions, Branding, and Result-Driven Digital Marketing." />
+
   <meta property="og:url" content="https://www.zegenx.com/" />
+
   <meta property="og:image" content="https://www.zegenx.com/og-image.jpg" />
+
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ZeGenX Solutions" />
@@ -61,10 +69,14 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@zegenx" />
+
   <meta name="twitter:title" content="ZeGenX Solutions | Website Development, SEO & Digital Marketing Agency" />
+
   <meta name="twitter:description"
     content="Technology and digital marketing company helping businesses grow through Website Development, UI/UX Design, SEO, AI Solutions, Branding, and Result-Driven Digital Marketing." />
+
   <meta name="twitter:image" content="https://www.zegenx.com/og-image.jpg" />
+
   <meta name="twitter:image:alt" content="ZeGenX Solutions" />
 
   <!-- Theme -->
@@ -73,38 +85,41 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-  <!-- Fonts: preconnect + NON-BLOCKING load (media=print swap). Only weights used: 400,500,600 -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.googletagmanager.com" />
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap"
     media="print" onload="this.media='all'" />
+
   <noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap" />
   </noscript>
 
   <!--
-    Structured Data (@graph): Organization/ProfessionalService + WebSite + BreadcrumbList
-    + one Service entry per pillar page (Technology / Growth / Design), matching the
-    three-pillar architecture in the SEO strategy (§2) and the service-page map (§4).
-
-    IMPORTANT — fields you must verify before publishing (see strategy §10, NAP consistency):
-      - "telephone" below is a placeholder. Fill in the real, currently-active number.
-      - Confirm the Dhanbad address is the correct current address (the audit flagged a
-        Dhanbad-vs-Mumbai mismatch against a GoodFirms listing — fix whichever is wrong
-        on GoodFirms/Clutch/DesignRush/Google Business Profile so every listing matches).
-      - Only keep claims like "120+ Projects" / "50+ Brands" on the page once they link to
-        real, verifiable proof (portfolio/case studies) per strategy §14.
+    ============================================================
+    Structured Data
+    Organization + ProfessionalService
+    WebSite
+    BreadcrumbList
+    Service entities
+    ============================================================
   -->
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "ProfessionalService"],
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
         "@id": "https://www.zegenx.com/#organization",
         "name": "ZeGenX Solutions",
         "url": "https://www.zegenx.com/",
+
         "logo": {
           "@type": "ImageObject",
           "@id": "https://www.zegenx.com/#logo",
@@ -112,11 +127,19 @@
           "width": 512,
           "height": 512
         },
-        "image": { "@id": "https://www.zegenx.com/#logo" },
+
+        "image": {
+          "@id": "https://www.zegenx.com/#logo"
+        },
+
         "description": "ZeGenX Solutions is a technology and digital marketing company helping startups, SMEs, and enterprises grow through Website Development, UI/UX Design, AI Solutions, Business Automation, SEO, Google Ads, Meta Ads, Social Media Marketing, Content Marketing, Branding, and E-commerce Solutions.",
+
         "email": "info@zegenx.com",
+
         "telephone": "+91-XXXXXXXXXX",
+
         "priceRange": "$$",
+
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "REPLACE-WITH-VERIFIED-STREET-ADDRESS",
@@ -125,45 +148,87 @@
           "postalCode": "826001",
           "addressCountry": "IN"
         },
+
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 23.7957,
           "longitude": 86.4304
         },
+
         "areaServed": {
           "@type": "Country",
           "name": "India"
         },
+
         "sameAs": [
           "https://www.facebook.com/zegenx",
           "https://www.instagram.com/zegenx",
           "https://www.linkedin.com/company/zegenx",
           "https://twitter.com/zegenx"
         ],
+
         "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/web-development/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/software-development/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/mobile-app-development/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/ai-development/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/erp-development/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/lms-development/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/ui-ux-design/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/digital-marketing/#service" } },
-          { "@type": "Offer", "itemOffered": { "@id": "https://www.zegenx.com/services/seo/#service" } }
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/web-development-services#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/custom-app-development#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/ai-development-services#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/automated-testing#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/erp-software-development#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/lms-solution#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/design-services#service"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.zegenx.com/services/digital-marketing-services#service"
+            }
+          }
         ]
       },
+
       {
         "@type": "WebSite",
         "@id": "https://www.zegenx.com/#website",
         "url": "https://www.zegenx.com/",
         "name": "ZeGenX Solutions",
-        "publisher": { "@id": "https://www.zegenx.com/#organization" },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.zegenx.com/search?q={search_term_string}",
-          "query-input": "required name=search_term_string"
+        "publisher": {
+          "@id": "https://www.zegenx.com/#organization"
         }
       },
+
       {
         "@type": "BreadcrumbList",
         "@id": "https://www.zegenx.com/#breadcrumb",
@@ -176,86 +241,125 @@
           }
         ]
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/web-development/#service",
+        "@id": "https://www.zegenx.com/services/web-development-services#service",
         "name": "Web Development Company in India",
         "serviceType": "Web Development",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/web-development/"
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/web-development-services"
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/software-development/#service",
-        "name": "Software Development Company in India",
-        "serviceType": "Software Development",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/software-development/"
+        "@id": "https://www.zegenx.com/services/custom-app-development#service",
+        "name": "Custom App Development Company in India",
+        "serviceType": "Custom App Development",
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/custom-app-development"
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/mobile-app-development/#service",
-        "name": "Mobile App Development Company in India",
-        "serviceType": "Mobile App Development",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/mobile-app-development/"
-      },
-      {
-        "@type": "Service",
-        "@id": "https://www.zegenx.com/services/ai-development/#service",
+        "@id": "https://www.zegenx.com/services/ai-development-services#service",
         "name": "AI Development Company in India",
         "serviceType": "AI Development",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/ai-development/"
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/ai-development-services"
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/erp-development/#service",
+        "@id": "https://www.zegenx.com/services/automated-testing#service",
+        "name": "Automated Testing Services",
+        "serviceType": "Automated Testing",
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/automated-testing"
+      },
+
+      {
+        "@type": "Service",
+        "@id": "https://www.zegenx.com/services/erp-software-development#service",
         "name": "ERP Software Development Company in India",
-        "serviceType": "ERP Development",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/erp-development/"
+        "serviceType": "ERP Software Development",
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/erp-software-development"
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/lms-development/#service",
-        "name": "LMS Development Company in India",
+        "@id": "https://www.zegenx.com/services/lms-solution#service",
+        "name": "LMS Solution Company in India",
         "serviceType": "LMS Development",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/lms-development/"
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/lms-solution"
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/ui-ux-design/#service",
+        "@id": "https://www.zegenx.com/services/design-services#service",
         "name": "UI/UX Design Company in India",
         "serviceType": "UI/UX Design",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/ui-ux-design/"
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/design-services"
       },
+
       {
         "@type": "Service",
-        "@id": "https://www.zegenx.com/services/digital-marketing/#service",
+        "@id": "https://www.zegenx.com/services/digital-marketing-services#service",
         "name": "Digital Marketing Agency in India",
         "serviceType": "Digital Marketing",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/digital-marketing/"
-      },
-      {
-        "@type": "Service",
-        "@id": "https://www.zegenx.com/services/seo/#service",
-        "name": "SEO Company in India",
-        "serviceType": "SEO",
-        "provider": { "@id": "https://www.zegenx.com/#organization" },
-        "areaServed": { "@type": "Country", "name": "India" },
-        "url": "https://www.zegenx.com/services/seo/"
+        "provider": {
+          "@id": "https://www.zegenx.com/#organization"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "url": "https://www.zegenx.com/services/digital-marketing-services"
       }
     ]
   }
@@ -264,69 +368,131 @@
 </head>
 
 <body>
+
   <div id="root"></div>
 
   <!--
-    ============================================================================
-    CRITICAL LIMITATION — read before relying on this fallback:
-    This is a React SPA with NO server-rendered HTML. The <noscript> block below
-    is a stop-gap so bots that don't run JavaScript still see *something*, but
-    Googlebot itself generally does render JS, so this isn't the real fix for
-    ranking. The real fix is prerendering or SSR (e.g. Vite SSR, Next.js,
-    react-snap, or a prerendering service) so every route ships real HTML.
-    Until that's done, treat everything below as a safety net, not a solution.
-    ============================================================================
+    ============================================================
+    NOSCRIPT FALLBACK
+
+    The site is a React SPA.
+    These links provide crawlable HTML links for environments
+    where JavaScript is unavailable.
+    ============================================================
   -->
+
   <noscript>
-    <h1>Web, Software, AI & Digital Marketing Solutions for Businesses Across India</h1>
+
+    <h1>
+      Web, Software, AI & Digital Marketing Solutions for Businesses Across India
+    </h1>
+
     <p>
-      ZeGenX is an India-based technology and digital solutions company helping
-      startups, SMEs and enterprises with web development, software, mobile apps,
-      AI, SEO and digital marketing. Based in Dhanbad, Jharkhand, serving clients
-      across India.
+      ZeGenX is an India-based technology and digital solutions company
+      helping startups, SMEs and enterprises with web development,
+      software, mobile apps, AI, SEO and digital marketing.
+      Based in Dhanbad, Jharkhand, serving clients across India.
     </p>
+
     <nav aria-label="Primary services">
+
       <ul>
-        <li><a href="https://www.zegenx.com/services/web-development/">Web Development Company in India</a></li>
-        <li><a href="https://www.zegenx.com/services/software-development/">Software Development Company in India</a>
+
+        <li>
+          <a href="https://www.zegenx.com/services/web-development-services">
+            Web Development Company in India
+          </a>
         </li>
-        <li><a href="https://www.zegenx.com/services/mobile-app-development/">Mobile App Development Company in
-            India</a></li>
-        <li><a href="https://www.zegenx.com/services/ai-development/">AI Development Company in India</a></li>
-        <li><a href="https://www.zegenx.com/services/ui-ux-design/">UI/UX Design Company in India</a></li>
-        <li><a href="https://www.zegenx.com/services/digital-marketing/">Digital Marketing Agency in India</a></li>
-        <li><a href="https://www.zegenx.com/services/seo/">SEO Company in India</a></li>
-        <li><a href="https://www.zegenx.com/services/erp-development/">ERP Software Development Company in India</a>
+
+        <li>
+          <a href="https://www.zegenx.com/services/custom-app-development">
+            Custom App Development Company in India
+          </a>
         </li>
-        <li><a href="https://www.zegenx.com/services/lms-development/">LMS Development Company in India</a></li>
+
+        <li>
+          <a href="https://www.zegenx.com/services/ai-development-services">
+            AI Development Company in India
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.zegenx.com/services/automated-testing">
+            Automated Testing Services
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.zegenx.com/services/erp-software-development">
+            ERP Software Development Company in India
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.zegenx.com/services/lms-solution">
+            LMS Solution Company in India
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.zegenx.com/services/design-services">
+            UI/UX Design Company in India
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.zegenx.com/services/digital-marketing-services">
+            Digital Marketing Agency in India
+          </a>
+        </li>
+
       </ul>
+
     </nav>
+
   </noscript>
 
+  <!-- React Application -->
   <script type="module" src="/src/main.jsx"></script>
 
-  <!-- Google Tag (gtag.js) - loaded AFTER page is interactive so it doesn't block render or add TBT -->
+  <!-- Google Tag Manager / Analytics -->
   <script>
     (function () {
       var GA_ID = 'G-VDNHHJQ4F8';
       var loaded = false;
+
       function loadGtag() {
         if (loaded) return;
+
         loaded = true;
+
         var s = document.createElement('script');
+
         s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        s.src =
+          'https://www.googletagmanager.com/gtag/js?id=' +
+          GA_ID;
+
         document.head.appendChild(s);
+
         window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
+
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+
         window.gtag = gtag;
+
         gtag('js', new Date());
         gtag('config', GA_ID);
       }
+
       if (document.readyState === 'complete') {
         setTimeout(loadGtag, 2000);
       } else {
-        window.addEventListener('load', function () { setTimeout(loadGtag, 2000); });
+        window.addEventListener('load', function () {
+          setTimeout(loadGtag, 2000);
+        });
       }
     })();
   </script>
