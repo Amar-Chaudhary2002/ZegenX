@@ -212,15 +212,15 @@ export default function Footer() {
                   className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-all sm:break-words"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  hello@zegenx.com
+                  info@zegenx.com
                 </a>
 
                 <p
                   className="text-white/80 text-[15px] sm:text-sm leading-6 break-words max-w-sm"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  Office Address - ZEGENX Pvt Ltd, Nawadih, 8 lane road, near
-                  Birsa munda Park. Dhanbad. Pin-826001
+                  Address- 204, Royal Enclave, Parsi panchayat Rd, Amba wadi
+                  Marg, Andher East, Mumbai-400069
                 </p>
               </div>
             </div>
