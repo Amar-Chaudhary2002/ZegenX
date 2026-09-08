@@ -1,5 +1,5 @@
-// Central SEO config — location signals updated to Mumbai (Andheri East),
-// the confirmed real business location. Keys match servicesData.js slugs.
+// Central SEO configuration.
+// Keys must match the slugs in servicesData.js.
 
 export const pageSeo = {
   home: {
@@ -7,7 +7,7 @@ export const pageSeo = {
     title:
       "IT Company in Andheri East, Mumbai | Web Development & Digital Marketing | ZeGenX",
     description:
-      "ZeGenX is a Mumbai-based IT solutions company in Andheri East serving clients across India — web development, custom software, AI automation, and digital marketing.",
+      "ZeGenX is a Mumbai-based IT solutions company in Andheri East serving clients across India with web development, custom software, AI automation, and digital marketing.",
     primaryKeyword: "IT Company in Andheri East",
     secondaryKeywords: [
       "IT Solutions Company in Mumbai",
@@ -19,9 +19,9 @@ export const pageSeo = {
 
   "web-development-services": {
     path: "/services/web-development-services",
-    title: "Web Development Company in Mumbai | ZeGenX Solutions",
+    title: "Web Development Company in Mumbai | ZeGenX",
     description:
-      "Custom web development services in Mumbai and across India — business websites, e-commerce, and full-stack development built for performance and growth.",
+      "Custom web development services in Mumbai and across India, including business websites, e-commerce, and full-stack development built for performance and growth.",
     primaryKeyword: "Web Development Company in Mumbai",
     secondaryKeywords: [
       "Website Development Company in Mumbai",
@@ -34,9 +34,9 @@ export const pageSeo = {
 
   "digital-marketing-services": {
     path: "/services/digital-marketing-services",
-    title: "Digital Marketing Agency in Mumbai | ZeGenX Solutions",
+    title: "Digital Marketing Agency in Mumbai | ZeGenX",
     description:
-      "Results-driven digital marketing services in Mumbai — performance marketing, social media, and Google/Meta Ads management.",
+      "Results-driven digital marketing services in Mumbai, including performance marketing, social media, and Google and Meta Ads management.",
     primaryKeyword: "Digital Marketing Agency in Mumbai",
     secondaryKeywords: [
       "Digital Marketing Company in Mumbai",
@@ -49,9 +49,9 @@ export const pageSeo = {
 
   "ai-development-services": {
     path: "/services/ai-development-services",
-    title: "AI Development Company in India | ZeGenX Solutions",
+    title: "AI Development Company in India | ZeGenX",
     description:
-      "AI development and automation services from our Mumbai team — custom AI solutions, chatbot development, and business AI integration for clients across India.",
+      "AI development and automation services from our Mumbai team, including custom AI solutions, chatbot development, and business AI integration for clients across India.",
     primaryKeyword: "AI Development Company in India",
     secondaryKeywords: [
       "AI Automation Services",
@@ -64,9 +64,9 @@ export const pageSeo = {
 
   "custom-app-development": {
     path: "/services/custom-app-development",
-    title: "App Development Company in Mumbai | ZeGenX Solutions",
+    title: "App Development Company in Mumbai | ZeGenX",
     description:
-      "Custom mobile app development for Android and iOS from our Mumbai-based team — built for startups and enterprises across India.",
+      "Custom mobile app development for Android and iOS from our Mumbai-based team, built for startups and enterprises across India.",
     primaryKeyword: "App Development Company in Mumbai",
     secondaryKeywords: [
       "Mobile App Development Company",
@@ -79,10 +79,9 @@ export const pageSeo = {
 
   "erp-software-development": {
     path: "/services/erp-software-development",
-    title:
-      "Custom ERP Software Development Company in Mumbai | ZeGenX Solutions",
+    title: "Custom ERP Software Development in Mumbai | ZeGenX",
     description:
-      "Custom ERP software development for businesses in Mumbai and across India — built around your actual workflows, not a generic template.",
+      "Custom ERP software development for businesses in Mumbai and across India, built around your actual workflows instead of a generic template.",
     primaryKeyword: "Custom ERP Software Development",
     secondaryKeywords: [
       "ERP Development Company",
@@ -94,9 +93,9 @@ export const pageSeo = {
 
   "lms-solution": {
     path: "/services/lms-solution",
-    title: "LMS Development Company in Mumbai | ZeGenX Solutions",
+    title: "LMS Development Company in Mumbai | ZeGenX",
     description:
-      "Custom LMS solutions for online courses, virtual classrooms, and certifications — secure, user-friendly platforms for educators and businesses.",
+      "Custom LMS solutions for online courses, virtual classrooms, and certifications, with secure and user-friendly platforms for educators and businesses.",
     primaryKeyword: "LMS Development Company",
     secondaryKeywords: [
       "Learning Management System Development",
@@ -108,9 +107,9 @@ export const pageSeo = {
 
   "automated-testing": {
     path: "/services/automated-testing",
-    title: "Automated Testing Services Company in Mumbai | ZeGenX Solutions",
+    title: "Automated Testing Services in Mumbai | ZeGenX",
     description:
-      "Automated software testing services — end-to-end QA, test automation, and reliability engineering for growing products.",
+      "Automated software testing services including end-to-end QA, test automation, and reliability engineering for growing digital products.",
     primaryKeyword: "Automated Testing Services",
     secondaryKeywords: [
       "QA Testing Company",
@@ -122,9 +121,9 @@ export const pageSeo = {
 
   "design-services": {
     path: "/services/design-services",
-    title: "UI/UX Design Company in Mumbai | ZeGenX Solutions",
+    title: "UI/UX Design Company in Mumbai | ZeGenX",
     description:
-      "UI/UX design services for websites and mobile apps — product design that improves usability and conversion.",
+      "UI/UX design services for websites and mobile apps, focused on creating intuitive product experiences that improve usability and conversion.",
     primaryKeyword: "UI UX Design Company in Mumbai",
     secondaryKeywords: [
       "UI UX Design Services",

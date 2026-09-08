@@ -1,5 +1,4 @@
 import ErpHero from "../assets/ERP.webp";
-import socialHero from "../assets/socia.webp";
 import digitalHero from "../assets/digital-marketing.webp";
 import webdevelopmentHero from "../assets/web-development.webp";
 import designserviceHero from "../assets/design-services.webp";
@@ -14,16 +13,17 @@ const servicesData = [
     title: "Streamline Your Business With",
     highlight: "ERP Software Development",
     description:
-      "Our Custom ERP Software Development Company specializes in designing and delivering personalized ERP solutions that perfectly align with your unique business needs. Partner with us to transform your enterprise processes with cutting-edge technology crafted just for you.",
+      "Our Custom ERP Software Development Company specializes in designing and delivering personalized ERP solutions that align with your unique business needs. Partner with us to transform your enterprise processes with technology crafted for your workflows.",
     features: [],
     heroImage: ErpHero,
   },
+
   {
     slug: "automated-testing",
-    title: "Ensure Excellence With",
-    highlight: "Quality Assurance Development",
+    title: "Ensure Software Quality With",
+    highlight: "Automated Testing Services",
     description:
-      "Our Quality Assurance Development Company specializes in delivering flawless, high-performance software through rigorous testing and continuous improvement. We combine advanced QA methodologies, automation tools, and expert analysis to identify issues early, enhance reliability, and ensure optimal user experiences.",
+      "Our automated testing services help deliver reliable, high-performance software through rigorous testing and continuous quality improvement. We combine test automation, advanced QA methodologies, and expert analysis to identify issues early and improve product reliability.",
     features: [
       "Expert QA Solutions",
       "End-to-End Testing",
@@ -32,48 +32,53 @@ const servicesData = [
     ],
     heroImage: automatedtestingHero,
   },
+
   {
     slug: "web-development-services",
-    title: "Custom Web App Development Company Tailored",
+    title: "Custom Web Development Tailored",
     highlight: "to Your Business Needs",
     description:
-      "Looking for a reliable custom web app development company to bring your unique ideas to life? At our custom web app development company, we don't just write code — we build digital experiences tailored to your vision. Let's connect and create something powerful together.",
+      "Looking for a reliable web development company to bring your unique ideas to life? We build modern digital experiences tailored to your business goals, combining scalable technology, responsive design, and reliable performance.",
     features: [],
     heroImage: webdevelopmentHero,
   },
+
   {
     slug: "digital-marketing-services",
-    title: "Empowering Brand with Innovative",
+    title: "Grow Your Business With",
     highlight: "Digital Marketing Services",
     description:
-      "Unlock the power of Artificial Intelligence with tailored solutions from Zegenx Solutions Pvt. Ltd. From ideation to deployment, we specialize in building scalable AI products that drive business transformation.",
+      "Our digital marketing services help businesses grow their online presence through performance marketing, social media marketing, search marketing, and data-driven campaigns designed to generate measurable results.",
     features: [],
     heroImage: digitalHero,
   },
+
   {
     slug: "design-services",
-    title: "Elevate Business with",
-    highlight: "Top-Tier Custom Design Services",
+    title: "Elevate Your Business With",
+    highlight: "Custom Design Services",
     description:
-      "Experience the power of personalized design with our Custom Design Services. We work closely with you to understand your goals and deliver innovative, tailor-made solutions that perfectly capture your brand's identity and style.",
+      "Experience the power of personalized design with our custom design services. We work closely with you to understand your goals and deliver innovative, tailor-made solutions that capture your brand identity and improve the user experience.",
     features: [],
     heroImage: designserviceHero,
   },
+
   {
     slug: "ai-development-services",
-    title: "Accelerate Innovation with Custom",
+    title: "Accelerate Innovation With Custom",
     highlight: "AI Development Services",
     description:
-      "Unlock the power of Artificial Intelligence with tailored solutions from Zegenx Solutions Pvt. Ltd. From ideation to deployment, we specialize in building scalable AI products that drive business transformation.",
+      "Unlock the power of Artificial Intelligence with tailored solutions from ZeGenX. From ideation to deployment, we specialize in building scalable AI products, automation solutions, and intelligent applications that drive business transformation.",
     features: [],
     heroImage: aidevelopmentHero,
   },
+
   {
     slug: "custom-app-development",
     title: "Custom Apps Built for",
     highlight: "Performance",
     description:
-      "Whether you're launching a startup, modernizing your business, or creating a customer-focused platform, we build feature-rich mobile applications that combine seamless functionality, modern design, and reliable performance across every device.",
+      "Whether you're launching a startup, modernizing your business, or creating a customer-focused platform, we build feature-rich mobile applications that combine seamless functionality, modern design, and reliable performance across devices.",
     features: [],
     heroImage: appdevelopmentHero,
   },

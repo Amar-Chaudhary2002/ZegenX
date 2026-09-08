@@ -3,23 +3,6 @@ import { Helmet } from "react-helmet-async";
 const SITE_URL = "https://www.zegenx.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-/**
- * Reusable per-page SEO component.
- * Wrap App in <HelmetProvider> once (see main.jsx notes below).
- *
- * Usage:
- *   <SEO
- *     title="Web Development Company in Dhanbad | ZeGenX"
- *     description="..."
- *     path="/services/web-development-services"
- *     breadcrumbs={[{ name: "Home", path: "/" }, { name: "Web Development", path: "/services/web-development-services" }]}
- *     serviceSchema={{
- *       name: "Web Development Company in India",
- *       serviceType: "Web Development",
- *       serviceId: "web-development-services"
- *     }}
- *   />
- */
 export default function SEO({
   title,
   description,
@@ -27,21 +10,29 @@ export default function SEO({
   ogImage = DEFAULT_OG_IMAGE,
   breadcrumbs = [],
   serviceSchema = null,
-  articleSchema = null, // { headline, datePublished, dateModified, authorName }
+  articleSchema = null,
   noindex = false,
 }) {
-  const canonical = `${SITE_URL}${path}`;
+  // Normalize the path so canonical URLs stay consistent.
+  const normalizedPath =
+    path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}`;
+
+  const canonical = `${SITE_URL}${normalizedPath}`;
 
   const breadcrumbSchema =
     breadcrumbs.length > 0
       ? {
           "@type": "BreadcrumbList",
           "@id": `${canonical}#breadcrumb`,
-          itemListElement: breadcrumbs.map((b, i) => ({
+          itemListElement: breadcrumbs.map((breadcrumb, index) => ({
             "@type": "ListItem",
-            position: i + 1,
-            name: b.name,
-            item: `${SITE_URL}${b.path}`,
+            position: index + 1,
+            name: breadcrumb.name,
+            item: `${SITE_URL}${
+              breadcrumb.path === "/"
+                ? "/"
+                : `/${breadcrumb.path.replace(/^\/+|\/+$/g, "")}`
+            }`,
           })),
         }
       : null;
@@ -49,12 +40,17 @@ export default function SEO({
   const serviceSchemaBlock = serviceSchema
     ? {
         "@type": "Service",
-        "@id": `${SITE_URL}/services/${serviceSchema.serviceId}#service`,
+        "@id": `${canonical}#service`,
         name: serviceSchema.name,
         serviceType: serviceSchema.serviceType,
-        provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed: { "@type": "Country", name: "India" },
-        url: `${SITE_URL}/services/${serviceSchema.serviceId}`,
+        provider: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "India",
+        },
+        url: canonical,
       }
     : null;
 
@@ -65,9 +61,17 @@ export default function SEO({
         headline: articleSchema.headline,
         datePublished: articleSchema.datePublished,
         dateModified: articleSchema.dateModified || articleSchema.datePublished,
-        author: { "@type": "Person", name: articleSchema.authorName },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        mainEntityOfPage: canonical,
+        author: {
+          "@type": "Person",
+          name: articleSchema.authorName,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonical,
+        },
       }
     : null;
 
@@ -79,10 +83,22 @@ export default function SEO({
 
   return (
     <Helmet>
+      {/* Basic SEO */}
       <title>{title}</title>
+
       <meta name="description" content={description} />
+
+      <meta
+        name="robots"
+        content={
+          noindex
+            ? "noindex, nofollow"
+            : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        }
+      />
+
+      {/* Canonical */}
       <link rel="canonical" href={canonical} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       {/* Open Graph */}
       <meta
@@ -93,6 +109,7 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:site_name" content="ZeGenX" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -100,7 +117,7 @@ export default function SEO({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
 
-      {/* Per-page structured data (breadcrumb + service/article only — org/website schema stays global in index.html) */}
+      {/* Page-specific structured data */}
       {graph.length > 0 && (
         <script type="application/ld+json">
           {JSON.stringify({
