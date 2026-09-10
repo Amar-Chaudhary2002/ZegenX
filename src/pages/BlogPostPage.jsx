@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -9,6 +9,7 @@ import {
   Clock,
 } from "lucide-react";
 import { articles } from "../data/articles";
+import SEO from "../components/SEO";
 
 const INK = "#12224a";
 const INK_MUTED = "#5c6a86";
@@ -305,40 +306,28 @@ export default function BlogPostPage() {
   const { slug } = useParams();
   const article = articles.find((a) => a.slug === slug);
 
-  useEffect(() => {
-    if (!article) return;
-    const prevTitle = document.title;
-    document.title = article.metaTitle || article.title;
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    const created = !metaDesc;
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.setAttribute("name", "description");
-      document.head.appendChild(metaDesc);
-    }
-    const prevContent = metaDesc.getAttribute("content");
-    metaDesc.setAttribute(
-      "content",
-      article.metaDescription || article.excerpt,
-    );
-
-    window.scrollTo({ top: 0 });
-
-    return () => {
-      document.title = prevTitle;
-      if (created) metaDesc.remove();
-      else if (prevContent !== null)
-        metaDesc.setAttribute("content", prevContent);
-    };
-  }, [article]);
-
   if (!article) return <Navigate to="/insights" replace />;
 
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
   return (
     <article className="w-full">
+      <SEO
+        title={article.metaTitle || article.title}
+        description={article.metaDescription || article.excerpt}
+        path={`/insights/${article.slug}`}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Insights", path: "/insights" },
+          { name: article.title, path: `/insights/${article.slug}` },
+        ]}
+        articleSchema={{
+          headline: article.title,
+          datePublished: article.datePublished,
+          authorName: "ZeGenX",
+        }}
+      />
+
       {/* ---- Hero ---- */}
       <div className="w-full px-5 sm:px-8 md:px-14 pt-28 sm:pt-32 md:pt-16">
         <div className="max-w-3xl mx-auto">
