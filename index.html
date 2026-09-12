@@ -267,56 +267,25 @@
     <script type="module" src="/src/main.jsx"></script>
 
     <!-- ============================================================
-         GOOGLE ANALYTICS
-         ============================================================
-
-         Analytics is intentionally delayed until after the page
-         load event to reduce competition with initial rendering.
+         GOOGLE ANALYTICS — GA4
          ============================================================ -->
 
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-P7VSNY5EV9"
+    ></script>
+
     <script>
-      (function () {
-        var GA_ID = "G-VDNHHJQ4F8";
-        var loaded = false;
+      window.dataLayer = window.dataLayer || [];
 
-        function loadGtag() {
-          if (loaded) {
-            return;
-          }
+      function gtag() {
+        dataLayer.push(arguments);
+      }
 
-          loaded = true;
+      gtag("js", new Date());
 
-          var script = document.createElement("script");
-
-          script.async = true;
-
-          script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-
-          document.head.appendChild(script);
-
-          window.dataLayer = window.dataLayer || [];
-
-          function gtag() {
-            window.dataLayer.push(arguments);
-          }
-
-          window.gtag = gtag;
-
-          gtag("js", new Date());
-
-          gtag("config", GA_ID);
-        }
-
-        function scheduleAnalytics() {
-          setTimeout(loadGtag, 2000);
-        }
-
-        if (document.readyState === "complete") {
-          scheduleAnalytics();
-        } else {
-          window.addEventListener("load", scheduleAnalytics, { once: true });
-        }
-      })();
+      gtag("config", "G-P7VSNY5EV9");
     </script>
   </body>
 </html>
