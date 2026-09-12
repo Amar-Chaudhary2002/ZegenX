@@ -1095,102 +1095,199 @@ const seoContent = [
     buttonLink: "/contact",
   },
 ];
-
 export const articles = [
   {
     slug: "web-development-2026-what-makes-a-website-successful",
     tag: "Web Development",
     date: "Sep 2026",
     read: "9 min",
+
     title: "Web Development in 2026: What Makes a Website Truly Successful?",
+
     excerpt:
       "A website is more than an online brochure. Here's what makes a modern website fast, secure, SEO-friendly, and built to grow with your business.",
+
     metaTitle:
       "Web Development in 2026: What Makes a Website Successful? | ZeGenX",
+
     metaDescription:
       "Discover what makes a website successful in 2026 — speed, mobile-friendliness, SEO, security, and scalability. Insights from ZeGenX, a web development company in Mumbai.",
+
     datePublished: "2026-09-10",
+    dateModified: "2026-09-10",
+
+    author: "ZeGenX",
+
     img: buildingImg,
+
     imgAlt: "ZeGenX web development team planning a modern business website",
+
     featured: true,
+    indexable: true,
+
     content: webDevContent,
   },
+
   {
     slug: "why-your-business-needs-seo",
     tag: "SEO",
     date: "Aug 2026",
     read: "10 min",
+
     title: "Why Your Business Needs SEO: Beyond Just Ranking on Google",
+
     excerpt:
       "SEO isn't just about ranking #1 anymore. Here's how it helps your business get discovered, build trust, and generate qualified traffic across Google, AI search, and beyond.",
+
     metaTitle: "Why Your Business Needs SEO in 2026 | ZeGenX",
+
     metaDescription:
       "Discover why SEO matters beyond Google rankings. Learn how SEO helps businesses in India increase organic traffic, build trust, generate leads and grow online.",
+
     datePublished: "2026-08-26",
+    dateModified: "2026-08-26",
+
+    author: "ZeGenX",
+
     img: seoHeroImg,
+
     imgAlt:
       "SEO strategy helping businesses increase organic search visibility",
+
     featured: false,
+    indexable: true,
+
     content: seoContent,
   },
+
   {
     slug: "from-idea-to-scalable-product",
     tag: "Development",
     date: "Jul 2026",
     read: "4 min",
+
     title: "From Idea to Scalable Product",
+
     excerpt:
       "Our approach to custom software, web, and mobile—reliable, secure, and built to grow with your business.",
+
     datePublished: "2026-07-01",
+    dateModified: "2026-07-01",
+
+    author: "ZeGenX",
+
     img: scalableProductImg,
+
+    imgAlt: "Scalable digital product development for growing businesses",
+
+    featured: false,
+    indexable: false,
+
     content: null,
   },
+
   {
     slug: "branding-for-the-digital-era",
     tag: "Design",
     date: "Jun 2026",
     read: "3 min",
+
     title: "Branding for the Digital Era",
+
     excerpt:
       "Turning ambition into identity—creative direction that helps businesses compete and connect.",
+
     datePublished: "2026-06-01",
+    dateModified: "2026-06-01",
+
+    author: "ZeGenX",
+
     img: brandingImg,
+
+    imgAlt: "Digital branding and creative direction for businesses",
+
+    featured: false,
+    indexable: false,
+
     content: null,
   },
+
   {
     slug: "cloud-solutions-that-scale-with-you",
     tag: "Cloud",
     date: "May 2026",
     read: "5 min",
+
     title: "Cloud Solutions That Scale With You",
+
     excerpt:
       "Flexible, secure cloud infrastructure that adapts to demand and keeps operations running smoothly.",
+
     datePublished: "2026-05-01",
+    dateModified: "2026-05-01",
+
+    author: "ZeGenX",
+
     img: cloudSolutionsImg,
+
+    imgAlt: "Scalable cloud infrastructure for growing business operations",
+
+    featured: false,
+    indexable: false,
+
     content: null,
   },
+
   {
     slug: "cybersecurity-as-a-foundation",
     tag: "Security",
     date: "May 2026",
     read: "4 min",
+
     title: "Cybersecurity as a Foundation",
+
     excerpt:
       "Protecting your digital assets with proactive strategies, not reactive fixes—security built in from day one.",
+
     datePublished: "2026-05-01",
+    dateModified: "2026-05-01",
+
+    author: "ZeGenX",
+
     img: cybersecurityImg,
+
+    imgAlt: "Cybersecurity strategy protecting modern digital systems",
+
+    featured: false,
+    indexable: false,
+
     content: null,
   },
+
   {
     slug: "building-smarter-businesses-with-applied-ai",
     tag: "AI & Innovation",
     date: "Jul 2026",
     read: "6 min",
+
     title: "Building Smarter Businesses with Applied AI",
+
     excerpt:
       "How we integrate emerging technology with data-driven strategy to keep clients ahead of the competition—not just automated, but genuinely smarter.",
+
     datePublished: "2026-07-01",
+    dateModified: "2026-07-01",
+
+    author: "ZeGenX",
+
     img: buildingImg,
+
+    imgAlt:
+      "Applied AI solutions helping businesses improve digital operations",
+
+    featured: false,
+    indexable: false,
+
     content: null,
   },
 ];

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   Calendar,
   Clock,
 } from "lucide-react";
+
 import { articles } from "../data/articles";
 import SEO from "../components/SEO";
 
@@ -17,18 +18,27 @@ const GOLD = "#e7b24c";
 const BODY_PX = "16px";
 
 /* ---------------- FAQ Accordion ---------------- */
-function FaqAccordion({ items }) {
-  const [openIndex, setOpenIndex] = useState(0); // first one open by default, like the reference
+
+function FaqAccordion({ items = [] }) {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  if (!Array.isArray(items) || items.length === 0) {
+    return null;
+  }
 
   return (
     <div className="mt-14 sm:mt-16">
       <div className="mb-6">
         <span
           className="inline-block text-[11px] font-semibold uppercase tracking-wider mb-2"
-          style={{ fontFamily: "var(--font-sans)", color: GOLD }}
+          style={{
+            fontFamily: "var(--font-sans)",
+            color: GOLD,
+          }}
         >
           FAQ
         </span>
+
         <h2
           className="font-bold"
           style={{
@@ -50,17 +60,23 @@ function FaqAccordion({ items }) {
       >
         {items.map((item, i) => {
           const isOpen = openIndex === i;
+          const questionId = `faq-question-${i}`;
+          const answerId = `faq-answer-${i}`;
+
           return (
             <div
-              key={i}
+              key={`${item.q || "faq"}-${i}`}
               className={
                 i !== items.length - 1 ? "border-b border-[#12224a]/10" : ""
               }
             >
               <button
+                type="button"
+                id={questionId}
                 onClick={() => setOpenIndex(isOpen ? -1 : i)}
-                className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-7 py-5 sm:py-6 transition-colors duration-200 hover:bg-white/40"
+                className="w-full flex items-center justify-between gap-4 text-left px-5 sm:px-7 py-5 sm:py-6 transition-colors duration-200 hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e7b24c] focus-visible:ring-inset"
                 aria-expanded={isOpen}
+                aria-controls={answerId}
               >
                 <span
                   className="font-semibold"
@@ -73,12 +89,14 @@ function FaqAccordion({ items }) {
                 >
                   {item.q}
                 </span>
+
                 <span
                   className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300"
                   style={{
                     borderColor: isOpen ? GOLD : "rgba(18,34,74,0.2)",
                     background: isOpen ? GOLD : "transparent",
                   }}
+                  aria-hidden="true"
                 >
                   {isOpen ? (
                     <Minus
@@ -93,11 +111,15 @@ function FaqAccordion({ items }) {
               </button>
 
               <div
-                className="grid transition-all duration-300 ease-out"
+                id={answerId}
+                role="region"
+                aria-labelledby={questionId}
+                className="grid transition-all duration-300 ease-out motion-reduce:transition-none"
                 style={{
                   gridTemplateRows: isOpen ? "1fr" : "0fr",
                   opacity: isOpen ? 1 : 0,
                 }}
+                hidden={!isOpen}
               >
                 <div className="overflow-hidden">
                   <p
@@ -121,7 +143,12 @@ function FaqAccordion({ items }) {
 }
 
 /* ---------------- Content Blocks ---------------- */
+
 function Block({ block }) {
+  if (!block) {
+    return null;
+  }
+
   switch (block.type) {
     case "h2":
       return (
@@ -137,6 +164,7 @@ function Block({ block }) {
           {block.text}
         </h2>
       );
+
     case "h3":
       return (
         <h3
@@ -150,6 +178,7 @@ function Block({ block }) {
           {block.text}
         </h3>
       );
+
     case "p":
       return (
         <p
@@ -163,52 +192,64 @@ function Block({ block }) {
           {block.text}
         </p>
       );
+
     case "ul":
       return (
         <ul className="mb-6 space-y-2.5">
-          {block.items.map((item, i) => (
-            <li
-              key={i}
-              className="flex items-start gap-3 leading-relaxed"
-              style={{
-                fontFamily: "var(--font-sans)",
-                color: INK_MUTED,
-                fontSize: BODY_PX,
-              }}
-            >
-              <span
-                className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0"
-                style={{ background: GOLD }}
-              />
-              <span>{item}</span>
-            </li>
-          ))}
+          {Array.isArray(block.items) &&
+            block.items.map((item, i) => (
+              <li
+                key={`${item}-${i}`}
+                className="flex items-start gap-3 leading-relaxed"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  color: INK_MUTED,
+                  fontSize: BODY_PX,
+                }}
+              >
+                <span
+                  className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0"
+                  style={{ background: GOLD }}
+                  aria-hidden="true"
+                />
+
+                <span>{item}</span>
+              </li>
+            ))}
         </ul>
       );
+
     case "ol":
       return (
         <ol className="mb-6 space-y-3">
-          {block.items.map((item, i) => (
-            <li
-              key={i}
-              className="flex items-start gap-3.5 leading-relaxed"
-              style={{
-                fontFamily: "var(--font-sans)",
-                color: INK_MUTED,
-                fontSize: BODY_PX,
-              }}
-            >
-              <span
-                className="flex-shrink-0 flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold mt-0.5"
-                style={{ background: "rgba(231,178,76,0.15)", color: INK }}
+          {Array.isArray(block.items) &&
+            block.items.map((item, i) => (
+              <li
+                key={`${item}-${i}`}
+                className="flex items-start gap-3.5 leading-relaxed"
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  color: INK_MUTED,
+                  fontSize: BODY_PX,
+                }}
               >
-                {i + 1}
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
+                <span
+                  className="flex-shrink-0 flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold mt-0.5"
+                  style={{
+                    background: "rgba(231,178,76,0.15)",
+                    color: INK,
+                  }}
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+
+                <span>{item}</span>
+              </li>
+            ))}
         </ol>
       );
+
     case "quote":
       return (
         <blockquote
@@ -230,29 +271,39 @@ function Block({ block }) {
           </p>
         </blockquote>
       );
+
     case "image":
       return (
         <figure className="my-9">
           <div className="rounded-2xl overflow-hidden border border-[#12224a]/10 shadow-sm">
             <img
               src={block.src}
-              alt={block.alt}
+              alt={block.alt || ""}
+              width={1200}
+              height={800}
               loading="lazy"
+              decoding="async"
               className="w-full h-auto object-cover"
             />
           </div>
+
           {block.alt && (
             <figcaption
               className="text-xs mt-2.5 text-center"
-              style={{ fontFamily: "var(--font-sans)", color: INK_MUTED }}
+              style={{
+                fontFamily: "var(--font-sans)",
+                color: INK_MUTED,
+              }}
             >
               {block.alt}
             </figcaption>
           )}
         </figure>
       );
+
     case "faq":
       return <FaqAccordion items={block.items} />;
+
     case "cta":
       return (
         <div
@@ -262,10 +313,13 @@ function Block({ block }) {
           }}
         >
           <div
-            aria-hidden
+            aria-hidden="true"
             className="absolute -right-10 -top-10 h-40 w-40 rounded-full"
-            style={{ background: "rgba(231,178,76,0.15)" }}
+            style={{
+              background: "rgba(231,178,76,0.15)",
+            }}
           />
+
           <h3
             className="font-bold mb-2.5 text-white relative"
             style={{
@@ -275,15 +329,20 @@ function Block({ block }) {
           >
             {block.heading}
           </h3>
+
           <p
             className="max-w-xl mx-auto mb-7 text-white/80 leading-relaxed relative"
-            style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: BODY_PX,
+            }}
           >
             {block.text}
           </p>
+
           <Link
             to={block.buttonLink}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 font-medium relative transition-transform duration-200 hover:scale-105"
+            className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 font-medium relative transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e7b24c] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100"
             style={{
               background: GOLD,
               color: "#2A1E05",
@@ -292,82 +351,131 @@ function Block({ block }) {
             }}
           >
             {block.buttonText}
-            <ArrowUpRight size={16} />
+
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       );
+
     default:
       return null;
   }
 }
 
 /* ---------------- Page ---------------- */
+
 export default function BlogPostPage() {
   const { slug } = useParams();
+
   const article = articles.find((a) => a.slug === slug);
 
-  if (!article) return <Navigate to="/insights" replace />;
+  if (!article) {
+    return <Navigate to="/insights" replace />;
+  }
 
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
+  const canonicalPath = `/insights/${article.slug}`;
+
+  const articleDescription =
+    article.metaDescription || article.excerpt || article.title;
+
+  /*
+   * Keep structured data aligned with the article data.
+   * Optional fields are only included when the article provides them.
+   */
+  const articleSchema = {
+    headline: article.title,
+    description: articleDescription,
+    image: article.img,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified || article.datePublished,
+    authorName: article.author || "ZeGenX",
+  };
+
   return (
-    <article className="w-full">
+    <article className="w-full" aria-labelledby="article-title">
       <SEO
         title={article.metaTitle || article.title}
-        description={article.metaDescription || article.excerpt}
-        path={`/insights/${article.slug}`}
+        description={articleDescription}
+        path={canonicalPath}
         breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Insights", path: "/insights" },
-          { name: article.title, path: `/insights/${article.slug}` },
+          {
+            name: "Home",
+            path: "/",
+          },
+          {
+            name: "Insights",
+            path: "/insights",
+          },
+          {
+            name: article.title,
+            path: canonicalPath,
+          },
         ]}
-        articleSchema={{
-          headline: article.title,
-          datePublished: article.datePublished,
-          authorName: "ZeGenX",
-        }}
+        articleSchema={articleSchema}
       />
 
       {/* ---- Hero ---- */}
+
       <div className="w-full px-5 sm:px-8 md:px-14 pt-28 sm:pt-32 md:pt-16">
         <div className="max-w-3xl mx-auto">
           <Link
             to="/insights"
-            className="inline-flex items-center gap-2 text-sm font-medium mb-7 sm:mb-9 transition-colors duration-200 hover:opacity-70"
-            style={{ color: INK_MUTED, fontFamily: "var(--font-sans)" }}
+            className="inline-flex items-center gap-2 text-sm font-medium mb-7 sm:mb-9 transition-colors duration-200 hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e7b24c] focus-visible:ring-offset-2"
+            style={{
+              color: INK_MUTED,
+              fontFamily: "var(--font-sans)",
+            }}
           >
-            <ArrowLeft size={16} /> Back to Insights
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to Insights
           </Link>
 
           <div
             className="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-wider mb-5"
-            style={{ fontFamily: "var(--font-sans)" }}
+            style={{
+              fontFamily: "var(--font-sans)",
+            }}
           >
             <span
               className="rounded-full px-3 py-1"
-              style={{ background: "rgba(231,178,76,0.9)", color: "#2A1E05" }}
+              style={{
+                background: "rgba(231,178,76,0.9)",
+                color: "#2A1E05",
+              }}
             >
               {article.tag}
             </span>
+
             <span
               className="flex items-center gap-1.5"
               style={{ color: INK_MUTED }}
             >
-              <Calendar size={13} /> {article.date}
+              <Calendar size={13} aria-hidden="true" />
+
+              <time dateTime={article.datePublished}>{article.date}</time>
             </span>
+
             <span
               className="h-1 w-1 rounded-full"
-              style={{ background: "rgba(18,34,74,0.3)" }}
+              style={{
+                background: "rgba(18,34,74,0.3)",
+              }}
+              aria-hidden="true"
             />
+
             <span
               className="flex items-center gap-1.5"
               style={{ color: INK_MUTED }}
             >
-              <Clock size={13} /> {article.read} read
+              <Clock size={13} aria-hidden="true" />
+              {article.read} read
             </span>
           </div>
 
           <h1
+            id="article-title"
             className="font-bold mb-6"
             style={{
               fontFamily: '"Helvetica Neue", sans-serif',
@@ -394,13 +502,18 @@ export default function BlogPostPage() {
         </div>
       </div>
 
-      {/* ---- Hero image, slightly wider than the text column ---- */}
+      {/* ---- Hero image ---- */}
+
       <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
         <div className="max-w-4xl mx-auto">
           <div className="rounded-2xl overflow-hidden shadow-md max-h-[280px] sm:max-h-[440px]">
             <img
               src={article.img}
-              alt={article.imgAlt || article.title}
+              alt={article.imgAlt || `Featured image for ${article.title}`}
+              width={1200}
+              height={800}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -408,12 +521,13 @@ export default function BlogPostPage() {
       </div>
 
       {/* ---- Body ---- */}
+
       <div className="w-full px-5 sm:px-8 md:px-14 pb-20 sm:pb-24">
         <div className="max-w-3xl mx-auto">
           {article.content ? (
             <div>
               {article.content.map((block, i) => (
-                <Block key={i} block={block} />
+                <Block key={`${block.type || "block"}-${i}`} block={block} />
               ))}
             </div>
           ) : (
@@ -428,6 +542,7 @@ export default function BlogPostPage() {
               >
                 {article.excerpt}
               </p>
+
               <p
                 className="leading-relaxed"
                 style={{
@@ -442,9 +557,10 @@ export default function BlogPostPage() {
           )}
 
           {/* ---- Related ---- */}
+
           {related.length > 0 && (
             <div className="mt-16 sm:mt-20 pt-10 border-t border-[#12224a]/10">
-              <h3
+              <h2
                 className="font-bold mb-6"
                 style={{
                   fontFamily: '"Helvetica Neue", sans-serif',
@@ -453,31 +569,44 @@ export default function BlogPostPage() {
                 }}
               >
                 More insights
-              </h3>
+              </h2>
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {related.map((a) => (
                   <Link
                     key={a.slug}
                     to={`/insights/${a.slug}`}
-                    className="group rounded-xl overflow-hidden border border-[#12224a]/10 bg-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-[#e7b24c]/50 hover:shadow-md"
+                    className="group rounded-xl overflow-hidden border border-[#12224a]/10 bg-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-[#e7b24c]/50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e7b24c] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
                     <div className="h-28 overflow-hidden">
                       <img
                         src={a.img}
-                        alt={a.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        alt={a.imgAlt || `Featured image for ${a.title}`}
+                        width={800}
+                        height={533}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
                     </div>
+
                     <div className="p-3.5">
                       <span
                         className="text-[10px] font-semibold uppercase tracking-wider"
-                        style={{ fontFamily: "var(--font-sans)", color: GOLD }}
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                          color: GOLD,
+                        }}
                       >
                         {a.tag}
                       </span>
+
                       <p
                         className="text-sm font-semibold leading-snug mt-1"
-                        style={{ fontFamily: "var(--font-sans)", color: INK }}
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                          color: INK,
+                        }}
                       >
                         {a.title}
                       </p>
@@ -489,6 +618,23 @@ export default function BlogPostPage() {
           )}
         </div>
       </div>
+
+      {/* Reduced-motion support for this page's interactive effects */}
+      <style>{`
+        @media (prefers-reduced-motion: reduce) {
+          .motion-reduce\\:transition-none {
+            transition: none !important;
+          }
+
+          .motion-reduce\\:hover\\:scale-100:hover {
+            transform: none !important;
+          }
+
+          .motion-reduce\\:hover\\:translate-y-0:hover {
+            transform: none !important;
+          }
+        }
+      `}</style>
     </article>
   );
 }

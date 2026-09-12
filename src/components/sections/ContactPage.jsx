@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import Navbar from "../layout/Navbar";
+// src/components/sections/ContactPage.jsx
+
+import { useState } from "react";
 import contactBg from "../../assets/contact-bg.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
@@ -9,17 +10,44 @@ import xIcon from "../../assets/x.webp";
 import pinterestIcon from "../../assets/pinterest.webp";
 import { submitLeadForm } from "../../services/leadApi";
 
-// Shared type scale — fixed size on every screen. Font families untouched.
-const BODY_PX = "16px"; // descriptions, body, form fields, labels
-const BTN_PX = "15px"; // buttons
+import SEO from "../SEO";
+
+// Shared type scale — fixed size on every screen.
+// Font families and visual design remain unchanged.
+const BODY_PX = "16px";
+const BTN_PX = "15px";
 
 const socials = [
-  { name: "Instagram", icon: instagramIcon, href: "#" },
-  { name: "Facebook", icon: facebookIcon, href: "#" },
-  { name: "YouTube", icon: youtubeIcon, href: "#" },
-  { name: "LinkedIn", icon: linkedinIcon, href: "#" },
-  { name: "X", icon: xIcon, href: "#" },
-  { name: "Pinterest", icon: pinterestIcon, href: "#" },
+  {
+    name: "Instagram",
+    icon: instagramIcon,
+    href: "#",
+  },
+  {
+    name: "Facebook",
+    icon: facebookIcon,
+    href: "#",
+  },
+  {
+    name: "YouTube",
+    icon: youtubeIcon,
+    href: "#",
+  },
+  {
+    name: "LinkedIn",
+    icon: linkedinIcon,
+    href: "#",
+  },
+  {
+    name: "X",
+    icon: xIcon,
+    href: "#",
+  },
+  {
+    name: "Pinterest",
+    icon: pinterestIcon,
+    href: "#",
+  },
 ];
 
 const contactInfo = [
@@ -37,6 +65,7 @@ const contactInfo = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
       >
         <rect x="2" y="4" width="20" height="16" rx="2" />
         <path d="m22 7-10 6L2 7" />
@@ -45,8 +74,8 @@ const contactInfo = [
   },
   {
     label: "Phone / WhatsApp",
-    value: "+91 12345 67890",
-    href: "tel:+911234567890",
+    value: "+91 7235878241",
+    href: "tel:+917235878241",
     icon: (
       <svg
         width="18"
@@ -57,6 +86,7 @@ const contactInfo = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
       >
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
       </svg>
@@ -77,6 +107,7 @@ const contactInfo = [
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
       >
         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
         <circle cx="12" cy="10" r="3" />
@@ -88,23 +119,23 @@ const contactInfo = [
 const faqs = [
   {
     q: "What services does ZeGenX offer?",
-    a: "We provide branding, website development, UI/UX design, SEO, digital marketing, social media management, and custom IT solutions.",
+    a: "ZeGenX provides web development, custom application development, AI solutions, automated testing, UI/UX design, ERP software development, LMS solutions, SEO, digital marketing, and other technology services.",
   },
   {
     q: "Do you work with startups and established businesses?",
-    a: "Yes. We partner with early-stage startups as well as established brands, tailoring our approach to fit each stage of growth.",
+    a: "Yes. We work with early-stage startups as well as established businesses, tailoring our technology, design, and digital marketing solutions to their goals and requirements.",
   },
   {
     q: "Can ZeGenX handle both branding and development?",
-    a: "Absolutely. We handle the full journey from brand identity and design through to development, launch, and ongoing optimization.",
+    a: "Yes. We can support the digital journey from design and branding through website or application development, launch, and ongoing optimization, depending on the project's requirements.",
   },
   {
     q: "How long does it take to complete a project?",
-    a: "Timelines depend on scope, but most projects run between 3 and 10 weeks. We share a clear schedule before we begin.",
+    a: "Project timelines depend on the scope, features, complexity, and required integrations. Before development begins, we define the requirements and share an expected timeline with the client.",
   },
   {
     q: "Do you provide ongoing support after project completion?",
-    a: "Yes. We offer maintenance, updates, and growth support packages so your product keeps performing after launch.",
+    a: "Yes. We can provide ongoing maintenance, updates, technical assistance, optimization, and growth support after a project has been launched.",
   },
 ];
 
@@ -128,20 +159,38 @@ export default function ContactPage() {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+
     setForm((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
-    // Clear the error for a field as soon as the user starts fixing it
+
     if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
+      setErrors((prev) => ({
+        ...prev,
+        [name]: undefined,
+      }));
+    }
+
+    if (submitted) {
+      setSubmitted(false);
+    }
+
+    if (submitError) {
+      setSubmitError("");
     }
   };
 
   const validate = (data) => {
     const errs = {};
-    if (!data.firstName.trim()) errs.firstName = "First name is required";
-    if (!data.lastName.trim()) errs.lastName = "Last name is required";
+
+    if (!data.firstName.trim()) {
+      errs.firstName = "First name is required";
+    }
+
+    if (!data.lastName.trim()) {
+      errs.lastName = "Last name is required";
+    }
 
     if (!data.email.trim()) {
       errs.email = "Email is required";
@@ -155,16 +204,26 @@ export default function ContactPage() {
       errs.phone = "Enter a valid phone number";
     }
 
-    if (!data.lookingFor) errs.lookingFor = "Please select an option";
-    if (!data.message.trim()) errs.message = "Message cannot be empty";
-    if (!data.consent) errs.consent = "Please accept to continue";
+    if (!data.lookingFor) {
+      errs.lookingFor = "Please select an option";
+    }
+
+    if (!data.message.trim()) {
+      errs.message = "Message cannot be empty";
+    }
+
+    if (!data.consent) {
+      errs.consent = "Please accept to continue";
+    }
 
     return errs;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const validationErrors = validate(form);
+
     setErrors(validationErrors);
     setSubmitError("");
 
@@ -182,12 +241,17 @@ export default function ContactPage() {
 
     try {
       setIsSubmitting(true);
+
       await submitLeadForm(payload);
+
       setSubmitted(true);
       setForm(initialForm);
+      setErrors({});
     } catch (err) {
       console.error("Lead form submission error:", err);
+
       setSubmitted(false);
+
       setSubmitError(
         "Something went wrong while sending your message. Please try again.",
       );
@@ -212,21 +276,85 @@ export default function ContactPage() {
 
   return (
     <div className="w-full bg-white overflow-x-hidden">
-      {/* ── Hero Section ── */}
-      <section className="relative w-full min-h-[50vh] sm:min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+      {/* =================================================
+          SEO
+      ================================================== */}
+
+      <SEO
+        title="Contact ZeGenX | Technology & Digital Solutions"
+        description="Contact ZeGenX for web development, custom software, AI solutions, mobile app development, UI/UX design, digital marketing, and technology solutions for growing businesses."
+        path="/contact"
+        breadcrumbs={[
+          {
+            name: "Home",
+            path: "/",
+          },
+          {
+            name: "Contact",
+            path: "/contact",
+          },
+        ]}
+      />
+
+      {/* =================================================
+          HERO SECTION
+      ================================================== */}
+
+      <section
+        className="
+          relative
+          w-full
+          min-h-[50vh]
+          sm:min-h-[60vh]
+          md:min-h-[70vh]
+          flex
+          items-center
+          justify-center
+          overflow-hidden
+        "
+        aria-labelledby="contact-page-title"
+      >
         <img
           src={contactBg}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="
+            absolute
+            inset-0
+            w-full
+            h-full
+            object-cover
+          "
+          width="1920"
+          height="1080"
+          decoding="async"
           draggable={false}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white" />
-        <div className="absolute top-0 left-0 right-0 z-50">
-          <Navbar />
-        </div>
+
+        <div
+          className="
+            absolute
+            inset-0
+            bg-gradient-to-b
+            from-transparent
+            via-transparent
+            to-white
+          "
+          aria-hidden="true"
+        />
+
         <h1
-          className="relative z-10 text-white text-center text-4xl sm:text-6xl md:text-7xl px-4"
+          id="contact-page-title"
+          className="
+            relative
+            z-10
+            text-white
+            text-center
+            text-4xl
+            sm:text-6xl
+            md:text-7xl
+            px-4
+          "
           style={{
             fontFamily: "var(--font-garamond)",
             letterSpacing: "-0.02em",
@@ -236,12 +364,39 @@ export default function ContactPage() {
         </h1>
       </section>
 
-      {/* ── Get In Touch + Form ── */}
-      <section className="px-5 sm:px-8 md:px-14 lg:px-20 py-10 sm:py-14 md:py-20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-20">
+      {/* =================================================
+          GET IN TOUCH + FORM
+      ================================================== */}
+
+      <section
+        className="
+          px-5
+          sm:px-8
+          md:px-14
+          lg:px-20
+          py-10
+          sm:py-14
+          md:py-20
+        "
+        aria-labelledby="get-in-touch-heading"
+      >
+        <div
+          className="
+            max-w-7xl
+            mx-auto
+            grid
+            grid-cols-1
+            lg:grid-cols-2
+            gap-10
+            sm:gap-12
+            lg:gap-20
+          "
+        >
           {/* Left Side */}
+
           <div>
             <h2
+              id="get-in-touch-heading"
               className="text-black mb-3"
               style={{
                 fontFamily: '"Helvetica Neue", sans-serif',
@@ -256,42 +411,109 @@ export default function ContactPage() {
               <br className="hidden sm:block" />
               where creativity meets technology.
             </h2>
+
             <p
-              className="text-[#676767] max-w-xl"
+              className="
+                text-[#676767]
+                max-w-xl
+              "
               style={{
                 fontFamily: "var(--font-Helvetica Neue)",
                 fontSize: BODY_PX,
               }}
             >
-              ZeGenX is a next-generation marketing and IT company helping
-              brands build powerful digital identities, scalable tech solutions,
-              and high-performing online experiences. From branding and UI/UX to
-              development, SEO, and digital growth.
+              ZeGenX is a technology and digital solutions company helping
+              businesses build strong digital identities, scalable technology
+              solutions, and high-performing online experiences. From web
+              development and UI/UX design to AI, custom applications, SEO, and
+              digital growth, we help businesses turn ideas into practical
+              digital solutions.
             </p>
+
             <p
-              className="text-[#23004F] font-medium mb-6 mt-3"
-              style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+              className="
+                text-[#23004F]
+                font-medium
+                mb-6
+                mt-3
+              "
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: BODY_PX,
+              }}
             >
               Email:{" "}
-              <a href="mailto:zegenx@gmail.com" className="hover:underline">
-                zegenx@gmail.com
+              <a
+                href="mailto:info@zegenx.com"
+                className="
+                  hover:underline
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-[#23004F]
+                  focus-visible:ring-offset-2
+                  rounded-sm
+                "
+              >
+                info@zegenx.com
               </a>
             </p>
-            <div className="flex items-center gap-3 flex-wrap">
-              {socials.map((s) => (
+
+            {/* Social Links */}
+
+            <div
+              className="
+                flex
+                items-center
+                gap-3
+                flex-wrap
+              "
+              aria-label="ZeGenX social media"
+            >
+              {socials.map((social) => (
                 <a
-                  key={s.name}
-                  href={s.href}
+                  key={social.name}
+                  href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.name}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-[#23004F] hover:bg-[#23004F] group transition-colors duration-300"
+                  aria-label={`ZeGenX on ${social.name}`}
+                  className="
+                    w-9
+                    h-9
+                    sm:w-10
+                    sm:h-10
+                    rounded-full
+                    border
+                    border-gray-300
+                    flex
+                    items-center
+                    justify-center
+                    hover:border-[#23004F]
+                    hover:bg-[#23004F]
+                    group
+                    transition-colors
+                    duration-300
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-[#23004F]
+                    focus-visible:ring-offset-2
+                  "
                 >
                   <img
-                    src={s.icon}
-                    alt={s.name}
-                    className="w-4 h-4 object-contain group-hover:brightness-0 group-hover:invert transition"
+                    src={social.icon}
+                    alt=""
+                    aria-hidden="true"
+                    className="
+                      w-4
+                      h-4
+                      object-contain
+                      group-hover:brightness-0
+                      group-hover:invert
+                      transition
+                    "
+                    width="16"
+                    height="16"
                     loading="lazy"
+                    decoding="async"
                     draggable={false}
                   />
                 </a>
@@ -299,146 +521,432 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Side Form */}
+          {/* =================================================
+              CONTACT FORM
+          ================================================== */}
+
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col gap-5 sm:gap-6 bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-8"
+            aria-labelledby="contact-form-heading"
+            className="
+              flex
+              flex-col
+              gap-5
+              sm:gap-6
+              bg-white
+              rounded-2xl
+              border
+              border-gray-100
+              shadow-sm
+              p-5
+              sm:p-8
+            "
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            <h2 id="contact-form-heading" className="sr-only">
+              Contact ZeGenX
+            </h2>
+
+            {/* First + Last Name */}
+
+            <div
+              className="
+                grid
+                grid-cols-1
+                sm:grid-cols-2
+                gap-5
+                sm:gap-6
+              "
+            >
               <div>
+                <label htmlFor="firstName" className="sr-only">
+                  First Name
+                </label>
+
                 <input
+                  id="firstName"
                   type="text"
                   name="firstName"
                   placeholder="First Name"
                   value={form.firstName}
                   onChange={handleChange}
+                  autoComplete="given-name"
+                  aria-invalid={Boolean(errors.firstName)}
+                  aria-describedby={
+                    errors.firstName ? "firstName-error" : undefined
+                  }
                   className={getInputClass("firstName")}
-                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: BODY_PX,
+                  }}
                 />
-                <ErrorText field="firstName" />
+
+                {errors.firstName && (
+                  <p
+                    id="firstName-error"
+                    className="
+                      text-red-500
+                      text-xs
+                      mt-1.5
+                    "
+                    role="alert"
+                  >
+                    {errors.firstName}
+                  </p>
+                )}
               </div>
+
               <div>
+                <label htmlFor="lastName" className="sr-only">
+                  Last Name
+                </label>
+
                 <input
+                  id="lastName"
                   type="text"
                   name="lastName"
                   placeholder="Last Name"
                   value={form.lastName}
                   onChange={handleChange}
+                  autoComplete="family-name"
+                  aria-invalid={Boolean(errors.lastName)}
+                  aria-describedby={
+                    errors.lastName ? "lastName-error" : undefined
+                  }
                   className={getInputClass("lastName")}
-                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: BODY_PX,
+                  }}
                 />
-                <ErrorText field="lastName" />
+
+                {errors.lastName && (
+                  <p
+                    id="lastName-error"
+                    className="
+                      text-red-500
+                      text-xs
+                      mt-1.5
+                    "
+                    role="alert"
+                  >
+                    {errors.lastName}
+                  </p>
+                )}
               </div>
             </div>
 
+            {/* Email */}
+
             <div>
+              <label htmlFor="email" className="sr-only">
+                Email Address
+              </label>
+
               <input
+                id="email"
                 type="email"
                 name="email"
                 placeholder="Email Address"
                 value={form.email}
                 onChange={handleChange}
+                autoComplete="email"
+                inputMode="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "email-error" : undefined}
                 className={getInputClass("email")}
-                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: BODY_PX,
+                }}
               />
-              <ErrorText field="email" />
+
+              {errors.email && (
+                <p
+                  id="email-error"
+                  className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                  "
+                  role="alert"
+                >
+                  {errors.email}
+                </p>
+              )}
             </div>
 
+            {/* Phone */}
+
             <div>
+              <label htmlFor="phone" className="sr-only">
+                Phone Number
+              </label>
+
               <input
+                id="phone"
                 type="tel"
                 name="phone"
                 placeholder="Phone Number"
                 value={form.phone}
                 onChange={handleChange}
+                autoComplete="tel"
+                inputMode="tel"
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? "phone-error" : undefined}
                 className={getInputClass("phone")}
-                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: BODY_PX,
+                }}
               />
-              <ErrorText field="phone" />
+
+              {errors.phone && (
+                <p
+                  id="phone-error"
+                  className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                  "
+                  role="alert"
+                >
+                  {errors.phone}
+                </p>
+              )}
             </div>
 
+            {/* Looking For */}
+
             <div>
+              <label htmlFor="lookingFor" className="sr-only">
+                What are you looking for?
+              </label>
+
               <select
+                id="lookingFor"
                 name="lookingFor"
                 value={form.lookingFor}
                 onChange={handleChange}
+                aria-invalid={Boolean(errors.lookingFor)}
+                aria-describedby={
+                  errors.lookingFor ? "lookingFor-error" : undefined
+                }
                 className={`${getInputClass("lookingFor")} ${
                   form.lookingFor ? "text-gray-800" : "text-gray-400"
                 }`}
-                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: BODY_PX,
+                }}
               >
                 <option value="" disabled>
                   Looking For
                 </option>
+
                 <option value="branding">Branding &amp; Identity</option>
+
                 <option value="website">Website Development</option>
+
                 <option value="seo">SEO Optimization</option>
-                <option value="website">Android Development</option>
-                <option value="social">Social Media Marketing</option>
+
+                <option value="app">Android &amp; iOS App Development</option>
+
+                <option value="ai">AI Development &amp; Automation</option>
+
+                <option value="erp">ERP Software Development</option>
+
+                <option value="lms">LMS Development</option>
+
+                <option value="design">UI/UX Design</option>
+
+                <option value="testing">Automated Testing</option>
+
+                <option value="social">Digital Marketing</option>
+
                 <option value="other">Other</option>
               </select>
-              <ErrorText field="lookingFor" />
+
+              {errors.lookingFor && (
+                <p
+                  id="lookingFor-error"
+                  className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                  "
+                  role="alert"
+                >
+                  {errors.lookingFor}
+                </p>
+              )}
             </div>
 
+            {/* Message */}
+
             <div>
+              <label htmlFor="message" className="sr-only">
+                Message
+              </label>
+
               <textarea
+                id="message"
                 name="message"
                 placeholder="Message"
                 rows={3}
                 value={form.message}
                 onChange={handleChange}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "message-error" : undefined}
                 className={`${getInputClass("message")} resize-none`}
-                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: BODY_PX,
+                }}
               />
-              <ErrorText field="message" />
+
+              {errors.message && (
+                <p
+                  id="message-error"
+                  className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                  "
+                  role="alert"
+                >
+                  {errors.message}
+                </p>
+              )}
             </div>
 
+            {/* Consent */}
+
             <div>
-              <label className="flex items-start gap-3 cursor-pointer">
+              <label
+                htmlFor="consent"
+                className="
+                  flex
+                  items-start
+                  gap-3
+                  cursor-pointer
+                "
+              >
                 <input
+                  id="consent"
                   type="checkbox"
                   name="consent"
                   checked={form.consent}
                   onChange={handleChange}
-                  className="mt-0.5 w-4 h-4 accent-[#23004F] flex-shrink-0"
+                  aria-invalid={Boolean(errors.consent)}
+                  aria-describedby={
+                    errors.consent ? "consent-error" : undefined
+                  }
+                  className="
+                    mt-0.5
+                    w-4
+                    h-4
+                    accent-[#23004F]
+                    flex-shrink-0
+                  "
                 />
+
                 <span
-                  className="text-gray-500 leading-5"
-                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                  className="
+                    text-gray-500
+                    leading-5
+                  "
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: BODY_PX,
+                  }}
                 >
                   By submitting this form, you consent to receive updates from
                   ZeGenX via email, WhatsApp, and other digital channels. We
                   respect your privacy.
                 </span>
               </label>
-              <ErrorText field="consent" />
+
+              {errors.consent && (
+                <p
+                  id="consent-error"
+                  className="
+                    text-red-500
+                    text-xs
+                    mt-1.5
+                  "
+                  role="alert"
+                >
+                  {errors.consent}
+                </p>
+              )}
             </div>
+
+            {/* Success */}
 
             {submitted && (
               <p
-                className="text-green-600 font-medium"
-                style={{ fontSize: BODY_PX }}
+                className="
+                  text-green-600
+                  font-medium
+                "
+                role="status"
+                aria-live="polite"
+                style={{
+                  fontSize: BODY_PX,
+                }}
               >
                 Thanks! Your message has been sent.
               </p>
             )}
 
+            {/* Error */}
+
             {submitError && (
               <p
-                className="text-red-500 font-medium"
+                className="
+                  text-red-500
+                  font-medium
+                "
                 role="alert"
-                style={{ fontSize: BODY_PX }}
+                aria-live="assertive"
+                style={{
+                  fontSize: BODY_PX,
+                }}
               >
                 {submitError}
               </p>
             )}
 
+            {/* Submit */}
+
             <button
               type="submit"
               disabled={isSubmitting}
-              className="self-start px-8 py-2.5 rounded-full bg-black text-white font-medium hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
+              className="
+                self-start
+                px-8
+                py-2.5
+                rounded-full
+                bg-black
+                text-white
+                font-medium
+                hover:bg-gray-900
+                active:scale-[0.98]
+                transition-all
+                duration-200
+                disabled:opacity-60
+                disabled:cursor-not-allowed
+                focus-visible:outline-none
+                focus-visible:ring-2
+                focus-visible:ring-black
+                focus-visible:ring-offset-2
+              "
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: BTN_PX,
+              }}
             >
               {isSubmitting ? "Sending..." : "Submit"}
             </button>
@@ -446,76 +954,211 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* ── Purple info card ── */}
-      <section className="px-5 sm:px-8 md:px-14 lg:px-20 pb-10 sm:pb-14 md:pb-20">
+      {/* =================================================
+          PURPLE INFORMATION CARD
+      ================================================== */}
+
+      <section
+        className="
+          px-5
+          sm:px-8
+          md:px-14
+          lg:px-20
+          pb-10
+          sm:pb-14
+          md:pb-20
+        "
+        aria-labelledby="company-info-heading"
+      >
         <div
-          className="max-w-7xl mx-auto rounded-2xl px-6 sm:px-10 md:px-14 py-8 sm:py-10 md:py-12"
-          style={{ backgroundColor: "#23004F" }}
+          className="
+            max-w-7xl
+            mx-auto
+            rounded-2xl
+            px-6
+            sm:px-10
+            md:px-14
+            py-8
+            sm:py-10
+            md:py-12
+          "
+          style={{
+            backgroundColor: "#23004F",
+          }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-8 sm:gap-10 lg:gap-12 items-center">
-            {/* heading */}
+          <div
+            className="
+              grid
+              grid-cols-1
+              lg:grid-cols-[1.2fr_2fr]
+              gap-8
+              sm:gap-10
+              lg:gap-12
+              items-center
+            "
+          >
+            {/* Heading */}
+
             <div>
-              <h3
-                className="text-white text-xl sm:text-2xl md:text-3xl leading-snug mb-4"
-                style={{ fontFamily: "var(--font-sans)" }}
+              <h2
+                id="company-info-heading"
+                className="
+                  text-white
+                  text-xl
+                  sm:text-2xl
+                  md:text-3xl
+                  leading-snug
+                  mb-4
+                "
+                style={{
+                  fontFamily: "var(--font-sans)",
+                }}
               >
                 ZeGenX &mdash; where creativity meets technology.
-              </h3>
+              </h2>
+
               <p
-                className="text-white/80 leading-7 max-w-sm"
-                style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                className="
+                  text-white/80
+                  leading-7
+                  max-w-sm
+                "
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: BODY_PX,
+                }}
               >
-                ZeGenX is a next-generation marketing and IT company helping
-                brands build powerful digital identities, scalable tech
-                solutions, and high-performing online experiences.
+                ZeGenX helps businesses build digital experiences and scalable
+                technology solutions designed around their goals.
               </p>
             </div>
 
-            {/* info items */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-              {contactInfo.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="flex items-start gap-4 group"
-                >
-                  <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 group-hover:bg-white/20 text-white flex items-center justify-center flex-shrink-0 transition-colors duration-300">
-                    {item.icon}
-                  </span>
+            {/* Contact information */}
 
-                  <div className="min-w-0">
-                    <p
-                      className="text-white font-semibold mb-1"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontSize: BODY_PX,
-                      }}
-                    >
-                      {item.label}
-                    </p>
+            <div
+              className="
+                grid
+                grid-cols-1
+                sm:grid-cols-3
+                gap-6
+                sm:gap-8
+              "
+            >
+              {contactInfo.map((item) => {
+                const isAddress = item.label === "Address";
 
-                    <p
-                      className="text-white/80 leading-5 break-words"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontSize: BODY_PX,
-                      }}
+                return (
+                  <div
+                    key={item.label}
+                    className="
+                      flex
+                      items-start
+                      gap-4
+                      group
+                    "
+                  >
+                    <a
+                      href={isAddress ? undefined : item.href}
+                      aria-label={
+                        isAddress ? undefined : `${item.label}: ${item.value}`
+                      }
+                      className="
+                        flex
+                        items-start
+                        gap-4
+                        min-w-0
+                        w-full
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-white
+                        focus-visible:ring-offset-2
+                        focus-visible:ring-offset-[#23004F]
+                        rounded-sm
+                      "
                     >
-                      {item.value}
-                    </p>
+                      <span
+                        className="
+                          w-10
+                          h-10
+                          sm:w-11
+                          sm:h-11
+                          rounded-full
+                          bg-white/10
+                          group-hover:bg-white/20
+                          text-white
+                          flex
+                          items-center
+                          justify-center
+                          flex-shrink-0
+                          transition-colors
+                          duration-300
+                        "
+                      >
+                        {item.icon}
+                      </span>
+
+                      <div className="min-w-0">
+                        <p
+                          className="
+                            text-white
+                            font-semibold
+                            mb-1
+                          "
+                          style={{
+                            fontFamily: "var(--font-sans)",
+                            fontSize: BODY_PX,
+                          }}
+                        >
+                          {item.label}
+                        </p>
+
+                        <p
+                          className="
+                            text-white/80
+                            leading-5
+                            break-words
+                          "
+                          style={{
+                            fontFamily: "var(--font-sans)",
+                            fontSize: BODY_PX,
+                          }}
+                        >
+                          {item.value}
+                        </p>
+                      </div>
+                    </a>
                   </div>
-                </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="px-5 sm:px-8 md:px-14 lg:px-20 pb-14 sm:pb-16 md:pb-24">
+      {/* =================================================
+          FAQ
+      ================================================== */}
+
+      <section
+        className="
+          px-5
+          sm:px-8
+          md:px-14
+          lg:px-20
+          pb-14
+          sm:pb-16
+          md:pb-24
+        "
+        aria-labelledby="contact-faq-heading"
+      >
         <div className="max-w-3xl mx-auto">
           <h2
-            className="text-black mb-3 text-center"
+            id="contact-faq-heading"
+            className="
+              text-black
+              mb-3
+              text-center
+            "
             style={{
               fontFamily: '"Helvetica Neue", sans-serif',
               fontWeight: 400,
@@ -527,47 +1170,118 @@ export default function ContactPage() {
           >
             Frequently Asked Questions
           </h2>
+
           <p
-            className="text-[#676767] max-w-2xl mx-auto mb-8 sm:mb-10 text-center"
+            className="
+              text-[#676767]
+              max-w-2xl
+              mx-auto
+              mb-8
+              sm:mb-10
+              text-center
+            "
             style={{
               fontFamily: "var(--font-Helvetica Neue)",
               fontSize: BODY_PX,
             }}
           >
-            Discover our story of design and purpose &mdash; crafted with
-            precision, built on trust, and driven by results.
+            Find answers to common questions about ZeGenX, our services,
+            projects, and ongoing technology support.
           </p>
 
           <div className="flex flex-col">
-            {faqs.map((faq, i) => {
-              const isOpen = openFaq === i;
+            {faqs.map((faq, index) => {
+              const isOpen = openFaq === index;
+
+              const questionId = `contact-faq-question-${index}`;
+
+              const answerId = `contact-faq-answer-${index}`;
+
               return (
-                <div key={faq.q} className="border-b border-gray-200">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : i)}
-                    className="w-full flex items-center justify-between gap-4 py-4 sm:py-5 text-left"
-                  >
-                    <span
-                      className="text-black font-medium min-w-0"
-                      style={{
-                        fontFamily: "var(--font-Helvetica Neue)",
-                        fontSize: BODY_PX,
-                      }}
+                <div
+                  key={faq.q}
+                  className="
+                    border-b
+                    border-gray-200
+                  "
+                >
+                  <h3 className="m-0">
+                    <button
+                      id={questionId}
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      className="
+                        w-full
+                        flex
+                        items-center
+                        justify-between
+                        gap-4
+                        py-4
+                        sm:py-5
+                        text-left
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[#23004F]
+                        focus-visible:ring-offset-2
+                        rounded-sm
+                      "
                     >
-                      {faq.q}
-                    </span>
-                    <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-[#23004F] text-[#23004F] text-[15px] font-normal leading-none">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
+                      <span
+                        className="
+                          text-black
+                          font-medium
+                          min-w-0
+                        "
+                        style={{
+                          fontFamily: "var(--font-Helvetica Neue)",
+                          fontSize: BODY_PX,
+                        }}
+                      >
+                        {faq.q}
+                      </span>
+
+                      <span
+                        className="
+                          flex
+                          h-5
+                          w-5
+                          flex-shrink-0
+                          items-center
+                          justify-center
+                          rounded-full
+                          border
+                          border-[#23004F]
+                          text-[#23004F]
+                          text-[15px]
+                          font-normal
+                          leading-none
+                        "
+                        aria-hidden="true"
+                      >
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                  </h3>
+
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-40 pb-5" : "max-h-0"
-                    }`}
+                    id={answerId}
+                    role="region"
+                    aria-labelledby={questionId}
+                    className={`
+                      overflow-hidden
+                      transition-all
+                      duration-300
+                      ${isOpen ? "max-h-40 pb-5" : "max-h-0"}
+                    `}
                   >
                     <p
-                      className="text-[#676767] leading-6 pr-4"
+                      className="
+                        text-[#676767]
+                        leading-6
+                        pr-4
+                      "
                       style={{
                         fontFamily: "var(--font-Helvetica Neue)",
                         fontSize: BODY_PX,

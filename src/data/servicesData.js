@@ -8,88 +8,195 @@ import automatedtestingHero from "../assets/Automated-testing.webp";
 import lmsHero from "../assets/lms-web.webp";
 
 const servicesData = [
+  // ============================================================
+  // ERP SOFTWARE DEVELOPMENT
+  // ============================================================
+
   {
     slug: "erp-software-development",
+
     title: "Streamline Your Business With",
+
     highlight: "ERP Software Development",
+
     description:
-      "Our Custom ERP Software Development Company specializes in designing and delivering personalized ERP solutions that align with your unique business needs. Partner with us to transform your enterprise processes with technology crafted for your workflows.",
-    features: [],
+      "Our custom ERP software development services help businesses manage operations, workflows, reporting, and integrations through solutions built around their specific requirements. We design scalable ERP platforms that improve efficiency, centralize business data, and support better decision-making.",
+
+    features: [
+      "Custom ERP Solutions",
+      "Business Process Automation",
+      "Workflow & Data Management",
+      "Reports & Analytics",
+    ],
+
     heroImage: ErpHero,
   },
 
+  // ============================================================
+  // AUTOMATED TESTING
+  // ============================================================
+
   {
     slug: "automated-testing",
+
     title: "Ensure Software Quality With",
+
     highlight: "Automated Testing Services",
+
     description:
-      "Our automated testing services help deliver reliable, high-performance software through rigorous testing and continuous quality improvement. We combine test automation, advanced QA methodologies, and expert analysis to identify issues early and improve product reliability.",
+      "Our automated testing services help businesses deliver reliable, high-performance software through structured quality assurance and continuous testing. We combine test automation, end-to-end testing, modern QA practices, and detailed analysis to identify issues early and improve product reliability.",
+
     features: [
       "Expert QA Solutions",
       "End-to-End Testing",
       "Advanced Testing Tools",
       "Agile & DevOps Ready",
     ],
+
     heroImage: automatedtestingHero,
   },
 
+  // ============================================================
+  // WEB DEVELOPMENT
+  // ============================================================
+
   {
     slug: "web-development-services",
+
     title: "Custom Web Development Tailored",
+
     highlight: "to Your Business Needs",
+
     description:
-      "Looking for a reliable web development company to bring your unique ideas to life? We build modern digital experiences tailored to your business goals, combining scalable technology, responsive design, and reliable performance.",
-    features: [],
+      "Our web development services help businesses build fast, responsive, and scalable digital experiences. From business websites and e-commerce platforms to custom web applications, we combine modern development practices, responsive design, and reliable technology to create websites aligned with your business goals.",
+
+    features: [
+      "Responsive Web Development",
+      "Custom Web Applications",
+      "E-Commerce Development",
+      "Performance-Focused Solutions",
+    ],
+
     heroImage: webdevelopmentHero,
   },
 
+  // ============================================================
+  // DIGITAL MARKETING
+  // ============================================================
+
   {
     slug: "digital-marketing-services",
+
     title: "Grow Your Business With",
+
     highlight: "Digital Marketing Services",
+
     description:
-      "Our digital marketing services help businesses grow their online presence through performance marketing, social media marketing, search marketing, and data-driven campaigns designed to generate measurable results.",
-    features: [],
+      "Our digital marketing services help businesses strengthen their online presence and reach the right audience through data-driven strategies. We provide SEO, performance marketing, social media marketing, search campaigns, and conversion-focused digital strategies designed to generate qualified traffic and business growth.",
+
+    features: [
+      "Search Engine Optimization",
+      "Performance Marketing",
+      "Social Media Marketing",
+      "Google & Meta Ads",
+    ],
+
     heroImage: digitalHero,
   },
 
+  // ============================================================
+  // DESIGN SERVICES
+  // ============================================================
+
   {
     slug: "design-services",
+
     title: "Elevate Your Business With",
+
     highlight: "Custom Design Services",
+
     description:
-      "Experience the power of personalized design with our custom design services. We work closely with you to understand your goals and deliver innovative, tailor-made solutions that capture your brand identity and improve the user experience.",
-    features: [],
+      "Our UI/UX and custom design services help businesses create intuitive digital experiences that align with their brand and customer expectations. We focus on clear user journeys, modern interfaces, responsive experiences, and thoughtful design systems for websites and applications.",
+
+    features: [
+      "UI/UX Design",
+      "Website Design",
+      "Mobile App Design",
+      "Design Systems",
+    ],
+
     heroImage: designserviceHero,
   },
 
+  // ============================================================
+  // AI DEVELOPMENT
+  // ============================================================
+
   {
     slug: "ai-development-services",
+
     title: "Accelerate Innovation With Custom",
+
     highlight: "AI Development Services",
+
     description:
-      "Unlock the power of Artificial Intelligence with tailored solutions from ZeGenX. From ideation to deployment, we specialize in building scalable AI products, automation solutions, and intelligent applications that drive business transformation.",
-    features: [],
+      "Our AI development services help businesses integrate artificial intelligence into products, workflows, and everyday operations. From AI-powered applications and intelligent automation to conversational solutions and business integrations, we develop scalable solutions designed around practical business use cases.",
+
+    features: [
+      "Custom AI Solutions",
+      "AI Automation",
+      "AI-Powered Applications",
+      "Intelligent Business Integrations",
+    ],
+
     heroImage: aidevelopmentHero,
   },
 
+  // ============================================================
+  // MOBILE APP DEVELOPMENT
+  // ============================================================
+
   {
     slug: "custom-app-development",
+
     title: "Custom Apps Built for",
+
     highlight: "Performance",
+
     description:
-      "Whether you're launching a startup, modernizing your business, or creating a customer-focused platform, we build feature-rich mobile applications that combine seamless functionality, modern design, and reliable performance across devices.",
-    features: [],
+      "Our custom mobile app development services help startups and businesses turn ideas into reliable Android and iOS applications. We build feature-rich mobile experiences with modern interfaces, scalable architecture, seamless functionality, and performance across supported devices.",
+
+    features: [
+      "Android App Development",
+      "iOS App Development",
+      "Cross-Platform Applications",
+      "Scalable Mobile Solutions",
+    ],
+
     heroImage: appdevelopmentHero,
   },
 
+  // ============================================================
+  // LMS DEVELOPMENT
+  // ============================================================
+
   {
     slug: "lms-solution",
+
     title: "Transform the Way You",
+
     highlight: "Teach and Train",
+
     description:
-      "From online courses and virtual classrooms to assessments and certifications, we create secure, user-friendly LMS platforms that help educators and businesses deliver knowledge anytime, anywhere, on any device.",
-    features: [],
+      "Our custom LMS development services help educators, organizations, and businesses deliver structured online learning experiences. From courses and virtual classrooms to assessments, learner management, and certifications, we create secure and user-friendly learning platforms accessible across devices.",
+
+    features: [
+      "Custom LMS Development",
+      "Online Course Management",
+      "Assessments & Certifications",
+      "Virtual Learning Solutions",
+    ],
+
     heroImage: lmsHero,
   },
 ];

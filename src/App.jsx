@@ -1,5 +1,3 @@
-// export default App;
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -21,21 +19,34 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+
       <Routes>
-        {/* Routes with the shared Navbar + Footer */}
+        {/* Shared Navbar + Footer */}
         <Route element={<Layout />}>
+          {/* Homepage */}
           <Route path="/" element={<Home />} />
+
+          {/* Main pages */}
           <Route path="/our-story" element={<AboutPage />} />
+
           <Route path="/contact" element={<ContactPage />} />
+
           <Route path="/work" element={<WorkPage />} />
+
           <Route path="/industry" element={<IndustryPage />} />
+
           <Route path="/insights" element={<InsightsPage />} />
+
+          {/* Dynamic insight/blog pages */}
           <Route path="/insights/:slug" element={<BlogPostPage />} />
+
+          {/* Dynamic service pages */}
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
         </Route>
 
-        {/* Standalone routes — no Navbar or Footer */}
+        {/* Legal pages */}
         <Route path="/terms-and-conditions" element={<TermsPage />} />
+
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       </Routes>
     </BrowserRouter>
