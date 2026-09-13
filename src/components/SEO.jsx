@@ -64,6 +64,9 @@ function normalizePath(path = "/") {
  * "/og-image.jpg"
  * → "https://zegenx.com/og-image.jpg"
  *
+ * "og-image.jpg"
+ * → "https://zegenx.com/og-image.jpg"
+ *
  * "https://cdn.example.com/image.jpg"
  * → unchanged
  */
@@ -72,11 +75,17 @@ function normalizeImageUrl(image) {
     return DEFAULT_OG_IMAGE;
   }
 
-  if (image.startsWith("http://") || image.startsWith("https://")) {
-    return image;
+  const imageUrl = String(image).trim();
+
+  if (!imageUrl) {
+    return DEFAULT_OG_IMAGE;
   }
 
-  return `${SITE_URL}/${image.replace(/^\/+/, "")}`;
+  if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
+    return imageUrl;
+  }
+
+  return `${SITE_URL}/${imageUrl.replace(/^\/+/, "")}`;
 }
 
 /**
@@ -93,8 +102,8 @@ function breadcrumbUrl(path = "/") {
  */
 
 export default function SEO({
-  title,
-  description,
+  title = "ZeGenX Solutions",
+  description = "",
   path = "/",
   ogImage = DEFAULT_OG_IMAGE,
   breadcrumbs = [],
@@ -119,11 +128,11 @@ export default function SEO({
    * ROBOTS
    * ==========================================================
    *
-   * For normal pages:
+   * Normal pages:
    *
    * index, follow
    *
-   * For intentionally hidden pages:
+   * Intentionally hidden pages:
    *
    * noindex, follow
    *
@@ -141,21 +150,26 @@ export default function SEO({
    * ==========================================================
    */
 
+  const validBreadcrumbs = Array.isArray(breadcrumbs)
+    ? breadcrumbs.filter(
+        (breadcrumb) =>
+          breadcrumb &&
+          typeof breadcrumb.name === "string" &&
+          breadcrumb.name.trim(),
+      )
+    : [];
+
   const breadcrumbSchema =
-    Array.isArray(breadcrumbs) && breadcrumbs.length > 0
+    validBreadcrumbs.length > 0
       ? {
           "@type": "BreadcrumbList",
           "@id": `${canonical}#breadcrumb`,
-          itemListElement: breadcrumbs
-            .filter(
-              (breadcrumb) => breadcrumb && typeof breadcrumb.name === "string",
-            )
-            .map((breadcrumb, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: breadcrumb.name.trim(),
-              item: breadcrumbUrl(breadcrumb.path || "/"),
-            })),
+          itemListElement: validBreadcrumbs.map((breadcrumb, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: breadcrumb.name.trim(),
+            item: breadcrumbUrl(breadcrumb.path || "/"),
+          })),
         }
       : null;
 
@@ -164,26 +178,31 @@ export default function SEO({
    * WEB PAGE SCHEMA
    * ==========================================================
    *
-   * Every indexable page gets a WebPage entity.
+   * Every normal page gets a WebPage entity.
    *
    * This connects the page with the site and organization
    * entities defined in index.html.
+   *
+   * We avoid generating page schema for intentionally
+   * noindex pages.
    */
 
-  const webPageSchema = {
-    "@type": "WebPage",
-    "@id": `${canonical}#webpage`,
-    url: canonical,
-    name: title,
-    description: description,
-    inLanguage: "en-IN",
-    isPartOf: {
-      "@id": `${SITE_URL}/#website`,
-    },
-    publisher: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
+  const webPageSchema = !noindex
+    ? {
+        "@type": "WebPage",
+        "@id": `${canonical}#webpage`,
+        url: canonical,
+        name: title,
+        description: description || undefined,
+        inLanguage: "en-IN",
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
+        },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      }
+    : null;
 
   /*
    * ==========================================================
@@ -191,66 +210,101 @@ export default function SEO({
    * ==========================================================
    */
 
-  const serviceSchemaBlock = serviceSchema
-    ? {
-        "@type": "Service",
-        "@id": `${canonical}#service`,
-        name: serviceSchema.name,
-        serviceType: serviceSchema.serviceType || serviceSchema.name,
-        description: serviceSchema.description || description,
-        url: canonical,
+  const serviceSchemaBlock =
+    serviceSchema && !noindex
+      ? {
+          "@type": "Service",
+          "@id": `${canonical}#service`,
 
-        provider: {
-          "@id": `${SITE_URL}/#organization`,
-        },
+          name: serviceSchema.name || title,
 
-        areaServed: {
-          "@type": "Country",
-          name: "India",
-        },
-      }
-    : null;
+          serviceType: serviceSchema.serviceType || serviceSchema.name || title,
+
+          description: serviceSchema.description || description,
+
+          url: canonical,
+
+          provider: {
+            "@id": `${SITE_URL}/#organization`,
+          },
+
+          areaServed: {
+            "@type": "Country",
+            name: "India",
+          },
+        }
+      : null;
 
   /*
    * ==========================================================
    * ARTICLE / BLOG POST SCHEMA
    * ==========================================================
+   *
+   * BlogPosting is generated only when articleSchema is
+   * explicitly supplied.
+   *
+   * This prevents incomplete articles from accidentally
+   * receiving Article structured data.
    */
 
-  const articleSchemaBlock = articleSchema
-    ? {
-        "@type": "BlogPosting",
-        "@id": `${canonical}#article`,
+  const normalizedArticleImage = normalizeImageUrl(articleSchema?.image);
 
-        headline: articleSchema.headline || title,
+  const articleSchemaBlock =
+    articleSchema && !noindex
+      ? {
+          "@type": "BlogPosting",
+          "@id": `${canonical}#article`,
 
-        description: articleSchema.description || description,
+          headline: articleSchema.headline || title,
 
-        url: canonical,
+          description: articleSchema.description || description,
 
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": canonical,
-        },
+          url: canonical,
 
-        image: articleSchema.image || normalizedOgImage,
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": `${canonical}#webpage`,
+          },
 
-        datePublished: articleSchema.datePublished,
+          image: normalizedArticleImage,
 
-        dateModified: articleSchema.dateModified || articleSchema.datePublished,
+          ...(articleSchema.datePublished
+            ? {
+                datePublished: articleSchema.datePublished,
+              }
+            : {}),
 
-        author: {
-          "@type": "Person",
-          name: articleSchema.authorName,
-        },
+          ...(articleSchema.dateModified
+            ? {
+                dateModified: articleSchema.dateModified,
+              }
+            : {}),
 
-        publisher: {
-          "@id": `${SITE_URL}/#organization`,
-        },
+          author: {
+            "@type": articleSchema.authorType || "Organization",
 
-        inLanguage: "en-IN",
-      }
-    : null;
+            name: articleSchema.authorName || "ZeGenX Solutions",
+
+            ...(articleSchema.authorUrl
+              ? {
+                  url: articleSchema.authorUrl,
+                }
+              : {}),
+          },
+
+          publisher: {
+            "@id": `${SITE_URL}/#organization`,
+          },
+
+          ...(articleSchema.articleSection
+            ? {
+                articleSection: articleSchema.articleSection,
+              }
+            : {}),
+
+          inLanguage: "en-IN",
+        }
+      : null;
 
   /*
    * ==========================================================
@@ -279,7 +333,7 @@ export default function SEO({
 
       <title>{title}</title>
 
-      <meta name="description" content={description} />
+      {description && <meta name="description" content={description} />}
 
       <meta name="robots" content={robotsContent} />
 
@@ -300,7 +354,7 @@ export default function SEO({
 
       <meta property="og:title" content={title} />
 
-      <meta property="og:description" content={description} />
+      {description && <meta property="og:description" content={description} />}
 
       <meta property="og:url" content={canonical} />
 
@@ -338,6 +392,13 @@ export default function SEO({
               content={articleSchema.authorName}
             />
           )}
+
+          {articleSchema.articleSection && (
+            <meta
+              property="article:section"
+              content={articleSchema.articleSection}
+            />
+          )}
         </>
       )}
 
@@ -349,7 +410,7 @@ export default function SEO({
 
       <meta name="twitter:title" content={title} />
 
-      <meta name="twitter:description" content={description} />
+      {description && <meta name="twitter:description" content={description} />}
 
       <meta name="twitter:image" content={normalizedOgImage} />
 

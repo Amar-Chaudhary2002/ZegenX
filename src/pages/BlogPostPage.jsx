@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -369,29 +369,121 @@ export default function BlogPostPage() {
 
   const article = articles.find((a) => a.slug === slug);
 
+  /*
+   * ------------------------------------------------------------
+   * ARTICLE NOT FOUND
+   * ------------------------------------------------------------
+   *
+   * Unknown blog URLs are redirected back to Insights.
+   */
+
   if (!article) {
     return <Navigate to="/insights" replace />;
   }
 
+  /*
+   * ------------------------------------------------------------
+   * ARTICLE INDEXABILITY
+   * ------------------------------------------------------------
+   *
+   * An article is indexable only when it has actual content.
+   *
+   * This protects unfinished articles whose content is null
+   * from accidentally being indexed by search engines.
+   *
+   * If articles.js later contains:
+   *
+   * indexable: false
+   *
+   * that also forces noindex.
+   */
+
+  const hasArticleContent =
+    Array.isArray(article.content) && article.content.length > 0;
+
+  const isIndexable = article.indexable !== false && hasArticleContent;
+
+  const shouldNoindex = !isIndexable;
+
+  /*
+   * ------------------------------------------------------------
+   * RELATED ARTICLES
+   * ------------------------------------------------------------
+   */
+
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
+  /*
+   * ------------------------------------------------------------
+   * CANONICAL
+   * ------------------------------------------------------------
+   */
+
   const canonicalPath = `/insights/${article.slug}`;
+
+  /*
+   * ------------------------------------------------------------
+   * ARTICLE DESCRIPTION
+   * ------------------------------------------------------------
+   */
 
   const articleDescription =
     article.metaDescription || article.excerpt || article.title;
 
   /*
-   * Keep structured data aligned with the article data.
-   * Optional fields are only included when the article provides them.
+   * ------------------------------------------------------------
+   * ARTICLE STRUCTURED DATA
+   * ------------------------------------------------------------
+   *
+   * BlogPosting schema is generated only for complete,
+   * indexable articles.
+   *
+   * No Article schema is generated for unfinished articles.
    */
-  const articleSchema = {
-    headline: article.title,
-    description: articleDescription,
-    image: article.img,
-    datePublished: article.datePublished,
-    dateModified: article.dateModified || article.datePublished,
-    authorName: article.author || "ZeGenX",
-  };
+
+  const articleSchema = isIndexable
+    ? {
+        headline: article.title,
+
+        description: articleDescription,
+
+        image: article.img,
+
+        ...(article.datePublished
+          ? {
+              datePublished: article.datePublished,
+            }
+          : {}),
+
+        ...(article.dateModified
+          ? {
+              dateModified: article.dateModified,
+            }
+          : {}),
+
+        authorName: article.author || "ZeGenX Solutions",
+
+        authorType: article.authorType || "Organization",
+
+        ...(article.authorUrl
+          ? {
+              authorUrl: article.authorUrl,
+            }
+          : {}),
+
+        ...(article.category
+          ? {
+              articleSection: article.category,
+            }
+          : {}),
+      }
+    : null;
+
+  /*
+   * ------------------------------------------------------------
+   * PAGE
+   * ------------------------------------------------------------
+   */
 
   return (
     <article className="w-full" aria-labelledby="article-title">
@@ -399,6 +491,7 @@ export default function BlogPostPage() {
         title={article.metaTitle || article.title}
         description={articleDescription}
         path={canonicalPath}
+        noindex={shouldNoindex}
         breadcrumbs={[
           {
             name: "Home",
@@ -620,6 +713,7 @@ export default function BlogPostPage() {
       </div>
 
       {/* Reduced-motion support for this page's interactive effects */}
+
       <style>{`
         @media (prefers-reduced-motion: reduce) {
           .motion-reduce\\:transition-none {

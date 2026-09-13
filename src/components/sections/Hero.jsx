@@ -110,10 +110,6 @@ export default function Hero() {
             ====================================================== */}
 
         <div className="zx-copy">
-          <p className="zx-eyebrow">
-            Growth, built with <span className="zx-accent">intention.</span>
-          </p>
-
           <h1 id="hero-title" className="zx-title">
             Technology &amp; Digital Solutions for Growing Businesses
           </h1>
@@ -350,7 +346,7 @@ export default function Hero() {
           margin: 0 auto;
 
           padding:
-            clamp(80px, 12vh, 120px)
+            clamp(104px, 14vh, 140px)
             clamp(20px, 5vw, 72px)
             clamp(40px, 6vh, 72px);
 
@@ -363,25 +359,6 @@ export default function Hero() {
         .zx-copy {
           padding-left: 0;
           min-width: 0;
-        }
-
-        /* ======================================================
-           EYEBROW
-           ====================================================== */
-
-        .zx-eyebrow {
-          font-family:
-            "Cormorant Garamond",
-            Georgia,
-            serif;
-
-          font-weight: 500;
-          font-size: clamp(18px, 1.7vw, 23px);
-          line-height: 1.3;
-
-          color: rgba(18, 34, 74, 0.72);
-
-          margin: 0 0 12px;
         }
 
         /* ======================================================
@@ -405,22 +382,6 @@ export default function Hero() {
           font-size: clamp(38px, 4.8vw, 68px);
 
           color: var(--ink);
-        }
-
-        .zx-accent {
-          color: var(--gold);
-
-          background:
-            linear-gradient(
-              92deg,
-              var(--gold),
-              var(--gold-lt),
-              var(--gold)
-            );
-
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
         }
 
         /* ======================================================
@@ -641,10 +602,6 @@ export default function Hero() {
             padding-left: 0;
           }
 
-          .zx-eyebrow {
-            font-size: 18px;
-          }
-
           .zx-title {
             max-width: 24ch;
             font-size: clamp(34px, 7vw, 56px);
@@ -677,10 +634,6 @@ export default function Hero() {
            ====================================================== */
 
         @media (max-width: 520px) {
-          .zx-eyebrow {
-            font-size: 16px;
-          }
-
           .zx-title {
             font-size: clamp(30px, 9vw, 42px);
             max-width: none;
