@@ -91,7 +91,7 @@ function FaqAccordion({ items = [] }) {
                 </span>
 
                 <span
-                  className="flex-shrink-0 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300"
+                  className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300"
                   style={{
                     borderColor: isOpen ? GOLD : "rgba(18,34,74,0.2)",
                     background: isOpen ? GOLD : "transparent",
@@ -208,7 +208,7 @@ function Block({ block }) {
                 }}
               >
                 <span
-                  className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0"
+                  className="mt-2.5 h-1.5 w-1.5 rounded-full shrink-0"
                   style={{ background: GOLD }}
                   aria-hidden="true"
                 />
@@ -234,7 +234,7 @@ function Block({ block }) {
                 }}
               >
                 <span
-                  className="flex-shrink-0 flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold mt-0.5"
+                  className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold mt-0.5"
                   style={{
                     background: "rgba(231,178,76,0.15)",
                     color: INK,
@@ -599,7 +599,7 @@ export default function BlogPostPage() {
 
       <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
         <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl overflow-hidden shadow-md max-h-[280px] sm:max-h-[440px]">
+          <div className="rounded-2xl overflow-hidden shadow-md max-h-70 sm:max-h-110">
             <img
               src={article.img}
               alt={article.imgAlt || `Featured image for ${article.title}`}
