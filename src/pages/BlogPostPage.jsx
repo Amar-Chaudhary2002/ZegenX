@@ -6,7 +6,7 @@ import {
   Plus,
   Minus,
   Calendar,
-  Clock,
+  // Clock,
 } from "lucide-react";
 
 import { articles } from "../data/articles";
@@ -550,21 +550,21 @@ export default function BlogPostPage() {
               <time dateTime={article.datePublished}>{article.date}</time>
             </span>
 
-            <span
+            {/* <span
               className="h-1 w-1 rounded-full"
               style={{
                 background: "rgba(18,34,74,0.3)",
               }}
               aria-hidden="true"
-            />
-
+            /> */}
+{/* 
             <span
               className="flex items-center gap-1.5"
               style={{ color: INK_MUTED }}
             >
               <Clock size={13} aria-hidden="true" />
               {article.read} read
-            </span>
+            </span> */}
           </div>
 
           <h1

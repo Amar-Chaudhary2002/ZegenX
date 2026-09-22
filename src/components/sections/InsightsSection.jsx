@@ -126,7 +126,7 @@ function ArticleCard({ article, index, isNew }) {
         >
           <span>{article.tag}</span>
 
-          <span
+          {/* <span
             className="
               h-1
               w-1
@@ -136,15 +136,15 @@ function ArticleCard({ article, index, isNew }) {
               background: "rgba(18,34,74,0.3)",
             }}
             aria-hidden="true"
-          />
+          /> */}
 
-          <span
+          {/* <span
             style={{
               color: INK_MUTED,
             }}
           >
             {article.read}
-          </span>
+          </span> */}
         </div>
 
         <h3
@@ -340,8 +340,8 @@ export default function InsightsSection() {
                 overflow-hidden
                 backdrop-blur-sm
                 shadow-sm
-                min-h-[300px]
-                sm:min-h-[380px]
+                min-h-75
+                sm:min-h-95
                 lg:col-span-3
                 transition-all
                 duration-300
