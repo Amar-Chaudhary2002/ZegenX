@@ -301,7 +301,6 @@ const seoContent = [
     src: seoImg2,
     alt: "SEO strategy helping businesses increase organic search visibility",
   },
-
   { type: "h2", text: "1. SEO Helps Customers Find You at the Right Moment" },
   {
     type: "p",
@@ -380,7 +379,6 @@ const seoContent = [
     src: seoImg3,
     alt: "ZeGenX SEO and digital marketing dashboard",
   },
-
   { type: "h2", text: "6. SEO Improves Your Website" },
   {
     type: "p",
@@ -450,7 +448,6 @@ const seoContent = [
     type: "p",
     text: "For a company like ZeGenX, local visibility can help connect the business with customers looking for technology and marketing services in the region.",
   },
-
   { type: "h2", text: "9. SEO Helps Small Businesses Compete" },
   {
     type: "p",
@@ -678,20 +675,14 @@ export const articles = [
 
     metaDescription:
       "Discover why SEO matters beyond Google rankings. Learn how SEO helps businesses in India increase organic traffic, build trust, generate leads and grow online.",
-
     datePublished: "2026-08-26",
     dateModified: "2026-08-26",
-
     author: "ZeGenX",
-
     img: seoHeroImg,
-
     imgAlt:
       "SEO strategy helping businesses increase organic search visibility",
-
     featured: false,
     indexable: true,
-
     content: seoContent,
   },
 
