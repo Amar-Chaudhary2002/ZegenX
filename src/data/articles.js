@@ -3,7 +3,6 @@ import scalableProductImg from "../assets/Scalable-Product.webp";
 import brandingImg from "../assets/Branding.webp";
 import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
 import cybersecurityImg from "../assets/cybersecurit.webp";
-
 import seoHeroImg from "../assets/SEO-blog-img.webp";
 import seoImg2 from "../assets/SEO-blog-img-2.webp";
 import seoImg3 from "../assets/SEO-blog-img-3.webp";
