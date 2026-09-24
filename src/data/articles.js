@@ -11,10 +11,6 @@ import customtemplate from "../assets/custom-vs-templet.webp";
 import developmentseo from "../assets/development-seo.webp";
 import websitesforbusinessgrowth from "../assets/business-growth.webp";
 
-
-
-
-
 // Block types the renderer understands: h2, h3, p, ul, ol, quote, image, faq, cta
 
 /* ---------------- Web Development 2026 (new featured post) ---------------- */
@@ -632,7 +628,6 @@ const seoContent = [
     buttonText: "Schedule a Call",
     buttonLink: "/contact",
   },
-  
 ];
 
 //-- templet vs custom--
@@ -666,7 +661,10 @@ const templateVsCustomContent = [
     text: "The biggest difference is flexibility. With a template, the business adapts to an existing structure. With custom development, the structure can be designed around the business. A simple five-page website may work well with a template, while a company needing CRM, customer login, booking, payments, dashboards, and AI automation may benefit from custom development.",
   },
 
-  { type: "h2", text: "Why Growing Businesses Often Need More Than a Template" },
+  {
+    type: "h2",
+    text: "Why Growing Businesses Often Need More Than a Template",
+  },
   {
     type: "p",
     text: "A website can evolve from a simple online presence into a lead-generation, marketing, customer-service, and technology platform. As requirements grow, scalability matters. A scalable website development approach considers future features and integrations instead of treating the website as a one-time project.",
@@ -1311,7 +1309,6 @@ const websiteDevelopmentSeoContent = [
   },
 ];
 
-
 // ========================= Blogs Articles with Meta description and tags============================================
 export const articles = [
   {
@@ -1510,13 +1507,13 @@ export const articles = [
     date: "Sep 2026",
     read: "7 min",
 
-    title: "Template Website or Custom Website: What Should a Growing Business Choose?",
+    title:
+      "Template Website or Custom Website: What Should a Growing Business Choose?",
 
     excerpt:
       "Template or custom website? Discover the differences in design, SEO, performance, functionality, scalability, and cost to choose the right approach for your growing business.",
 
-    metaTitle:
-      "Template Website or Custom Website: Which Is Better? | ZeGenX",
+    metaTitle: "Template Website or Custom Website: Which Is Better? | ZeGenX",
 
     metaDescription:
       "Template website or custom website? Discover the differences in cost, SEO, design, performance, scalability, and functionality to choose the right option for your growing business.",
@@ -1540,50 +1537,46 @@ export const articles = [
   //-- How Website Development Affects SEO:---
 
   {
-  slug: "how-website-development-affects-seo",
-  tag: "SEO",
-  date: "Sep 2026",
-  read: "7 min",
-  title: "How Website Development Affects SEO: Template vs Custom Website",
-  excerpt:
-    "Learn how website development affects SEO through website structure, performance, mobile responsiveness, internal linking, technical SEO, and the differences between template and custom websites.",
-  metaTitle:
-    "How Website Development Affects SEO | Template vs Custom",
-  metaDescription:
-    "Learn how website development affects SEO, Google visibility, site speed, mobile responsiveness, website structure, internal linking, and technical SEO.",
-  datePublished: "2026-09-22",
-  dateModified: "2026-09-22",
-  author: "ZeGenX",
-  img: developmentseo,
-  imgAlt:
-    "How website development affects SEO - template vs custom website",
-  featured: false,
-  indexable: true,
-  content: websiteDevelopmentSeoContent,
-},
+    slug: "how-website-development-affects-seo",
+    tag: "SEO",
+    date: "Sep 2026",
+    read: "7 min",
+    title: "How Website Development Affects SEO: Template vs Custom Website",
+    excerpt:
+      "Learn how website development affects SEO through website structure, performance, mobile responsiveness, internal linking, technical SEO, and the differences between template and custom websites.",
+    metaTitle: "How Website Development Affects SEO | Template vs Custom",
+    metaDescription:
+      "Learn how website development affects SEO, Google visibility, site speed, mobile responsiveness, website structure, internal linking, and technical SEO.",
+    datePublished: "2026-09-22",
+    dateModified: "2026-09-22",
+    author: "ZeGenX",
+    img: developmentseo,
+    imgAlt: "How website development affects SEO - template vs custom website",
+    featured: false,
+    indexable: true,
+    content: websiteDevelopmentSeoContent,
+  },
 
-// =========================custom-website-development-for-business-growth =======================================
+  // =========================custom-website-development-for-business-growth =======================================
 
-{
-  slug: "custom-website-development-for-business-growth",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "Custom Website Development: Building Websites for Business Growth",
-  excerpt:
-    "Discover how custom website development can help growing businesses with scalability, CRM and ERP integrations, AI automation, customer portals, APIs, SEO, and digital business growth.",
-  metaTitle:
-    "Custom Website Development: Why Businesses Need It | ZeGenX",
-  metaDescription:
-    "Discover why growing businesses are moving beyond ready-made templates and choosing custom website development for scalability, integrations, automation, SEO and business growth.",
-  datePublished: "2026-09-22",
-  dateModified: "2026-09-22",
-  author: "ZeGenX",
-  img: websitesforbusinessgrowth,
-  imgAlt:
-    "Custom website development for business growth",
-  featured: false,
-  indexable: true,
-  content: customWebsiteDevelopmentContent,
-},
+  {
+    slug: "custom-website-development-for-business-growth",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title: "Custom Website Development: Building Websites for Business Growth",
+    excerpt:
+      "Discover how custom website development can help growing businesses with scalability, CRM and ERP integrations, AI automation, customer portals, APIs, SEO, and digital business growth.",
+    metaTitle: "Custom Website Development: Why Businesses Need It | ZeGenX",
+    metaDescription:
+      "Discover why growing businesses are moving beyond ready-made templates and choosing custom website development for scalability, integrations, automation, SEO and business growth.",
+    datePublished: "2026-09-22",
+    dateModified: "2026-09-22",
+    author: "ZeGenX",
+    img: websitesforbusinessgrowth,
+    imgAlt: "Custom website development for business growth",
+    featured: false,
+    indexable: true,
+    content: customWebsiteDevelopmentContent,
+  },
 ];
