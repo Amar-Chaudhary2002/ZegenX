@@ -3,7 +3,6 @@ import scalableProductImg from "../assets/Scalable-Product.webp";
 import brandingImg from "../assets/Branding.webp";
 import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
 import cybersecurityImg from "../assets/cybersecurit.webp";
-
 import seoHeroImg from "../assets/SEO-blog-img.webp";
 import seoImg2 from "../assets/SEO-blog-img-2.webp";
 import seoImg3 from "../assets/SEO-blog-img-3.webp";
@@ -11,12 +10,6 @@ import seoImg4 from "../assets/SEO-blog-img-4.webp";
 import customtemplate from "../assets/custom-vs-templet.webp";
 import developmentseo from "../assets/development-seo.webp";
 import websitesforbusinessgrowth from "../assets/business-growth.webp";
-import howmuchabussinesscost from "../assets/how-much-does-a-business-website-cost-in-india.webp";
-import needofprofessionalwebsite from "../assets/why-a-professional-website-matters-for-brand-trust-and-business-growth.webp";
-import aiautomationneeds from "../assets/need-ai-automation-for-business.webp";
-
-
-
 
 // Block types the renderer understands: h2, h3, p, ul, ol, quote, image, faq, cta
 
@@ -310,7 +303,6 @@ const seoContent = [
     src: seoImg2,
     alt: "SEO strategy helping businesses increase organic search visibility",
   },
-
   { type: "h2", text: "1. SEO Helps Customers Find You at the Right Moment" },
   {
     type: "p",
@@ -389,7 +381,6 @@ const seoContent = [
     src: seoImg3,
     alt: "ZeGenX SEO and digital marketing dashboard",
   },
-
   { type: "h2", text: "6. SEO Improves Your Website" },
   {
     type: "p",
@@ -459,7 +450,6 @@ const seoContent = [
     type: "p",
     text: "For a company like ZeGenX, local visibility can help connect the business with customers looking for technology and marketing services in the region.",
   },
-
   { type: "h2", text: "9. SEO Helps Small Businesses Compete" },
   {
     type: "p",
@@ -638,7 +628,6 @@ const seoContent = [
     buttonText: "Schedule a Call",
     buttonLink: "/contact",
   },
-  
 ];
 
 //-- templet vs custom--
@@ -672,7 +661,10 @@ const templateVsCustomContent = [
     text: "The biggest difference is flexibility. With a template, the business adapts to an existing structure. With custom development, the structure can be designed around the business. A simple five-page website may work well with a template, while a company needing CRM, customer login, booking, payments, dashboards, and AI automation may benefit from custom development.",
   },
 
-  { type: "h2", text: "Why Growing Businesses Often Need More Than a Template" },
+  {
+    type: "h2",
+    text: "Why Growing Businesses Often Need More Than a Template",
+  },
   {
     type: "p",
     text: "A website can evolve from a simple online presence into a lead-generation, marketing, customer-service, and technology platform. As requirements grow, scalability matters. A scalable website development approach considers future features and integrations instead of treating the website as a one-time project.",
@@ -1316,1017 +1308,6 @@ const websiteDevelopmentSeoContent = [
     buttonLink: "/contact",
   },
 ];
-// =========================How Much Does a Business Website Cost in India? ========================================
-
-const businessWebsiteCostContent = [
-  {
-    type: "p",
-    text: "One of the first questions businesses ask before starting a website project is simple: “How much will a website cost?” The answer, however, is not always simple. A basic business website and a fully customized digital platform may both be called a “website,” but the development effort, technology, functionality, design, integrations, security, and long-term maintenance can be completely different.",
-  },
-
-  {
-    type: "p",
-    text: "For a small business, a simple website may be enough to establish an online presence. A growing company may need a custom website with lead-generation features, CRM integration, advanced SEO, automation, dashboards, or other business-specific functionality.",
-  },
-
-  {
-    type: "p",
-    text: "So instead of looking only at the price, businesses should understand what they are paying for and what the website needs to achieve.",
-  },
-
-  {
-    type: "h2",
-    text: "What Determines the Cost of a Business Website?",
-  },
-
-  {
-    type: "p",
-    text: "There is no single fixed price for every website. The cost depends on website size, number of pages, UI/UX design, technology, custom functionality, content, SEO, integrations, CRM or ERP integration, security, mobile responsiveness, performance optimization, and maintenance.",
-  },
-
-  {
-    type: "p",
-    text: "A website should be treated as a business investment, not simply as a design project.",
-  },
-
-  {
-    type: "h2",
-    text: "Basic Business Website",
-  },
-
-  {
-    type: "p",
-    text: "A basic business website usually establishes an online presence and provides essential information. It may include Home, About Us, Services, Contact, inquiry forms, responsive design, social links, and basic SEO.",
-  },
-
-  {
-    type: "p",
-    text: "This can work well for startups, local businesses, professionals, and companies with straightforward requirements.",
-  },
-
-  {
-    type: "h2",
-    text: "Professional Business Website",
-  },
-
-  {
-    type: "p",
-    text: "A professional website goes beyond displaying company information. It may include custom UI/UX, multiple service pages, lead-generation forms, conversion-focused landing pages, a blog, advanced SEO structure, analytics, Search Console, speed optimization, strong calls-to-action, trust signals, and custom branding.",
-  },
-
-  {
-    type: "h2",
-    text: "Custom Website Development",
-  },
-
-  {
-    type: "p",
-    text: "Custom website development is designed around the specific requirements of a business. Custom development can include unique UI/UX, dashboards, CRM and ERP integrations, APIs, payments, portals, CMS features, automation, and SEO-friendly architecture.",
-  },
-
-  {
-    type: "h2",
-    text: "Website Development Cost vs Website Value",
-  },
-
-  {
-    type: "p",
-    text: "Businesses often compare websites only by price. A lower-cost template may be cheaper initially, while a custom website may provide better branding, functionality, scalability, integrations, and long-term value.",
-  },
-
-  {
-    type: "p",
-    text: "The better question is: Which website can create more value for the business?",
-  },
-
-  {
-    type: "h2",
-    text: "What Features Can Increase Website Development Cost?",
-  },
-
-  {
-    type: "p",
-    text: "Custom UI/UX, advanced functionality, CRM integration, ERP integration, AI automation, e-commerce, dashboards, customer portals, and third-party integrations can all increase development effort.",
-  },
-
-  {
-    type: "h2",
-    text: "Don't Forget SEO",
-  },
-
-  {
-    type: "p",
-    text: "SEO should be considered during development. Important elements include SEO-friendly URLs, H1/H2 structure, metadata, internal linking, mobile responsiveness, speed, image optimization, XML sitemap, robots.txt, canonical tags, structured data where appropriate, and search-friendly content.",
-  },
-
-  {
-    type: "h2",
-    text: "How Much Should a Small Business Spend on a Website?",
-  },
-
-  {
-    type: "p",
-    text: "There is no universal budget. Define your goals, target audience, required features, marketing strategy, and future plans before deciding on the development approach.",
-  },
-
-  {
-    type: "h2",
-    text: "Hidden Costs to Consider",
-  },
-
-  {
-    type: "p",
-    text: "Domain, hosting, SSL/security, content, photography, graphics, SEO, maintenance, support, plugins or software subscriptions, APIs, third-party services, and updates may be separate costs.",
-  },
-
-  {
-    type: "h2",
-    text: "How to Choose the Right Web Development Company in India",
-  },
-
-  {
-    type: "p",
-    text: "Review portfolio, technical expertise, SEO understanding, communication, scalability, support, and transparency.",
-  },
-
-  {
-    type: "p",
-    text: "Do not choose only on the lowest price.",
-  },
-
-  {
-    type: "h2",
-    text: "A Website Should Be Built for Your Business Goals",
-  },
-
-  {
-    type: "p",
-    text: "The best website is not necessarily the cheapest. It is the website that solves the right business problems.",
-  },
-
-  {
-    type: "p",
-    text: "Depending on the company, that may mean a simple professional site, custom software, CRM, ERP, LMS, CMS, AI automation, dashboards, or other digital systems.",
-  },
-
-  {
-    type: "h2",
-    text: "Why Choose ZeGenX?",
-  },
-
-  {
-    type: "p",
-    text: "At ZeGenX Solutions Pvt. Ltd., we combine technology, design, strategy, and digital marketing to create websites around business goals.",
-  },
-
-  {
-    type: "p",
-    text: "Services include Web Development, Mobile App Development, Software Development, AI Automation, CRM, ERP, LMS, CMS, SEO Optimization, Digital Marketing, Branding, and UI/UX Design.",
-  },
-
-  {
-    type: "h2",
-    text: "Frequently Asked Questions",
-  },
-
-  {
-    type: "faq",
-    question: "How much does a business website cost in India?",
-    answer:
-      "The cost depends on pages, design, technology, functionality, integrations, SEO, and support.",
-  },
-
-  {
-    type: "faq",
-    question: "Is a template website cheaper than a custom website?",
-    answer:
-      "Usually, template-based websites can have a lower initial development cost, while custom websites require more planning and development.",
-  },
-
-  {
-    type: "faq",
-    question: "Is website development enough for Google ranking?",
-    answer:
-      "No. Development provides the technical foundation, while rankings also depend on content, search intent, authority, competition, links, and other SEO factors.",
-  },
-
-  {
-    type: "faq",
-    question: "Should a small business invest in custom website development?",
-    answer:
-      "It depends on requirements. Simple businesses may not need it, while businesses with unique workflows or integrations may benefit from custom development.",
-  },
-
-  {
-    type: "faq",
-    question: "Does SEO increase website development cost?",
-    answer:
-      "SEO requirements can increase development work, but implementing SEO-friendly foundations during development can be more efficient than fixing structural problems later.",
-  },
-
-  {
-    type: "h2",
-    text: "Final Thoughts",
-  },
-
-  {
-    type: "p",
-    text: "The question shouldn't only be “How much does a website cost?” A better question is “What should my website do for my business?”",
-  },
-
-  {
-    type: "p",
-    text: "A website can become a powerful tool for branding, lead generation, SEO, customer engagement, automation, and growth.",
-  },
-
-  {
-    type: "p",
-    text: "ZeGenX — where creativity meets technology.",
-  },
-
-  {
-    type: "cta",
-    heading: "Ready to build a website that works for your business?",
-    text: "Talk to ZeGenX about your website development, custom software, SEO, and digital growth requirements.",
-    buttonText: "Talk to ZeGenX",
-    buttonLink: "/contact",
-  },
-];
-
-// ============================Why a Professional Website Matters for Brand Trust and Business Growth===============================
-
-const professionalWebsiteBrandTrustContent = [
-  {
-    type: "p",
-    text: "A business may be discovered through Google, social media, advertising, referrals or a direct recommendation. After that first discovery, many potential customers visit the company's website to learn more. The website becomes a place where they evaluate the brand, understand its services and decide whether to take the next step.",
-  },
-
-  {
-    type: "p",
-    text: "A professional website is therefore more than an online brochure. It combines design, content, technology, usability and business strategy. A strong website helps visitors understand what the company does, who it serves, why its services matter and how to start a conversation.",
-  },
-
-  {
-    type: "h2",
-    text: "The Role of a Website in Brand Trust",
-  },
-
-  {
-    type: "p",
-    text: "Trust is built through many small signals. Consistent branding, clear information, professional presentation, working contact details, useful content and an easy-to-navigate interface all contribute to the overall impression.",
-  },
-
-  {
-    type: "p",
-    text: "A website does not need to be complicated to look professional. In many cases, clarity is more valuable than excessive animation or decorative elements. The design should support the company's identity and make information easy to find.",
-  },
-
-  {
-    type: "h2",
-    text: "Clear Messaging Matters",
-  },
-
-  {
-    type: "p",
-    text: "One of the most common website problems is unclear messaging. A homepage may contain many services and slogans but fail to explain what the company actually does for its customers.",
-  },
-
-  {
-    type: "p",
-    text: "A useful structure starts with the primary value proposition. Supporting sections can explain services, industries, process, experience and proof. Calls to action then guide visitors toward an appropriate next step, such as requesting a consultation, sending an enquiry or viewing a portfolio.",
-  },
-
-  {
-    type: "p",
-    text: "Clear messaging also helps SEO because well-organized content gives search engines and users better context about each page.",
-  },
-
-  {
-    type: "h2",
-    text: "Professional Design and User Experience",
-  },
-
-  {
-    type: "p",
-    text: "UI/UX design is not simply about choosing attractive colors. It is about making the interface understandable and comfortable to use. Navigation should follow familiar patterns, buttons should be recognizable, headings should create hierarchy and important actions should not be hidden.",
-  },
-
-  {
-    type: "p",
-    text: "Spacing and typography influence readability. Images should support the message rather than distract from it. On mobile screens, the design must also adapt to touch interaction and limited space.",
-  },
-
-  {
-    type: "p",
-    text: "A good user experience reduces the effort required to find information. When visitors can move naturally from one section to another, they can spend more time evaluating the business instead of trying to understand the interface.",
-  },
-
-  {
-    type: "h2",
-    text: "Content That Builds Credibility",
-  },
-
-  {
-    type: "p",
-    text: "Professional design works best when it is supported by useful content. Service pages should explain what is included, who the service is for, what problems it addresses and what customers can expect.",
-  },
-
-  {
-    type: "p",
-    text: "Case studies can demonstrate how a company approaches real projects. FAQs can answer practical questions. Process pages can explain how a project moves from discovery to delivery. Testimonials, where genuine and appropriately presented, can provide additional customer perspective.",
-  },
-
-  {
-    type: "p",
-    text: "Businesses should avoid unsupported claims. Specific explanations are usually more helpful than generic statements such as 'best quality' or 'number one.'",
-  },
-
-  {
-    type: "h2",
-    text: "SEO-Friendly Website Structure",
-  },
-
-  {
-    type: "p",
-    text: "SEO should be considered during website planning rather than added at the end. Each important page should have a clear topic, descriptive title, useful headings and relevant content.",
-  },
-
-  {
-    type: "p",
-    text: "Internal links can connect related services and resources. Technical foundations also matter. The website should be crawlable, use logical URLs, provide an accurate sitemap and handle canonicalization appropriately.",
-  },
-
-  {
-    type: "p",
-    text: "Images should have useful alternative text when needed, and pages should be designed for mobile users.",
-  },
-
-  {
-    type: "p",
-    text: "A professional website can become a long-term content platform. Once the core structure is strong, a business can add blogs, case studies, landing pages and other resources without rebuilding the entire site.",
-  },
-
-  {
-    type: "h2",
-    text: "Website Conversion and Customer Journey",
-  },
-
-  {
-    type: "p",
-    text: "A website should make it easy for an interested visitor to take the next step. Calls to action should be specific and appropriate to the page. A service page might invite a consultation, while a blog article might direct readers to a related service or contact page.",
-  },
-
-  {
-    type: "p",
-    text: "Forms should request only information that is necessary at that stage. Too many fields can create friction. Contact options should be easy to find, especially on mobile.",
-  },
-
-  {
-    type: "p",
-    text: "Analytics can help businesses understand how visitors move through the site. If a page receives traffic but produces few enquiries, the team can investigate the content, offer, page structure and user journey.",
-  },
-
-  {
-    type: "h2",
-    text: "Building a Website That Can Grow",
-  },
-
-  {
-    type: "p",
-    text: "Businesses change. New services are launched, teams expand, campaigns begin and customer needs evolve. A website should therefore be built with reasonable scalability in mind.",
-  },
-
-  {
-    type: "p",
-    text: "A scalable website structure makes it easier to add service pages, blogs, case studies, integrations and marketing landing pages. The technical architecture should also support maintainability so that future updates do not become unnecessarily expensive or risky.",
-  },
-
-  {
-    type: "p",
-    text: "This is particularly important for growing companies that want the website to become a central part of their marketing and sales system rather than a static online profile.",
-  },
-
-  {
-    type: "h2",
-    text: "Common Website Mistakes",
-  },
-
-  {
-    type: "p",
-    text: "Common problems include outdated content, broken links, unclear navigation, inconsistent branding, slow pages, weak calls to action and service pages that provide little useful information.",
-  },
-
-  {
-    type: "p",
-    text: "Another mistake is designing only for appearance. A website may look impressive in a presentation while being difficult to use in real conditions. Testing with actual devices and real customer journeys helps reveal these issues.",
-  },
-
-  {
-    type: "p",
-    text: "Businesses should also review content regularly. A page describing an old service, outdated technology or incorrect contact information can reduce confidence even if the design is excellent.",
-  },
-
-  {
-    type: "h2",
-    text: "How to Improve an Existing Website",
-  },
-
-  {
-    type: "p",
-    text: "Improvement does not always require a complete rebuild. Start with an audit of the current customer journey. Review the homepage, main service pages, contact process, mobile experience, page speed, content structure and analytics.",
-  },
-
-  {
-    type: "p",
-    text: "Prioritize issues that affect business outcomes. Clarify confusing messages, improve important service pages, simplify navigation, repair broken experiences and strengthen calls to action.",
-  },
-
-  {
-    type: "p",
-    text: "Technical SEO and performance improvements can then support the revised experience. A phased improvement plan can be useful when a business needs to keep the existing website online while making changes.",
-  },
-
-  {
-    type: "h2",
-    text: "The Website as a Sales Support Tool",
-  },
-
-  {
-    type: "p",
-    text: "A website can support sales before a conversation begins. Prospective customers can review services, understand capabilities, compare approaches and find answers to common questions.",
-  },
-
-  {
-    type: "p",
-    text: "This can make sales conversations more focused because visitors arrive with a better understanding of the business. Service pages should therefore be treated as sales-support assets rather than simple descriptions.",
-  },
-
-  {
-    type: "p",
-    text: "They can explain the problem, the approach, expected deliverables, relevant technology and the next step.",
-  },
-
-  {
-    type: "h2",
-    text: "Integrating Marketing Channels",
-  },
-
-  {
-    type: "p",
-    text: "Search, social media, advertising and email campaigns often send people to the website. A professional site provides the destination where these visitors can learn more.",
-  },
-
-  {
-    type: "p",
-    text: "Landing pages should match the message that brought the visitor there so that the experience feels consistent. Analytics can help teams understand which channels bring useful traffic.",
-  },
-
-  {
-    type: "p",
-    text: "Over time, the website can become the central place where marketing activity connects with enquiries and customer journeys.",
-  },
-
-  {
-    type: "h2",
-    text: "Website Governance",
-  },
-
-  {
-    type: "p",
-    text: "Growing websites need ownership. Someone should be responsible for content accuracy, technical updates, analytics and routine checks.",
-  },
-
-  {
-    type: "p",
-    text: "Without clear ownership, outdated information can remain online and small technical issues can become larger problems. A simple governance process can include monthly content checks, periodic technical reviews and a larger strategic review when the business changes its services or positioning.",
-  },
-
-  {
-    type: "h2",
-    text: "Practical Checklist for Businesses",
-  },
-
-  {
-    type: "p",
-    text: "Before publishing or redesigning a website, businesses can use a simple checklist. Confirm that the website works on common mobile and desktop screen sizes. Review the navigation and make sure important services are easy to reach. Check that contact information is accurate and that enquiry forms work correctly.",
-  },
-
-  {
-    type: "p",
-    text: "Review the homepage headline and supporting copy. A new visitor should be able to understand the company's core offering without reading every section.",
-  },
-
-  {
-    type: "p",
-    text: "Service pages should contain enough useful detail to answer common questions and should link naturally to related services, case studies or contact options.",
-  },
-
-  {
-    type: "p",
-    text: "Review technical foundations as well. Check page titles, headings, internal links, URLs, sitemap configuration, canonical URLs, image optimization and performance.",
-  },
-
-  {
-    type: "p",
-    text: "Businesses should also review analytics to understand which pages attract visitors and which pages contribute to enquiries.",
-  },
-
-  {
-    type: "p",
-    text: "Finally, establish a maintenance routine. Website quality can decline when content becomes outdated or when new scripts and integrations are added without review. A quarterly or monthly website review, depending on the business, can help keep the digital presence accurate, useful and aligned with current goals.",
-  },
-
-  {
-    type: "h2",
-    text: "SEO Publishing Checklist",
-  },
-
-  {
-    type: "p",
-    text: "Before publishing, review the article from the customer's point of view. The content should answer a genuine question, use clear headings and provide enough context for a reader who may not know the subject.",
-  },
-
-  {
-    type: "p",
-    text: "Keywords should fit naturally into the writing rather than interrupting the reading experience. Add relevant internal links to service pages, related articles and contact pages.",
-  },
-
-  {
-    type: "p",
-    text: "Internal links help readers continue their journey and make important pages easier to discover. Use descriptive anchor text that tells the reader what they will find after clicking.",
-  },
-
-  {
-    type: "p",
-    text: "Finally, review the article after publication. Check the page on mobile and desktop, confirm that links work, review the title and meta description, and monitor search impressions and engagement.",
-  },
-
-  {
-    type: "p",
-    text: "Content can be improved over time as the business learns which questions customers ask most often.",
-  },
-
-  {
-    type: "h2",
-    text: "Long-Term Content Improvement",
-  },
-
-  {
-    type: "p",
-    text: "A useful business blog should not be treated as a one-time publishing task. As the website grows, older articles can be reviewed for accuracy, updated with new examples and connected to newer service pages.",
-  },
-
-  {
-    type: "p",
-    text: "This helps keep the content useful and aligned with the company's current offerings.",
-  },
-
-  {
-    type: "p",
-    text: "The objective is to create a library of helpful resources that supports customers at different stages of their research. Some readers may be discovering a problem for the first time, while others may already be comparing providers.",
-  },
-
-  {
-    type: "p",
-    text: "Clear, informative content can serve both audiences when it is structured carefully.",
-  },
-
-  {
-    type: "h2",
-    text: "Why Choose ZeGenX?",
-  },
-
-  {
-    type: "p",
-    text: "ZeGenX Solutions Pvt. Ltd. can combine web development, UI/UX design, SEO optimization, software solutions and digital marketing to create a connected digital presence designed around a company's actual goals.",
-  },
-
-  {
-    type: "h2",
-    text: "Conclusion",
-  },
-
-  {
-    type: "p",
-    text: "A professional website is a long-term business asset. It communicates brand identity, supports customer research, provides useful information and creates a path from online discovery to business enquiry.",
-  },
-
-  {
-    type: "p",
-    text: "A well-planned website can support trust, customer experience, SEO, lead generation, sales and long-term business growth. The goal should not simply be to create a website that looks professional, but to create a digital presence that works effectively for the business.",
-  },
-
-  {
-    type: "cta",
-    heading: "Ready to strengthen your digital presence?",
-    text: "Connect with ZeGenX Solutions Pvt. Ltd. for web development, software development, SEO, AI automation, UI/UX and digital marketing solutions.",
-    buttonText: "Talk to ZeGenX",
-    buttonLink: "/contact",
-  },
-];
-//======================================================aiAutomationForBusinessContent============================================
-
-const aiAutomationForBusinessContent = [
-  {
-    type: "p",
-    text: "Businesses often lose productive hours to repetitive work. Employees may copy information between systems, sort enquiries, prepare routine summaries, send reminders, update records and answer the same basic questions repeatedly. AI automation can help reduce some of this manual effort when it is applied to a clear process and supported by appropriate controls.",
-  },
-
-  {
-    type: "p",
-    text: "The goal of AI automation should not be to replace people simply because automation is possible. The better objective is to remove repetitive work, improve response times, organize information and give employees more time for tasks that require communication, creativity, judgment and problem solving.",
-  },
-
-  {
-    type: "h2",
-    text: "What Is AI Automation?",
-  },
-
-  {
-    type: "p",
-    text: "Traditional automation generally follows predefined rules. If a particular event happens, the system performs a specific action. AI automation can add capabilities such as understanding natural language, classifying information, extracting details from documents, summarizing text or generating a first draft.",
-  },
-
-  {
-    type: "p",
-    text: "For example, an incoming customer enquiry can be classified by service type, summarized and entered into a CRM workflow. A sales team member can then review the information and decide how to respond.",
-  },
-
-  {
-    type: "p",
-    text: "In this model, technology handles repetitive preparation while a person remains responsible for the customer relationship.",
-  },
-
-  {
-    type: "h2",
-    text: "Where Businesses Can Use AI Automation",
-  },
-
-  {
-    type: "p",
-    text: "Potential use cases include lead qualification, customer-support triage, meeting summaries, document processing, CRM updates, appointment reminders, internal reporting and routine notifications.",
-  },
-
-  {
-    type: "p",
-    text: "Marketing teams can use automation to organize campaign information, while operations teams can automate status updates and approval workflows.",
-  },
-
-  {
-    type: "p",
-    text: "The best opportunities are usually repetitive processes with clear inputs and outputs. A task that takes five minutes may not seem important, but if it happens hundreds of times each month, automating or simplifying it can create meaningful capacity.",
-  },
-
-  {
-    type: "h2",
-    text: "Start With the Business Process",
-  },
-
-  {
-    type: "p",
-    text: "A common mistake is selecting an AI tool before understanding the process. A better approach begins with workflow mapping.",
-  },
-
-  {
-    type: "p",
-    text: "Identify the trigger, every step, decision points, systems involved, exceptions and final output. Once the process is clear, decide which steps should be automated, which should use AI assistance and which should remain manual.",
-  },
-
-  {
-    type: "p",
-    text: "This avoids creating automation that simply moves a problem from one part of the organization to another.",
-  },
-
-  {
-    type: "h2",
-    text: "AI Automation for Sales and CRM",
-  },
-
-  {
-    type: "p",
-    text: "Sales teams often manage large volumes of enquiries and follow-ups. Automation can help capture leads, organize information, assign enquiries, generate reminders and prepare summaries.",
-  },
-
-  {
-    type: "p",
-    text: "This can reduce the chance that a routine follow-up is forgotten.",
-  },
-
-  {
-    type: "p",
-    text: "CRM automation should still be designed around the customer journey. Not every lead should receive the same message or timing.",
-  },
-
-  {
-    type: "p",
-    text: "Rules and AI assistance can support personalization, but teams should maintain control over communication quality and customer preferences.",
-  },
-
-  {
-    type: "h2",
-    text: "AI Automation for Customer Support",
-  },
-
-  {
-    type: "p",
-    text: "Customer support is another area where automation can help with repetitive questions. A system can identify common requests, provide information from approved knowledge sources or route more complex cases to a human team member.",
-  },
-
-  {
-    type: "p",
-    text: "Good support automation should make it easy for a customer to reach a person when the issue requires judgment, empathy or account-specific investigation.",
-  },
-
-  {
-    type: "p",
-    text: "The goal is to reduce waiting and repetitive work, not create a barrier between the customer and the support team.",
-  },
-
-  {
-    type: "h2",
-    text: "Data, Privacy and Security",
-  },
-
-  {
-    type: "p",
-    text: "AI automation often interacts with business information, so data governance is essential. Teams should understand what information enters an automated system, where it is stored, who can access it and how long it is retained.",
-  },
-
-  {
-    type: "p",
-    text: "Sensitive information should be handled according to applicable legal, contractual and internal requirements. Access should be limited to what each workflow actually needs.",
-  },
-
-  {
-    type: "p",
-    text: "Businesses should also document important automated processes so that they can be reviewed when systems change.",
-  },
-
-  {
-    type: "h2",
-    text: "Human Oversight and Accuracy",
-  },
-
-  {
-    type: "p",
-    text: "AI outputs can be useful while still requiring review. A generated summary may omit an important detail. A classification may be incorrect. A generated customer response may use the wrong context.",
-  },
-
-  {
-    type: "p",
-    text: "For higher-impact processes, human review should be built into the workflow. Teams should identify which decisions can be automated safely and which require approval.",
-  },
-
-  {
-    type: "p",
-    text: "Clear escalation rules make automation more reliable because employees know when to intervene.",
-  },
-
-  {
-    type: "h2",
-    text: "Measuring Automation Success",
-  },
-
-  {
-    type: "p",
-    text: "Automation projects should have measurable goals. Possible metrics include time saved, response time, processing volume, error rate, number of manual steps removed and employee adoption.",
-  },
-
-  {
-    type: "p",
-    text: "For customer-facing workflows, satisfaction and resolution measures can also be relevant.",
-  },
-
-  {
-    type: "p",
-    text: "A successful project is not necessarily the one with the most AI features. It is the one that produces a useful improvement without introducing unacceptable complexity, risk or maintenance requirements.",
-  },
-
-  {
-    type: "h2",
-    text: "Scaling Automation Responsibly",
-  },
-
-  {
-    type: "p",
-    text: "Once one workflow works well, businesses can identify related processes. However, scaling should be controlled.",
-  },
-
-  {
-    type: "p",
-    text: "New automations should follow common security, documentation and monitoring standards so that the organization does not end up with disconnected tools that are difficult to manage.",
-  },
-
-  {
-    type: "p",
-    text: "Regular reviews are important because business processes change. A workflow that was correct six months ago may need to be updated after a new CRM, pricing model, team structure or customer process is introduced.",
-  },
-
-  {
-    type: "h2",
-    text: "AI Automation in Marketing",
-  },
-
-  {
-    type: "p",
-    text: "Marketing teams can use automation to organize leads, prepare campaign summaries, classify enquiries and support repetitive content workflows.",
-  },
-
-  {
-    type: "p",
-    text: "For example, incoming enquiries can be grouped by service interest so that the appropriate team member can respond more efficiently.",
-  },
-
-  {
-    type: "p",
-    text: "Automation can also help maintain consistency in routine tasks, but creative strategy should remain human-led. Brand voice, campaign positioning and important customer communication benefit from human review and context.",
-  },
-
-  {
-    type: "h2",
-    text: "AI Automation in Internal Operations",
-  },
-
-  {
-    type: "p",
-    text: "Internal teams often have repetitive reporting and coordination tasks. Automated summaries, reminders, document classification and status notifications can reduce the amount of manual administration.",
-  },
-
-  {
-    type: "p",
-    text: "The value comes from connecting the automation to an existing workflow rather than creating another separate system.",
-  },
-
-  {
-    type: "p",
-    text: "Before automating an internal task, teams should identify who owns the process and what happens when an exception occurs. Clear ownership makes the automation easier to maintain.",
-  },
-
-  {
-    type: "h2",
-    text: "Choosing the Right Automation Project",
-  },
-
-  {
-    type: "p",
-    text: "Not every process is a good candidate for AI. A process with unclear rules, poor data or constantly changing requirements may require more preparation before automation.",
-  },
-
-  {
-    type: "p",
-    text: "Start with a process that is frequent, measurable and relatively well understood. Small successful projects can then provide evidence for larger initiatives.",
-  },
-
-  {
-    type: "p",
-    text: "Businesses can use the results to estimate savings, identify risks and decide where additional automation may provide value.",
-  },
-
-  {
-    type: "h2",
-    text: "Practical Next Steps",
-  },
-
-  {
-    type: "p",
-    text: "A useful next step is to document the current website or workflow before making changes. Write down the main customer journey, the pages or processes involved, the people responsible and the measurements that matter.",
-  },
-
-  {
-    type: "p",
-    text: "This creates a baseline against which improvements can be evaluated.",
-  },
-
-  {
-    type: "p",
-    text: "Once the baseline is clear, prioritize changes according to business impact and effort. Not every improvement needs to happen at once.",
-  },
-
-  {
-    type: "p",
-    text: "A focused sequence can make implementation easier while allowing the team to learn from each change.",
-  },
-
-  {
-    type: "p",
-    text: "After improvements are published, monitor the results and collect feedback. Continuous review turns a one-time project into a repeatable improvement process and helps the business keep its digital presence aligned with customer needs.",
-  },
-
-  {
-    type: "h2",
-    text: "Practical Checklist for Businesses",
-  },
-
-  {
-    type: "p",
-    text: "Before publishing or redesigning a website, businesses can use a simple checklist. Confirm that the website works on common mobile and desktop screen sizes. Review the navigation and make sure important services are easy to reach. Check that contact information is accurate and that enquiry forms work correctly.",
-  },
-
-  {
-    type: "p",
-    text: "Review the homepage headline and supporting copy. A new visitor should be able to understand the company's core offering without reading every section.",
-  },
-
-  {
-    type: "p",
-    text: "Service pages should contain enough useful detail to answer common questions and should link naturally to related services, case studies or contact options.",
-  },
-
-  {
-    type: "p",
-    text: "Review technical foundations as well. Check page titles, headings, internal links, URLs, sitemap configuration, canonical URLs, image optimization and performance.",
-  },
-
-  {
-    type: "p",
-    text: "Businesses should also review analytics to understand which pages attract visitors and which pages contribute to enquiries.",
-  },
-
-  {
-    type: "p",
-    text: "Finally, establish a maintenance routine. Website quality can decline when content becomes outdated or when new scripts and integrations are added without review. A quarterly or monthly website review, depending on the business, can help keep the digital presence accurate, useful and aligned with current goals.",
-  },
-
-  {
-    type: "h2",
-    text: "SEO Publishing Checklist",
-  },
-
-  {
-    type: "p",
-    text: "Before publishing, review the article from the customer's point of view. The content should answer a genuine question, use clear headings and provide enough context for a reader who may not know the subject.",
-  },
-
-  {
-    type: "p",
-    text: "Keywords should fit naturally into the writing rather than interrupting the reading experience. Add relevant internal links to service pages, related articles and contact pages.",
-  },
-
-  {
-    type: "p",
-    text: "Internal links help readers continue their journey and make important pages easier to discover. Use descriptive anchor text that tells the reader what they will find after clicking.",
-  },
-
-  {
-    type: "p",
-    text: "Finally, review the article after publication. Check the page on mobile and desktop, confirm that links work, review the title and meta description, and monitor search impressions and engagement.",
-  },
-
-  {
-    type: "p",
-    text: "Content can be improved over time as the business learns which questions customers ask most often.",
-  },
-
-  {
-    type: "h2",
-    text: "Long-Term Content Improvement",
-  },
-
-  {
-    type: "p",
-    text: "A useful business blog should not be treated as a one-time publishing task. As the website grows, older articles can be reviewed for accuracy, updated with new examples and connected to newer service pages.",
-  },
-
-  {
-    type: "p",
-    text: "This helps keep the content useful and aligned with the company's current offerings.",
-  },
-
-  {
-    type: "p",
-    text: "The objective is to create a library of helpful resources that supports customers at different stages of their research. Some readers may be discovering a problem for the first time, while others may already be comparing providers.",
-  },
-
-  {
-    type: "p",
-    text: "Clear, informative content can serve both audiences when it is structured carefully.",
-  },
-
-  {
-    type: "h2",
-    text: "Conclusion",
-  },
-
-  {
-    type: "p",
-    text: "AI automation can help businesses save time and improve operational consistency when it is connected to clear business objectives. The strongest projects begin with process analysis, use appropriate technology, protect data and maintain human oversight where needed.",
-  },
-
-  {
-    type: "p",
-    text: "ZeGenX Solutions Pvt. Ltd. works across AI automation, software development, CRM, ERP and digital solutions, helping businesses explore practical technology workflows that can support productivity and long-term growth.",
-  },
-
-  {
-    type: "cta",
-    heading: "Ready to strengthen your digital presence?",
-    text: "Connect with ZeGenX Solutions Pvt. Ltd. for web development, software development, SEO, AI automation, UI/UX and digital marketing solutions.",
-    buttonText: "Talk to ZeGenX",
-    buttonLink: "/contact",
-  },
-];
-
-//---------------------------------------------------<> <>-----------------------------------------------------------------------
 
 // ========================= Blogs Articles with Meta description and tags============================================
 export const articles = [
@@ -2377,20 +1358,14 @@ export const articles = [
 
     metaDescription:
       "Discover why SEO matters beyond Google rankings. Learn how SEO helps businesses in India increase organic traffic, build trust, generate leads and grow online.",
-
     datePublished: "2026-08-26",
     dateModified: "2026-08-26",
-
     author: "ZeGenX",
-
     img: seoHeroImg,
-
     imgAlt:
       "SEO strategy helping businesses increase organic search visibility",
-
     featured: false,
     indexable: true,
-
     content: seoContent,
   },
 
@@ -2532,13 +1507,13 @@ export const articles = [
     date: "Sep 2026",
     read: "7 min",
 
-    title: "Template Website or Custom Website: What Should a Growing Business Choose?",
+    title:
+      "Template Website or Custom Website: What Should a Growing Business Choose?",
 
     excerpt:
       "Template or custom website? Discover the differences in design, SEO, performance, functionality, scalability, and cost to choose the right approach for your growing business.",
 
-    metaTitle:
-      "Template Website or Custom Website: Which Is Better? | ZeGenX",
+    metaTitle: "Template Website or Custom Website: Which Is Better? | ZeGenX",
 
     metaDescription:
       "Template website or custom website? Discover the differences in cost, SEO, design, performance, scalability, and functionality to choose the right option for your growing business.",
@@ -2562,124 +1537,46 @@ export const articles = [
   //-- How Website Development Affects SEO:---
 
   {
-  slug: "how-website-development-affects-seo",
-  tag: "SEO",
-  date: "Sep 2026",
-  read: "7 min",
-  title: "How Website Development Affects SEO: Template vs Custom Website",
-  excerpt:
-    "Learn how website development affects SEO through website structure, performance, mobile responsiveness, internal linking, technical SEO, and the differences between template and custom websites.",
-  metaTitle:
-    "How Website Development Affects SEO | Template vs Custom",
-  metaDescription:
-    "Learn how website development affects SEO, Google visibility, site speed, mobile responsiveness, website structure, internal linking, and technical SEO.",
-  datePublished: "2026-09-22",
-  dateModified: "2026-09-22",
-  author: "ZeGenX",
-  img: developmentseo,
-  imgAlt:
-    "How website development affects SEO - template vs custom website",
-  featured: false,
-  indexable: true,
-  content: websiteDevelopmentSeoContent,
-},
+    slug: "how-website-development-affects-seo",
+    tag: "SEO",
+    date: "Sep 2026",
+    read: "7 min",
+    title: "How Website Development Affects SEO: Template vs Custom Website",
+    excerpt:
+      "Learn how website development affects SEO through website structure, performance, mobile responsiveness, internal linking, technical SEO, and the differences between template and custom websites.",
+    metaTitle: "How Website Development Affects SEO | Template vs Custom",
+    metaDescription:
+      "Learn how website development affects SEO, Google visibility, site speed, mobile responsiveness, website structure, internal linking, and technical SEO.",
+    datePublished: "2026-09-22",
+    dateModified: "2026-09-22",
+    author: "ZeGenX",
+    img: developmentseo,
+    imgAlt: "How website development affects SEO - template vs custom website",
+    featured: false,
+    indexable: true,
+    content: websiteDevelopmentSeoContent,
+  },
 
-// =========================custom-website-development-for-business-growth =======================================
+  // =========================custom-website-development-for-business-growth =======================================
 
-{
-  slug: "custom-website-development-for-business-growth",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "Custom Website Development: Building Websites for Business Growth",
-  excerpt:
-    "Discover how custom website development can help growing businesses with scalability, CRM and ERP integrations, AI automation, customer portals, APIs, SEO, and digital business growth.",
-  metaTitle:
-    "Custom Website Development: Why Businesses Need It | ZeGenX",
-  metaDescription:
-    "Discover why growing businesses are moving beyond ready-made templates and choosing custom website development for scalability, integrations, automation, SEO and business growth.",
-  datePublished: "2026-09-22",
-  dateModified: "2026-09-22",
-  author: "ZeGenX",
-  img: websitesforbusinessgrowth,
-  imgAlt:
-    "Custom website development for business growth",
-  featured: false,
-  indexable: true,
-  content: customWebsiteDevelopmentContent,
-},
-// ============================How Much Does a Business Website Cost in India? ============================================
-
-{
-  slug: "business-website-cost-in-india",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "How Much Does a Business Website Cost in India? A Complete Guide for 2026",
-  excerpt:
-    "Wondering how much a business website costs in India? Learn about website development costs, pricing factors, features, and how to choose the right solution for your business.",
-  metaTitle:
-    "How Much Does a Business Website Cost in India? 2026 Guide",
-  metaDescription:
-    "Wondering how much a business website costs in India? Learn about website development costs, pricing factors, features, and how to choose the right solution for your business.",
-  datePublished: "2026-09-23",
-  dateModified: "2026-09-23",
-  author: "ZeGenX",
-  img: howmuchabussinesscost,
-  imgAlt:
-    "Business website development cost in India",
-  featured: false,
-  indexable: true,
-  content: businessWebsiteCostContent,
-},
-
-// ============================Why a Professional Website Matters for Brand Trust and Business Growth===============================
-
-{
-  slug: "why-a-professional-website-matters-for-brand-trust-and-business-growth",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "9 min",
-  title: "Why a Professional Website Matters for Brand Trust and Business Growth",
-  excerpt:
-    "Discover why a professional website matters for brand trust and business growth, from clear messaging and UI/UX to SEO, conversions, scalability, and long-term digital strategy.",
-  metaTitle:
-    "Why a Professional Website Matters for Brand Trust and Business Growth | ZeGenX",
-  metaDescription:
-    "Learn why a professional website matters for brand trust and business growth, including UI/UX, SEO, content, conversions, scalability, and digital strategy.",
-  datePublished: "2026-09-23",
-  dateModified: "2026-09-23",
-  author: "ZeGenX",
-  img: needofprofessionalwebsite,
-  imgAlt:
-    "Professional website for brand trust and business growth",
-  featured: false,
-  indexable: true,
-  content: professionalWebsiteBrandTrustContent,
-},
-
-// ====================================aiAutomationForBusinessContent==========================================================
-
-{
-  slug: "ai-automation-for-business",
-  tag: "AI Automation",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "AI Automation for Business: Practical Ways to Save Time and Scale Operations",
-  excerpt:
-    "Discover practical ways businesses can use AI automation to reduce repetitive work, improve response times, streamline workflows, support teams, and scale operations.",
-  metaTitle:
-    "AI Automation for Business: Practical Ways to Save Time and Scale",
-  metaDescription:
-    "Learn how AI automation can help businesses save time, streamline workflows, improve productivity, automate repetitive tasks, and support long-term growth.",
-  datePublished: "2026-09-23",
-  dateModified: "2026-09-23",
-  author: "ZeGenX",
-  img: aiautomationneeds,
-  imgAlt:
-    "AI automation for business and workflow automation",
-  featured: false,
-  indexable: true,
-  content: aiAutomationForBusinessContent,
-},
+  {
+    slug: "custom-website-development-for-business-growth",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title: "Custom Website Development: Building Websites for Business Growth",
+    excerpt:
+      "Discover how custom website development can help growing businesses with scalability, CRM and ERP integrations, AI automation, customer portals, APIs, SEO, and digital business growth.",
+    metaTitle: "Custom Website Development: Why Businesses Need It | ZeGenX",
+    metaDescription:
+      "Discover why growing businesses are moving beyond ready-made templates and choosing custom website development for scalability, integrations, automation, SEO and business growth.",
+    datePublished: "2026-09-22",
+    dateModified: "2026-09-22",
+    author: "ZeGenX",
+    img: websitesforbusinessgrowth,
+    imgAlt: "Custom website development for business growth",
+    featured: false,
+    indexable: true,
+    content: customWebsiteDevelopmentContent,
+  },
 ];
