@@ -3,7 +3,6 @@ import scalableProductImg from "../assets/Scalable-Product.webp";
 import brandingImg from "../assets/Branding.webp";
 import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
 import cybersecurityImg from "../assets/cybersecurit.webp";
-
 import seoHeroImg from "../assets/SEO-blog-img.webp";
 import seoImg2 from "../assets/SEO-blog-img-2.webp";
 import seoImg3 from "../assets/SEO-blog-img-3.webp";
@@ -312,7 +311,6 @@ const seoContent = [
     src: seoImg2,
     alt: "SEO strategy helping businesses increase organic search visibility",
   },
-
   { type: "h2", text: "1. SEO Helps Customers Find You at the Right Moment" },
   {
     type: "p",
@@ -391,7 +389,6 @@ const seoContent = [
     src: seoImg3,
     alt: "ZeGenX SEO and digital marketing dashboard",
   },
-
   { type: "h2", text: "6. SEO Improves Your Website" },
   {
     type: "p",
@@ -461,7 +458,6 @@ const seoContent = [
     type: "p",
     text: "For a company like ZeGenX, local visibility can help connect the business with customers looking for technology and marketing services in the region.",
   },
-
   { type: "h2", text: "9. SEO Helps Small Businesses Compete" },
   {
     type: "p",
@@ -640,7 +636,6 @@ const seoContent = [
     buttonText: "Schedule a Call",
     buttonLink: "/contact",
   },
-  
 ];
 
 //-- templet vs custom--
@@ -674,7 +669,10 @@ const templateVsCustomContent = [
     text: "The biggest difference is flexibility. With a template, the business adapts to an existing structure. With custom development, the structure can be designed around the business. A simple five-page website may work well with a template, while a company needing CRM, customer login, booking, payments, dashboards, and AI automation may benefit from custom development.",
   },
 
-  { type: "h2", text: "Why Growing Businesses Often Need More Than a Template" },
+  {
+    type: "h2",
+    text: "Why Growing Businesses Often Need More Than a Template",
+  },
   {
     type: "p",
     text: "A website can evolve from a simple online presence into a lead-generation, marketing, customer-service, and technology platform. As requirements grow, scalability matters. A scalable website development approach considers future features and integrations instead of treating the website as a one-time project.",
@@ -3305,20 +3303,14 @@ export const articles = [
 
     metaDescription:
       "Discover why SEO matters beyond Google rankings. Learn how SEO helps businesses in India increase organic traffic, build trust, generate leads and grow online.",
-
     datePublished: "2026-08-26",
     dateModified: "2026-08-26",
-
     author: "ZeGenX",
-
     img: seoHeroImg,
-
     imgAlt:
       "SEO strategy helping businesses increase organic search visibility",
-
     featured: false,
     indexable: true,
-
     content: seoContent,
   },
 
@@ -3460,13 +3452,13 @@ export const articles = [
     date: "Sep 2026",
     read: "7 min",
 
-    title: "Template Website or Custom Website: What Should a Growing Business Choose?",
+    title:
+      "Template Website or Custom Website: What Should a Growing Business Choose?",
 
     excerpt:
       "Template or custom website? Discover the differences in design, SEO, performance, functionality, scalability, and cost to choose the right approach for your growing business.",
 
-    metaTitle:
-      "Template Website or Custom Website: Which Is Better? | ZeGenX",
+    metaTitle: "Template Website or Custom Website: Which Is Better? | ZeGenX",
 
     metaDescription:
       "Template website or custom website? Discover the differences in cost, SEO, design, performance, scalability, and functionality to choose the right option for your growing business.",
@@ -3490,29 +3482,27 @@ export const articles = [
   //-- How Website Development Affects SEO:---
 
   {
-  slug: "how-website-development-affects-seo",
-  tag: "SEO",
-  date: "Sep 2026",
-  read: "7 min",
-  title: "How Website Development Affects SEO: Template vs Custom Website",
-  excerpt:
-    "Learn how website development affects SEO through website structure, performance, mobile responsiveness, internal linking, technical SEO, and the differences between template and custom websites.",
-  metaTitle:
-    "How Website Development Affects SEO | Template vs Custom",
-  metaDescription:
-    "Learn how website development affects SEO, Google visibility, site speed, mobile responsiveness, website structure, internal linking, and technical SEO.",
-  datePublished: "2026-09-22",
-  dateModified: "2026-09-22",
-  author: "ZeGenX",
-  img: developmentseo,
-  imgAlt:
-    "How website development affects SEO - template vs custom website",
-  featured: false,
-  indexable: true,
-  content: websiteDevelopmentSeoContent,
-},
+    slug: "how-website-development-affects-seo",
+    tag: "SEO",
+    date: "Sep 2026",
+    read: "7 min",
+    title: "How Website Development Affects SEO: Template vs Custom Website",
+    excerpt:
+      "Learn how website development affects SEO through website structure, performance, mobile responsiveness, internal linking, technical SEO, and the differences between template and custom websites.",
+    metaTitle: "How Website Development Affects SEO | Template vs Custom",
+    metaDescription:
+      "Learn how website development affects SEO, Google visibility, site speed, mobile responsiveness, website structure, internal linking, and technical SEO.",
+    datePublished: "2026-09-22",
+    dateModified: "2026-09-22",
+    author: "ZeGenX",
+    img: developmentseo,
+    imgAlt: "How website development affects SEO - template vs custom website",
+    featured: false,
+    indexable: true,
+    content: websiteDevelopmentSeoContent,
+  },
 
-// =========================custom-website-development-for-business-growth =======================================
+  // =========================custom-website-development-for-business-growth =======================================
 
 {
   slug: "custom-website-development-for-business-growth",
