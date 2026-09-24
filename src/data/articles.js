@@ -17,8 +17,6 @@ import mobilefriendlywebsite from "../assets/why-every-business-needs-a-mobile-f
 import websitespeedanduserexperience from "../assets/website-speed.webp";
 import appdevelopmentcostinindia from "../assets/how-much-does-app-development-cost-in-india.webp";
 
-
-
 // Block types the renderer understands: h2, h3, p, ul, ol, quote, image, faq, cta
 
 /* ---------------- Web Development 2026 (new featured post) ---------------- */
@@ -2328,7 +2326,6 @@ const aiAutomationForBusinessContent = [
 
 //---------------------------------Every Business Needs a Mobile-Friendly Website-----------------------------------------------
 
-
 const mobileFriendlyWebsiteContent = [
   {
     type: "p",
@@ -3249,9 +3246,6 @@ const appDevelopmentCostIndiaContent = [
   },
 ];
 
-
-
-
 //---------------------------------------------------<> <>-----------------------------------------------------------------------
 
 // ========================= Blogs Articles with Meta description and tags============================================
@@ -3504,177 +3498,169 @@ export const articles = [
 
   // =========================custom-website-development-for-business-growth =======================================
 
-{
-  slug: "custom-website-development-for-business-growth",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "Custom Website Development: Building Websites for Business Growth",
-  excerpt:
-    "Discover how custom website development can help growing businesses with scalability, CRM and ERP integrations, AI automation, customer portals, APIs, SEO, and digital business growth.",
-  metaTitle:
-    "Custom Website Development: Why Businesses Need It | ZeGenX",
-  metaDescription:
-    "Discover why growing businesses are moving beyond ready-made templates and choosing custom website development for scalability, integrations, automation, SEO and business growth.",
-  datePublished: "2026-09-22",
-  dateModified: "2026-09-22",
-  author: "ZeGenX",
-  img: websitesforbusinessgrowth,
-  imgAlt:
-    "Custom website development for business growth",
-  featured: false,
-  indexable: true,
-  content: customWebsiteDevelopmentContent,
-},
-// ============================How Much Does a Business Website Cost in India? ============================================
+  {
+    slug: "custom-website-development-for-business-growth",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title: "Custom Website Development: Building Websites for Business Growth",
+    excerpt:
+      "Discover how custom website development can help growing businesses with scalability, CRM and ERP integrations, AI automation, customer portals, APIs, SEO, and digital business growth.",
+    metaTitle: "Custom Website Development: Why Businesses Need It | ZeGenX",
+    metaDescription:
+      "Discover why growing businesses are moving beyond ready-made templates and choosing custom website development for scalability, integrations, automation, SEO and business growth.",
+    datePublished: "2026-09-22",
+    dateModified: "2026-09-22",
+    author: "ZeGenX",
+    img: websitesforbusinessgrowth,
+    imgAlt: "Custom website development for business growth",
+    featured: false,
+    indexable: true,
+    content: customWebsiteDevelopmentContent,
+  },
+  // ============================How Much Does a Business Website Cost in India? ============================================
 
-{
-  slug: "business-website-cost-in-india",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "How Much Does a Business Website Cost in India? A Complete Guide for 2026",
-  excerpt:
-    "Wondering how much a business website costs in India? Learn about website development costs, pricing factors, features, and how to choose the right solution for your business.",
-  metaTitle:
-    "How Much Does a Business Website Cost in India? 2026 Guide",
-  metaDescription:
-    "Wondering how much a business website costs in India? Learn about website development costs, pricing factors, features, and how to choose the right solution for your business.",
-  datePublished: "2026-09-23",
-  dateModified: "2026-09-23",
-  author: "ZeGenX",
-  img: howmuchabussinesscost,
-  imgAlt:
-    "Business website development cost in India",
-  featured: false,
-  indexable: true,
-  content: businessWebsiteCostContent,
-},
+  {
+    slug: "business-website-cost-in-india",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title:
+      "How Much Does a Business Website Cost in India? A Complete Guide for 2026",
+    excerpt:
+      "Wondering how much a business website costs in India? Learn about website development costs, pricing factors, features, and how to choose the right solution for your business.",
+    metaTitle: "How Much Does a Business Website Cost in India? 2026 Guide",
+    metaDescription:
+      "Wondering how much a business website costs in India? Learn about website development costs, pricing factors, features, and how to choose the right solution for your business.",
+    datePublished: "2026-09-23",
+    dateModified: "2026-09-23",
+    author: "ZeGenX",
+    img: howmuchabussinesscost,
+    imgAlt: "Business website development cost in India",
+    featured: false,
+    indexable: true,
+    content: businessWebsiteCostContent,
+  },
 
-// ============================Why a Professional Website Matters for Brand Trust and Business Growth===============================
+  // ============================Why a Professional Website Matters for Brand Trust and Business Growth===============================
 
-{
-  slug: "why-a-professional-website-matters-for-brand-trust-and-business-growth",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "9 min",
-  title: "Why a Professional Website Matters for Brand Trust and Business Growth",
-  excerpt:
-    "Discover why a professional website matters for brand trust and business growth, from clear messaging and UI/UX to SEO, conversions, scalability, and long-term digital strategy.",
-  metaTitle:
-    "Why a Professional Website Matters for Brand Trust and Business Growth | ZeGenX",
-  metaDescription:
-    "Learn why a professional website matters for brand trust and business growth, including UI/UX, SEO, content, conversions, scalability, and digital strategy.",
-  datePublished: "2026-09-23",
-  dateModified: "2026-09-23",
-  author: "ZeGenX",
-  img: needofprofessionalwebsite,
-  imgAlt:
-    "Professional website for brand trust and business growth",
-  featured: false,
-  indexable: true,
-  content: professionalWebsiteBrandTrustContent,
-},
+  {
+    slug: "why-a-professional-website-matters-for-brand-trust-and-business-growth",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "9 min",
+    title:
+      "Why a Professional Website Matters for Brand Trust and Business Growth",
+    excerpt:
+      "Discover why a professional website matters for brand trust and business growth, from clear messaging and UI/UX to SEO, conversions, scalability, and long-term digital strategy.",
+    metaTitle:
+      "Why a Professional Website Matters for Brand Trust and Business Growth | ZeGenX",
+    metaDescription:
+      "Learn why a professional website matters for brand trust and business growth, including UI/UX, SEO, content, conversions, scalability, and digital strategy.",
+    datePublished: "2026-09-23",
+    dateModified: "2026-09-23",
+    author: "ZeGenX",
+    img: needofprofessionalwebsite,
+    imgAlt: "Professional website for brand trust and business growth",
+    featured: false,
+    indexable: true,
+    content: professionalWebsiteBrandTrustContent,
+  },
 
-// ====================================aiAutomationForBusinessContent==========================================================
+  // ====================================aiAutomationForBusinessContent==========================================================
 
-{
-  slug: "ai-automation-for-business",
-  tag: "AI Automation",
-  date: "Sep 2026",
-  read: "8 min",
-  title: "AI Automation for Business: Practical Ways to Save Time and Scale Operations",
-  excerpt:
-    "Discover practical ways businesses can use AI automation to reduce repetitive work, improve response times, streamline workflows, support teams, and scale operations.",
-  metaTitle:
-    "AI Automation for Business: Practical Ways to Save Time and Scale",
-  metaDescription:
-    "Learn how AI automation can help businesses save time, streamline workflows, improve productivity, automate repetitive tasks, and support long-term growth.",
-  datePublished: "2026-09-23",
-  dateModified: "2026-09-23",
-  author: "ZeGenX",
-  img: aiautomationneeds,
-  imgAlt:
-    "AI automation for business and workflow automation",
-  featured: false,
-  indexable: true,
-  content: aiAutomationForBusinessContent,
-},
+  {
+    slug: "ai-automation-for-business",
+    tag: "AI Automation",
+    date: "Sep 2026",
+    read: "8 min",
+    title:
+      "AI Automation for Business: Practical Ways to Save Time and Scale Operations",
+    excerpt:
+      "Discover practical ways businesses can use AI automation to reduce repetitive work, improve response times, streamline workflows, support teams, and scale operations.",
+    metaTitle:
+      "AI Automation for Business: Practical Ways to Save Time and Scale",
+    metaDescription:
+      "Learn how AI automation can help businesses save time, streamline workflows, improve productivity, automate repetitive tasks, and support long-term growth.",
+    datePublished: "2026-09-23",
+    dateModified: "2026-09-23",
+    author: "ZeGenX",
+    img: aiautomationneeds,
+    imgAlt: "AI automation for business and workflow automation",
+    featured: false,
+    indexable: true,
+    content: aiAutomationForBusinessContent,
+  },
 
-//---------------------------------Every Business Needs a Mobile-Friendly Website-----------------------------------------------
+  //---------------------------------Every Business Needs a Mobile-Friendly Website-----------------------------------------------
 
-{
-  slug: "why-every-business-needs-a-mobile-friendly-website",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title:
-    "Why Every Business Needs a Mobile-Friendly Website in 2026",
-  excerpt:
-    "Discover why a mobile-friendly website is essential for modern businesses and how responsive web design, mobile-first development, performance and SEO can improve the customer experience.",
-  metaTitle:
-    "Why Every Business Needs a Mobile-Friendly Website in 2026 | ZeGenX",
-  metaDescription:
-    "Learn why businesses need a mobile-friendly website in 2026 and how responsive web design, mobile-first development, performance and SEO support better digital experiences.",
-  datePublished: "2026-09-24",
-  dateModified: "2026-09-24",
-  author: "ZeGenX",
-  img: mobilefriendlywebsite,
-  imgAlt:
-    "Mobile-friendly website and responsive web design for businesses",
-  featured: false,
-  indexable: true,
-  content: mobileFriendlyWebsiteContent,
-},
-//---------------------------------Website speed and user experience-----------------------------------------------
-{
-  slug: "website-speed-and-user-experience",
-  tag: "Web Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title:
-    "Website Speed and User Experience: How Performance Shapes Business Results",
-  excerpt:
-    "Learn how website performance affects user experience, SEO, conversions and business results, with practical ways to improve website speed and maintain performance over time.",
-  metaTitle:
-    "Website Speed and User Experience: How Performance Shapes Business Results | ZeGenX",
-  metaDescription:
-    "Discover how website speed affects user experience, SEO and business results, plus practical website performance improvements for modern businesses.",
-  datePublished: "2026-09-24",
-  dateModified: "2026-09-24",
-  author: "ZeGenX",
-  img: websitespeedanduserexperience,
-  imgAlt:
-    "Website speed optimization and user experience for business websites",
-  featured: false,
-  indexable: true,
-  content: websiteSpeedUserExperienceContent,
-},
-// =======================================App Development Cost in India========================================================
+  {
+    slug: "why-every-business-needs-a-mobile-friendly-website",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title: "Why Every Business Needs a Mobile-Friendly Website in 2026",
+    excerpt:
+      "Discover why a mobile-friendly website is essential for modern businesses and how responsive web design, mobile-first development, performance and SEO can improve the customer experience.",
+    metaTitle:
+      "Why Every Business Needs a Mobile-Friendly Website in 2026 | ZeGenX",
+    metaDescription:
+      "Learn why businesses need a mobile-friendly website in 2026 and how responsive web design, mobile-first development, performance and SEO support better digital experiences.",
+    datePublished: "2026-09-24",
+    dateModified: "2026-09-24",
+    author: "ZeGenX",
+    img: mobilefriendlywebsite,
+    imgAlt: "Mobile-friendly website and responsive web design for businesses",
+    featured: false,
+    indexable: true,
+    content: mobileFriendlyWebsiteContent,
+  },
+  //---------------------------------Website speed and user experience-----------------------------------------------
+  {
+    slug: "website-speed-and-user-experience",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title:
+      "Website Speed and User Experience: How Performance Shapes Business Results",
+    excerpt:
+      "Learn how website performance affects user experience, SEO, conversions and business results, with practical ways to improve website speed and maintain performance over time.",
+    metaTitle:
+      "Website Speed and User Experience: How Performance Shapes Business Results | ZeGenX",
+    metaDescription:
+      "Discover how website speed affects user experience, SEO and business results, plus practical website performance improvements for modern businesses.",
+    datePublished: "2026-09-24",
+    dateModified: "2026-09-24",
+    author: "ZeGenX",
+    img: websitespeedanduserexperience,
+    imgAlt:
+      "Website speed optimization and user experience for business websites",
+    featured: false,
+    indexable: true,
+    content: websiteSpeedUserExperienceContent,
+  },
+  // =======================================App Development Cost in India========================================================
 
-{
-  slug: "app-development-cost-in-india",
-  tag: "Mobile App Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title:
-    "How Much Does App Development Cost in India? A Practical Guide for Businesses",
-  excerpt:
-    "Understand the key factors that influence app development cost in India, including features, platforms, UI/UX, backend development, integrations, security, testing and maintenance.",
-  metaTitle:
-    "How Much Does App Development Cost in India? A Practical Guide | ZeGenX",
-  metaDescription:
-    "Learn what determines app development cost in India, from features and platforms to UI/UX, backend development, integrations, security, testing and maintenance.",
-  datePublished: "2026-09-24",
-  dateModified: "2026-09-24",
-  author: "ZeGenX",
-  img: appdevelopmentcostinindia,
-  imgAlt:
-    "Mobile app development cost in India for businesses",
-  featured: false,
-  indexable: true,
-  content: appDevelopmentCostIndiaContent,
-},
-
-
+  {
+    slug: "app-development-cost-in-india",
+    tag: "Mobile App Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title:
+      "How Much Does App Development Cost in India? A Practical Guide for Businesses",
+    excerpt:
+      "Understand the key factors that influence app development cost in India, including features, platforms, UI/UX, backend development, integrations, security, testing and maintenance.",
+    metaTitle:
+      "How Much Does App Development Cost in India? A Practical Guide | ZeGenX",
+    metaDescription:
+      "Learn what determines app development cost in India, from features and platforms to UI/UX, backend development, integrations, security, testing and maintenance.",
+    datePublished: "2026-09-24",
+    dateModified: "2026-09-24",
+    author: "ZeGenX",
+    img: appdevelopmentcostinindia,
+    imgAlt: "Mobile app development cost in India for businesses",
+    featured: false,
+    indexable: true,
+    content: appDevelopmentCostIndiaContent,
+  },
 ];

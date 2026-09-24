@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { articles } from "../data/articles";
+import { linkifyBlocks } from "../utils/linkify";
 import SEO from "../components/SEO";
 
 const INK = "#12224a";
@@ -142,6 +143,37 @@ function FaqAccordion({ items = [] }) {
   );
 }
 
+/* ---------------- Rich text (service deep links) ---------------- */
+
+function RichText({ parts, fallback }) {
+  if (!parts) return fallback;
+
+  return parts.map((part, i) =>
+    typeof part === "string" ? (
+      <Fragment key={i}>{part}</Fragment>
+    ) : (
+      <span key={i} className="relative group inline">
+        <Link
+          to={`/services/${part.service.slug}`}
+          className="font-medium underline decoration-[#e7b24c] decoration-2 underline-offset-4 hover:bg-[#e7b24c]/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e7b24c]"
+          style={{ color: INK }}
+        >
+          {part.text}
+        </Link>
+
+        {/* Wikipedia-style hover preview (desktop) */}
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute left-0 top-full z-20 mt-2 hidden w-64 rounded-xl border border-[#12224a]/10 bg-white p-4 text-sm leading-relaxed shadow-xl group-hover:block group-focus-within:block"
+          style={{ color: INK_MUTED, fontFamily: "var(--font-sans)" }}
+        >
+          {part.service.description}
+        </span>
+      </span>
+    ),
+  );
+}
+
 /* ---------------- Content Blocks ---------------- */
 
 function Block({ block }) {
@@ -189,7 +221,7 @@ function Block({ block }) {
             fontSize: BODY_PX,
           }}
         >
-          {block.text}
+          <RichText parts={block.parts} fallback={block.text} />
         </p>
       );
 
@@ -213,7 +245,9 @@ function Block({ block }) {
                   aria-hidden="true"
                 />
 
-                <span>{item}</span>
+                <span>
+                  <RichText parts={block.itemParts?.[i]} fallback={item} />
+                </span>
               </li>
             ))}
         </ul>
@@ -244,7 +278,9 @@ function Block({ block }) {
                   {i + 1}
                 </span>
 
-                <span>{item}</span>
+                <span>
+                  <RichText parts={block.itemParts?.[i]} fallback={item} />
+                </span>
               </li>
             ))}
         </ol>
@@ -267,7 +303,7 @@ function Block({ block }) {
               fontSize: "17px",
             }}
           >
-            {block.text}
+            <RichText parts={block.parts} fallback={block.text} />
           </p>
         </blockquote>
       );
@@ -369,35 +405,13 @@ export default function BlogPostPage() {
 
   const article = articles.find((a) => a.slug === slug);
 
-  /*
-   * ------------------------------------------------------------
-   * ARTICLE NOT FOUND
-   * ------------------------------------------------------------
-   *
-   * Unknown blog URLs are redirected back to Insights.
-   */
-
+  // Unknown blog URLs are redirected back to Insights.
   if (!article) {
     return <Navigate to="/insights" replace />;
   }
 
-  /*
-   * ------------------------------------------------------------
-   * ARTICLE INDEXABILITY
-   * ------------------------------------------------------------
-   *
-   * An article is indexable only when it has actual content.
-   *
-   * This protects unfinished articles whose content is null
-   * from accidentally being indexed by search engines.
-   *
-   * If articles.js later contains:
-   *
-   * indexable: false
-   *
-   * that also forces noindex.
-   */
-
+  // An article is indexable only when it has actual content and
+  // has not been explicitly marked `indexable: false`.
   const hasArticleContent =
     Array.isArray(article.content) && article.content.length > 0;
 
@@ -405,42 +419,19 @@ export default function BlogPostPage() {
 
   const shouldNoindex = !isIndexable;
 
-  /*
-   * ------------------------------------------------------------
-   * RELATED ARTICLES
-   * ------------------------------------------------------------
-   */
+  // Adds service deep links (first match per service) to the content.
+  const contentBlocks = hasArticleContent
+    ? linkifyBlocks(article.content)
+    : null;
 
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
-  /*
-   * ------------------------------------------------------------
-   * CANONICAL
-   * ------------------------------------------------------------
-   */
-
   const canonicalPath = `/insights/${article.slug}`;
-
-  /*
-   * ------------------------------------------------------------
-   * ARTICLE DESCRIPTION
-   * ------------------------------------------------------------
-   */
 
   const articleDescription =
     article.metaDescription || article.excerpt || article.title;
 
-  /*
-   * ------------------------------------------------------------
-   * ARTICLE STRUCTURED DATA
-   * ------------------------------------------------------------
-   *
-   * BlogPosting schema is generated only for complete,
-   * indexable articles.
-   *
-   * No Article schema is generated for unfinished articles.
-   */
-
+  // BlogPosting schema only for complete, indexable articles.
   const articleSchema = isIndexable
     ? {
         headline: article.title,
@@ -450,40 +441,20 @@ export default function BlogPostPage() {
         image: article.img,
 
         ...(article.datePublished
-          ? {
-              datePublished: article.datePublished,
-            }
+          ? { datePublished: article.datePublished }
           : {}),
 
-        ...(article.dateModified
-          ? {
-              dateModified: article.dateModified,
-            }
-          : {}),
+        ...(article.dateModified ? { dateModified: article.dateModified } : {}),
 
         authorName: article.author || "ZeGenX Solutions",
 
         authorType: article.authorType || "Organization",
 
-        ...(article.authorUrl
-          ? {
-              authorUrl: article.authorUrl,
-            }
-          : {}),
+        ...(article.authorUrl ? { authorUrl: article.authorUrl } : {}),
 
-        ...(article.category
-          ? {
-              articleSection: article.category,
-            }
-          : {}),
+        ...(article.category ? { articleSection: article.category } : {}),
       }
     : null;
-
-  /*
-   * ------------------------------------------------------------
-   * PAGE
-   * ------------------------------------------------------------
-   */
 
   return (
     <article className="w-full" aria-labelledby="article-title">
@@ -493,18 +464,9 @@ export default function BlogPostPage() {
         path={canonicalPath}
         noindex={shouldNoindex}
         breadcrumbs={[
-          {
-            name: "Home",
-            path: "/",
-          },
-          {
-            name: "Insights",
-            path: "/insights",
-          },
-          {
-            name: article.title,
-            path: canonicalPath,
-          },
+          { name: "Home", path: "/" },
+          { name: "Insights", path: "/insights" },
+          { name: article.title, path: canonicalPath },
         ]}
         articleSchema={articleSchema}
       />
@@ -550,14 +512,7 @@ export default function BlogPostPage() {
               <time dateTime={article.datePublished}>{article.date}</time>
             </span>
 
-            {/* <span
-              className="h-1 w-1 rounded-full"
-              style={{
-                background: "rgba(18,34,74,0.3)",
-              }}
-              aria-hidden="true"
-            /> */}
-{/* 
+            {/* Read-time (hidden for now)
             <span
               className="flex items-center gap-1.5"
               style={{ color: INK_MUTED }}
@@ -617,9 +572,9 @@ export default function BlogPostPage() {
 
       <div className="w-full px-5 sm:px-8 md:px-14 pb-20 sm:pb-24">
         <div className="max-w-3xl mx-auto">
-          {article.content ? (
+          {contentBlocks ? (
             <div>
-              {article.content.map((block, i) => (
+              {contentBlocks.map((block, i) => (
                 <Block key={`${block.type || "block"}-${i}`} block={block} />
               ))}
             </div>

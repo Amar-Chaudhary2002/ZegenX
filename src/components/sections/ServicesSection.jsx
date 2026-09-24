@@ -209,8 +209,8 @@ function ServiceCard({ service, index, isNew }) {
    Services Section
 ------------------------------------------------------- */
 
-export default function ServicesSection() {
-  const [expanded, setExpanded] = useState(false);
+export default function ServicesSection({ defaultExpanded = false }) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
 
   const visibleServices = expanded
     ? services
@@ -392,7 +392,10 @@ export default function ServicesSection() {
             onClick={() => setExpanded((previous) => !previous)}
             aria-expanded={expanded}
             aria-controls="services-grid"
+            id="services-grid"
             className="
+              grid
+              grid-cols-1
               group flex items-center gap-2
               font-medium text-black
               border border-black/15

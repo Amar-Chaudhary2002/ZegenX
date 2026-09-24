@@ -11,6 +11,26 @@ const INK = "#12224a";
 const INK_MUTED = "#5c6a86";
 const GOLD = "#e7b24c";
 
+// Remembers "View more" while the browser tab is open, so going back
+// from a blog post keeps the expanded list.
+const EXPANDED_KEY = "zx-insights-expanded";
+
+function readExpanded() {
+  try {
+    return sessionStorage.getItem(EXPANDED_KEY) === "true";
+  } catch {
+    return false; // storage blocked (private mode, etc.)
+  }
+}
+
+function writeExpanded(value) {
+  try {
+    sessionStorage.setItem(EXPANDED_KEY, String(value));
+  } catch {
+    /* ignore */
+  }
+}
+
 function ArticleCard({ article, index, isNew }) {
   return (
     <Link
@@ -125,26 +145,6 @@ function ArticleCard({ article, index, isNew }) {
           }}
         >
           <span>{article.tag}</span>
-
-          {/* <span
-            className="
-              h-1
-              w-1
-              rounded-full
-            "
-            style={{
-              background: "rgba(18,34,74,0.3)",
-            }}
-            aria-hidden="true"
-          /> */}
-
-          {/* <span
-            style={{
-              color: INK_MUTED,
-            }}
-          >
-            {article.read}
-          </span> */}
         </div>
 
         <h3
@@ -182,7 +182,18 @@ function ArticleCard({ article, index, isNew }) {
 }
 
 export default function InsightsSection() {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(readExpanded);
+
+  // Only animate cards when the user actually clicks "View more",
+  // not when the expanded list is restored after navigating back.
+  const [animateNew, setAnimateNew] = useState(false);
+
+  const toggleExpanded = () => {
+    const next = !expanded;
+    setExpanded(next);
+    setAnimateNew(next);
+    writeExpanded(next);
+  };
 
   const [featured, ...rest] = articles;
 
@@ -555,7 +566,7 @@ export default function InsightsSection() {
                 key={article.slug}
                 article={article}
                 index={index}
-                isNew
+                isNew={animateNew}
               />
             ))}
           </div>
@@ -575,7 +586,7 @@ export default function InsightsSection() {
           >
             <button
               type="button"
-              onClick={() => setExpanded((previous) => !previous)}
+              onClick={toggleExpanded}
               aria-expanded={expanded}
               aria-controls="additional-insights"
               className="
