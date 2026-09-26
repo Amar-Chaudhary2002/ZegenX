@@ -20,7 +20,6 @@ import mobileappdevelopment from "../assets/mobile-app-development-for-business-
 import completeappdevelopment from "../assets/complete-app-development-roadmap.webp";
 import customisedVsreadymadeapp from "../assets/custom-mobile-app-development-vs-ready-made-apps.webp";
 
-
 // Block types the renderer understands: h2, h3, p, ul, ol, quote, image, faq, cta
 
 /* ---------------- Web Development 2026 (new featured post) ---------------- */
