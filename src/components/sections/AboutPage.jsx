@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import StatsSection from "./StatsSection";
 import aboutBg from "../../assets/about-bg.webp";
 import { useNavigate } from "react-router-dom";
@@ -8,8 +8,8 @@ const HERO_GRADIENT =
   "linear-gradient(180deg, #0D0016 0%, #1F0235 91.7%, #48027C 100%), linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4))";
 
 // Shared type scale — fixed size on every screen. Font families are left untouched.
-const BODY_PX = "16px"; // subtitles, descriptions, body paragraphs, name labels
-const BTN_PX = "15px"; // buttons
+const BODY_PX = "16px";
+const BTN_PX = "15px";
 
 const team = Array.from({ length: 4 }, () => ({
   name: "John Doe",
@@ -19,21 +19,33 @@ const team = Array.from({ length: 4 }, () => ({
 const testimonials = [
   {
     name: "Oliver Davis",
+    storyLabel: "A smoother daily workflow",
+    story:
+      "The team helped turn a complicated digital process into something simple and reliable. What started as a small project quickly became a solution we could confidently use every day.",
     quote:
       "I was skeptical at first, but the results were both reliable and impressive. We have been using it daily and it has helped immensely.",
   },
   {
     name: "Charlotte King",
+    storyLabel: "Built with attention to detail",
+    story:
+      "From the first conversation to the final delivery, communication stayed clear and focused. Every detail was handled carefully, making the entire project feel seamless.",
     quote:
       "Working with the team was seamless. The quality of delivery and attention to detail exceeded our expectations across the board.",
   },
   {
     name: "Isabella Moore",
+    storyLabel: "Strategy with purpose",
+    story:
+      "The focus was not simply on creating something that looked good. The team connected design, technology, and strategy to create a stronger foundation for long-term growth.",
     quote:
       "Their approach is my go-to for growth. The strategy is sharp, and it is great for building long-term brand value.",
   },
   {
     name: "Sophia Parker",
+    storyLabel: "A partnership built on trust",
+    story:
+      "What stood out most was the consistency. The team understood the bigger goals, stayed responsive throughout the process, and continued to deliver with care.",
     quote:
       "As a long-time client, I could not be happier with the support. The team targets the right goals and delivers every time.",
   },
@@ -95,7 +107,7 @@ const contactInfo = [
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
         <circle cx="12" cy="10" r="3" />
       </svg>
     ),
@@ -104,7 +116,6 @@ const contactInfo = [
 
 export default function AboutPage() {
   const navigate = useNavigate();
-  const [activeReview, setActiveReview] = useState(0);
 
   return (
     <div className="w-full bg-white">
@@ -117,9 +128,13 @@ export default function AboutPage() {
           className="absolute inset-0 w-full h-full object-cover"
           draggable={false}
         />
+
         <div
           className="absolute inset-0"
-          style={{ background: HERO_GRADIENT, opacity: 0.9 }}
+          style={{
+            background: HERO_GRADIENT,
+            opacity: 0.9,
+          }}
         />
 
         <div className="relative z-10 text-center px-4 max-w-5xl">
@@ -132,6 +147,7 @@ export default function AboutPage() {
           >
             About Us
           </h1>
+
           <p
             className="text-white font-normal leading-relaxed max-w-5xl mx-auto mb-10 sm:mb-10"
             style={{
@@ -173,6 +189,7 @@ export default function AboutPage() {
               >
                 Explore all the services
               </h2>
+
               <p
                 className="text-[#676767] max-w-1xl mx-auto"
                 style={{
@@ -207,8 +224,9 @@ export default function AboutPage() {
             <span style={{ color: "#EEAD58" }}>mission</span> is to refine every
             detail.
           </h2>
+
           <p
-            className="text-white/80 leading-6 mb-6 text-center leading-7 max-w-xl mx-auto"
+            className="text-white/80 mb-6 text-center leading-7 max-w-xl mx-auto"
             style={{
               fontFamily: "var(--font-Helvetica Neue)",
               fontSize: BODY_PX,
@@ -235,8 +253,9 @@ export default function AboutPage() {
             >
               Wanna Join Us?
             </h3>
+
             <p
-              className="text-white/80 leading-6 mb-6 text-start leading-7 max-w-xl mx-auto"
+              className="text-white/80 mb-6 text-start leading-7 max-w-xl mx-auto"
               style={{
                 fontFamily: "var(--font-Helvetica Neue)",
                 fontSize: BODY_PX,
@@ -247,10 +266,14 @@ export default function AboutPage() {
               confidentiality, and delivering high-quality work every time.
             </p>
           </div>
+
           <button
             onClick={() => navigate("/contact")}
             className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
-            style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: BTN_PX,
+            }}
           >
             Hire us
           </button>
@@ -273,56 +296,249 @@ export default function AboutPage() {
           >
             Trusted By leaders from various industries
           </h2>
+
           <p
-            className="text-[#676767] text-center max-w-2xl mx-auto mb-5 sm:mb-8"
-            style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+            className="text-[#676767] text-center max-w-2xl mx-auto mb-8 sm:mb-10"
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: BODY_PX,
+            }}
           >
             At ZeGenX, we merge creativity, technology, and strategy to build
             futuristic brand experiences that help businesses grow, stand out,
             and scale in the modern digital world.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          {/* Responsive testimonial grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
             {testimonials.map((t, i) => (
-              <div key={t.name}>
+              <article key={t.name} className="group min-w-0">
+                {/* ── Testimonial visual card ── */}
                 <div
-                  className="relative rounded-2xl overflow-hidden aspect-video mb-4 cursor-pointer group"
-                  onClick={() => setActiveReview(i)}
+                  className="
+                    relative
+                    overflow-hidden
+                    rounded-2xl
+                    aspect-[16/10]
+                    sm:aspect-[4/3]
+                    lg:aspect-[16/11]
+                    mb-5
+                    bg-[#23004F]
+                    transition-transform
+                    duration-300
+                    group-hover:-translate-y-1
+                  "
                 >
-                  {/* Replace with <img src={...} className="w-full h-full object-cover" /> */}
-                  <div className="w-full h-full bg-gradient-to-br from-gray-400 to-gray-600" />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition" />
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span className="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center">
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="#23004F"
+                  {/* Base gradient */}
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        i === 0
+                          ? "linear-gradient(135deg, #23004F 0%, #4A177A 55%, #8E4DCA 100%)"
+                          : i === 1
+                            ? "linear-gradient(135deg, #16002E 0%, #3D2360 55%, #B16BE0 100%)"
+                            : i === 2
+                              ? "linear-gradient(135deg, #23004F 0%, #51236E 55%, #EEAD58 140%)"
+                              : "linear-gradient(135deg, #180027 0%, #40205E 55%, #8C57B5 100%)",
+                    }}
+                  />
+
+                  {/* Soft glow */}
+                  <div
+                    className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-white/10 blur-2xl"
+                    aria-hidden="true"
+                  />
+
+                  <div
+                    className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-[#EEAD58]/10 blur-2xl"
+                    aria-hidden="true"
+                  />
+
+                  {/* Decorative rings */}
+                  <div
+                    className="absolute -right-8 -top-8 w-32 h-32 rounded-full border border-white/10"
+                    aria-hidden="true"
+                  />
+
+                  <div
+                    className="absolute -right-2 -top-2 w-20 h-20 rounded-full border border-white/10"
+                    aria-hidden="true"
+                  />
+
+                  {/* Content */}
+                  <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <span
+                        className="
+                          inline-flex
+                          items-center
+                          rounded-full
+                          border border-white/15
+                          bg-white/5
+                          px-3
+                          py-1.5
+                          text-[10px]
+                          sm:text-xs
+                          tracking-[0.16em]
+                          uppercase
+                          text-white/70
+                        "
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                        }}
                       >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                  </span>
+                        Client Story
+                      </span>
+
+                      <span
+                        className="
+                          text-[#EEAD58]
+                          text-5xl
+                          sm:text-6xl
+                          leading-none
+                          select-none
+                        "
+                        style={{
+                          fontFamily: "Georgia, serif",
+                        }}
+                        aria-hidden="true"
+                      >
+                        “
+                      </span>
+                    </div>
+
+                    <div className="max-w-[92%]">
+                      <p
+                        className="
+                          text-white
+                          text-base
+                          sm:text-[17px]
+                          leading-6
+                          sm:leading-7
+                          font-medium
+                        "
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                        }}
+                      >
+                        {t.storyLabel}
+                      </p>
+
+                      <p
+                        className="
+                          text-white/65
+                          text-xs
+                          sm:text-sm
+                          leading-5
+                          mt-2
+                        "
+                        style={{
+                          fontFamily: "var(--font-sans)",
+                        }}
+                      >
+                        A glimpse into the experience behind the partnership.
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <p
-                  className="text-gray-600 leading-6 mb-3"
-                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
-                >
-                  {t.quote}
-                </p>
-                <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-300 to-purple-500 flex-shrink-0" />
-                  <span
-                    className="text-gray-900 font-medium"
+
+                {/* ── Story ── */}
+                <div className="min-h-0 lg:min-h-[145px]">
+                  <p
+                    className="
+                      text-gray-600
+                      leading-6
+                      sm:leading-7
+                      mb-4
+                    "
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: BODY_PX,
                     }}
                   >
-                    {t.name}
-                  </span>
+                    {t.story}
+                  </p>
+
+                  {/* Quote */}
+                  <div className="relative pl-4 mb-5">
+                    <div
+                      className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-[#EEAD58]"
+                      aria-hidden="true"
+                    />
+
+                    <p
+                      className="
+                        text-gray-800
+                        text-sm
+                        sm:text-[15px]
+                        leading-6
+                        italic
+                      "
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                      }}
+                    >
+                      “{t.quote}”
+                    </p>
+                  </div>
                 </div>
-              </div>
+
+                {/* ── Client ── */}
+                <div className="flex items-center gap-3 pt-1">
+                  <span
+                    className="
+                      flex
+                      items-center
+                      justify-center
+                      w-9
+                      h-9
+                      rounded-full
+                      bg-gradient-to-br
+                      from-purple-300
+                      to-purple-500
+                      text-white
+                      text-xs
+                      font-semibold
+                      flex-shrink-0
+                    "
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                    }}
+                  >
+                    {t.name
+                      .split(" ")
+                      .map((word) => word[0])
+                      .join("")}
+                  </span>
+
+                  <div className="min-w-0">
+                    <span
+                      className="
+                        block
+                        text-gray-900
+                        font-medium
+                        truncate
+                      "
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: BODY_PX,
+                      }}
+                    >
+                      {t.name}
+                    </span>
+
+                    <span
+                      className="block text-gray-500 text-xs mt-0.5"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                      }}
+                    >
+                      Client
+                    </span>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>

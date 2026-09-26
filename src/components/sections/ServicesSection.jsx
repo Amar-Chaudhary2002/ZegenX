@@ -384,7 +384,6 @@ export default function ServicesSection({ defaultExpanded = false }) {
             </div>
           ))}
         </div>
-
         {/* View more / less */}
         <div className="flex justify-center mt-10">
           <button
@@ -392,15 +391,14 @@ export default function ServicesSection({ defaultExpanded = false }) {
             onClick={() => setExpanded((previous) => !previous)}
             aria-expanded={expanded}
             aria-controls="services-grid"
-            id="services-grid"
             className="
-              grid
-              grid-cols-1
-              group flex items-center gap-2
+              group
+              flex items-center justify-center
+              gap-3
+              w-[140px] h-[45px]
               font-medium text-black
               border border-black/15
               rounded-full
-              px-6 py-2.5
               hover:bg-black
               hover:text-white
               hover:border-black
@@ -415,15 +413,14 @@ export default function ServicesSection({ defaultExpanded = false }) {
               fontSize: BTN_PX,
             }}
           >
-            {expanded ? "View Less" : "View More"}
+            <span>{expanded ? "View Less" : "View More"}</span>
 
             <ChevronDown
               size={16}
               strokeWidth={1.5}
-              className={`
-                transition-transform duration-300
-                ${expanded ? "rotate-180" : ""}
-              `}
+              className={`transition-transform duration-300 ${
+                expanded ? "rotate-180" : ""
+              }`}
               aria-hidden="true"
             />
           </button>

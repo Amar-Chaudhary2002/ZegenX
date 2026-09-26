@@ -400,7 +400,7 @@ export default function Navbar() {
 
         <Link
           to="/contact"
-          className="hidden md:inline-block bg-[#0E1233] text-white text-sm font-medium px-5 lg:px-6 py-2.5 lg:py-2 rounded-full hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,18,51,0.25)] active:scale-95 transition-all duration-200 shadow-sm"
+          className="hidden md:inline-block bg-[#0E1233] text-white text-sm font-medium px-3 lg:px-4 py-2.5 lg:py-2 rounded-full hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,18,51,0.25)] active:scale-95 transition-all duration-200 shadow-sm"
           style={{
             fontFamily: "var(--font-sans)",
           }}
