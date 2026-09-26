@@ -4857,6 +4857,76 @@ export const articles = [
 
   //---------------------------------Every Business Needs a Mobile-Friendly Website-----------------------------------------------
 
+  {
+    slug: "why-every-business-needs-a-mobile-friendly-website",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title: "Why Every Business Needs a Mobile-Friendly Website in 2026",
+    excerpt:
+      "Discover why a mobile-friendly website is essential for modern businesses and how responsive web design, mobile-first development, performance and SEO can improve the customer experience.",
+    metaTitle:
+      "Why Every Business Needs a Mobile-Friendly Website in 2026 | ZeGenX",
+    metaDescription:
+      "Learn why businesses need a mobile-friendly website in 2026 and how responsive web design, mobile-first development, performance and SEO support better digital experiences.",
+    datePublished: "2026-09-24",
+    dateModified: "2026-09-24",
+    author: "ZeGenX",
+    img: mobilefriendlywebsite,
+    imgAlt: "Mobile-friendly website and responsive web design for businesses",
+    featured: false,
+    indexable: true,
+    content: mobileFriendlyWebsiteContent,
+  },
+  //---------------------------------Website speed and user experience-----------------------------------------------
+  {
+    slug: "website-speed-and-user-experience",
+    tag: "Web Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title:
+      "Website Speed and User Experience: How Performance Shapes Business Results",
+    excerpt:
+      "Learn how website performance affects user experience, SEO, conversions and business results, with practical ways to improve website speed and maintain performance over time.",
+    metaTitle:
+      "Website Speed and User Experience: How Performance Shapes Business Results | ZeGenX",
+    metaDescription:
+      "Discover how website speed affects user experience, SEO and business results, plus practical website performance improvements for modern businesses.",
+    datePublished: "2026-09-24",
+    dateModified: "2026-09-24",
+    author: "ZeGenX",
+    img: websitespeedanduserexperience,
+    imgAlt:
+      "Website speed optimization and user experience for business websites",
+    featured: false,
+    indexable: true,
+    content: websiteSpeedUserExperienceContent,
+  },
+  // =======================================App Development Cost in India========================================================
+
+  {
+    slug: "app-development-cost-in-india",
+    tag: "Mobile App Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title:
+      "How Much Does App Development Cost in India? A Practical Guide for Businesses",
+    excerpt:
+      "Understand the key factors that influence app development cost in India, including features, platforms, UI/UX, backend development, integrations, security, testing and maintenance.",
+    metaTitle:
+      "How Much Does App Development Cost in India? A Practical Guide | ZeGenX",
+    metaDescription:
+      "Learn what determines app development cost in India, from features and platforms to UI/UX, backend development, integrations, security, testing and maintenance.",
+    datePublished: "2026-09-24",
+    dateModified: "2026-09-24",
+    author: "ZeGenX",
+    img: appdevelopmentcostinindia,
+    imgAlt: "Mobile app development cost in India for businesses",
+    featured: false,
+    indexable: true,
+    content: appDevelopmentCostIndiaContent,
+  },
+
   // =========================================== Why Your Business Needs an App ======================================================
   {
     slug: "mobile-app-development-for-business-growth",
@@ -4924,28 +4994,5 @@ export const articles = [
     featured: false,
     indexable: true,
     content: customVsReadyMadeAppContent,
-  },
-
-  {
-    slug: "app-development-cost-in-india",
-    tag: "Mobile App Development",
-    date: "Sep 2026",
-    read: "8 min",
-    title:
-      "How Much Does App Development Cost in India? A Practical Guide for Businesses",
-    excerpt:
-      "Understand the key factors that influence app development cost in India, including features, platforms, UI/UX, backend development, integrations, security, testing and maintenance.",
-    metaTitle:
-      "How Much Does App Development Cost in India? A Practical Guide | ZeGenX",
-    metaDescription:
-      "Learn what determines app development cost in India, from features and platforms to UI/UX, backend development, integrations, security, testing and maintenance.",
-    datePublished: "2026-09-24",
-    dateModified: "2026-09-24",
-    author: "ZeGenX",
-    img: appdevelopmentcostinindia,
-    imgAlt: "Mobile app development cost in India for businesses",
-    featured: false,
-    indexable: true,
-    content: appDevelopmentCostIndiaContent,
   },
 ];
