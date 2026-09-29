@@ -1,5 +1,5 @@
 "use client";
-import { CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 // Note: breadcrumb was removed — the real site Navbar (rendered by your
 // Layout component) already shows Home/Services/etc, so a second nav-style
@@ -61,8 +61,8 @@ export default function ServiceHero({
 
       {/* ── Decorative background layer ── */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#2E7BEE]/10 blur-3xl" />
-        <div className="absolute top-1/3 -left-32 w-[320px] h-[320px] rounded-full bg-[#F2A65A]/10 blur-3xl" />
+        <div className="absolute -top-24 -right-24 w-105 h-105 rounded-full bg-[#2E7BEE]/10 blur-3xl" />
+        <div className="absolute top-1/3 -left-32 w-[320px] h-80 rounded-full bg-[#F2A65A]/10 blur-3xl" />
         <svg
           className="absolute inset-0 w-full h-full opacity-[0.35]"
           aria-hidden="true"
@@ -192,18 +192,18 @@ export default function ServiceHero({
               doesn't get too tall as it widens. */}
           <div className="hero-image-in relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-xl">
-              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-[#2E7BEE]/15 to-[#F2A65A]/10 blur-2xl" />
+              <div className="absolute -inset-4 rounded-4xl bg-linear-to-br from-[#2E7BEE]/15 to-[#F2A65A]/10 blur-2xl" />
 
               {heroImage ? (
                 <div className="relative z-10 w-full rounded-[10px] overflow-hidden">
                   <img
                     src={heroImage}
                     alt={`${title} ${highlight}`}
-                    className="w-full aspect-[4/3] object-cover"
+                    className="w-full aspect-4/3 object-cover"
                   />
                 </div>
               ) : (
-                <div className="relative z-10 w-full aspect-[4/3] rounded-3xl bg-white/70 border border-black/5 flex items-center justify-center">
+                <div className="relative z-10 w-full aspect-4/3 rounded-3xl bg-white/70 border border-black/5 flex items-center justify-center">
                   <span
                     className="text-gray-400 text-center px-8"
                     style={{

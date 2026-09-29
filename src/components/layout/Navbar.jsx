@@ -12,7 +12,7 @@ const navLinks = [
   { label: "Services" },
   { label: "Work", to: "/work" },
   { label: "Industry", to: "/industry" },
-  { label: "Insights", to: "/insights" },
+  { label: "Blogs", to: "/insights" },
   { label: "Our Story", to: "/our-story" },
 ];
 
@@ -193,7 +193,7 @@ export default function Navbar() {
           ====================================================== */}
 
       <div
-        className="h-[3px] w-full transition-opacity duration-500"
+        className="h-0.75 w-full transition-opacity duration-500"
         style={{
           background:
             "linear-gradient(90deg, #F2A93B 0%, #F2C878 55%, transparent 100%)",
@@ -281,7 +281,7 @@ export default function Navbar() {
                     <path d="M6 9l6 6 6-6" />
                   </svg>
                   <span
-                    className={`absolute left-0 -bottom-0.5 h-[2px] rounded-full bg-[#F2A93B] transition-all duration-300 ${
+                    className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#F2A93B] transition-all duration-300 ${
                       servicesOpen ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                     aria-hidden="true"
@@ -302,7 +302,7 @@ export default function Navbar() {
                   onMouseEnter={handleServicesEnter}
                   onMouseLeave={handleServicesLeave}
                 >
-                  <div className="w-[560px] lg:w-[640px] rounded-2xl border border-[#0E1233]/8 bg-white shadow-[0_20px_50px_rgba(14,18,51,0.14)] p-5">
+                  <div className="w-140 lg:w-160 rounded-2xl border border-[#0E1233]/8 bg-white shadow-[0_20px_50px_rgba(14,18,51,0.14)] p-5">
                     <div className="grid grid-cols-2 gap-1.5">
                       {services.map((service) => (
                         <Link
@@ -381,7 +381,7 @@ export default function Navbar() {
                       {link.label}
 
                       <span
-                        className={`absolute left-0 -bottom-0.5 h-[2px] rounded-full bg-[#F2A93B] transition-all duration-300 ease-out ${
+                        className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#F2A93B] transition-all duration-300 ease-out ${
                           isActive ? "w-full" : "w-0 group-hover:w-full"
                         }`}
                         aria-hidden="true"
@@ -461,7 +461,7 @@ export default function Navbar() {
       <div
         id="mobile-navigation"
         className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-          open ? "max-h-[36rem] mt-4 opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-144 mt-4 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <ul className="flex flex-col gap-1 rounded-2xl border border-[#0E1233]/8 bg-white shadow-[0_16px_40px_rgba(14,18,51,0.1)] p-3 max-h-[70vh] overflow-y-auto">
@@ -512,7 +512,7 @@ export default function Navbar() {
                   id="mobile-services-menu"
                   className={`overflow-hidden transition-all duration-300 ease-in-out ${
                     mobileServicesOpen
-                      ? "max-h-[32rem] opacity-100"
+                      ? "max-h-128 opacity-100"
                       : "max-h-0 opacity-0"
                   }`}
                 >

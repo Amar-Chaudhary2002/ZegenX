@@ -267,12 +267,6 @@ export default function ContactPage() {
         : "border-gray-300 focus:border-[#23004F]"
     }`;
 
-  const ErrorText = ({ field }) =>
-    errors[field] ? (
-      <p className="text-red-500 text-xs mt-1.5" role="alert">
-        {errors[field]}
-      </p>
-    ) : null;
 
   return (
     <div className="w-full bg-white overflow-x-hidden">
@@ -335,7 +329,7 @@ export default function ContactPage() {
           className="
             absolute
             inset-0
-            bg-gradient-to-b
+            bg-linear-to-b
             from-transparent
             via-transparent
             to-white
@@ -477,18 +471,18 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   aria-label={`ZeGenX on ${social.name}`}
                   className="
-                    w-9
-                    h-9
+                    w-12
+                    h-8
                     sm:w-10
                     sm:h-10
                     rounded-full
-                    border
-                    border-gray-300
+                    //border
+                   // border-gray-300
                     flex
                     items-center
                     justify-center
-                    hover:border-[#23004F]
-                    hover:bg-[#23004F]
+                    //hover:border-[#23004F]
+                    //hover:bg-[#23004F]
                     group
                     transition-colors
                     duration-300
@@ -503,11 +497,11 @@ export default function ContactPage() {
                     alt=""
                     aria-hidden="true"
                     className="
-                      w-4
-                      h-4
+                      w-8
+                      h-8
                       object-contain
-                      group-hover:brightness-0
-                      group-hover:invert
+                      //group-hover:brightness-0
+                      //group-hover:invert
                       transition
                     "
                     width="16"
@@ -848,7 +842,7 @@ export default function ContactPage() {
                     w-4
                     h-4
                     accent-[#23004F]
-                    flex-shrink-0
+                    shrink-0
                   "
                 />
 
@@ -1089,7 +1083,7 @@ export default function ContactPage() {
                           flex
                           items-center
                           justify-center
-                          flex-shrink-0
+                          shrink-0
                           transition-colors
                           duration-300
                         "
@@ -1116,7 +1110,7 @@ export default function ContactPage() {
                           className="
                             text-white/80
                             leading-5
-                            break-words
+                            wrap-break-word
                           "
                           style={{
                             fontFamily: "var(--font-sans)",
@@ -1247,7 +1241,7 @@ export default function ContactPage() {
                           flex
                           h-5
                           w-5
-                          flex-shrink-0
+                          shrink-0
                           items-center
                           justify-center
                           rounded-full
