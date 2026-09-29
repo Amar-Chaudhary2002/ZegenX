@@ -4,10 +4,10 @@ import { useState } from "react";
 import contactBg from "../../assets/contact-bg.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
-import youtubeIcon from "../../assets/youtube.webp";
+// import youtubeIcon from "../../assets/youtube.webp";
 import linkedinIcon from "../../assets/linkedin.webp";
 import xIcon from "../../assets/x.webp";
-import pinterestIcon from "../../assets/pinterest.webp";
+// import pinterestIcon from "../../assets/pinterest.webp";
 import { submitLeadForm } from "../../services/leadApi";
 
 import SEO from "../SEO";
@@ -21,33 +21,33 @@ const socials = [
   {
     name: "Instagram",
     icon: instagramIcon,
-    href: "#",
+    href: "https://www.instagram.com/zegenx?stkn=azdpYm02b2pjMWt6",
   },
   {
     name: "Facebook",
     icon: facebookIcon,
-    href: "#",
+    href: "https://www.facebook.com/share/1981XgeSHM/",
   },
-  {
-    name: "YouTube",
-    icon: youtubeIcon,
-    href: "#",
-  },
+  // {
+  //   name: "YouTube",
+  //   icon: youtubeIcon,
+  //   href: "#",
+  // },
   {
     name: "LinkedIn",
     icon: linkedinIcon,
-    href: "#",
+    href: "https://www.linkedin.com/company/zegenx-solution-pvt-ltd/",
   },
   {
     name: "X",
     icon: xIcon,
-    href: "#",
+    href: "https://x.com/zegenx",
   },
-  {
-    name: "Pinterest",
-    icon: pinterestIcon,
-    href: "#",
-  },
+//   {
+//     name: "Pinterest",
+//     icon: pinterestIcon,
+//     href: "#",
+//   },
 ];
 
 const contactInfo = [
