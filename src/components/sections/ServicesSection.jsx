@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 
@@ -118,21 +118,62 @@ const stats = [
 const VISIBLE_COUNT = 4;
 
 /* -------------------------------------------------------
+   useTilt
+   Shared mouse-tracking hook. It sets CSS variables
+   (--mx, --my, --rx, --ry) that the CSS uses for the
+   3D tilt and the spotlight that follows the cursor.
+------------------------------------------------------- */
+
+function useTilt(strength = 12) {
+  const ref = useRef(null);
+
+  const onMouseMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+    el.style.setProperty("--ry", `${(x / rect.width - 0.5) * strength}deg`);
+    el.style.setProperty("--rx", `${(y / rect.height - 0.5) * -strength}deg`);
+  };
+
+  const onMouseLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
+
+  return { ref, onMouseMove, onMouseLeave };
+}
+
+/* -------------------------------------------------------
    Service Card
+   - Tilts toward the mouse (3D)
+   - Gold spotlight follows the cursor
+   - Icon pops, arrow becomes a gold circle
 ------------------------------------------------------- */
 
 function ServiceCard({ service, index, isNew }) {
+  const tilt = useTilt(12);
+
   return (
     <Link
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
       to={`/services/${service.slug}`}
       aria-label={`Learn more about ${service.title}`}
       className="
-        group relative rounded-2xl border border-black/10 bg-white p-6
+        zx-card group relative rounded-2xl border border-black/10 bg-white p-6
         shadow-sm flex flex-col justify-between
         min-h-[230px] sm:min-h-[260px]
         cursor-pointer overflow-hidden
-        transition-all duration-300 ease-out
-        hover:-translate-y-1 hover:shadow-md
         focus-visible:outline-none
         focus-visible:ring-2
         focus-visible:ring-[#E7B24C]
@@ -141,14 +182,16 @@ function ServiceCard({ service, index, isNew }) {
       style={
         isNew
           ? {
-              animation: "fadeSlideIn 0.45s ease-out both",
+              // "backwards" (not "both") so the animation does not
+              // lock the transform and block the hover tilt
+              animation: "fadeSlideIn 0.45s ease-out backwards",
               animationDelay: `${(index % VISIBLE_COUNT) * 70}ms`,
             }
           : undefined
       }
     >
       {/* Top row: icon + arrow */}
-      <div className="flex items-start justify-between">
+      <div className="relative z-10 flex items-start justify-between">
         {service.iconSrc ? (
           <img
             src={service.iconSrc}
@@ -158,7 +201,7 @@ function ServiceCard({ service, index, isNew }) {
             height="56"
             loading="lazy"
             decoding="async"
-            className="w-14 h-14 object-contain shrink-0"
+            className="zx-card-icon w-14 h-14 object-contain shrink-0"
           />
         ) : (
           <div
@@ -167,23 +210,15 @@ function ServiceCard({ service, index, isNew }) {
           />
         )}
 
-        <ArrowUpRight
-          size={20}
-          strokeWidth={1.75}
-          className="
-            text-black shrink-0
-            transition-transform duration-300 ease-out
-            group-hover:translate-x-0.5
-            group-hover:-translate-y-0.5
-          "
-          aria-hidden="true"
-        />
+        <span className="zx-card-arrow" aria-hidden="true">
+          <ArrowUpRight size={18} strokeWidth={2} />
+        </span>
       </div>
 
       {/* Service text */}
-      <div className="mt-6">
+      <div className="relative z-10 mt-6">
         <h3
-          className="text-black font-bold text-lg md:text-xl mb-2"
+          className="zx-card-title text-black font-bold text-lg md:text-xl mb-2"
           style={{
             fontFamily: "var(--font-sans)",
           }}
@@ -202,6 +237,148 @@ function ServiceCard({ service, index, isNew }) {
         </p>
       </div>
     </Link>
+  );
+}
+
+/* -------------------------------------------------------
+   Stat Item
+   - Same tilt + spotlight hover as the service cards
+   - Number counts up from 0 every time you hover it
+   - Number turns gold and grows
+------------------------------------------------------- */
+
+function StatItem({ stat }) {
+  const tilt = useTilt(10);
+  const frameRef = useRef(null);
+  const [display, setDisplay] = useState(stat.value);
+
+  // Splits "120+" -> 120 and "+", "98%" -> 98 and "%", "24/7" -> 24 and "/7"
+  const match = String(stat.value).match(/^(\d+)(.*)$/);
+  const target = match ? parseInt(match[1], 10) : null;
+  const suffix = match ? match[2] : "";
+
+  // Stop any running animation when the component unmounts
+  useEffect(() => {
+    return () => cancelAnimationFrame(frameRef.current);
+  }, []);
+
+  const startCountUp = () => {
+    if (target === null) return;
+
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    cancelAnimationFrame(frameRef.current);
+
+    const duration = 900; // ms
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out
+
+      setDisplay(`${Math.round(target * eased)}${suffix}`);
+
+      if (progress < 1) {
+        frameRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    frameRef.current = requestAnimationFrame(tick);
+  };
+
+  const handleMouseLeave = () => {
+    cancelAnimationFrame(frameRef.current);
+    setDisplay(stat.value);
+    tilt.onMouseLeave();
+  };
+
+  return (
+    <div
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseEnter={startCountUp}
+      onMouseLeave={handleMouseLeave}
+      className="
+        zx-stat
+        flex
+        flex-col
+        items-center
+        text-center
+      "
+    >
+      {stat.iconSrc ? (
+        <img
+          src={stat.iconSrc}
+          alt=""
+          aria-hidden="true"
+          width="44"
+          height="44"
+          loading="lazy"
+          decoding="async"
+          className="
+            zx-stat-icon
+            w-10 h-10
+            sm:w-11 sm:h-11
+            object-contain
+            mb-3
+          "
+        />
+      ) : (
+        <div
+          className="
+            zx-stat-icon
+            w-10 h-10
+            rounded-full
+            bg-gray-100
+            mb-3
+          "
+          aria-hidden="true"
+        />
+      )}
+
+      {/* The hidden copy keeps the width fixed so the layout
+          does not jump while the number is counting */}
+      <span
+        className="zx-stat-value relative inline-block text-black font-medium mb-1"
+        aria-label={stat.value}
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: "clamp(26px, 5vw, 44px)",
+          lineHeight: 1,
+        }}
+      >
+        <span className="invisible" aria-hidden="true">
+          {stat.value}
+        </span>
+
+        <span
+          className="absolute inset-0 flex items-center justify-center"
+          aria-hidden="true"
+        >
+          {display}
+        </span>
+      </span>
+
+      <span
+        className="
+          text-[#676767]
+          text-center
+          leading-relaxed
+          whitespace-pre-line
+        "
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontSize: BODY_PX,
+        }}
+      >
+        {stat.label}
+      </span>
+    </div>
   );
 }
 
@@ -231,6 +408,192 @@ export default function ServicesSection({ defaultExpanded = false }) {
           }
         }
 
+        /* ---------- Service card hover ---------- */
+
+        .zx-card {
+          --mx: 50%;
+          --my: 50%;
+          --rx: 0deg;
+          --ry: 0deg;
+
+          transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+          transition:
+            transform 0.25s ease-out,
+            box-shadow 0.35s ease,
+            border-color 0.35s ease;
+          will-change: transform;
+        }
+
+        /* Golden spotlight that follows the mouse */
+        .zx-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.35s ease;
+         
+        }
+
+        .zx-card-icon {
+          transition:
+            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+            filter 0.4s ease;
+        }
+
+        .zx-card-arrow {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 9999px;
+          color: #000;
+          transition:
+            background 0.3s ease,
+            color 0.3s ease,
+            transform 0.3s ease;
+        }
+
+        .zx-card-title {
+          transition: color 0.3s ease;
+        }
+
+        /* ---------- Stat hover (base) ---------- */
+
+        .zx-stat {
+          --mx: 50%;
+          --my: 50%;
+          --rx: 0deg;
+          --ry: 0deg;
+
+          position: relative;
+          cursor: default;
+          overflow: hidden;
+          padding: 22px 12px;
+          border-radius: 20px;
+          border: 1px solid transparent;
+
+          /* Solid background is needed so the icon's white box
+             can blend away (mix-blend-mode on the icon) */
+          background: #fff;
+
+          transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+          transition:
+            transform 0.25s ease-out,
+            box-shadow 0.35s ease,
+            border-color 0.35s ease;
+          will-change: transform;
+        }
+
+        /* Keep all content above the spotlight */
+        .zx-stat > * {
+          position: relative;
+          z-index: 1;
+        }
+
+        .zx-stat::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.35s ease;
+        }
+
+        .zx-stat-icon {
+          /* Hides the white/off-white box around the icon images.
+             Delete this line if you do not want it. */
+          mix-blend-mode: multiply;
+
+          transition:
+            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+            filter 0.4s ease;
+          will-change: transform;
+        }
+
+        .zx-stat-value {
+          font-variant-numeric: tabular-nums;
+          transition:
+            color 0.3s ease,
+            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+            text-shadow 0.3s ease;
+        }
+
+        /* ---------- Hover effects (mouse devices only) ---------- */
+
+        @media (hover: hover) and (pointer: fine) {
+          /* Service cards */
+          .zx-card:hover {
+            transform:
+              perspective(900px)
+              rotateX(var(--rx))
+              rotateY(var(--ry))
+              translateY(-12px)
+              scale(1.04);
+
+            border-color: rgba(231, 178, 76, 0.7);
+            box-shadow:
+              0 28px 55px -12px rgba(231, 178, 76, 0.35),
+              0 18px 30px -18px rgba(0, 0, 0, 0.25);
+            z-index: 5;
+          }
+
+          .zx-card:hover::before {
+            opacity: 1;
+          }
+
+          .zx-card:hover .zx-card-icon {
+            transform: translateY(-6px) scale(1.18) rotate(-5deg);
+            filter: drop-shadow(0 10px 14px rgba(231, 178, 76, 0.45));
+          }
+
+          .zx-card:hover .zx-card-arrow {
+            background: linear-gradient(135deg, #F4D79A, #cbb894);
+            color: #2A1E05;
+            transform: translate(3px, -3px) scale(1.1);
+          }
+
+          .zx-card:hover .zx-card-title {
+            color: #B8801A;
+          }
+
+          /* Stats */
+          .zx-stat:hover {
+            transform:
+              perspective(900px)
+              rotateX(var(--rx))
+              rotateY(var(--ry))
+              translateY(-10px)
+              scale(1.05);
+
+            border-color: rgba(231, 178, 76, 0.6);
+            // box-shadow:
+            //   0 24px 45px -14px rgba(231, 178, 76, 0.4),
+            //   0 14px 26px -18px rgba(0, 0, 0, 0.22);
+            z-index: 5;
+          }
+
+          .zx-stat:hover::before {
+            opacity: 1;
+          }
+
+          .zx-stat:hover .zx-stat-icon {
+            transform: translateY(-8px) scale(1.2) rotate(-5deg);
+            filter: drop-shadow(0 10px 14px rgba(231, 178, 76, 0.45));
+          }
+
+          .zx-stat:hover .zx-stat-value {
+            color: #bda780;
+            transform: scale(1.12);
+            text-shadow: 0 6px 22px rgba(231, 178, 76, 0.45);
+          }
+        }
+
+        /* ---------- Start project button ---------- */
+
         .zx-start-btn {
           box-shadow:
             0 6px 20px rgba(231, 178, 76, 0.28);
@@ -253,49 +616,29 @@ export default function ServicesSection({ defaultExpanded = false }) {
           transform: translate(2px, -2px);
         }
 
-        .zx-stat {
-          cursor: default;
-        }
-
-        .zx-stat-icon {
-          transition:
-            transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-            filter 0.35s ease;
-
-          will-change: transform;
-        }
-
-        .zx-stat:hover .zx-stat-icon {
-          transform:
-            translateY(-6px)
-            scale(1.12)
-            rotate(-4deg);
-
-          filter:
-            drop-shadow(
-              0 8px 14px rgba(231, 178, 76, 0.35)
-            );
-        }
-
-        .zx-stat:hover .zx-stat-value {
-          color: #E7B24C;
-        }
-
-        .zx-stat-value {
-          transition:
-            color 0.3s ease;
-        }
+        /* ---------- Reduced motion ---------- */
 
         @media (prefers-reduced-motion: reduce) {
           .zx-service-card {
             animation: none !important;
           }
 
-          .zx-start-btn:hover {
-            transform: none;
+          .zx-card,
+          .zx-card:hover,
+          .zx-stat,
+          .zx-stat:hover {
+            transform: none !important;
           }
 
-          .zx-stat:hover .zx-stat-icon {
+          .zx-card-icon,
+          .zx-card:hover .zx-card-icon,
+          .zx-stat-icon,
+          .zx-stat:hover .zx-stat-icon,
+          .zx-stat:hover .zx-stat-value {
+            transform: none !important;
+          }
+
+          .zx-start-btn:hover {
             transform: none;
           }
 
@@ -364,6 +707,7 @@ export default function ServicesSection({ defaultExpanded = false }) {
 
         {/* Service cards */}
         <div
+          id="services-grid"
           className="
             grid
             grid-cols-1
@@ -384,6 +728,7 @@ export default function ServicesSection({ defaultExpanded = false }) {
             </div>
           ))}
         </div>
+
         {/* View more / less */}
         <div className="flex justify-center mt-10">
           <button
@@ -527,83 +872,12 @@ export default function ServicesSection({ defaultExpanded = false }) {
               grid
               grid-cols-2
               sm:grid-cols-4
-              gap-6
+              gap-4
             "
             aria-label="ZeGenX business results"
           >
             {stats.map((stat) => (
-              <div
-                key={stat.value}
-                className="
-                  zx-stat
-                  group
-                  flex
-                  flex-col
-                  items-center
-                  text-center
-                "
-              >
-                {stat.iconSrc ? (
-                  <img
-                    src={stat.iconSrc}
-                    alt=""
-                    aria-hidden="true"
-                    width="44"
-                    height="44"
-                    loading="lazy"
-                    decoding="async"
-                    className="
-                      zx-stat-icon
-                      w-10 h-10
-                      sm:w-11 sm:h-11
-                      object-contain
-                      mb-3
-                    "
-                  />
-                ) : (
-                  <div
-                    className="
-                      zx-stat-icon
-                      w-10 h-10
-                      rounded-full
-                      bg-gray-100
-                      mb-3
-                    "
-                    aria-hidden="true"
-                  />
-                )}
-
-                <span
-                  className="
-                    zx-stat-value
-                    text-black
-                    font-medium
-                    mb-1
-                  "
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "clamp(26px, 5vw, 44px)",
-                    lineHeight: 1,
-                  }}
-                >
-                  {stat.value}
-                </span>
-
-                <span
-                  className="
-                    text-[#676767]
-                    text-center
-                    leading-relaxed
-                    whitespace-pre-line
-                  "
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: BODY_PX,
-                  }}
-                >
-                  {stat.label}
-                </span>
-              </div>
+              <StatItem key={stat.value} stat={stat} />
             ))}
           </div>
         </div>

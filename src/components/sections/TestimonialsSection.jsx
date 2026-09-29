@@ -28,18 +28,42 @@ const base = [
   },
 ];
 
-/*
- * Triple the testimonials to preserve the existing
- * infinite-carousel visual effect.
- */
-const testimonials = [...base, ...base, ...base];
-
 const LEN = base.length;
-const START = LEN;
 
 const CARD_W = 340;
 const GAP = 24;
 const AUTOPLAY_MS = 4800;
+
+/*
+ * The carousel position is an ever-increasing number, and the
+ * testimonial shown at each position is base[position % LEN].
+ * Only the cards around the center are rendered (WINDOW on each
+ * side), so the loop is endless and needs no "jump back" trick.
+ */
+const WINDOW = 3;
+const BASE_POS = LEN * 20;
+
+const mod = (n) => ((n % LEN) + LEN) % LEN;
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+/* -------------------------------------------------------
+   SplitWords
+   Splits text into words so each word can animate in with
+   a stagger. The text itself is unchanged.
+------------------------------------------------------- */
+
+function SplitWords({ text, start = 0, step = 18 }) {
+  const words = text.split(" ");
+
+  return words.map((word, i) => (
+    <span key={`${word}-${i}`}>
+      <span className="zx-word" style={{ "--wd": `${start + i * step}ms` }}>
+        {word}
+      </span>
+      {i < words.length - 1 ? " " : null}
+    </span>
+  ));
+}
 
 /* -------------------------------------------------------
    Star rating icon
@@ -54,7 +78,9 @@ const Stars = ({ isActive }) => (
         height="16"
         viewBox="0 0 20 20"
         fill={isActive ? "#facc15" : "#c4b5fd"}
+        className={isActive ? "zx-star-on" : ""}
         style={{
+          "--i": index,
           transition: "transform 0.3s ease, fill 0.3s ease",
           transitionDelay: `${index * 40}ms`,
         }}
@@ -77,7 +103,7 @@ const QuoteMark = ({ isActive }) => (
     height="30"
     viewBox="0 0 32 24"
     fill="none"
-    className="mb-3"
+    className={`mb-3 ${isActive ? "zx-quote-on" : ""}`}
     style={{
       opacity: isActive ? 0.9 : 0.25,
       transition: "opacity 0.4s ease",
@@ -97,178 +123,207 @@ const QuoteMark = ({ isActive }) => (
 ------------------------------------------------------- */
 
 export default function TestimonialsSection() {
-  const [active, setActive] = useState(START + 2);
+  const [pos, setPos] = useState(BASE_POS + 2);
 
-  const [animated, setAnimated] = useState(true);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [dragX, setDragX] = useState(0);
 
-  const [paused, setPaused] = useState(false);
+  const [vw, setVw] = useState(1200);
+  const [ready, setReady] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
-  const dragStart = useRef(null);
+  const rootRef = useRef(null);
+  const viewportRef = useRef(null);
+  const dragRef = useRef(null);
+  const suppressClickRef = useRef(false);
 
-  const resetTimerRef = useRef(null);
+  const paused = hoverPaused || focusPaused || dragging;
+
+  // Card width shrinks on very small phones so it never overflows
+  const cardW = Math.min(CARD_W, Math.max(240, vw - 56));
+  const step = cardW + GAP;
 
   /* -----------------------------------------------------
-     Move to a specific testimonial.
-
-     The middle copy of the tripled array is used as
-     the stable carousel range. When the carousel moves
-     outside that range, it is silently repositioned
-     back into the middle copy.
+     Navigation
   ----------------------------------------------------- */
 
-  const goTo = useCallback((index) => {
-    setAnimated(true);
+  const goTo = useCallback((target) => {
+    setPos(target);
+  }, []);
 
-    setActive((index + testimonials.length) % testimonials.length);
+  const next = useCallback(() => {
+    setPos((p) => p + 1);
+  }, []);
 
-    if (resetTimerRef.current) {
-      window.clearTimeout(resetTimerRef.current);
-    }
+  const previous = useCallback(() => {
+    setPos((p) => p - 1);
+  }, []);
 
-    resetTimerRef.current = window.setTimeout(() => {
-      setAnimated(false);
-
-      setActive((previous) => {
-        if (previous >= LEN * 2) {
-          return previous - LEN;
-        }
-
-        if (previous < LEN) {
-          return previous + LEN;
-        }
-
-        return previous;
-      });
-    }, 550);
+  // Dots: move along the shortest path to the chosen testimonial
+  const goToDot = useCallback((index) => {
+    setPos((p) => {
+      let delta = mod(index - p);
+      if (delta > LEN / 2) delta -= LEN;
+      return p + delta;
+    });
   }, []);
 
   /* -----------------------------------------------------
-     Next / previous
+     Measure the slider (keeps the active card centered)
   ----------------------------------------------------- */
 
-  const next = useCallback(() => {
-    goTo(active + 1);
-  }, [active, goTo]);
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return undefined;
 
-  const previous = useCallback(() => {
-    goTo(active - 1);
-  }, [active, goTo]);
+    const update = () => {
+      setVw(el.clientWidth || window.innerWidth);
+    };
+
+    update();
+
+    // Enable transitions only after the first measurement
+    const frame = requestAnimationFrame(() => setReady(true));
+
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", update);
+      return () => {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("resize", update);
+      };
+    }
+
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
+
+  /* -----------------------------------------------------
+     Scroll reveal + on-screen detection
+  ----------------------------------------------------- */
+
+  useEffect(() => {
+    const el = rootRef.current;
+
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      setRevealed(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setRevealed(true);
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   /* -----------------------------------------------------
      Autoplay
 
-     The original carousel automatically advances every
-     4.8 seconds. That visual behavior is preserved.
+     The carousel automatically advances every 4.8 seconds
+     (same as the original). It now also pauses while the
+     section is off-screen.
   ----------------------------------------------------- */
 
   useEffect(() => {
-    if (paused) {
+    if (paused || !visible) {
       return undefined;
     }
 
     const id = window.setInterval(() => {
-      setActive((current) => {
-        const nextIndex = current + 1;
-
-        if (nextIndex >= testimonials.length) {
-          return LEN;
-        }
-
-        return nextIndex;
-      });
-
-      setAnimated(true);
-
-      if (resetTimerRef.current) {
-        window.clearTimeout(resetTimerRef.current);
-      }
-
-      resetTimerRef.current = window.setTimeout(() => {
-        setAnimated(false);
-
-        setActive((current) => {
-          if (current >= LEN * 2) {
-            return current - LEN;
-          }
-
-          if (current < LEN) {
-            return current + LEN;
-          }
-
-          return current;
-        });
-      }, 550);
+      setPos((p) => p + 1);
     }, AUTOPLAY_MS);
 
-    return () => {
-      window.clearInterval(id);
-
-      if (resetTimerRef.current) {
-        window.clearTimeout(resetTimerRef.current);
-      }
-    };
-  }, [paused]);
+    return () => window.clearInterval(id);
+  }, [paused, visible]);
 
   /* -----------------------------------------------------
-     Cleanup
+     Drag / swipe with live follow + momentum
   ----------------------------------------------------- */
 
-  useEffect(() => {
-    return () => {
-      if (resetTimerRef.current) {
-        window.clearTimeout(resetTimerRef.current);
-      }
+  const onPointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    const now = performance.now();
+
+    dragRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      lastX: event.clientX,
+      lastT: now,
+      v: 0,
+      active: false,
     };
-  }, []);
-
-  /* -----------------------------------------------------
-     Mouse / touch dragging
-  ----------------------------------------------------- */
-
-  const onMouseDown = (event) => {
-    dragStart.current = event.clientX;
-
-    setPaused(true);
   };
 
-  const onMouseUp = (event) => {
-    if (dragStart.current === null) {
-      return;
+  const onPointerMove = (event) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+
+    const dx = event.clientX - drag.x;
+
+    if (!drag.active) {
+      if (Math.abs(dx) < 6) return;
+
+      // Mostly vertical movement: let the page scroll instead
+      if (Math.abs(event.clientY - drag.y) > Math.abs(dx)) {
+        dragRef.current = null;
+        return;
+      }
+
+      drag.active = true;
+      setDragging(true);
+
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Pointer capture is optional
+      }
     }
 
-    const diff = dragStart.current - event.clientX;
+    const now = performance.now();
+    drag.v = (event.clientX - drag.lastX) / Math.max(now - drag.lastT, 1);
+    drag.lastX = event.clientX;
+    drag.lastT = now;
 
-    if (diff > 50) {
-      goTo(active + 1);
-    } else if (diff < -50) {
-      goTo(active - 1);
-    }
-
-    dragStart.current = null;
-    setPaused(false);
+    setDragX(dx);
   };
 
-  const onTouchStart = (event) => {
-    dragStart.current = event.touches[0].clientX;
+  const finishDrag = (event, cancelled) => {
+    const drag = dragRef.current;
+    dragRef.current = null;
 
-    setPaused(true);
-  };
+    if (!drag || !drag.active) return;
 
-  const onTouchEnd = (event) => {
-    if (dragStart.current === null) {
-      return;
+    suppressClickRef.current = true;
+    window.setTimeout(() => {
+      suppressClickRef.current = false;
+    }, 0);
+
+    const dx = event.clientX - drag.x;
+    const projected = dx + drag.v * 140; // add a little momentum
+    const steps = cancelled ? 0 : clamp(Math.round(-projected / step), -3, 3);
+
+    setDragging(false);
+    setDragX(0);
+
+    if (steps !== 0) {
+      setPos((p) => p + steps);
     }
-
-    const diff = dragStart.current - event.changedTouches[0].clientX;
-
-    if (diff > 50) {
-      goTo(active + 1);
-    } else if (diff < -50) {
-      goTo(active - 1);
-    }
-
-    dragStart.current = null;
-    setPaused(false);
   };
 
   /* -----------------------------------------------------
@@ -288,13 +343,48 @@ export default function TestimonialsSection() {
     }
   };
 
-  const offset = active * (CARD_W + GAP);
+  /* -----------------------------------------------------
+     Active card: parallax + spotlight following the mouse
+  ----------------------------------------------------- */
 
-  const dotActive = active % LEN;
+  const onCardMove = (event) => {
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    el.style.setProperty("--px", String((x / rect.width - 0.5) * 2));
+    el.style.setProperty("--py", String((y / rect.height - 0.5) * 2));
+    el.style.setProperty("--sx", `${x}px`);
+    el.style.setProperty("--sy", `${y}px`);
+  };
+
+  const onCardLeave = (event) => {
+    const el = event.currentTarget;
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
+  };
+
+  /* -----------------------------------------------------
+     Layout numbers
+  ----------------------------------------------------- */
+
+  const startPos = pos - WINDOW;
+  const positions = Array.from(
+    { length: WINDOW * 2 + 1 },
+    (_, i) => startPos + i,
+  );
+
+  const trackX = vw / 2 - (pos * step + cardW / 2) + dragX;
+
+  const dotActive = mod(pos);
 
   return (
     <section
-      className="w-full py-10 overflow-hidden"
+      ref={rootRef}
+      className={`zx-t-root w-full py-10 overflow-hidden ${
+        revealed ? "is-revealed" : ""
+      }`}
       aria-labelledby="testimonials-heading"
     >
       <style>{`
@@ -303,10 +393,279 @@ export default function TestimonialsSection() {
           outline-offset: 3px;
         }
 
+        /* ---------- Scroll reveal ---------- */
+
+        .zx-rv {
+          opacity: 0;
+          translate: 0 28px;
+          transition:
+            opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+            translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+        }
+
+        .is-revealed .zx-rv {
+          opacity: 1;
+          translate: 0 0;
+        }
+
+        /* Small label: letters glide from wide to normal spacing */
+        .zx-track-in {
+          opacity: 0;
+        }
+
+        .is-revealed .zx-track-in {
+          animation: zxTrackIn 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        /* Heading: letter-by-letter rise */
+        .zx-letter {
+          display: inline-block;
+          opacity: 0;
+        }
+
+        .is-revealed .zx-letter {
+          animation: zxLetter 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+          animation-delay: var(--wd, 0ms);
+        }
+
+        /* Testimonial text: word-by-word reveal (active card only) */
+        .zx-word {
+          display: inline-block;
+          opacity: 0;
+        }
+
+        .is-revealed .zx-word {
+          animation: zxWord 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+          animation-delay: var(--wd, 0ms);
+        }
+
+        /* ---------- Active card effects ---------- */
+
+        .zx-active-card {
+          animation: zxFloat 5.5s ease-in-out infinite;
+        }
+
+        .zx-glow {
+          translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -12px);
+          transition: translate 0.3s ease-out;
+          animation: zxGlow 6s ease-in-out infinite alternate;
+        }
+
+        .zx-sweep {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background: linear-gradient(
+            105deg,
+            transparent 35%,
+            rgba(255, 255, 255, 0.22) 50%,
+            transparent 65%
+          );
+          transform: translateX(-120%);
+          animation: zxSweep 1.2s 0.25s ease-out both;
+        }
+
+        .zx-spot {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          background: radial-gradient(
+            220px circle at var(--sx, 50%) var(--sy, 30%),
+            rgba(255, 255, 255, 0.14),
+            transparent 70%
+          );
+        }
+
+        .zx-quote-on {
+          translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 8px);
+          transition: translate 0.3s ease-out;
+          animation: zxQuoteIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .zx-star-on {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation:
+            zxStarPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+            zxTwinkle 3.6s ease-in-out infinite;
+          animation-delay:
+            calc(var(--i) * 80ms + 150ms),
+            calc(var(--i) * 180ms + 1500ms);
+        }
+
+        /* ---------- Arrows + dots ---------- */
+
+        .zx-arrow-icon {
+          transition: transform 0.3s ease;
+        }
+
+        .zx-dot-on {
+          animation: zxDotPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ---------- Hover effects (mouse devices only) ---------- */
+
+        @media (hover: hover) and (pointer: fine) {
+          .zx-t-root article:hover .zx-spot {
+            opacity: 1;
+          }
+
+          .zx-arrow-prev:hover .zx-arrow-icon {
+            transform: translateX(-3px);
+          }
+
+          .zx-arrow-next:hover .zx-arrow-icon {
+            transform: translateX(3px);
+          }
+
+          .zx-dot:hover {
+            transform: scaleY(1.5);
+          }
+        }
+
+        /* ---------- Keyframes ---------- */
+
+        @keyframes zxTrackIn {
+          from {
+            opacity: 0;
+            letter-spacing: 0.7em;
+          }
+          to {
+            opacity: 1;
+            letter-spacing: 0.2em;
+          }
+        }
+
+        @keyframes zxLetter {
+          from {
+            opacity: 0;
+            transform: translateY(0.6em) scale(0.9);
+            filter: blur(8px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+            filter: blur(0);
+          }
+        }
+
+        @keyframes zxWord {
+          from {
+            opacity: 0;
+            transform: translateY(0.5em);
+            filter: blur(5px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+            filter: blur(0);
+          }
+        }
+
+        @keyframes zxFloat {
+          0%, 100% {
+            translate: 0 0;
+          }
+          50% {
+            translate: 0 -6px;
+          }
+        }
+
+        @keyframes zxGlow {
+          from {
+            transform: scale(1);
+            opacity: 0.8;
+          }
+          to {
+            transform: scale(1.3);
+            opacity: 1;
+          }
+        }
+
+        @keyframes zxSweep {
+          from {
+            transform: translateX(-120%);
+          }
+          to {
+            transform: translateX(120%);
+          }
+        }
+
+        @keyframes zxQuoteIn {
+          from {
+            transform: scale(0.4) rotate(-20deg);
+            opacity: 0;
+          }
+          to {
+            transform: none;
+            opacity: 0.9;
+          }
+        }
+
+        @keyframes zxStarPop {
+          from {
+            transform: scale(0) rotate(-40deg);
+          }
+          to {
+            transform: none;
+          }
+        }
+
+        @keyframes zxTwinkle {
+          0%, 70%, 100% {
+            transform: scale(1);
+          }
+          85% {
+            transform: scale(1.3);
+          }
+        }
+
+        @keyframes zxDotPop {
+          0% {
+            transform: scaleY(1);
+          }
+          40% {
+            transform: scaleY(1.8);
+          }
+          100% {
+            transform: scaleY(1);
+          }
+        }
+
+        /* ---------- Reduced motion ---------- */
+
         @media (prefers-reduced-motion: reduce) {
           .zx-testimonial-motion {
             transition: none !important;
             animation: none !important;
+          }
+
+          .zx-rv {
+            opacity: 1 !important;
+            translate: none !important;
+            transition: none !important;
+          }
+
+          .zx-track-in,
+          .zx-letter,
+          .zx-word {
+            opacity: 1 !important;
+            animation: none !important;
+          }
+
+          .zx-active-card,
+          .zx-glow,
+          .zx-sweep,
+          .zx-quote-on,
+          .zx-star-on,
+          .zx-dot-on {
+            animation: none !important;
+          }
+
+          .zx-sweep {
+            display: none;
           }
         }
       `}</style>
@@ -318,6 +677,7 @@ export default function TestimonialsSection() {
       <div className="text-center mb-3">
         <span
           className="
+            zx-track-in
             inline-block
             text-[#6d28d9]
             text-xs
@@ -337,6 +697,7 @@ export default function TestimonialsSection() {
       <div className="text-center mb-10">
         <h2
           id="testimonials-heading"
+          aria-label="Testimonials"
           className="text-black mb-3"
           style={{
             fontFamily: '"Helvetica Neue", sans-serif',
@@ -347,7 +708,17 @@ export default function TestimonialsSection() {
             letterSpacing: "0",
           }}
         >
-          Testimonials
+          <span aria-hidden="true">
+            {"Testimonials".split("").map((letter, i) => (
+              <span
+                key={`${letter}-${i}`}
+                className="zx-letter"
+                style={{ "--wd": `${150 + i * 45}ms` }}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
         </h2>
       </div>
 
@@ -356,13 +727,20 @@ export default function TestimonialsSection() {
       ================================================== */}
 
       <div
-        className="relative w-full"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
+        className="zx-rv relative w-full"
+        style={{ "--d": "250ms" }}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setHoverPaused(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") setHoverPaused(false);
+        }}
+        onFocusCapture={(event) => {
+          if (event.target.matches?.(":focus-visible")) setFocusPaused(true);
+        }}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
-            setPaused(false);
+            setFocusPaused(false);
           }
         }}
         onKeyDown={onKeyDown}
@@ -405,6 +783,7 @@ export default function TestimonialsSection() {
         />
 
         <div
+          ref={viewportRef}
           className="
             w-full
             overflow-hidden
@@ -412,16 +791,11 @@ export default function TestimonialsSection() {
             active:cursor-grabbing
             select-none
           "
-          onMouseDown={onMouseDown}
-          onMouseUp={onMouseUp}
-          onMouseLeave={() => {
-            if (dragStart.current !== null) {
-              dragStart.current = null;
-              setPaused(false);
-            }
-          }}
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
+          style={{ touchAction: "pan-y" }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={(event) => finishDrag(event, false)}
+          onPointerCancel={(event) => finishDrag(event, true)}
         >
           <div
             className="
@@ -431,25 +805,44 @@ export default function TestimonialsSection() {
             "
             style={{
               gap: `${GAP}px`,
-              transform: `translateX(calc(50vw - ${offset + CARD_W / 2}px))`,
-              transition: animated
-                ? "transform 0.55s cubic-bezier(0.22,1,0.36,1)"
-                : "none",
+              transform: `translateX(${trackX}px)`,
+              transition:
+                dragging || !ready
+                  ? "none"
+                  : "transform 0.55s cubic-bezier(0.22,1,0.36,1)",
               paddingBlock: "28px",
+              willChange: "transform",
             }}
           >
-            {testimonials.map((testimonial, index) => {
-              const diff = index - active;
+            {/* Keeps every rendered card at its true position */}
+            <div
+              aria-hidden="true"
+              style={{
+                flex: "0 0 auto",
+                width: `${Math.max(startPos * step - GAP, 0)}px`,
+              }}
+            />
+
+            {positions.map((p) => {
+              const testimonial = base[mod(p)];
+
+              const diff = p - pos;
 
               const absDiff = Math.abs(diff);
 
-              const isActive = index === active;
+              const isActive = p === pos;
+
+              // Side cards turn slightly toward the center
+              const rotate = clamp(-diff * 8, -16, 16);
+
+              const drop = Math.min(absDiff, 2) * 8;
 
               return (
                 <article
-                  key={`${index}-${testimonial.body}`}
-                  className="
+                  key={p}
+                  className={`
                       zx-testimonial-motion
+                      ${isActive ? "zx-active-card" : ""}
                       flex-shrink-0
                       rounded-3xl
                       p-7
@@ -458,11 +851,15 @@ export default function TestimonialsSection() {
                       cursor-pointer
                       relative
                       overflow-hidden
-                    "
-                  onClick={() => goTo(index)}
+                    `}
+                  onClick={() => {
+                    if (!suppressClickRef.current) goTo(p);
+                  }}
+                  onMouseMove={isActive ? onCardMove : undefined}
+                  onMouseLeave={isActive ? onCardLeave : undefined}
                   aria-hidden={absDiff > 2}
                   style={{
-                    width: `${CARD_W}px`,
+                    width: `${cardW}px`,
                     minHeight: "300px",
 
                     background: isActive
@@ -471,7 +868,9 @@ export default function TestimonialsSection() {
 
                     opacity: absDiff > 2 ? 0 : absDiff === 2 ? 0.5 : 1,
 
-                    transform: `scale(${isActive ? 1.04 : 0.92})`,
+                    transform: `perspective(1200px) translateY(${drop}px) rotateY(${rotate}deg) scale(${
+                      isActive ? 1.04 : 0.92
+                    })`,
 
                     transformOrigin: "center",
 
@@ -492,6 +891,7 @@ export default function TestimonialsSection() {
                     <div
                       aria-hidden="true"
                       className="
+                          zx-glow
                           pointer-events-none
                           absolute
                           -top-16
@@ -505,6 +905,14 @@ export default function TestimonialsSection() {
                           "radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%)",
                       }}
                     />
+                  )}
+
+                  {/* Active card light sweep + mouse spotlight */}
+                  {isActive && (
+                    <>
+                      <div className="zx-sweep" aria-hidden="true" />
+                      <div className="zx-spot" aria-hidden="true" />
+                    </>
                   )}
 
                   <div className="relative flex flex-col h-full">
@@ -525,7 +933,11 @@ export default function TestimonialsSection() {
                         fontSize: QUOTE_PX,
                       }}
                     >
-                      {testimonial.body}
+                      {isActive ? (
+                        <SplitWords text={testimonial.body} start={220} />
+                      ) : (
+                        testimonial.body
+                      )}
                     </p>
 
                     {/* Bottom accent bar */}
@@ -560,10 +972,11 @@ export default function TestimonialsSection() {
 
         <button
           type="button"
-          onClick={() => goTo(active - 1)}
+          onClick={previous}
           aria-label="Previous testimonial"
           className="
             zx-testimonial-control
+            zx-arrow-prev
             hidden
             sm:flex
             absolute
@@ -589,6 +1002,7 @@ export default function TestimonialsSection() {
           "
         >
           <svg
+            className="zx-arrow-icon"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -604,10 +1018,11 @@ export default function TestimonialsSection() {
 
         <button
           type="button"
-          onClick={() => goTo(active + 1)}
+          onClick={next}
           aria-label="Next testimonial"
           className="
             zx-testimonial-control
+            zx-arrow-next
             hidden
             sm:flex
             absolute
@@ -633,6 +1048,7 @@ export default function TestimonialsSection() {
           "
         >
           <svg
+            className="zx-arrow-icon"
             width="18"
             height="18"
             viewBox="0 0 24 24"
@@ -652,7 +1068,8 @@ export default function TestimonialsSection() {
       ================================================== */}
 
       <div
-        className="flex justify-center gap-2 mt-8"
+        className="zx-rv flex justify-center gap-2 mt-8"
+        style={{ "--d": "500ms" }}
         role="tablist"
         aria-label="Select a testimonial"
       >
@@ -666,14 +1083,16 @@ export default function TestimonialsSection() {
               role="tab"
               aria-selected={isActive}
               aria-label={`Show testimonial ${index + 1}`}
-              onClick={() => goTo(LEN + index)}
-              className="
+              onClick={() => goToDot(index)}
+              className={`
                 zx-testimonial-control
+                zx-dot
+                ${isActive ? "zx-dot-on" : ""}
                 rounded-full
                 transition-all
                 duration-500
                 ease-out
-              "
+              `}
               style={{
                 width: isActive ? "26px" : "8px",
 

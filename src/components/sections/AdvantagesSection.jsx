@@ -59,25 +59,110 @@ const features = [
 
 const AUTO_MS = 5000;
 
+/* -------------------------------------------------------
+   Animation helpers
+------------------------------------------------------- */
+
+// Splits text into words so each word can animate in with a
+// stagger. The text itself is unchanged.
+function SplitWords({ text, start = 0, step = 40 }) {
+  const words = text.split(" ");
+
+  return words.map((word, i) => (
+    <span key={`${word}-${i}`}>
+      <span className="adv-word" style={{ "--wd": `${start + i * step}ms` }}>
+        {word}
+      </span>
+      {i < words.length - 1 ? " " : null}
+    </span>
+  ));
+}
+
+// Mouse-follow tilt: sets CSS variables that the CSS turns
+// into a small 3D tilt and a parallax shift.
+function applyTilt(el, event, strength) {
+  if (!el) return;
+
+  const rect = el.getBoundingClientRect();
+  const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2; // -1 .. 1
+  const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+
+  el.style.setProperty("--ry", `${nx * strength}deg`);
+  el.style.setProperty("--rx", `${ny * -strength}deg`);
+  el.style.setProperty("--px", String(nx));
+  el.style.setProperty("--py", String(ny));
+}
+
+function resetTilt(el) {
+  if (!el) return;
+
+  el.style.setProperty("--ry", "0deg");
+  el.style.setProperty("--rx", "0deg");
+  el.style.setProperty("--px", "0");
+  el.style.setProperty("--py", "0");
+}
+
 export default function AdvantagesSection() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
   const timerRef = useRef(null);
+  const rootRef = useRef(null);
+  const imageRef = useRef(null);
+  const cardRef = useRef(null);
+
+  // Remembers which way the carousel moved (1 = forward, -1 = back)
+  // so the image and text can slide in from the right direction.
+  const dirRef = useRef(1);
+  const activeRef = useRef(0);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  /* -------------------------------------------------------
+     Scroll reveal
+  ------------------------------------------------------- */
+
+  useEffect(() => {
+    const el = rootRef.current;
+
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setRevealed(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   /* -------------------------------------------------------
      Carousel controls
   ------------------------------------------------------- */
 
   const go = useCallback((index) => {
+    dirRef.current = index > activeRef.current ? 1 : -1;
     setActive((index + features.length) % features.length);
   }, []);
 
   const next = useCallback(() => {
+    dirRef.current = 1;
     setActive((previous) => (previous + 1) % features.length);
   }, []);
 
   const prev = useCallback(() => {
+    dirRef.current = -1;
     setActive((previous) => (previous - 1 + features.length) % features.length);
   }, []);
 
@@ -94,6 +179,7 @@ export default function AdvantagesSection() {
     }
 
     timerRef.current = window.setTimeout(() => {
+      dirRef.current = 1;
       setActive((previous) => (previous + 1) % features.length);
     }, AUTO_MS);
 
@@ -127,33 +213,17 @@ export default function AdvantagesSection() {
 
   return (
     <section
-      className="w-full px-5 sm:px-8 md:px-14 py-14"
+      ref={rootRef}
+      className={`adv-root w-full px-5 sm:px-8 md:px-14 py-14 ${
+        revealed ? "is-revealed" : ""
+      }`}
+      // "clip" (unlike "hidden") stops sideways scrolling during the
+      // slide-in animations without clipping shadows vertically
+      style={{ overflowX: "clip" }}
       aria-labelledby="advantages-heading"
     >
       <style>{`
-        @keyframes advTextIn {
-          from {
-            opacity: 0;
-            transform: translateY(12px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes advImgIn {
-          from {
-            opacity: 0;
-            transform: scale(1.06);
-          }
-
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
+        /* ---------- Existing animations ---------- */
 
         @keyframes advBarFill {
           from {
@@ -163,16 +233,6 @@ export default function AdvantagesSection() {
           to {
             width: 100%;
           }
-        }
-
-        .adv-text-in {
-          animation:
-            advTextIn 0.55s ease both;
-        }
-
-        .adv-img-in {
-          animation:
-            advImgIn 0.6s ease both;
         }
 
         .adv-bar-fill {
@@ -185,9 +245,206 @@ export default function AdvantagesSection() {
           outline-offset: 3px;
         }
 
+        /* ---------- Scroll reveal ---------- */
+
+        .adv-reveal {
+          opacity: 0;
+          translate: 0 28px;
+          transition:
+            opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+            translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+        }
+
+        /* Phones / tablets: rise up (no sideways movement) */
+        .adv-reveal-left,
+        .adv-reveal-right {
+          translate: 0 36px;
+        }
+
+        .is-revealed .adv-reveal {
+          opacity: 1;
+          translate: 0 0;
+        }
+
+        /* ---------- Word-by-word text reveal ---------- */
+
+        .adv-word {
+          display: inline-block;
+          opacity: 0;
+        }
+
+        .is-revealed .adv-word {
+          animation: advWord 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+          animation-delay: var(--wd, 0ms);
+        }
+
+        @keyframes advWord {
+          from {
+            opacity: 0;
+            transform: translateY(0.55em);
+            filter: blur(6px);
+          }
+
+          to {
+            opacity: 1;
+            transform: none;
+            filter: blur(0);
+          }
+        }
+
+        /* ---------- Left image: tilt + parallax + slow zoom ---------- */
+
+        .adv-visual {
+          --rx: 0deg;
+          --ry: 0deg;
+          --px: 0;
+          --py: 0;
+          transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+          transition:
+            transform 0.3s ease-out,
+            opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+            translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+        }
+
+        .adv-visual-img {
+          transform: translate(
+            calc(var(--px) * -8px),
+            calc(var(--py) * -8px)
+          );
+          transition: transform 0.3s ease-out;
+          animation: advKen 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes advKen {
+          from {
+            scale: 1.08;
+          }
+
+          to {
+            scale: 1.16;
+          }
+        }
+
+        /* ---------- Right card: lift + gentle tilt ---------- */
+
+        .adv-card {
+          --rx: 0deg;
+          --ry: 0deg;
+          transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+          transition:
+            transform 0.3s ease-out,
+            translate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        /* ---------- Feature image: directional entrance + breathing ---------- */
+
+        .adv-img-in {
+          animation: advImgIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .adv-img-in img {
+          animation: advBreath 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes advImgIn {
+          from {
+            opacity: 0;
+            transform: translateX(var(--dx, 28px)) scale(0.8) rotate(-6deg);
+          }
+
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+
+        @keyframes advBreath {
+          from {
+            scale: 1;
+          }
+
+          to {
+            scale: 1.1;
+          }
+        }
+
+        /* ---------- Buttons + dots ---------- */
+
+        .adv-btn {
+          transition:
+            transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+            background-color 0.25s ease;
+        }
+
+        .adv-btn:active {
+          transform: scale(0.9);
+        }
+
+        .adv-dot {
+          transition:
+            width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+            background-color 0.3s ease,
+            transform 0.25s ease;
+        }
+
+        /* ---------- Hover effects (mouse devices only) ---------- */
+
+        @media (hover: hover) and (pointer: fine) {
+          .adv-card:hover {
+            translate: 0 -5px;
+          }
+
+          .adv-btn:hover {
+            transform: scale(1.12);
+          }
+
+          .adv-dot:hover {
+            transform: scale(1.35);
+          }
+        }
+
+        /* Touch devices: no tilt */
+        @media (hover: none), (pointer: coarse) {
+          .adv-visual,
+          .adv-card {
+            transform: none !important;
+          }
+        }
+
+        /* ---------- Desktop: slide in from the sides ---------- */
+
+        @media (min-width: 1024px) {
+          .adv-reveal-left {
+            translate: -48px 0;
+          }
+
+          .adv-reveal-right {
+            translate: 48px 0;
+          }
+        }
+
+        /* ---------- Reduced motion ---------- */
+
         @media (prefers-reduced-motion: reduce) {
-          .adv-text-in,
+          .adv-reveal {
+            opacity: 1 !important;
+            translate: none !important;
+            transition: none !important;
+          }
+
+          .adv-word {
+            opacity: 1 !important;
+            animation: none !important;
+          }
+
+          .adv-visual,
+          .adv-card {
+            transform: none !important;
+          }
+
+          .adv-visual-img,
           .adv-img-in,
+          .adv-img-in img,
           .adv-bar-fill {
             animation: none !important;
           }
@@ -209,12 +466,17 @@ export default function AdvantagesSection() {
             lineHeight: "1.1",
           }}
         >
-          Why Businesses Choose ZeGenX
+          <SplitWords
+            text="Why Businesses Choose ZeGenX"
+            start={100}
+            step={90}
+          />
         </h2>
 
         <p
-          className="text-[#676767] max-w-2xl mx-auto"
+          className="adv-reveal text-[#676767] max-w-2xl mx-auto"
           style={{
+            "--d": "450ms",
             fontFamily: "var(--font-sans)",
             fontSize: BODY_PX,
             lineHeight: "1.7",
@@ -235,7 +497,13 @@ export default function AdvantagesSection() {
             Fixed image — left
         -------------------------------------------------- */}
 
-        <div className="relative w-full lg:w-1/2 aspect-[18/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
+        <div
+          ref={imageRef}
+          className="adv-reveal adv-reveal-left adv-visual relative w-full lg:w-1/2 aspect-[18/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm"
+          style={{ "--d": "200ms" }}
+          onMouseMove={(event) => applyTilt(imageRef.current, event, 6)}
+          onMouseLeave={() => resetTilt(imageRef.current)}
+        >
           <img
             src={casaImg}
             alt="ZeGenX technology and digital solutions"
@@ -244,6 +512,7 @@ export default function AdvantagesSection() {
             loading="lazy"
             decoding="async"
             className="
+              adv-visual-img
               w-full
               h-full
               object-cover
@@ -258,7 +527,8 @@ export default function AdvantagesSection() {
         -------------------------------------------------- */}
 
         <div
-          className="w-full lg:w-1/2 flex flex-col justify-center"
+          className="adv-reveal adv-reveal-right w-full lg:w-1/2 flex flex-col justify-center"
+          style={{ "--d": "350ms" }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
@@ -276,7 +546,9 @@ export default function AdvantagesSection() {
           -------------------------------------------------- */}
 
           <div
+            ref={cardRef}
             className="
+              adv-card
               relative
               rounded-3xl
               overflow-hidden
@@ -289,6 +561,8 @@ export default function AdvantagesSection() {
               boxShadow: "0 18px 50px -20px rgba(35,0,79,0.25)",
               border: "1px solid #ECEEF4",
             }}
+            onMouseMove={(event) => applyTilt(cardRef.current, event, 2.5)}
+            onMouseLeave={() => resetTilt(cardRef.current)}
           >
             {/* Progress bar */}
             <div className="h-1 w-full bg-[#F0F1F6]" aria-hidden="true">
@@ -330,12 +604,12 @@ export default function AdvantagesSection() {
                     aria-label="Previous advantage"
                     className="
                       adv-control
+                      adv-btn
                       w-9 h-9
                       rounded-full
                       flex
                       items-center
                       justify-center
-                      transition-all
                       hover:bg-[#F4F5F9]
                     "
                     style={{
@@ -352,12 +626,12 @@ export default function AdvantagesSection() {
                     aria-label="Next advantage"
                     className="
                       adv-control
+                      adv-btn
                       w-9 h-9
                       rounded-full
                       flex
                       items-center
                       justify-center
-                      transition-all
                       hover:bg-[#F4F5F9]
                     "
                     style={{
@@ -390,6 +664,7 @@ export default function AdvantagesSection() {
                   style={{
                     width: 96,
                     height: 96,
+                    "--dx": `${dirRef.current * 28}px`,
                     boxShadow: `0 10px 24px -10px ${current.accent}80`,
                   }}
                 >
@@ -413,7 +688,6 @@ export default function AdvantagesSection() {
                 <h3
                   key={`title-${active}`}
                   className="
-                    adv-text-in
                     text-black
                     text-2xl
                     md:text-3xl
@@ -423,14 +697,13 @@ export default function AdvantagesSection() {
                     fontFamily: '"Helvetica Neue", sans-serif',
                   }}
                 >
-                  {current.title}
+                  <SplitWords text={current.title} start={80} step={70} />
                 </h3>
               </div>
 
               <p
                 key={`desc-${active}`}
                 className="
-                  adv-text-in
                   text-[#676767]
                   leading-relaxed
                 "
@@ -439,7 +712,7 @@ export default function AdvantagesSection() {
                   fontSize: BODY_PX,
                 }}
               >
-                {current.description}
+                <SplitWords text={current.description} start={260} step={22} />
               </p>
             </div>
           </div>
@@ -466,9 +739,8 @@ export default function AdvantagesSection() {
                   onClick={() => go(index)}
                   className="
                     adv-control
+                    adv-dot
                     rounded-full
-                    transition-all
-                    duration-300
                   "
                   style={{
                     height: 8,
