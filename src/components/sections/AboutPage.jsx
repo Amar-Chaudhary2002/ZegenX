@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import StatsSection from "./StatsSection";
 import aboutBg from "../../assets/about-bg.webp";
@@ -208,7 +209,7 @@ export default function AboutPage() {
             detail.
           </h2>
           <p
-            className="text-white/80 leading-6 mb-6 text-center leading-7 max-w-xl mx-auto"
+            className="text-white/80 mb-6 text-center leading-7 max-w-xl mx-auto"
             style={{
               fontFamily: "var(--font-Helvetica Neue)",
               fontSize: BODY_PX,
@@ -236,7 +237,7 @@ export default function AboutPage() {
               Wanna Join Us?
             </h3>
             <p
-              className="text-white/80 leading-6 mb-6 text-start leading-7 max-w-xl mx-auto"
+              className="text-white/80 leading-6 mb-6 text-start max-w-xl mx-auto"
               style={{
                 fontFamily: "var(--font-Helvetica Neue)",
                 fontSize: BODY_PX,
@@ -249,7 +250,7 @@ export default function AboutPage() {
           </div>
           <button
             onClick={() => navigate("/contact")}
-            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
+            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition shrink-0"
             style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
             Hire us
@@ -289,7 +290,7 @@ export default function AboutPage() {
                   onClick={() => setActiveReview(i)}
                 >
                   {/* Replace with <img src={...} className="w-full h-full object-cover" /> */}
-                  <div className="w-full h-full bg-gradient-to-br from-gray-400 to-gray-600" />
+                  <div className="w-full h-full bg-linear-to-br from-gray-400 to-gray-600" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition" />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span className="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center">
@@ -311,7 +312,7 @@ export default function AboutPage() {
                   {t.quote}
                 </p>
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-gradient-to-br from-purple-300 to-purple-500 flex-shrink-0" />
+                  <span className="w-7 h-7 rounded-full bg-linear-to-br from-purple-300 to-purple-500 shrink-0" />
                   <span
                     className="text-gray-900 font-medium"
                     style={{
