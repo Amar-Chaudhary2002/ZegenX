@@ -497,13 +497,7 @@ export default function AdvantagesSection() {
             Fixed image — left
         -------------------------------------------------- */}
 
-        <div
-          ref={imageRef}
-          className="adv-reveal adv-reveal-left adv-visual relative w-full lg:w-1/2 aspect-[18/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm"
-          style={{ "--d": "200ms" }}
-          onMouseMove={(event) => applyTilt(imageRef.current, event, 6)}
-          onMouseLeave={() => resetTilt(imageRef.current)}
-        >
+        <div className="relative w-full lg:w-1/2 aspect-18/10 rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
           <img
             src={casaImg}
             alt="ZeGenX technology and digital solutions"

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import StatsSection from "./StatsSection";
 import aboutBg from "../../assets/about-bg.webp";
 import { useNavigate } from "react-router-dom";
@@ -255,7 +255,7 @@ export default function AboutPage() {
             </h3>
 
             <p
-              className="text-white/80 mb-6 text-start leading-7 max-w-xl mx-auto"
+              className="text-white/80 leading-6 mb-6 text-start max-w-xl mx-auto"
               style={{
                 fontFamily: "var(--font-Helvetica Neue)",
                 fontSize: BODY_PX,
@@ -269,11 +269,8 @@ export default function AboutPage() {
 
           <button
             onClick={() => navigate("/contact")}
-            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: BTN_PX,
-            }}
+            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition shrink-0"
+            style={{ fontFamily: "var(--font-sans)", fontSize: BTN_PX }}
           >
             Hire us
           </button>
@@ -329,64 +326,16 @@ export default function AboutPage() {
                     group-hover:-translate-y-1
                   "
                 >
-                  {/* Base gradient */}
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        i === 0
-                          ? "linear-gradient(135deg, #23004F 0%, #4A177A 55%, #8E4DCA 100%)"
-                          : i === 1
-                            ? "linear-gradient(135deg, #16002E 0%, #3D2360 55%, #B16BE0 100%)"
-                            : i === 2
-                              ? "linear-gradient(135deg, #23004F 0%, #51236E 55%, #EEAD58 140%)"
-                              : "linear-gradient(135deg, #180027 0%, #40205E 55%, #8C57B5 100%)",
-                    }}
-                  />
-
-                  {/* Soft glow */}
-                  <div
-                    className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-white/10 blur-2xl"
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-[#EEAD58]/10 blur-2xl"
-                    aria-hidden="true"
-                  />
-
-                  {/* Decorative rings */}
-                  <div
-                    className="absolute -right-8 -top-8 w-32 h-32 rounded-full border border-white/10"
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    className="absolute -right-2 -top-2 w-20 h-20 rounded-full border border-white/10"
-                    aria-hidden="true"
-                  />
-
-                  {/* Content */}
-                  <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <span
-                        className="
-                          inline-flex
-                          items-center
-                          rounded-full
-                          border border-white/15
-                          bg-white/5
-                          px-3
-                          py-1.5
-                          text-[10px]
-                          sm:text-xs
-                          tracking-[0.16em]
-                          uppercase
-                          text-white/70
-                        "
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                        }}
+                  {/* Replace with <img src={...} className="w-full h-full object-cover" /> */}
+                  <div className="w-full h-full bg-linear-to-br from-gray-400 to-gray-600" />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition" />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="#23004F"
                       >
                         Client Story
                       </span>
@@ -442,16 +391,16 @@ export default function AboutPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* ── Story ── */}
-                <div className="min-h-0 lg:min-h-[145px]">
-                  <p
-                    className="
-                      text-gray-600
-                      leading-6
-                      sm:leading-7
-                      mb-4
-                    "
+                <p
+                  className="text-gray-600 leading-6 mb-3"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: BODY_PX }}
+                >
+                  {t.quote}
+                </p>
+                <div className="flex items-center gap-2">
+                  <span className="w-7 h-7 rounded-full bg-linear-to-br from-purple-300 to-purple-500 shrink-0" />
+                  <span
+                    className="text-gray-900 font-medium"
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: BODY_PX,
