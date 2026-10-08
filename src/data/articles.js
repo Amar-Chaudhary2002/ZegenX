@@ -32,8 +32,6 @@ import crmGrowthDashboardIllustration from "../assets/crm-growth-dashboard-illus
 import cloudcomputingIndianBusinessesContent from "../assets/cloud-computing_-smarter-growth-for-indian-businesses.webp";
 import cybersecurityBusinessPriority2026Content from "../assets/cybersecurity-a-business-priority.webp";
 
-
-
 // Block types the renderer understands: h2, h3, p, ul, ol, quote, image, faq, cta
 
 /* ---------------- Web Development 2026 (new featured post) ---------------- */
@@ -4995,13 +4993,7 @@ const erpSoftwareDevelopmentIndiaContent = [
   },
   {
     type: "ul",
-    items: [
-      "Finance",
-      "Employee management",
-      "CRM",
-      "Inventory",
-      "Sales",
-    ],
+    items: ["Finance", "Employee management", "CRM", "Inventory", "Sales"],
   },
   {
     type: "p",
@@ -7029,7 +7021,6 @@ const aiAutomationSmallBusiness2026Content = [
 ];
 // ====================================================================================================================
 
-
 const customBusinessWebsiteCostIndia2026Content = [
   {
     type: "p",
@@ -8101,7 +8092,6 @@ const customVsOffTheShelfSoftware2026Content = [
 
 // ====================================================================================================================
 
-
 const aiAutomationBusinessesIndiaContent = [
   {
     type: "p",
@@ -8919,7 +8909,6 @@ const cyberSecurityBusinessPriority2026Content = [
   },
 ];
 
-
 //---------------------------------------------------<> <>-----------------------------------------------------------------------
 
 // ========================= Blogs Articles with Meta description and tags============================================
@@ -8982,136 +8971,137 @@ export const articles = [
     content: seoContent,
   },
 
-  {
-    slug: "from-idea-to-scalable-product",
-    tag: "Development",
-    date: "Jul 2026",
-    read: "4 min",
+  /// this part to need content properly ----------------------------------------------
+  // {
+  //   slug: "from-idea-to-scalable-product",
+  //   tag: "Development",
+  //   date: "Jul 2026",
+  //   read: "4 min",
 
-    title: "From Idea to Scalable Product",
+  //   title: "From Idea to Scalable Product",
 
-    excerpt:
-      "Our approach to custom software, web, and mobile—reliable, secure, and built to grow with your business.",
+  //   excerpt:
+  //     "Our approach to custom software, web, and mobile—reliable, secure, and built to grow with your business.",
 
-    datePublished: "2026-07-01",
-    dateModified: "2026-07-01",
+  //   datePublished: "2026-07-01",
+  //   dateModified: "2026-07-01",
 
-    author: "ZeGenX",
+  //   author: "ZeGenX",
 
-    img: scalableProductImg,
+  //   img: scalableProductImg,
 
-    imgAlt: "Scalable digital product development for growing businesses",
+  //   imgAlt: "Scalable digital product development for growing businesses",
 
-    featured: false,
-    indexable: false,
+  //   featured: false,
+  //   indexable: false,
 
-    content: null,
-  },
+  //   content: null,
+  // },
 
-  {
-    slug: "branding-for-the-digital-era",
-    tag: "Design",
-    date: "Jun 2026",
-    read: "3 min",
+  // {
+  //   slug: "branding-for-the-digital-era",
+  //   tag: "Design",
+  //   date: "Jun 2026",
+  //   read: "3 min",
 
-    title: "Branding for the Digital Era",
+  //   title: "Branding for the Digital Era",
 
-    excerpt:
-      "Turning ambition into identity—creative direction that helps businesses compete and connect.",
+  //   excerpt:
+  //     "Turning ambition into identity—creative direction that helps businesses compete and connect.",
 
-    datePublished: "2026-06-01",
-    dateModified: "2026-06-01",
+  //   datePublished: "2026-06-01",
+  //   dateModified: "2026-06-01",
 
-    author: "ZeGenX",
+  //   author: "ZeGenX",
 
-    img: brandingImg,
+  //   img: brandingImg,
 
-    imgAlt: "Digital branding and creative direction for businesses",
+  //   imgAlt: "Digital branding and creative direction for businesses",
 
-    featured: false,
-    indexable: false,
+  //   featured: false,
+  //   indexable: false,
 
-    content: null,
-  },
+  //   content: null,
+  // },
 
-  {
-    slug: "cloud-solutions-that-scale-with-you",
-    tag: "Cloud",
-    date: "May 2026",
-    read: "5 min",
+  // {
+  //   slug: "cloud-solutions-that-scale-with-you",
+  //   tag: "Cloud",
+  //   date: "May 2026",
+  //   read: "5 min",
 
-    title: "Cloud Solutions That Scale With You",
+  //   title: "Cloud Solutions That Scale With You",
 
-    excerpt:
-      "Flexible, secure cloud infrastructure that adapts to demand and keeps operations running smoothly.",
+  //   excerpt:
+  //     "Flexible, secure cloud infrastructure that adapts to demand and keeps operations running smoothly.",
 
-    datePublished: "2026-05-01",
-    dateModified: "2026-05-01",
+  //   datePublished: "2026-05-01",
+  //   dateModified: "2026-05-01",
 
-    author: "ZeGenX",
+  //   author: "ZeGenX",
 
-    img: cloudSolutionsImg,
+  //   img: cloudSolutionsImg,
 
-    imgAlt: "Scalable cloud infrastructure for growing business operations",
+  //   imgAlt: "Scalable cloud infrastructure for growing business operations",
 
-    featured: false,
-    indexable: false,
+  //   featured: false,
+  //   indexable: false,
 
-    content: null,
-  },
+  //   content: null,
+  // },
 
-  {
-    slug: "cybersecurity-as-a-foundation",
-    tag: "Security",
-    date: "May 2026",
-    read: "4 min",
+  // {
+  //   slug: "cybersecurity-as-a-foundation",
+  //   tag: "Security",
+  //   date: "May 2026",
+  //   read: "4 min",
 
-    title: "Cybersecurity as a Foundation",
+  //   title: "Cybersecurity as a Foundation",
 
-    excerpt:
-      "Protecting your digital assets with proactive strategies, not reactive fixes—security built in from day one.",
+  //   excerpt:
+  //     "Protecting your digital assets with proactive strategies, not reactive fixes—security built in from day one.",
 
-    datePublished: "2026-05-01",
-    dateModified: "2026-05-01",
+  //   datePublished: "2026-05-01",
+  //   dateModified: "2026-05-01",
 
-    author: "ZeGenX",
+  //   author: "ZeGenX",
 
-    img: cybersecurityImg,
+  //   img: cybersecurityImg,
 
-    imgAlt: "Cybersecurity strategy protecting modern digital systems",
+  //   imgAlt: "Cybersecurity strategy protecting modern digital systems",
 
-    featured: false,
-    indexable: false,
+  //   featured: false,
+  //   indexable: false,
 
-    content: null,
-  },
+  //   content: null,
+  // },
 
-  {
-    slug: "building-smarter-businesses-with-applied-ai",
-    tag: "AI & Innovation",
-    date: "Jul 2026",
-    read: "6 min",
+  // {
+  //   slug: "building-smarter-businesses-with-applied-ai",
+  //   tag: "AI & Innovation",
+  //   date: "Jul 2026",
+  //   read: "6 min",
 
-    title: "Building Smarter Businesses with Applied AI",
+  //   title: "Building Smarter Businesses with Applied AI",
 
-    excerpt:
-      "How we integrate emerging technology with data-driven strategy to keep clients ahead of the competition—not just automated, but genuinely smarter.",
+  //   excerpt:
+  //     "How we integrate emerging technology with data-driven strategy to keep clients ahead of the competition—not just automated, but genuinely smarter.",
 
-    datePublished: "2026-07-01",
-    dateModified: "2026-07-01",
+  //   datePublished: "2026-07-01",
+  //   dateModified: "2026-07-01",
 
-    author: "ZeGenX",
+  //   author: "ZeGenX",
 
-    img: buildingImg,
+  //   img: buildingImg,
 
-    imgAlt:
-      "Applied AI solutions helping businesses improve digital operations",
+  //   imgAlt:
+  //     "Applied AI solutions helping businesses improve digital operations",
 
-    featured: false,
-    indexable: false,
+  //   featured: false,
+  //   indexable: false,
 
-    content: null,
-  },
+  //   content: null,
+  // },
 
   // 👇======================================================templet website vs custom website=============================================
   {
@@ -9406,304 +9396,283 @@ export const articles = [
     indexable: true,
     content: customVsReadyMadeAppContent,
   },
-// ===========================================ERP Software Development=====================================================================
-{
-  slug: "erp-software-development-complete-guide-india",
-  tag: "ERP Software Development",
-  date: "Sep 2026",
-  read: "9 min",
-  title:
-    "ERP Software Development: A Complete Guide for Businesses in India",
-  excerpt:
-    "Learn how ERP software development can connect business operations, centralize data, automate workflows, improve visibility, and support scalable business growth in India.",
-  metaTitle:
-    "ERP Software Development: A Complete Guide for Businesses in India | ZeGenX",
-  metaDescription:
-    "Explore ERP software development for businesses in India, including ERP modules, custom vs ready-made ERP, development process, AI automation, security, scalability and implementation.",
-  datePublished: "2026-09-26",
-  dateModified: "2026-09-26",
-  author: "ZeGenX",
-  img: erpSoftwareDevelopment,
-  imgAlt:
-    "ERP software development for businesses in India",
-  featured: false,
-  indexable: true,
-  content: erpSoftwareDevelopmentIndiaContent,
-},
+  // ===========================================ERP Software Development=====================================================================
+  {
+    slug: "erp-software-development-complete-guide-india",
+    tag: "ERP Software Development",
+    date: "Sep 2026",
+    read: "9 min",
+    title: "ERP Software Development: A Complete Guide for Businesses in India",
+    excerpt:
+      "Learn how ERP software development can connect business operations, centralize data, automate workflows, improve visibility, and support scalable business growth in India.",
+    metaTitle:
+      "ERP Software Development: A Complete Guide for Businesses in India | ZeGenX",
+    metaDescription:
+      "Explore ERP software development for businesses in India, including ERP modules, custom vs ready-made ERP, development process, AI automation, security, scalability and implementation.",
+    datePublished: "2026-09-26",
+    dateModified: "2026-09-26",
+    author: "ZeGenX",
+    img: erpSoftwareDevelopment,
+    imgAlt: "ERP software development for businesses in India",
+    featured: false,
+    indexable: true,
+    content: erpSoftwareDevelopmentIndiaContent,
+  },
 
-// ===================================================Custom ERP Software Development========================================================
-{
-  slug: "custom-erp-software-development",
-  tag: "ERP Software Development",
-  date: "Sep 2026",
-  read: "9 min",
-  title:
-    "Custom ERP Software Development: How to Build an ERP System for Your Business",
-  excerpt:
-    "Learn how custom ERP software development can connect business departments, automate workflows, centralize information, integrate existing systems and support long-term digital transformation.",
-  metaTitle:
-    "Custom ERP Software Development: How to Build an ERP System | ZeGenX",
-  metaDescription:
-    "Learn how to build a custom ERP system for your business, including ERP planning, architecture, UI/UX, development, integrations, security, testing, deployment and maintenance.",
-  datePublished: "2026-09-26",
-  dateModified: "2026-09-26",
-  author: "ZeGenX",
-  img: customERPSoftwareDEvelopment,
-  imgAlt:
-    "Custom ERP software development for business operations",
-  featured: false,
-  indexable: true,
-  content: customErpSoftwareDevelopmentContent,
-},
+  // ===================================================Custom ERP Software Development========================================================
+  {
+    slug: "custom-erp-software-development",
+    tag: "ERP Software Development",
+    date: "Sep 2026",
+    read: "9 min",
+    title:
+      "Custom ERP Software Development: How to Build an ERP System for Your Business",
+    excerpt:
+      "Learn how custom ERP software development can connect business departments, automate workflows, centralize information, integrate existing systems and support long-term digital transformation.",
+    metaTitle:
+      "Custom ERP Software Development: How to Build an ERP System | ZeGenX",
+    metaDescription:
+      "Learn how to build a custom ERP system for your business, including ERP planning, architecture, UI/UX, development, integrations, security, testing, deployment and maintenance.",
+    datePublished: "2026-09-26",
+    dateModified: "2026-09-26",
+    author: "ZeGenX",
+    img: customERPSoftwareDEvelopment,
+    imgAlt: "Custom ERP software development for business operations",
+    featured: false,
+    indexable: true,
+    content: customErpSoftwareDevelopmentContent,
+  },
 
-// ==============================ERP Software Can Improve Business Operations and Productivity========================================
-{
-  slug: "how-erp-software-improves-business-operations-productivity",
-  tag: "ERP Software Development",
-  date: "Sep 2026",
-  read: "8 min",
-  title:
-    "How ERP Software Can Improve Business Operations and Productivity",
-  excerpt:
-    "Discover how ERP software can improve business operations, reduce repetitive work, centralize information, automate workflows, and support productivity as businesses grow.",
-  metaTitle:
-    "How ERP Software Can Improve Business Operations and Productivity | ZeGenX",
-  metaDescription:
-    "Learn how ERP software can improve business operations and productivity through centralized information, automation, inventory management, reporting, mobile access and digital transformation.",
-  datePublished: "2026-09-26",
-  dateModified: "2026-09-26",
-  author: "ZeGenX",
-  img: improveBusinessandProductivity,
-  imgAlt:
-    "ERP software improving business operations and productivity",
-  featured: false,
-  indexable: true,
-  content: erpBusinessOperationsProductivityContent,
-},
+  // ==============================ERP Software Can Improve Business Operations and Productivity========================================
+  {
+    slug: "how-erp-software-improves-business-operations-productivity",
+    tag: "ERP Software Development",
+    date: "Sep 2026",
+    read: "8 min",
+    title: "How ERP Software Can Improve Business Operations and Productivity",
+    excerpt:
+      "Discover how ERP software can improve business operations, reduce repetitive work, centralize information, automate workflows, and support productivity as businesses grow.",
+    metaTitle:
+      "How ERP Software Can Improve Business Operations and Productivity | ZeGenX",
+    metaDescription:
+      "Learn how ERP software can improve business operations and productivity through centralized information, automation, inventory management, reporting, mobile access and digital transformation.",
+    datePublished: "2026-09-26",
+    dateModified: "2026-09-26",
+    author: "ZeGenX",
+    img: improveBusinessandProductivity,
+    imgAlt: "ERP software improving business operations and productivity",
+    featured: false,
+    indexable: true,
+    content: erpBusinessOperationsProductivityContent,
+  },
 
-// ----------------------------------------------------------- ---------------------------------------------------------
- {
-  slug: "ai-search-optimization-2026",
-  tag: "SEO & AI Search",
-  date: "Oct 2026",
-  read: "9 min",
-  title:
-    "AI Search Optimization in 2026: How Businesses Can Prepare for the New Search Experience",
-  excerpt:
-    "Learn how businesses can prepare for AI-powered search through stronger SEO foundations, clear service pages, useful content, structured information and a consistent digital presence.",
-  metaTitle:
-    "AI Search Optimization in 2026: How Businesses Can Prepare | ZeGenX",
-  metaDescription:
-    "Discover how AI Search Optimization can help businesses improve digital visibility through technical SEO, useful content, clear service pages, structured information and digital authority.",
-  datePublished: "2026-10-01",
-  dateModified: "2026-10-01",
-  author: "ZeGenX",
-  img: aisearchOptimization,
-  imgAlt:
-    "AI Search Optimization in 2026 for business visibility",
-  featured: false,
-  indexable: true,
-  content: aiSearchOptimization2026Content,
-},
-// ========================================================================================================================================
-{
-  slug: "ai-automation-small-mid-sized-businesses-2026",
-  tag: "AI Automation",
-  date: "Oct 2026",
-  read: "10 min",
-  title:
-    "AI Automation for Small and Mid-Sized Businesses: 10 Processes You Can Automate in 2026",
-  excerpt:
-    "Discover 10 practical business processes that small and mid-sized businesses can automate with AI and workflow automation in 2026.",
-  metaTitle:
-    "AI Automation for Small and Mid-Sized Businesses in 2026 | ZeGenX",
-  metaDescription:
-    "Learn how small and mid-sized businesses can use AI automation in 2026 for lead qualification, follow-ups, document processing, customer support, reporting, approvals and more.",
-  datePublished: "2026-10-01",
-  dateModified: "2026-10-01",
-  author: "ZeGenX",
-  img: aiautomation,
-  imgAlt:
-    "AI automation for small and mid-sized businesses",
-  featured: false,
-  indexable: true,
-  content: aiAutomationSmallBusiness2026Content,
-},
-// =======================================================================================================================================
-{
-  slug: "how-much-custom-business-website-cost-india-2026",
-  tag: "Web Development",
-  date: "Oct 2026",
-  read: "9 min",
-  title:
-    "How Much Does a Custom Business Website Cost in India in 2026?",
-  excerpt:
-    "Understand the key factors that determine custom business website costs in India in 2026, including UI/UX, development, SEO, integrations, security, testing and maintenance.",
-  metaTitle:
-    "How Much Does a Custom Business Website Cost in India in 2026? | ZeGenX",
-  metaDescription:
-    "Learn what determines custom business website costs in India in 2026, including design, development, SEO, integrations, security, testing, maintenance and project scope.",
-  datePublished: "2026-10-01",
-  dateModified: "2026-10-01",
-  author: "ZeGenX",
-  img: websiteCost,
-  imgAlt:
-    "Custom business website development cost in India in 2026",
-  featured: false,
-  indexable: true,
-  content: customBusinessWebsiteCostIndia2026Content,
-},
+  // ----------------------------------------------------------- ---------------------------------------------------------
+  {
+    slug: "ai-search-optimization-2026",
+    tag: "SEO & AI Search",
+    date: "Oct 2026",
+    read: "9 min",
+    title:
+      "AI Search Optimization in 2026: How Businesses Can Prepare for the New Search Experience",
+    excerpt:
+      "Learn how businesses can prepare for AI-powered search through stronger SEO foundations, clear service pages, useful content, structured information and a consistent digital presence.",
+    metaTitle:
+      "AI Search Optimization in 2026: How Businesses Can Prepare | ZeGenX",
+    metaDescription:
+      "Discover how AI Search Optimization can help businesses improve digital visibility through technical SEO, useful content, clear service pages, structured information and digital authority.",
+    datePublished: "2026-10-01",
+    dateModified: "2026-10-01",
+    author: "ZeGenX",
+    img: aisearchOptimization,
+    imgAlt: "AI Search Optimization in 2026 for business visibility",
+    featured: false,
+    indexable: true,
+    content: aiSearchOptimization2026Content,
+  },
+  // ========================================================================================================================================
+  {
+    slug: "ai-automation-small-mid-sized-businesses-2026",
+    tag: "AI Automation",
+    date: "Oct 2026",
+    read: "10 min",
+    title:
+      "AI Automation for Small and Mid-Sized Businesses: 10 Processes You Can Automate in 2026",
+    excerpt:
+      "Discover 10 practical business processes that small and mid-sized businesses can automate with AI and workflow automation in 2026.",
+    metaTitle:
+      "AI Automation for Small and Mid-Sized Businesses in 2026 | ZeGenX",
+    metaDescription:
+      "Learn how small and mid-sized businesses can use AI automation in 2026 for lead qualification, follow-ups, document processing, customer support, reporting, approvals and more.",
+    datePublished: "2026-10-01",
+    dateModified: "2026-10-01",
+    author: "ZeGenX",
+    img: aiautomation,
+    imgAlt: "AI automation for small and mid-sized businesses",
+    featured: false,
+    indexable: true,
+    content: aiAutomationSmallBusiness2026Content,
+  },
+  // =======================================================================================================================================
+  {
+    slug: "how-much-custom-business-website-cost-india-2026",
+    tag: "Web Development",
+    date: "Oct 2026",
+    read: "9 min",
+    title: "How Much Does a Custom Business Website Cost in India in 2026?",
+    excerpt:
+      "Understand the key factors that determine custom business website costs in India in 2026, including UI/UX, development, SEO, integrations, security, testing and maintenance.",
+    metaTitle:
+      "How Much Does a Custom Business Website Cost in India in 2026? | ZeGenX",
+    metaDescription:
+      "Learn what determines custom business website costs in India in 2026, including design, development, SEO, integrations, security, testing, maintenance and project scope.",
+    datePublished: "2026-10-01",
+    dateModified: "2026-10-01",
+    author: "ZeGenX",
+    img: websiteCost,
+    imgAlt: "Custom business website development cost in India in 2026",
+    featured: false,
+    indexable: true,
+    content: customBusinessWebsiteCostIndia2026Content,
+  },
 
-// ================================= ----------------------------------=====================================================
-{
-  slug: "social-media-strategy-real-leads-2026",
-  tag: "Digital Marketing",
-  date: "Oct 2026",
-  read: "9 min",
-  title:
-    "Beyond Likes: How Businesses Can Build a Social Media Strategy That Generates Real Leads in 2026",
-  excerpt:
-    "Learn how businesses can build a social media strategy in 2026 that connects content, websites, landing pages, CRM and follow-up to generate measurable business leads.",
-  metaTitle:
-    "Beyond Likes: Social Media Strategy That Generates Real Leads in 2026 | ZeGenX",
-  metaDescription:
-    "Discover how businesses can build a lead-focused social media strategy using content pillars, platform-specific content, landing pages, CTAs, CRM integration and full-funnel measurement.",
-  datePublished: "2026-10-02",
-  dateModified: "2026-10-02",
-  author: "ZeGenX",
-  img: socialLeadGeneration,
-  imgAlt:
-    "Social media strategy for generating real business leads in 2026",
-  featured: false,
-  indexable: true,
-  content: socialMediaStrategyRealLeads2026Content,
-},
+  // ================================= ----------------------------------=====================================================
+  {
+    slug: "social-media-strategy-real-leads-2026",
+    tag: "Digital Marketing",
+    date: "Oct 2026",
+    read: "9 min",
+    title:
+      "Beyond Likes: How Businesses Can Build a Social Media Strategy That Generates Real Leads in 2026",
+    excerpt:
+      "Learn how businesses can build a social media strategy in 2026 that connects content, websites, landing pages, CRM and follow-up to generate measurable business leads.",
+    metaTitle:
+      "Beyond Likes: Social Media Strategy That Generates Real Leads in 2026 | ZeGenX",
+    metaDescription:
+      "Discover how businesses can build a lead-focused social media strategy using content pillars, platform-specific content, landing pages, CTAs, CRM integration and full-funnel measurement.",
+    datePublished: "2026-10-02",
+    dateModified: "2026-10-02",
+    author: "ZeGenX",
+    img: socialLeadGeneration,
+    imgAlt: "Social media strategy for generating real business leads in 2026",
+    featured: false,
+    indexable: true,
+    content: socialMediaStrategyRealLeads2026Content,
+  },
 
-// ================================= ---------------------------------- =====================================================
+  // ================================= ---------------------------------- =====================================================
 
-{
-  slug: "custom-software-vs-off-the-shelf-software-2026",
-  tag: "Custom Software Development",
-  date: "Oct 2026",
-  read: "9 min",
-  title:
-    "Custom Software vs Off-the-Shelf Software in 2026: How to Choose the Right Approach for Your Business",
-  excerpt:
-    "Compare custom and off-the-shelf software in 2026, including costs, flexibility, integrations, AI automation, scalability, maintenance and hybrid approaches.",
-  metaTitle:
-    "Custom Software vs Off-the-Shelf Software in 2026 | ZeGenX",
-  metaDescription:
-    "Learn the differences between custom and off-the-shelf software in 2026 and understand how workflow complexity, integrations, scalability, cost and AI automation affect the right approach for your business.",
-  datePublished: "2026-10-02",
-  dateModified: "2026-10-02",
-  author: "ZeGenX",
-  img: customSoftwareVsOFFself,
-  imgAlt:
-    "Custom software vs off-the-shelf software for businesses in 2026",
-  featured: false,
-  indexable: true,
-  content: customVsOffTheShelfSoftware2026Content,
-},
-// ========================================================================================================================
+  {
+    slug: "custom-software-vs-off-the-shelf-software-2026",
+    tag: "Custom Software Development",
+    date: "Oct 2026",
+    read: "9 min",
+    title:
+      "Custom Software vs Off-the-Shelf Software in 2026: How to Choose the Right Approach for Your Business",
+    excerpt:
+      "Compare custom and off-the-shelf software in 2026, including costs, flexibility, integrations, AI automation, scalability, maintenance and hybrid approaches.",
+    metaTitle: "Custom Software vs Off-the-Shelf Software in 2026 | ZeGenX",
+    metaDescription:
+      "Learn the differences between custom and off-the-shelf software in 2026 and understand how workflow complexity, integrations, scalability, cost and AI automation affect the right approach for your business.",
+    datePublished: "2026-10-02",
+    dateModified: "2026-10-02",
+    author: "ZeGenX",
+    img: customSoftwareVsOFFself,
+    imgAlt: "Custom software vs off-the-shelf software for businesses in 2026",
+    featured: false,
+    indexable: true,
+    content: customVsOffTheShelfSoftware2026Content,
+  },
+  // ========================================================================================================================
 
-{
-  slug: "ai-automation-businesses-india",
-  tag: "AI Automation",
-  date: "Oct 2026",
-  read: "7 min",
-  title:
-    "AI Automation for Businesses in India: How Companies Can Save Time, Reduce Costs, and Scale Faster",
-  excerpt:
-    "Learn how AI automation can help businesses in India save time, reduce repetitive work, improve productivity, manage customers, and build scalable operations.",
-  metaTitle:
-    "AI Automation for Businesses in India | ZeGenX",
-  metaDescription:
-    "Discover how AI automation can help Indian businesses reduce repetitive work, improve customer support, automate lead management, reporting, HR workflows and scale operations faster.",
-  datePublished: "2026-10-06",
-  dateModified: "2026-10-06",
-  author: "ZeGenX",
-  img: aiAutomationforBusinessesinIndia,
-  imgAlt:
-    "AI automation for businesses in India",
-  featured: false,
-  indexable: true,
-  content: aiAutomationBusinessesIndiaContent,
-},
-// ==================================================================================================================================
+  {
+    slug: "ai-automation-businesses-india",
+    tag: "AI Automation",
+    date: "Oct 2026",
+    read: "7 min",
+    title:
+      "AI Automation for Businesses in India: How Companies Can Save Time, Reduce Costs, and Scale Faster",
+    excerpt:
+      "Learn how AI automation can help businesses in India save time, reduce repetitive work, improve productivity, manage customers, and build scalable operations.",
+    metaTitle: "AI Automation for Businesses in India | ZeGenX",
+    metaDescription:
+      "Discover how AI automation can help Indian businesses reduce repetitive work, improve customer support, automate lead management, reporting, HR workflows and scale operations faster.",
+    datePublished: "2026-10-06",
+    dateModified: "2026-10-06",
+    author: "ZeGenX",
+    img: aiAutomationforBusinessesinIndia,
+    imgAlt: "AI automation for businesses in India",
+    featured: false,
+    indexable: true,
+    content: aiAutomationBusinessesIndiaContent,
+  },
+  // ==================================================================================================================================
 
+  {
+    slug: "why-growing-business-needs-crm-system-2026",
+    tag: "CRM",
+    date: "Oct 2026",
+    read: "7 min",
+    title: "Why Every Growing Business Needs a CRM System in 2026",
+    excerpt:
+      "Learn why growing businesses need CRM software to manage customer information, leads, sales pipelines, follow-ups, team collaboration, reporting, and business growth.",
+    metaTitle: "Why Every Growing Business Needs a CRM System in 2026 | ZeGenX",
+    metaDescription:
+      "Discover why CRM software is important for growing businesses in 2026, including lead management, automated follow-ups, sales visibility, reporting, integrations and AI.",
+    datePublished: "2026-10-06",
+    dateModified: "2026-10-06",
+    author: "ZeGenX",
+    img: crmGrowthDashboardIllustration,
+    imgAlt: "CRM system for growing businesses in 2026",
+    featured: false,
+    indexable: true,
+    content: growingBusinessCrm2026Content,
+  },
 
-{
-  slug: "why-growing-business-needs-crm-system-2026",
-  tag: "CRM",
-  date: "Oct 2026",
-  read: "7 min",
-  title:
-    "Why Every Growing Business Needs a CRM System in 2026",
-  excerpt:
-    "Learn why growing businesses need CRM software to manage customer information, leads, sales pipelines, follow-ups, team collaboration, reporting, and business growth.",
-  metaTitle:
-    "Why Every Growing Business Needs a CRM System in 2026 | ZeGenX",
-  metaDescription:
-    "Discover why CRM software is important for growing businesses in 2026, including lead management, automated follow-ups, sales visibility, reporting, integrations and AI.",
-  datePublished: "2026-10-06",
-  dateModified: "2026-10-06",
-  author: "ZeGenX",
-  img: crmGrowthDashboardIllustration,
-  imgAlt:
-    "CRM system for growing businesses in 2026",
-  featured: false,
-  indexable: true,
-  content: growingBusinessCrm2026Content,
-},
+  // =======================================-----------------------------------================================================
 
-// =======================================-----------------------------------================================================
+  {
+    slug: "cloud-computing-indian-businesses-reduce-costs-scale-faster",
+    tag: "Cloud Solutions",
+    date: "Oct 2026",
+    read: "8 min",
+    title:
+      "How Cloud Computing Helps Indian Businesses Reduce Costs and Scale Faster",
+    excerpt:
+      "A practical guide to how cloud computing can help Indian startups, SMEs, agencies, retailers, service companies, and growing businesses reduce infrastructure costs, improve scalability, collaboration, security, and business continuity.",
+    metaTitle:
+      "How Cloud Computing Helps Indian Businesses Reduce Costs and Scale Faster | ZeGenX",
+    metaDescription:
+      "Learn how cloud computing can help Indian businesses reduce infrastructure investment, scale faster, support remote work, improve collaboration, backup, disaster recovery, and business continuity.",
+    datePublished: "2026-10-07",
+    dateModified: "2026-10-07",
+    author: "ZeGenX",
+    img: cloudcomputingIndianBusinessesContent,
+    imgAlt: "Cloud computing solutions for Indian businesses",
+    featured: false,
+    indexable: true,
+    content: cloudComputingIndianBusinessesContent,
+  },
+  // =========================---==========================================
 
-{
-  slug: "cloud-computing-indian-businesses-reduce-costs-scale-faster",
-  tag: "Cloud Solutions",
-  date: "Oct 2026",
-  read: "8 min",
-  title:
-    "How Cloud Computing Helps Indian Businesses Reduce Costs and Scale Faster",
-  excerpt:
-    "A practical guide to how cloud computing can help Indian startups, SMEs, agencies, retailers, service companies, and growing businesses reduce infrastructure costs, improve scalability, collaboration, security, and business continuity.",
-  metaTitle:
-    "How Cloud Computing Helps Indian Businesses Reduce Costs and Scale Faster | ZeGenX",
-  metaDescription:
-    "Learn how cloud computing can help Indian businesses reduce infrastructure investment, scale faster, support remote work, improve collaboration, backup, disaster recovery, and business continuity.",
-  datePublished: "2026-10-07",
-  dateModified: "2026-10-07",
-  author: "ZeGenX",
-  img: cloudcomputingIndianBusinessesContent,
-  imgAlt:
-    "Cloud computing solutions for Indian businesses",
-  featured: false,
-  indexable: true,
-  content: cloudComputingIndianBusinessesContent,
-},
-// =========================---==========================================
-
-{
-  slug: "why-cybersecurity-business-priority-2026",
-  tag: "Cybersecurity",
-  date: "Oct 2026",
-  read: "8 min",
-  title:
-    "Why Cybersecurity Should Be a Business Priority in 2026",
-  excerpt:
-    "Learn why cybersecurity is a business priority in 2026 and how protecting data, websites, employee accounts, applications, backups, and digital systems can reduce business risk.",
-  metaTitle:
-    "Why Cybersecurity Should Be a Business Priority in 2026 | ZeGenX",
-  metaDescription:
-    "Discover why cybersecurity matters for businesses in 2026, including data protection, website security, employee accounts, phishing awareness, backups, updates, access control and incident response.",
-  datePublished: "2026-10-08",
-  dateModified: "2026-10-08",
-  author: "ZeGenX",
-  img: cybersecurityBusinessPriority2026Content,
-  imgAlt:
-    "Cybersecurity protection for businesses in 2026",
-  featured: false,
-  indexable: true,
-  content: cyberSecurityBusinessPriority2026Content,
-},
+  {
+    slug: "why-cybersecurity-business-priority-2026",
+    tag: "Cybersecurity",
+    date: "Oct 2026",
+    read: "8 min",
+    title: "Why Cybersecurity Should Be a Business Priority in 2026",
+    excerpt:
+      "Learn why cybersecurity is a business priority in 2026 and how protecting data, websites, employee accounts, applications, backups, and digital systems can reduce business risk.",
+    metaTitle:
+      "Why Cybersecurity Should Be a Business Priority in 2026 | ZeGenX",
+    metaDescription:
+      "Discover why cybersecurity matters for businesses in 2026, including data protection, website security, employee accounts, phishing awareness, backups, updates, access control and incident response.",
+    datePublished: "2026-10-08",
+    dateModified: "2026-10-08",
+    author: "ZeGenX",
+    img: cybersecurityBusinessPriority2026Content,
+    imgAlt: "Cybersecurity protection for businesses in 2026",
+    featured: false,
+    indexable: true,
+    content: cyberSecurityBusinessPriority2026Content,
+  },
 ];
