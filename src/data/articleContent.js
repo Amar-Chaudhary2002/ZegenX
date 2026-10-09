@@ -8882,5 +8882,703 @@ export const cyberSecurityBusinessPriority2026Content = [
     buttonLink: "/contact",
   },
 ];
+// ================================================--------------------=====================================================================
+
+export  const businessProcessDigitizationContent = [
+  {
+    type: "p",
+    text: "Many businesses begin with simple tools. A spreadsheet is used to manage customers. WhatsApp is used for communication. Paper documents are used for approvals. Emails are used for follow-ups. Another spreadsheet tracks inventory, while a different file is maintained for payments or employee information. When a company is small, these methods may appear perfectly manageable. But as the business grows, manual processes can become a major operational challenge.",
+  },
+  {
+    type: "p",
+    text: "Employees may spend hours entering the same information into multiple systems. Managers may have to wait for reports before making decisions. Sales teams may forget follow-ups. Operations teams may depend on phone calls and messages to know what is happening. Important documents can become difficult to find.",
+  },
+  {
+    type: "p",
+    text: "This is where business process digitization becomes important. Digitization is not simply about replacing paper with software. It is about redesigning the way a business works by using digital systems, automation, centralized information, dashboards, integrations, and structured workflows.",
+  },
+  {
+    type: "p",
+    text: "For Indian startups, SMEs, retailers, distributors, service companies, educational organizations, and growing enterprises, digitization can create a stronger foundation for efficiency and growth.",
+  },
+  {
+    type: "p",
+    text: "At ZeGenX, we believe technology should solve real business problems. The right digital solution should make work easier for employees, provide better information to managers, and create a smoother experience for customers.",
+  },
+
+  {
+    type: "h2",
+    text: "What Is Business Process Digitization?",
+  },
+  {
+    type: "p",
+    text: "Business process digitization means converting manual or disconnected business activities into structured digital workflows. These processes can include customer enquiries, sales follow-ups, employee attendance, leave approvals, inventory management, purchase requests, invoices, document management, customer support, project management, and reporting.",
+  },
+  {
+    type: "p",
+    text: "For example, imagine a company receiving a customer enquiry. In a manual process, an employee may receive a phone call, write the details in a notebook, send the information to a salesperson through WhatsApp, and later enter it into Excel.",
+  },
+  {
+    type: "p",
+    text: "A digitized process could automatically capture the enquiry through a website form, create a CRM lead, assign it to a salesperson, generate a follow-up task, and provide management with a real-time status.",
+  },
+  {
+    type: "p",
+    text: "The objective is simple: less repetitive work, better information, and faster decisions.",
+  },
+
+  {
+    type: "h2",
+    text: "Why Manual Processes Become a Problem as Businesses Grow",
+  },
+  {
+    type: "p",
+    text: "Manual processes are not always bad. Most businesses start with them because they are inexpensive and easy to implement. The problem occurs when the volume of work increases.",
+  },
+  {
+    type: "p",
+    text: "A company managing 20 customers may be able to maintain information manually. A company managing 2,000 customers cannot depend on the same process forever.",
+  },
+  {
+    type: "p",
+    text: "Manual processes can create duplicate data entry, human errors, delayed reporting, missed follow-ups, poor visibility, and employee dependency. Digitization can help reduce these problems by creating standardized workflows.",
+  },
+
+  {
+    type: "h2",
+    text: "1. Centralize Business Information",
+  },
+  {
+    type: "p",
+    text: "One of the biggest benefits of digitization is centralized information. Instead of keeping important data across notebooks, Excel files, emails, and personal devices, businesses can create structured digital systems.",
+  },
+  {
+    type: "p",
+    text: "For example, a company could have a centralized platform containing customer information, sales records, orders, documents, tasks, payments, employee information, inventory, and reports.",
+  },
+  {
+    type: "p",
+    text: "Authorized employees can access the information they need according to their roles. This improves collaboration and reduces the time employees spend searching for information.",
+  },
+
+  {
+    type: "h2",
+    text: "2. Reduce Repetitive Data Entry",
+  },
+  {
+    type: "p",
+    text: "Repetitive data entry is one of the easiest areas to improve through automation. Suppose a customer submits an enquiry through your website. Instead of an employee manually copying that information into a CRM, the website can send the information directly to the CRM through an integration.",
+  },
+  {
+    type: "p",
+    text: "The CRM can then create the customer record, assign the lead, create a follow-up task, notify the salesperson, and track the enquiry source.",
+  },
+  {
+    type: "p",
+    text: "This can save time while reducing the possibility of human error. Employees can spend more time on activities that require communication, creativity, analysis, and decision-making.",
+  },
+
+  {
+    type: "h2",
+    text: "3. Improve Approval Workflows",
+  },
+  {
+    type: "p",
+    text: "Businesses regularly require approvals for purchase requests, leave, expenses, discounts, quotations, vendors, documents, and projects. When these approvals happen through scattered messages and emails, it can be difficult to know what is pending.",
+  },
+  {
+    type: "p",
+    text: "A digital approval workflow can automatically send the request to the appropriate manager. The system can show Pending, Under Review, Approved, or Completed.",
+  },
+  {
+    type: "p",
+    text: "Managers can see what requires their attention, while employees can see the status of their requests. This improves accountability and reduces unnecessary follow-up messages.",
+  },
+
+  {
+    type: "h2",
+    text: "4. Build Better Business Dashboards",
+  },
+  {
+    type: "p",
+    text: "Data is useful only when businesses can understand it. A dashboard can bring important business information into one place.",
+  },
+  {
+    type: "p",
+    text: "A sales dashboard may show new leads, qualified leads, follow-ups, won deals, lost deals, revenue, and conversion rate. An operations dashboard might show pending orders, completed orders, inventory, delivery status, and delayed tasks.",
+  },
+  {
+    type: "p",
+    text: "Management can use these dashboards to identify problems and make faster decisions. The goal should not be to create dashboards simply because they look impressive. The dashboard should answer important business questions.",
+  },
+
+  {
+    type: "h2",
+    text: "5. Connect CRM, ERP and Other Systems",
+  },
+  {
+    type: "p",
+    text: "Businesses often use multiple software platforms. A CRM may manage customers. An ERP may manage operations and finance. An HR system may manage employees. A website may generate enquiries. A payment gateway may process transactions. A logistics platform may manage deliveries.",
+  },
+  {
+    type: "p",
+    text: "If these systems remain completely separate, employees may have to move information manually. APIs and integrations can connect these systems.",
+  },
+  {
+    type: "p",
+    text: "For example: Website → CRM → Sales → ERP → Invoice → Customer Notification.",
+  },
+  {
+    type: "p",
+    text: "This creates a more connected digital ecosystem.",
+  },
+
+  {
+    type: "h2",
+    text: "6. Make Processes Easier to Track",
+  },
+  {
+    type: "p",
+    text: "One major advantage of digital workflows is visibility. Suppose a customer submits a service request. A digital system can record when the request was created, who received it, who is responsible, what action was taken, current status, and completion date.",
+  },
+  {
+    type: "p",
+    text: "Management can identify bottlenecks. If requests are regularly delayed at one stage, the company can investigate why. This makes digitization useful not only for automation but also for continuous process improvement.",
+  },
+
+  {
+    type: "h2",
+    text: "7. Improve Customer Experience",
+  },
+  {
+    type: "p",
+    text: "Customers may never see your internal software, but they definitely experience the results of your internal processes. Customers notice when responses are slow, employees repeatedly ask for the same information, orders are delayed, support requests are forgotten, or payment confirmations are unclear.",
+  },
+  {
+    type: "p",
+    text: "Connected digital systems can improve these experiences. Customer information can be available to authorized employees. Follow-up reminders can be automated. Support tickets can be tracked. Notifications can be triggered automatically.",
+  },
+  {
+    type: "p",
+    text: "Better internal processes often create better customer experiences.",
+  },
+
+  {
+    type: "h2",
+    text: "How Businesses Should Start Digitization",
+  },
+  {
+    type: "p",
+    text: "Businesses do not need to digitize everything at once. Trying to transform every department simultaneously can create unnecessary complexity. A better approach is to start with one important process.",
+  },
+  {
+    type: "h3",
+    text: "Step 1: Identify the Problem",
+  },
+  {
+    type: "p",
+    text: "Ask what takes too much time, where mistakes happen, which tasks are repeated, where customers experience delays, and which reports are difficult to prepare.",
+  },
+  {
+    type: "h3",
+    text: "Step 2: Map the Existing Process",
+  },
+  {
+    type: "p",
+    text: "Document how the process currently works.",
+  },
+  {
+    type: "h3",
+    text: "Step 3: Identify Automation Opportunities",
+  },
+  {
+    type: "p",
+    text: "Decide which steps can be automated and which require human involvement.",
+  },
+  {
+    type: "h3",
+    text: "Step 4: Build a Practical Solution",
+  },
+  {
+    type: "p",
+    text: "This may involve CRM, ERP, custom software, a web application, a mobile application, workflow automation, API integration, or a dashboard.",
+  },
+  {
+    type: "h3",
+    text: "Step 5: Test With Employees",
+  },
+  {
+    type: "p",
+    text: "Their feedback is valuable because they understand the practical workflow.",
+  },
+  {
+    type: "h3",
+    text: "Step 6: Expand Gradually",
+  },
+  {
+    type: "p",
+    text: "Once one process works successfully, the business can digitize additional processes.",
+  },
+
+  {
+    type: "h2",
+    text: "Common Mistakes Businesses Should Avoid",
+  },
+  {
+    type: "p",
+    text: "One common mistake is automating a bad process. Technology cannot fix every process automatically. If the existing workflow contains unnecessary steps, digitizing every step can simply create a complicated digital version of the same problem.",
+  },
+  {
+    type: "p",
+    text: "Another mistake is choosing software only because it has many features. More features do not always mean a better solution. Businesses should consider usability, scalability, security, integrations, cost, support, and maintenance.",
+  },
+  {
+    type: "p",
+    text: "Finally, employee adoption matters. Employees are the people who will actually use the system. Their involvement during development can improve adoption significantly.",
+  },
+  {
+    type: "p",
+    text: "Businesses should also avoid trying to change everything immediately. Digital transformation should be controlled and measurable, and a phased approach is often more practical.",
+  },
+
+  {
+    type: "h2",
+    text: "Why Choose ZeGenX for Business Digitization?",
+  },
+  {
+    type: "p",
+    text: "At ZeGenX, we combine technology, software development, automation, UI/UX, and business understanding. Our services include Web Development, Software Development, Mobile App Development, AI Automation, CRM Solutions, ERP Solutions, LMS Development, UI/UX Design, API Integration, and Digital Marketing.",
+  },
+  {
+    type: "p",
+    text: "This allows us to look at business digitization from both the technology and business perspectives. We help businesses identify manual processes, design practical workflows, develop custom applications, connect existing systems, and create dashboards that make information easier to understand.",
+  },
+  {
+    type: "p",
+    text: "Our goal is not to make businesses dependent on complicated technology. Our goal is to make technology work for the business.",
+  },
+
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Business process digitization can help companies move from disconnected manual work toward more organized, measurable, and scalable operations. The biggest benefit is not simply saving a few clicks.",
+  },
+  {
+    type: "p",
+    text: "It is creating a business environment where information flows faster, employees spend less time on repetitive work, managers receive better visibility, customers receive faster service, business decisions become more data-driven, and operations become easier to scale.",
+  },
+  {
+    type: "p",
+    text: "For Indian businesses operating in an increasingly competitive digital environment, investing in better processes can create a significant long-term advantage.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX — where creativity meets technology. We don't just build software. We build digital systems that help businesses work better and grow with confidence.",
+  },
+
+  {
+    type: "cta",
+    heading: "Ready to digitize your business processes?",
+    text: "Connect with ZeGenX Solutions Pvt. Ltd. for CRM, ERP, Custom Software Development, Web and Mobile Applications, AI Automation, API Integration, and business workflow solutions.",
+    buttonText: "Talk to ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+// ==================================================-------------------------------=============================================
+
+export const apiIntegrationBusinessesContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "Modern businesses rarely operate with just one software system. A company may use a website to generate enquiries, a CRM to manage customers, accounting software for finance, an ERP for operations, a payment gateway for transactions, communication tools for employees, and specialized platforms for logistics or inventory.",
+  },
+  {
+    type: "p",
+    text: "Each application may work well individually. But there is a problem: how do these systems communicate with each other?",
+  },
+  {
+    type: "p",
+    text: "If they cannot communicate automatically, employees become the connection between them. Someone may download information from one system, enter it into another, send an update through email, and then manually check whether everything matches.",
+  },
+  {
+    type: "p",
+    text: "This creates unnecessary work and can lead to duplicate data, human errors, delayed updates, poor visibility, slow customer service, and operational inefficiency.",
+  },
+  {
+    type: "p",
+    text: "This is where API integration becomes important. APIs allow software systems to communicate with one another through defined technical interfaces. For businesses, this can mean faster workflows, fewer manual tasks, better data consistency, and a more connected digital experience.",
+  },
+  {
+    type: "p",
+    text: "At ZeGenX, we help businesses connect technology systems so that software does more of the work automatically.",
+  },
+
+  {
+    type: "h2",
+    text: "What Is an API?",
+  },
+  {
+    type: "p",
+    text: "API stands for Application Programming Interface. In simple language, an API allows one software application to communicate with another application.",
+  },
+  {
+    type: "p",
+    text: "Think of an API like a controlled communication bridge.",
+  },
+  {
+    type: "p",
+    text: "For example, imagine a customer purchases something from an online store. The website needs to communicate with the payment system, inventory system, order management, accounting system, delivery system, and customer notification system.",
+  },
+  {
+    type: "p",
+    text: "Instead of an employee manually updating every platform, APIs can allow these systems to exchange relevant information. The customer sees a simple purchase experience. Behind the scenes, several systems may be communicating automatically.",
+  },
+
+  {
+    type: "h2",
+    text: "Why Do Businesses Need Software Integration?",
+  },
+  {
+    type: "p",
+    text: "The main reason is simple: businesses should not have to repeatedly move the same information manually.",
+  },
+  {
+    type: "p",
+    text: "Consider a customer placing an order.",
+  },
+  {
+    type: "p",
+    text: "Without integration: Customer → Website → Employee → Excel → Accounts → Delivery Team → Customer.",
+  },
+  {
+    type: "p",
+    text: "With integration: Customer → Website → Connected Business Systems → Automated Updates.",
+  },
+  {
+    type: "p",
+    text: "The second approach can be faster and more consistent. Integration can also help businesses create a single connected workflow instead of several isolated processes.",
+  },
+
+  {
+    type: "h3",
+    text: "1. Reduce Duplicate Data Entry",
+  },
+  {
+    type: "p",
+    text: "One of the most obvious benefits of API integration is reducing repetitive data entry.",
+  },
+  {
+    type: "p",
+    text: "Suppose a customer submits their name, phone number, email address, and requirements through a website. Without integration, an employee may manually enter this information into the CRM.",
+  },
+  {
+    type: "p",
+    text: "With API integration, the website can send the information directly to the CRM. The CRM can automatically create a lead, assign a salesperson, create a follow-up task, and record the enquiry source.",
+  },
+  {
+    type: "p",
+    text: "This saves time and reduces the possibility of typing errors.",
+  },
+
+  {
+    type: "h3",
+    text: "2. Create Real-Time Information Flow",
+  },
+  {
+    type: "p",
+    text: "Business information changes continuously. Inventory levels change. Orders change. Payments change. Customer information changes. Delivery status changes.",
+  },
+  {
+    type: "p",
+    text: "When systems are disconnected, employees may work with outdated information. API integration can allow relevant updates to move between systems automatically.",
+  },
+  {
+    type: "p",
+    text: "For example, when an order is confirmed, the inventory system can receive the order information and update stock. When payment is successful, the order system can receive confirmation. When a shipment is dispatched, the customer can receive a notification.",
+  },
+  {
+    type: "p",
+    text: "This creates a more responsive business workflow.",
+  },
+
+  {
+    type: "h3",
+    text: "3. Improve Customer Experience",
+  },
+  {
+    type: "p",
+    text: "Customers may never know that APIs exist, but they experience the results of integration.",
+  },
+  {
+    type: "p",
+    text: "Imagine ordering a product online. After payment, you immediately receive Payment Confirmed → Order Confirmed → Shipment Created → Delivery Update.",
+  },
+  {
+    type: "p",
+    text: "This experience requires multiple systems to work together. API integration can help create these connected experiences.",
+  },
+  {
+    type: "p",
+    text: "The same concept applies to service businesses. A customer submits an enquiry and receives a confirmation. The enquiry enters the CRM. A salesperson receives a task. The customer receives a follow-up. The customer experiences a smooth process because the systems behind the scenes are connected.",
+  },
+
+  {
+    type: "h3",
+    text: "4. Connect Website and CRM",
+  },
+  {
+    type: "p",
+    text: "Websites are important lead-generation channels for businesses. However, simply receiving an enquiry by email may not be enough.",
+  },
+  {
+    type: "p",
+    text: "A website can be connected directly to a CRM.",
+  },
+  {
+    type: "p",
+    text: "For example: Website Form → API → CRM → Salesperson → Follow-Up → Conversion.",
+  },
+  {
+    type: "p",
+    text: "When a customer submits the form, the CRM can automatically capture the name, phone, email, service required, message, lead source, and date and time.",
+  },
+  {
+    type: "p",
+    text: "The salesperson can then follow up without waiting for someone to manually transfer the information. This can improve sales response time.",
+  },
+
+  {
+    type: "h3",
+    text: "5. Connect Payment Systems With Business Software",
+  },
+  {
+    type: "p",
+    text: "Payment processing is another common integration requirement. An online business may need to connect its website with a payment gateway.",
+  },
+  {
+    type: "p",
+    text: "After a successful transaction, the system may need to confirm the order, update payment status, generate an invoice, update customer records, notify the customer, and start the delivery process.",
+  },
+  {
+    type: "p",
+    text: "API integration can automate these actions.",
+  },
+  {
+    type: "p",
+    text: "However, payment integrations should be designed carefully. Security, transaction verification, authentication, error handling, and logging are important parts of the implementation.",
+  },
+
+  {
+    type: "h3",
+    text: "6. Connect CRM and ERP",
+  },
+  {
+    type: "p",
+    text: "CRM systems and ERP systems often serve different purposes. A CRM may focus on leads, customers, sales, follow-ups, and communication. An ERP may focus on finance, inventory, procurement, operations, and orders.",
+  },
+  {
+    type: "p",
+    text: "If these systems are completely disconnected, departments may not have the information they need. Integration can allow relevant information to move between them.",
+  },
+  {
+    type: "p",
+    text: "For example: CRM Deal Won → ERP Customer/Order Created → Operations Process Started.",
+  },
+  {
+    type: "p",
+    text: "This can reduce duplicate work and improve coordination.",
+  },
+
+  {
+    type: "h3",
+    text: "7. Automate Notifications and Workflows",
+  },
+  {
+    type: "p",
+    text: "APIs can also support automated business workflows.",
+  },
+  {
+    type: "p",
+    text: "For a new customer, a system can create a CRM record and send a welcome message. For a successful payment, it can update the order, generate an invoice, and send confirmation.",
+  },
+  {
+    type: "p",
+    text: "For a support request, it can assign an employee, notify the team, and track resolution. For a new lead, it can assign a salesperson, create a follow-up, and notify a manager.",
+  },
+  {
+    type: "p",
+    text: "These workflows can reduce repetitive tasks.",
+  },
+  {
+    type: "p",
+    text: "However, not every process should be fully automated. Human judgment remains important for complex decisions. The best automation handles predictable tasks while allowing employees to focus on activities that require experience and judgment.",
+  },
+
+  {
+    type: "h2",
+    text: "Security in API Integration",
+  },
+  {
+    type: "p",
+    text: "Connecting systems also means connecting sensitive information. Therefore, security should be a core part of API development.",
+  },
+  {
+    type: "p",
+    text: "Important considerations include authentication, authorization, encryption, rate limiting, input validation, logging, monitoring, and secure credential storage.",
+  },
+  {
+    type: "p",
+    text: "Systems should verify who or what is accessing an API. Authenticated systems should receive only the permissions they require. Sensitive information should be protected during transmission.",
+  },
+  {
+    type: "p",
+    text: "API keys, passwords, tokens, and other credentials should not be exposed in application code or public repositories.",
+  },
+  {
+    type: "p",
+    text: "Security should be designed from the beginning rather than added after the integration is complete.",
+  },
+
+  {
+    type: "h2",
+    text: "What Happens When an Integration Fails?",
+  },
+  {
+    type: "p",
+    text: "A professional integration should not assume everything will always work perfectly. External systems can experience downtime, network problems, timeouts, invalid data, expired credentials, API changes, and rate limits.",
+  },
+  {
+    type: "p",
+    text: "Therefore, integration systems need proper error handling.",
+  },
+  {
+    type: "p",
+    text: "For example, if a payment is successful but the order system temporarily fails, the system should have a controlled way to record the event and process it safely.",
+  },
+  {
+    type: "p",
+    text: "Important integrations may require retry mechanisms, error logs, alerts, monitoring, fallback procedures, and transaction verification. This makes the overall system more reliable.",
+  },
+
+  {
+    type: "h2",
+    text: "How to Plan an API Integration Project",
+  },
+  {
+    type: "p",
+    text: "Before development begins, businesses should answer several questions.",
+  },
+  {
+    type: "ol",
+    items: [
+      "What business problem are we solving? Do not start with technology. Start with the problem.",
+      "Which systems are involved? Identify all platforms that need to communicate.",
+      "What data needs to move? Not every piece of information needs to be transferred. Only necessary data should be shared.",
+      "Which system owns the data? A business should identify the primary source of truth for important information.",
+      "What happens if something fails? Define error handling and fallback processes.",
+      "How will security be managed? Determine authentication, authorization, encryption, access control, and monitoring requirements.",
+      "How will the integration be maintained? APIs can change, so integrations need monitoring and maintenance over time."
+    ],
+  },
+
+  {
+    type: "h2",
+    text: "When Does Custom API Integration Make Sense?",
+  },
+  {
+    type: "p",
+    text: "Standard integrations can work well for common platforms. However, some businesses have unique requirements.",
+  },
+  {
+    type: "p",
+    text: "For example, a company may have custom ERP software, internal business applications, legacy systems, specialized logistics software, custom customer portals, unique workflows, or industry-specific platforms.",
+  },
+  {
+    type: "p",
+    text: "In such cases, custom API development may provide more flexibility. A custom integration can be designed around the company's actual business processes instead of forcing the business to change everything around a generic connector.",
+  },
+  {
+    type: "p",
+    text: "The right choice depends on complexity, budget, security requirements, existing software, and long-term goals.",
+  },
+
+  {
+    type: "h2",
+    text: "Benefits of Connected Business Systems",
+  },
+  {
+    type: "ul",
+    items: [
+      "Faster operations: Information moves automatically between systems.",
+      "Less manual work: Employees spend less time copying information.",
+      "Fewer errors: Automated data transfer can reduce manual mistakes.",
+      "Better visibility: Managers can access more connected information.",
+      "Improved customer experience: Customers receive faster and more consistent service.",
+      "Scalability: Connected systems can support higher transaction volumes as the company grows.",
+      "Better decision-making: Accurate information can improve business reporting and analysis."
+    ],
+  },
+
+  {
+    type: "h2",
+    text: "Why Choose ZeGenX for API Integration?",
+  },
+  {
+    type: "p",
+    text: "At ZeGenX, we work across Web Development, Software Development, Mobile App Development, CRM, ERP, AI Automation, API Integration, UI/UX Design, and Digital Marketing. This gives us a broader understanding of how different business technologies work together.",
+  },
+  {
+    type: "p",
+    text: "We can help businesses plan integration architecture, develop APIs, connect websites with external platforms, integrate CRM and ERP systems, automate workflows, and create custom software around business requirements.",
+  },
+  {
+    type: "p",
+    text: "Our approach focuses on one question: how can technology make the business work better?",
+  },
+  {
+    type: "p",
+    text: "We don't believe integration should be added simply because it is technically possible. It should create a measurable improvement in operations, efficiency, customer experience, or scalability.",
+  },
+
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "API integration is becoming an important foundation of modern business technology. Businesses are no longer using one application for everything. They are building technology ecosystems made up of websites, CRM systems, ERP platforms, payment systems, mobile applications, cloud services, analytics tools, and specialized software.",
+  },
+  {
+    type: "p",
+    text: "The challenge is making these systems work together. API integration can help businesses reduce repetitive work, improve data flow, automate predictable processes, and provide better digital experiences to customers and employees.",
+  },
+  {
+    type: "p",
+    text: "The best integration projects begin with a business problem—not simply a technical requirement. As Indian businesses continue to adopt digital technologies, connected software will become increasingly important.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX helps businesses connect technology, simplify operations, automate workflows, and build scalable digital solutions.",
+  },
+  {
+    type: "quote",
+    text: "ZeGenX — where creativity meets technology. Connect your systems. Simplify your operations. Build for growth.",
+  },
+
+  {
+    type: "cta",
+    heading: "Connect Your Business Systems With ZeGenX",
+    text: "Looking to connect your website, CRM, ERP, payment gateway, or other business software? ZeGenX can help you plan and build integrations that simplify operations and support business growth.",
+    buttonText: "Talk to ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+
 
 //---------------------------------------------------<> <>-----------------------------------------------------------------------

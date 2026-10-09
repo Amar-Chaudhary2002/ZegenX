@@ -1,8 +1,8 @@
 import buildingImg from "../assets/Building.webp";
-import scalableProductImg from "../assets/Scalable-Product.webp";
-import brandingImg from "../assets/Branding.webp";
-import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
-import cybersecurityImg from "../assets/cybersecurit.webp";
+// import scalableProductImg from "../assets/Scalable-Product.webp";
+// import brandingImg from "../assets/Branding.webp";
+// import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
+// import cybersecurityImg from "../assets/cybersecurit.webp";
 import seoHeroImg from "../assets/SEO-blog-img.webp";
 import customtemplate from "../assets/custom-vs-templet.webp";
 import developmentseo from "../assets/development-seo.webp";
@@ -28,6 +28,8 @@ import aiAutomationforBusinessesinIndia from "../assets/ai-automation-business-w
 import crmGrowthDashboardIllustration from "../assets/crm-growth-dashboard-illustration.webp";
 import cloudcomputingIndianBusinessesContent from "../assets/cloud-computing_-smarter-growth-for-indian-businesses.webp";
 import cybersecurityBusinessPriority2026Content from "../assets/cybersecurity-a-business-priority.webp";
+import smarterBusinessProcessDigitization from "../assets/smarter-business-process-digitization.webp";
+import apiintegrationBusinessesContent from "../assets/ai-search-visibility-in-2026.webp";
 
 import {
   webDevContent,
@@ -56,6 +58,9 @@ import {
   growingBusinessCrm2026Content,
   cloudComputingIndianBusinessesContent,
   cyberSecurityBusinessPriority2026Content,
+  businessProcessDigitizationContent,
+  apiIntegrationBusinessesContent,
+  
 } from "./articleContent";
 
 // ========================= Blogs Articles with Meta description and tags============================================
@@ -822,4 +827,50 @@ export const articles = [
     indexable: true,
     content: cyberSecurityBusinessPriority2026Content,
   },
+  // ==============================================-------------------------=============================================
+
+{
+  slug: "business-process-digitization-indian-companies",
+  tag: "Digital Transformation",
+  date: "Oct 2026",
+  read: "10 min",
+  title:
+    "Business Process Digitization: How Indian Companies Can Replace Manual Work With Smarter Digital Systems",
+  excerpt:
+    "Learn how Indian businesses can replace manual processes with digital workflows, centralized information, automation, dashboards, system integrations, and connected business operations.",
+  metaTitle:
+    "Business Process Digitization for Indian Companies | ZeGenX",
+  metaDescription:
+    "Discover how business process digitization helps Indian companies reduce repetitive work, centralize information, automate approvals, connect CRM and ERP systems, and improve operational efficiency.",
+  datePublished: "2026-10-09",
+  dateModified: "2026-10-09",
+  author: "ZeGenX",
+  img: smarterBusinessProcessDigitization,
+  imgAlt:
+    "Business process digitization and connected digital systems for Indian companies",
+  featured: false,
+  indexable: true,
+  content: businessProcessDigitizationContent,
+},
+// ===============================-------------------------========================================================
+
+{
+  slug: "api-integration-for-businesses",
+  tag: "Software Integration",
+  date: "Oct 2026",
+  read: "10 min",
+  title: "API Integration for Businesses: How Connected Software Can Improve Efficiency and Customer Experience",
+  excerpt: "Understand how API integration connects business software, reduces manual work, improves customer experience, and creates more efficient workflows.",
+  metaTitle: "API Integration for Businesses | ZeGenX",
+  metaDescription: "Discover how API integration services connect websites, CRM, ERP, payment systems, and business software to improve efficiency and customer experience.",
+  datePublished: "2026-10-09",
+  dateModified: "2026-10-09",
+  author: "ZeGenX",
+  img: apiintegrationBusinessesContent,
+  imgAlt: "API integration connecting business software and digital systems",
+  featured: false,
+  indexable: true,
+  content: apiIntegrationBusinessesContent,
+},
+
 ];
