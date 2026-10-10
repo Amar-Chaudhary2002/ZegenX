@@ -29,7 +29,10 @@ import crmGrowthDashboardIllustration from "../assets/crm-growth-dashboard-illus
 import cloudcomputingIndianBusinessesContent from "../assets/cloud-computing_-smarter-growth-for-indian-businesses.webp";
 import cybersecurityBusinessPriority2026Content from "../assets/cybersecurity-a-business-priority.webp";
 import smarterBusinessProcessDigitization from "../assets/smarter-business-process-digitization.webp";
-import apiintegrationBusinessesContent from "../assets/ai-search-visibility-in-2026.webp";
+import apiintegrationBusinessesContent from "../assets/api-integration-for-businesses.webp";
+import aisearchvisibilityin2026 from "../assets/ai-search-visibility-in-2026.webp";
+import manualtaskstosmartworkflows from "../assets/from-manual-tasks-to-smart-workflows.webp";
+import websiteAccessibility2026content from "../assets/accessible-web-design-hero-banner.webp";
 
 import {
   webDevContent,
@@ -60,6 +63,10 @@ import {
   cyberSecurityBusinessPriority2026Content,
   businessProcessDigitizationContent,
   apiIntegrationBusinessesContent,
+  aiSearchVisibilityIndia2026Content,
+  manualTasksSmartWorkflowsContent,
+  websiteAccessibility2026Content,
+
   
 } from "./articleContent";
 
@@ -872,5 +879,64 @@ export const articles = [
   indexable: true,
   content: apiIntegrationBusinessesContent,
 },
+// =================================================-------------------------==========================================================
+{
+  slug: "improve-visibility-ai-search-india-2026",
+  tag: "SEO & AI Search",
+  date: "Oct 2026",
+  read: "9 min",
+  title: "How Indian Businesses Can Improve Visibility in AI Search in 2026",
+  excerpt: "Discover practical ways Indian businesses can strengthen AI search visibility through useful content, clear service pages, technical SEO, trust, and performance measurement.",
+  metaTitle: "How Indian Businesses Can Improve AI Search Visibility in 2026 | ZeGenX",
+  metaDescription: "Learn how Indian businesses can improve AI search visibility with clear service pages, helpful content, technical SEO, trustworthy business information, and measurable results.",
+  datePublished: "2026-10-10",
+  dateModified: "2026-10-10",
+  author: "ZeGenX",
+  img: aisearchvisibilityin2026,
+  imgAlt: "AI search visibility and search engine optimization for Indian businesses",
+  featured: false,
+  indexable: true,
+  content: aiSearchVisibilityIndia2026Content,
+},
+// =============================----------------------------------=================================================================
+{
+  slug: "manual-tasks-to-smart-workflows-ai-automation",
+  tag: "AI Automation",
+  date: "Oct 2026",
+  read: "10 min",
+  title: "From Manual Tasks to Smart Workflows: How AI Automation Helps Businesses Grow",
+  excerpt: "Learn how businesses can use AI and workflow automation to reduce repetitive work, connect software systems, protect customer data, and improve operational efficiency.",
+  metaTitle: "AI Automation for Businesses: From Manual Tasks to Smart Workflows | ZeGenX",
+  metaDescription: "Discover how AI automation helps businesses streamline workflows, connect CRM and ERP systems, reduce repetitive tasks, protect data, and measure results.",
+  datePublished: "2026-10-10",
+  dateModified: "2026-10-10",
+  author: "ZeGenX",
+  img: manualtaskstosmartworkflows,
+  imgAlt: "AI automation and connected smart workflows for business operations",
+  featured: false,
+  indexable: true,
+  content: manualTasksSmartWorkflowsContent,
+},
+// ====================================================--------------------=============================================================
+
+{
+  slug: "website-accessibility-inclusive-design-2026",
+  tag: "Web Development",
+  date: "Oct 2026",
+  read: "10 min",
+  title: "Website Accessibility in 2026: How Inclusive Design Helps Every Business",
+  excerpt: "Learn how businesses can improve website accessibility through clear navigation, readable content, accessible forms, responsive development, and ongoing testing.",
+  metaTitle: "Website Accessibility in 2026: Inclusive Web Design | ZeGenX",
+  metaDescription: "Discover how website accessibility improves usability through keyboard navigation, readable content, accessible forms, responsive design, and practical testing.",
+  datePublished: "2026-10-10",
+  dateModified: "2026-10-10",
+  author: "ZeGenX",
+  img: websiteAccessibility2026content,
+  imgAlt: "Inclusive website design and accessible digital experiences for businesses",
+  featured: false,
+  indexable: true,
+  content: websiteAccessibility2026Content,
+},
+
 
 ];

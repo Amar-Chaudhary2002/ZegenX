@@ -9579,6 +9579,1025 @@ export const apiIntegrationBusinessesContent = [
     buttonLink: "/contact",
   },
 ];
+// =========================================-----------------------------------==================================================
+
+export const aiSearchVisibilityIndia2026Content = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "The way people discover businesses online is expanding. Customers still use Google to compare services, read reviews, and find providers, but they may also ask AI-powered tools for explanations, recommendations, or shortlists.",
+  },
+  {
+    type: "p",
+    text: "For Indian businesses, this creates an important question: can potential customers understand what your company does when they search in different ways?",
+  },
+  {
+    type: "p",
+    text: "Improving visibility does not mean chasing every new platform or filling pages with repeated keywords. It means making your business information clear, useful, technically accessible, and trustworthy.",
+  },
+  {
+    type: "p",
+    text: "A strong website should explain your services, answer customer questions, and make the next step easy. These fundamentals support traditional search engine optimization (SEO) and can also make your content easier for AI-powered search experiences to interpret.",
+  },
+  {
+    type: "p",
+    text: "As an IT and digital solutions company, ZeGenX believes that digital growth works best when technology, content, and business goals support one another. This guide explains a practical approach that businesses across India can use to strengthen their online presence in 2026.",
+  },
+
+  {
+    type: "h2",
+    text: "1. Understand What Customers Actually Search For",
+  },
+  {
+    type: "p",
+    text: "Start with the questions customers ask before they contact a provider. A business owner may search for “web development company in India,” “how much does a business website cost,” “CRM software for a small team,” or “digital marketing services for a growing business.”",
+  },
+  {
+    type: "p",
+    text: "These searches reveal different levels of intent. Informational searches show that someone is learning about a problem. Comparison searches suggest that they are evaluating possible solutions. Commercial searches show stronger interest in hiring or buying.",
+  },
+  {
+    type: "p",
+    text: "Your website should support all three stages without treating every visitor as if they are ready to purchase immediately.",
+  },
+  {
+    type: "p",
+    text: "Create a keyword map before writing new pages. Assign one main search intent to each page, then use related phrases naturally. For example, a web development service page may focus on custom website development, while a blog can answer questions about planning a website project.",
+  },
+  {
+    type: "p",
+    text: "This reduces overlap between pages and gives each URL a clear purpose.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX keyword themes can include “SEO company in India,” “web development company in India,” “digital marketing company in India,” “custom software development,” and “AI automation services.” Use these phrases only where they accurately describe the service.",
+  },
+  {
+    type: "p",
+    text: "Relevance is more useful than inserting a keyword into every paragraph.",
+  },
+
+  {
+    type: "h2",
+    text: "2. Make Your Service Pages Clear and Specific",
+  },
+  {
+    type: "p",
+    text: "A service page should quickly answer four questions: what do you provide, who is it for, what problem does it solve, and what should the visitor do next?",
+  },
+  {
+    type: "p",
+    text: "Avoid vague statements such as “we provide innovative solutions” unless you explain what those solutions mean in practice.",
+  },
+  {
+    type: "p",
+    text: "For a web development page, describe the kinds of websites you build, the planning process, mobile responsiveness, performance, accessibility, content management, and ongoing support where offered.",
+  },
+  {
+    type: "p",
+    text: "A digital marketing page can explain SEO, paid campaigns, content planning, social media, reporting, and lead-generation goals. A software development page should clarify how requirements are gathered, how features are prioritised, and how testing and maintenance are handled.",
+  },
+  {
+    type: "p",
+    text: "Use real project examples when available. Explain the business challenge, the work completed, and the outcome that can be verified. Never invent client names, testimonials, rankings, or performance figures.",
+  },
+  {
+    type: "p",
+    text: "If you are early in your journey and do not yet have published case studies, use a transparent process overview or a clearly labelled demonstration project.",
+  },
+  {
+    type: "p",
+    text: "For ZeGenX, each major service should have a dedicated page with a unique title, useful description, relevant FAQs, and internal links to related services and blog articles. This helps visitors navigate the site and helps search engines understand the relationship between its pages.",
+  },
+
+  {
+    type: "h2",
+    text: "3. Write Content That Answers a Question Directly",
+  },
+  {
+    type: "p",
+    text: "Useful content should not force readers to search through several paragraphs for the answer. Open with a short, direct response, then explain the details, exceptions, and practical steps.",
+  },
+  {
+    type: "p",
+    text: "Use descriptive headings, short paragraphs, lists, and examples that reflect real business decisions.",
+  },
+  {
+    type: "p",
+    text: "For instance, an article about AI automation should define automation in plain language before discussing workflows, tools, implementation, and limitations.",
+  },
+  {
+    type: "p",
+    text: "An article about SEO should explain that rankings cannot be guaranteed and that outcomes depend on competition, site quality, content, links, and many other factors.",
+  },
+  {
+    type: "p",
+    text: "Frequently asked questions can address real objections: How long does a project take? What information should a client prepare? What affects cost? How will progress be measured? What happens after launch?",
+  },
+  {
+    type: "p",
+    text: "Answers should be accurate and specific to the business. Avoid adding FAQs only to repeat keywords.",
+  },
+  {
+    type: "p",
+    text: "This approach benefits readers first. It can also make important information easier for search systems to identify, summarise, and connect with relevant queries.",
+  },
+  {
+    type: "p",
+    text: "There is no guaranteed formula for being featured in an AI-generated answer, so focus on usefulness and clarity rather than promises of special placement.",
+  },
+
+  {
+    type: "h2",
+    text: "4. Strengthen the Technical Foundation",
+  },
+  {
+    type: "p",
+    text: "High-quality content cannot perform well if search engines cannot reliably access the page. Check that important pages return the correct status, are not blocked accidentally, and have appropriate canonical URLs.",
+  },
+  {
+    type: "p",
+    text: "Maintain a valid XML sitemap and submit it through Google Search Console. A sitemap helps discovery, but submission does not guarantee indexing.",
+  },
+  {
+    type: "p",
+    text: "Review mobile usability, page speed, image sizes, broken links, redirects, and duplicate titles. Use HTTPS and make sure navigation links lead to the correct pages.",
+  },
+  {
+    type: "p",
+    text: "If the website is built with a JavaScript framework, verify that key content is available to search engines and that route URLs work when opened directly.",
+  },
+  {
+    type: "p",
+    text: "Add structured data only when it accurately represents visible page content. Organization, Article, BreadcrumbList, and relevant service-related markup may help describe a site, depending on the page and the applicable search guidelines.",
+  },
+  {
+    type: "p",
+    text: "Structured data is not a shortcut to rankings, and incorrect or misleading markup can cause problems.",
+  },
+  {
+    type: "p",
+    text: "For a website such as zegenx.com, check the homepage, service pages, work or portfolio pages, and blog URLs individually in Google Search Console. Inspect the indexing status, review any reported issue, and request indexing after meaningful updates when appropriate.",
+  },
+
+  {
+    type: "h2",
+    text: "5. Build Trust Beyond Your Own Website",
+  },
+  {
+    type: "p",
+    text: "Search visibility is not only about on-page keywords. Potential customers also look for signs that a business is real, consistent, and capable of delivering its services.",
+  },
+  {
+    type: "p",
+    text: "Keep your company name, website, contact details, and service descriptions consistent across legitimate business profiles and relevant directories.",
+  },
+  {
+    type: "p",
+    text: "Publish a complete company profile, maintain an active LinkedIn presence, and share useful professional content. Where relevant, seek genuine reviews from real clients and respond professionally.",
+  },
+  {
+    type: "p",
+    text: "Earn backlinks by contributing useful insights to relevant industry publications, participating in legitimate business communities, or publishing resources others have a reason to reference.",
+  },
+  {
+    type: "p",
+    text: "Avoid buying large quantities of low-quality links or creating fake profiles.",
+  },
+  {
+    type: "p",
+    text: "Make authorship and ownership clear. Give articles a responsible author or editorial team, include a contact route, and provide a clear explanation of the company.",
+  },
+  {
+    type: "p",
+    text: "Keep claims proportionate to the evidence available. Trust grows when a website gives visitors enough information to make a sensible decision, not when it makes the biggest promises.",
+  },
+
+  {
+    type: "h2",
+    text: "6. Measure Outcomes, Not Just Traffic",
+  },
+  {
+    type: "p",
+    text: "Use Google Analytics 4 to understand how visitors interact with the site, and Google Search Console to understand how the site appears in Google Search. These tools answer different questions.",
+  },
+  {
+    type: "p",
+    text: "In Analytics, review acquisition channels, landing pages, engagement, and meaningful conversions such as submitted enquiry forms or clicks on a contact link, provided those events are configured correctly.",
+  },
+  {
+    type: "p",
+    text: "In Search Console, review impressions, clicks, search queries, average position, and indexing reports.",
+  },
+  {
+    type: "p",
+    text: "Compare similar date ranges and look for trends instead of reacting to a single day.",
+  },
+  {
+    type: "p",
+    text: "A rise in traffic is useful only if the visitors are relevant to your business goals. A focused page that attracts fewer but more qualified enquiries may be more valuable than a broad article that attracts many readers who are unlikely to become customers.",
+  },
+  {
+    type: "p",
+    text: "Record a baseline before making major changes, then review performance monthly.",
+  },
+  {
+    type: "p",
+    text: "For ZeGenX, a practical monthly report can include organic clicks, impressions, queries related to the brand, top landing pages, qualified enquiries, and pages that need improvement.",
+  },
+  {
+    type: "p",
+    text: "Use the findings to update content and internal links rather than publishing new articles without a clear plan.",
+  },
+
+  {
+    type: "h2",
+    text: "7. A Simple 30-Day Action Plan",
+  },
+  {
+    type: "h3",
+    text: "Week 1: Audit the Website",
+  },
+  {
+    type: "p",
+    text: "Check indexability, sitemap status, page titles, mobile performance, broken links, and the accuracy of company information.",
+  },
+  {
+    type: "h3",
+    text: "Week 2: Improve Important Service Pages",
+  },
+  {
+    type: "p",
+    text: "Clarify the offer, add relevant proof, explain the process, improve calls to action, and link to related resources.",
+  },
+  {
+    type: "h3",
+    text: "Week 3: Publish a Useful Article",
+  },
+  {
+    type: "p",
+    text: "Publish one substantial article based on a real customer question. Include a direct answer, practical examples, useful headings, FAQs, and links to the relevant service page.",
+  },
+  {
+    type: "h3",
+    text: "Week 4: Review Analytics and Search Console",
+  },
+  {
+    type: "p",
+    text: "Identify pages with impressions but few clicks, pages receiving irrelevant traffic, and pages that attract engagement but do not lead to enquiries. Use those findings to plan the next month.",
+  },
+  {
+    type: "p",
+    text: "This plan should be repeated and adapted, not treated as a promise of instant rankings. SEO is an ongoing process of improving relevance, usability, and credibility.",
+  },
+
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "AI-powered discovery is changing how some people research businesses, but the fundamentals remain familiar: make your website accessible, explain your services clearly, publish genuinely useful content, and earn trust through consistent evidence.",
+  },
+  {
+    type: "p",
+    text: "No agency can honestly guarantee a specific Google position or inclusion in an AI answer. Businesses across India can start with a small set of focused improvements and measure the effect over time.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX combines web development, SEO, digital marketing, and technology-led solutions to help businesses build a stronger digital foundation.",
+  },
+  {
+    type: "p",
+    text: "The most effective strategy is one that connects visibility to the real outcome that matters: helping the right customer understand your value and take the next step.",
+  },
+
+  {
+    type: "cta",
+    heading: "Improve Your Business Visibility With ZeGenX",
+    text: "Ready to strengthen your online presence? ZeGenX can help you improve your website, SEO strategy, content, and digital foundation to reach the right customers.",
+    buttonText: "Talk to ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+
+// ===================================================----------------------------==========================================================
+
+export const manualTasksSmartWorkflowsContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "Many businesses do not lose time because their teams lack effort. They lose time because everyday work is scattered across spreadsheets, email threads, messaging apps, paper records, and disconnected software.",
+  },
+  {
+    type: "p",
+    text: "Staff may copy the same information several times, chase approvals manually, or forget to follow up with a potential customer because the process depends on memory.",
+  },
+  {
+    type: "p",
+    text: "AI automation and workflow automation can help reduce this friction. Used carefully, automation connects routine steps, moves information between systems, and gives employees more time for decisions that require judgement.",
+  },
+  {
+    type: "p",
+    text: "It is not about replacing every human task with a machine. It is about choosing the right tasks, setting clear rules, and measuring whether the new process actually improves the business.",
+  },
+  {
+    type: "p",
+    text: "For growing Indian businesses, this can be especially valuable when customer enquiries, orders, inventory, service requests, and reporting increase faster than the team.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX works across technology and digital solutions, and this guide explains how organisations can evaluate automation opportunities without rushing into unnecessary complexity.",
+  },
+
+  {
+    type: "h2",
+    text: "1. What Is Business Process Automation?",
+  },
+  {
+    type: "p",
+    text: "Business process automation uses software to carry out repeatable steps in a business workflow. A basic workflow might send a confirmation email after a form is submitted.",
+  },
+  {
+    type: "p",
+    text: "A more involved process might create a CRM record, assign the enquiry to a sales representative, set a follow-up reminder, and notify a manager when a response is overdue.",
+  },
+  {
+    type: "p",
+    text: "AI automation adds capabilities such as understanding text, classifying requests, extracting information from documents, or drafting a response for a human to review.",
+  },
+  {
+    type: "p",
+    text: "Traditional rules-based automation is often the better option when the steps are predictable. AI can be useful when inputs vary or contain unstructured information, but it also introduces risks such as incorrect outputs, inconsistent interpretation, and the need for oversight.",
+  },
+  {
+    type: "p",
+    text: "The right solution depends on the process. Do not use AI simply because it is fashionable. If a straightforward rule can solve the problem reliably, start there.",
+  },
+  {
+    type: "p",
+    text: "If the workflow involves ambiguous information, language, or patterns, test whether AI adds measurable value.",
+  },
+
+  {
+    type: "h2",
+    text: "2. Identify the Right Tasks to Automate",
+  },
+  {
+    type: "p",
+    text: "Begin with repetitive tasks that happen frequently, follow a reasonably consistent pattern, and consume time without requiring complex judgement.",
+  },
+  {
+    type: "p",
+    text: "Examples include enquiry routing, meeting reminders, status notifications, document classification, basic report preparation, and follow-up task creation.",
+  },
+  {
+    type: "p",
+    text: "Create a list of common operational delays. Ask employees which activities they repeat each day, where data is entered more than once, what information is often missing, and which hand-offs cause errors.",
+  },
+  {
+    type: "p",
+    text: "Estimate the time spent on each task and the cost of mistakes. This gives you a starting point for prioritisation.",
+  },
+  {
+    type: "p",
+    text: "A useful first project is narrow. For example, automate the process from website enquiry to CRM assignment and follow-up reminder.",
+  },
+  {
+    type: "p",
+    text: "Define the starting event, required data, business rules, responsible employee, exception path, and success measure. A clearly scoped workflow is easier to test than an attempt to automate the entire sales department at once.",
+  },
+  {
+    type: "p",
+    text: "Avoid automating a broken process without fixing it first. If team members use different definitions for the same status or collect incomplete information, automation may simply move the confusion faster.",
+  },
+  {
+    type: "p",
+    text: "Standardise the workflow before connecting tools.",
+  },
+
+  {
+    type: "h2",
+    text: "3. Practical Examples Across Departments",
+  },
+  {
+    type: "h3",
+    text: "Sales and CRM",
+  },
+  {
+    type: "p",
+    text: "When a prospect submits a website form, automation can create a lead record, assign an owner based on territory or service interest, and schedule a reminder.",
+  },
+  {
+    type: "p",
+    text: "A human salesperson can then review the details and personalise the conversation. This helps reduce missed follow-ups without making every customer interaction feel robotic.",
+  },
+  {
+    type: "h3",
+    text: "Customer Support",
+  },
+  {
+    type: "p",
+    text: "Incoming requests can be sorted into categories such as billing, delivery, technical support, or general enquiries.",
+  },
+  {
+    type: "p",
+    text: "AI may suggest a category or draft a response, while a team member approves sensitive or complex replies. Clear escalation rules are essential when a request involves complaints, money, private information, or an unusual situation.",
+  },
+  {
+    type: "h3",
+    text: "Retail and Wholesale",
+  },
+  {
+    type: "p",
+    text: "Inventory alerts can notify staff when stock reaches a defined threshold. Order updates can be sent automatically, and reports can consolidate sales from approved data sources.",
+  },
+  {
+    type: "p",
+    text: "Automation does not eliminate the need to check inventory accuracy, supplier lead times, or exceptions such as damaged goods.",
+  },
+  {
+    type: "h3",
+    text: "Finance and Administration",
+  },
+  {
+    type: "p",
+    text: "A workflow can remind staff about pending approvals, organise submitted documents, or prepare a draft expense summary.",
+  },
+  {
+    type: "p",
+    text: "Financial decisions and payments should remain subject to appropriate approval controls. Sensitive financial records need careful access management and audit trails.",
+  },
+  {
+    type: "h3",
+    text: "Human Resources",
+  },
+  {
+    type: "p",
+    text: "Scheduling interviews, sending onboarding checklists, and reminding managers about required documents can reduce administrative effort.",
+  },
+  {
+    type: "p",
+    text: "Automated systems should not make high-impact employment decisions without suitable human review and safeguards.",
+  },
+
+  {
+    type: "h2",
+    text: "4. Connect Automation to the Systems You Already Use",
+  },
+  {
+    type: "p",
+    text: "Automation creates the most value when it works with reliable business data. Before selecting a tool, map where information currently lives: website forms, CRM, ERP, inventory software, email, spreadsheets, customer support platforms, or internal databases.",
+  },
+  {
+    type: "p",
+    text: "Check whether the systems provide supported integrations or APIs. Decide which system is the source of truth for each key field.",
+  },
+  {
+    type: "p",
+    text: "For example, a CRM may own lead status while an inventory platform owns stock quantity. If two systems can overwrite each other without clear rules, the workflow may create conflicting records.",
+  },
+  {
+    type: "p",
+    text: "Plan for failed steps. What happens if an API is unavailable, a field is missing, or the same event is received twice?",
+  },
+  {
+    type: "p",
+    text: "Good automation should log errors, retry safely when appropriate, alert a responsible person, and allow the team to correct a record without losing the audit trail.",
+  },
+  {
+    type: "p",
+    text: "A custom software development company in India may be useful when a business needs a workflow that existing tools cannot support well.",
+  },
+  {
+    type: "p",
+    text: "However, custom development should follow a clear requirements process. Start with the business problem, expected data flow, user roles, integrations, security needs, and maintenance plan before choosing a technical approach.",
+  },
+
+  {
+    type: "h2",
+    text: "5. Protect Customer Data and Maintain Human Oversight",
+  },
+  {
+    type: "p",
+    text: "Automation must be designed around privacy and security from the beginning. Collect only the information required for the task, restrict access by role, use approved services, and define how long records should be retained.",
+  },
+  {
+    type: "p",
+    text: "Review the data-processing terms of any third-party platform before sending customer information to it.",
+  },
+  {
+    type: "p",
+    text: "For AI-powered workflows, determine which information can be processed, what outputs require review, and how users can report an error.",
+  },
+  {
+    type: "p",
+    text: "Do not let an AI tool send sensitive or consequential messages without appropriate controls. Maintain logs for important actions and make it clear who is accountable for the workflow.",
+  },
+  {
+    type: "p",
+    text: "Access should follow the principle of least privilege: each person or system should have only the permissions it needs.",
+  },
+  {
+    type: "p",
+    text: "Remove unused integrations and accounts, protect credentials, and review access periodically.",
+  },
+  {
+    type: "p",
+    text: "If a workflow can create or modify financial, customer, or operational records, use approval steps and test it with realistic sample data before launch.",
+  },
+  {
+    type: "p",
+    text: "Human oversight is not a sign that automation has failed. It is part of a reliable system, especially when decisions affect customers, money, safety, or legal obligations.",
+  },
+
+  {
+    type: "h2",
+    text: "6. Calculate Whether Automation Is Worth It",
+  },
+  {
+    type: "p",
+    text: "A business case should compare the full cost of the workflow with the value it creates. Include setup, integration, software subscriptions, employee training, monitoring, support, and future changes.",
+  },
+  {
+    type: "p",
+    text: "Compare those costs with time saved, fewer errors, faster response, improved consistency, or increased capacity.",
+  },
+  {
+    type: "p",
+    text: "For example, suppose a team spends 10 hours per week manually transferring enquiries and creating reminders. A new workflow might reduce most of that work, but it will still need occasional checks and maintenance.",
+  },
+  {
+    type: "p",
+    text: "Calculate the actual hours saved after launch rather than assuming every manual minute disappears.",
+  },
+  {
+    type: "p",
+    text: "If the workflow costs more to maintain than the value it creates, simplify or redesign it.",
+  },
+  {
+    type: "p",
+    text: "Choose a small number of metrics before implementation. Possible measures include average response time, percentage of enquiries assigned correctly, number of missed follow-ups, processing time per order, error rate, and employee time spent on repetitive work.",
+  },
+  {
+    type: "p",
+    text: "Compare the baseline with results after the workflow has been stable long enough to produce meaningful data.",
+  },
+  {
+    type: "p",
+    text: "Automation should improve the process, not merely increase the number of automated actions. A hundred notifications do not matter if the customer still waits for a solution.",
+  },
+
+  {
+    type: "h2",
+    text: "7. A Phased Implementation Roadmap",
+  },
+  {
+    type: "h3",
+    text: "Phase 1 — Discover",
+  },
+  {
+    type: "p",
+    text: "Interview the people who perform the work. Document the current steps, exceptions, data sources, and pain points. Agree on a measurable business goal.",
+  },
+  {
+    type: "h3",
+    text: "Phase 2 — Design",
+  },
+  {
+    type: "p",
+    text: "Simplify the workflow, assign ownership, define permissions, and decide which steps need rules-based automation and which may benefit from AI. Write down failure paths and approval requirements.",
+  },
+  {
+    type: "h3",
+    text: "Phase 3 — Pilot",
+  },
+  {
+    type: "p",
+    text: "Test with a small team and limited scope. Use sample records or a controlled set of real cases, depending on risk.",
+  },
+  {
+    type: "p",
+    text: "Verify normal cases, incomplete inputs, duplicate events, system outages, and unusual requests.",
+  },
+  {
+    type: "h3",
+    text: "Phase 4 — Train and Launch",
+  },
+  {
+    type: "p",
+    text: "Explain how the workflow behaves, what employees should check, and how to report problems. Make sure there is a named owner who can pause or disable the automation if it behaves unexpectedly.",
+  },
+  {
+    type: "h3",
+    text: "Phase 5 — Improve",
+  },
+  {
+    type: "p",
+    text: "Review the agreed metrics, inspect errors, collect staff feedback, and refine the workflow. Expand only when the first use case is reliable and its value is clear.",
+  },
+
+  {
+    type: "h2",
+    text: "8. Common Mistakes to Avoid",
+  },
+  {
+    type: "p",
+    text: "One mistake is automating too much at once. Large projects can become difficult to test and hard to reverse.",
+  },
+  {
+    type: "p",
+    text: "Another is choosing a tool before defining the problem. A popular platform may still be a poor fit if it cannot integrate with the systems your team depends on.",
+  },
+  {
+    type: "p",
+    text: "Businesses also underestimate maintenance. APIs change, staff responsibilities evolve, and new exceptions appear. Assign an owner and budget for ongoing support.",
+  },
+  {
+    type: "p",
+    text: "Keep documentation current so the workflow does not become a mysterious process that only one employee understands.",
+  },
+  {
+    type: "p",
+    text: "Finally, do not measure success only by reduced headcount. Better response times, fewer errors, more reliable service, and the ability to handle growth may be more valuable outcomes.",
+  },
+  {
+    type: "p",
+    text: "Employees should understand why the workflow is being introduced and how it changes their responsibilities.",
+  },
+
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "AI automation can help businesses reduce repetitive work and improve consistency, but successful implementation starts with a clear process—not with a tool.",
+  },
+  {
+    type: "p",
+    text: "Identify a meaningful bottleneck, simplify the steps, protect the data, define human approval points, and measure the results. Expand only after the pilot proves its value.",
+  },
+  {
+    type: "p",
+    text: "For businesses exploring digital transformation, ZeGenX can connect technology planning with web development, software development, CRM-related workflows, and digital growth needs.",
+  },
+  {
+    type: "p",
+    text: "The goal should be practical: create systems that help teams serve customers more reliably and give the business a stronger foundation for growth.",
+  },
+
+  {
+    type: "cta",
+    heading: "Turn Manual Tasks Into Smarter Workflows",
+    text: "Ready to simplify repetitive work and improve business efficiency? ZeGenX can help you identify automation opportunities, connect your systems, and build workflows around your business needs.",
+    buttonText: "Talk to ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+// ==============================================-------------------------------===================================================
+
+export const websiteAccessibility2026Content = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "A business website is often the first place customers go to understand a company, compare services, or make an enquiry. But a website can unintentionally make these tasks difficult for people who use screen readers, navigate with a keyboard, have low vision, experience hearing loss, or need a more predictable layout.",
+  },
+  {
+    type: "p",
+    text: "When important information or actions are difficult to access, potential customers may leave without completing their task.",
+  },
+  {
+    type: "p",
+    text: "Website accessibility means designing and developing digital experiences that people with different abilities can use. It is not just a visual feature or a final checklist item. It affects content, navigation, colour contrast, forms, images, interactions, and how a website behaves across devices.",
+  },
+  {
+    type: "p",
+    text: "For Indian businesses investing in digital growth, accessibility is also a practical quality issue. Clear layouts, descriptive links, readable text, useful error messages, and keyboard-friendly navigation can make a site easier for many visitors.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX views web development and UI/UX design as connected parts of a useful digital experience. This guide explains how businesses can make accessibility part of website planning and improvement.",
+  },
+
+  {
+    type: "h2",
+    text: "1. What Website Accessibility Means",
+  },
+  {
+    type: "p",
+    text: "An accessible website aims to remove barriers that prevent people from finding information or completing tasks. A visitor may need to zoom text, navigate using a keyboard instead of a mouse, listen to page content through a screen reader, or pause moving content to read comfortably.",
+  },
+  {
+    type: "p",
+    text: "Accessibility is often explained through four principles associated with the Web Content Accessibility Guidelines (WCAG): content should be perceivable, operable, understandable, and robust.",
+  },
+  {
+    type: "ul",
+    items: [
+      "Perceivable: Users can access information through appropriate senses or alternatives.",
+      "Operable: Navigation and controls can be used.",
+      "Understandable: Content and behaviour are clear and predictable.",
+      "Robust: The website works with a range of browsers and assistive technologies."
+    ],
+  },
+  {
+    type: "p",
+    text: "Accessibility is not achieved simply by adding an accessibility widget or a statement in the footer. A widget may offer limited adjustments, but it cannot automatically correct missing form labels, confusing heading structure, inaccessible menus, or poorly coded controls.",
+  },
+  {
+    type: "p",
+    text: "The underlying website needs to be designed and tested properly.",
+  },
+  {
+    type: "p",
+    text: "The right level of conformance depends on the organisation, audience, and applicable requirements. Businesses should consult relevant standards and legal guidance rather than assuming that one checklist guarantees compliance.",
+  },
+
+  {
+    type: "h2",
+    text: "2. Build a Clear Structure and Navigation",
+  },
+  {
+    type: "p",
+    text: "A clear page structure helps people understand where they are and how to move through the site. Use headings in a logical order, with one clear page-level heading and subheadings that describe the content beneath them.",
+  },
+  {
+    type: "p",
+    text: "Do not choose heading levels only because their font size looks attractive.",
+  },
+  {
+    type: "p",
+    text: "Navigation labels should describe their destination. “Our Services” is usually clearer than a vague label such as “Explore.” Links should make sense when read on their own, and repeated links should have consistent names.",
+  },
+  {
+    type: "p",
+    text: "If the site has many sections, provide a clear navigation system and an easy way to return to the homepage.",
+  },
+  {
+    type: "p",
+    text: "Keyboard access is essential. Visitors should be able to move through links, buttons, menus, and form fields using the keyboard. A visible focus indicator shows which control is selected.",
+  },
+  {
+    type: "p",
+    text: "Avoid designs that hide focus outlines or require precise mouse movement to open a menu.",
+  },
+  {
+    type: "p",
+    text: "For mobile navigation, ensure the menu button has an accessible name and works with keyboard and assistive technology. Controls should be easy to activate on touchscreens.",
+  },
+  {
+    type: "p",
+    text: "Test navigation at different viewport sizes and zoom levels instead of checking only one desktop screen.",
+  },
+
+  {
+    type: "h2",
+    text: "3. Improve Text, Images, and Media",
+  },
+  {
+    type: "p",
+    text: "Readability begins with content. Use plain language, concise paragraphs, descriptive headings, and clear instructions. Explain technical terms when the audience may not know them.",
+  },
+  {
+    type: "p",
+    text: "Avoid placing essential instructions only inside images or using colour as the only way to communicate a status.",
+  },
+  {
+    type: "p",
+    text: "Text and background colours need sufficient contrast. Light grey text on white may look subtle but can be difficult for many visitors to read.",
+  },
+  {
+    type: "p",
+    text: "Brand colours can still be used thoughtfully; accessibility does not require abandoning a visual identity. Designers can create accessible combinations for body text, buttons, links, and secondary labels.",
+  },
+  {
+    type: "p",
+    text: "Images that convey information should have meaningful alternative text. A useful description explains the image's purpose in context rather than listing every visual detail.",
+  },
+  {
+    type: "p",
+    text: "Decorative images can usually be hidden from screen readers so they do not add unnecessary noise. Charts and diagrams may need a text summary or data alternative.",
+  },
+  {
+    type: "p",
+    text: "Videos should include captions for meaningful speech and relevant audio. Transcripts can help people who prefer reading or cannot play audio.",
+  },
+  {
+    type: "p",
+    text: "Avoid flashing content that may trigger symptoms, and provide controls for persistent animation or movement when appropriate. Do not autoplay audio unexpectedly.",
+  },
+
+  {
+    type: "h2",
+    text: "4. Make Forms and Calls to Action Accessible",
+  },
+  {
+    type: "p",
+    text: "Forms are often where business websites convert visitors into leads, so their accessibility matters.",
+  },
+  {
+    type: "p",
+    text: "Every input needs a clear label that remains available when the field is filled in. Placeholder text should not be the only label because it disappears during typing and may have poor contrast.",
+  },
+  {
+    type: "p",
+    text: "Explain which fields are required and provide instructions before users submit the form.",
+  },
+  {
+    type: "p",
+    text: "When an error occurs, state what went wrong and how to fix it. Do not rely only on a red border; include a text explanation and associate it with the relevant field.",
+  },
+  {
+    type: "p",
+    text: "If a form contains several errors, summarise them clearly and help users navigate to each one.",
+  },
+  {
+    type: "p",
+    text: "Buttons should use meaningful labels such as “Request a Consultation” or “Submit Enquiry.” Generic labels like “Click Here” provide little context.",
+  },
+  {
+    type: "p",
+    text: "Make sure buttons are actual interactive controls, not images styled to look clickable.",
+  },
+  {
+    type: "p",
+    text: "After submission, provide a clear success message that assistive technologies can detect.",
+  },
+  {
+    type: "p",
+    text: "Keep forms as short as practical, ask only for information the business needs, and avoid unexpected time limits.",
+  },
+  {
+    type: "p",
+    text: "Verification steps can also create barriers, so test the entire process and provide accessible alternatives when possible.",
+  },
+
+  {
+    type: "h2",
+    text: "5. Include Accessibility in Responsive Development",
+  },
+  {
+    type: "p",
+    text: "Responsive design is more than shrinking a desktop layout onto a mobile screen. Content should reflow without unnecessary horizontal scrolling, and users should be able to enlarge text without losing information or functionality.",
+  },
+  {
+    type: "p",
+    text: "Controls need enough space to be activated accurately, particularly on smaller devices.",
+  },
+  {
+    type: "p",
+    text: "Developers should use semantic HTML elements for their intended purpose. Native buttons, links, labels, lists, and form controls often provide useful accessibility behaviour automatically.",
+  },
+  {
+    type: "p",
+    text: "Custom controls can be necessary, but they require extra work to support keyboard interaction, focus management, names, roles, and states.",
+  },
+  {
+    type: "p",
+    text: "If a site uses JavaScript to load navigation or page content, verify that important information is available when the page loads and that dynamic updates are announced where needed.",
+  },
+  {
+    type: "p",
+    text: "Test common browsers, mobile devices, zoom settings, and keyboard navigation. A visually polished interface is not enough if controls become unusable when a visitor changes how they interact with the website.",
+  },
+  {
+    type: "p",
+    text: "Performance and accessibility are distinct concerns, but both influence the experience people have under different network and device conditions.",
+  },
+  {
+    type: "p",
+    text: "Compress images appropriately, keep pages organised, and avoid interactions that depend on one specific input method.",
+  },
+
+  {
+    type: "h2",
+    text: "6. Test With Tools and Real Users",
+  },
+  {
+    type: "p",
+    text: "Automated accessibility checkers can identify common issues, including some contrast failures, missing labels, and invalid markup. They are useful for finding problems early, but they cannot determine whether every page is understandable or whether a complete user journey works well.",
+  },
+  {
+    type: "p",
+    text: "Combine automated checks with manual testing.",
+  },
+  {
+    type: "ul",
+    items: [
+      "Navigate the website using only a keyboard.",
+      "Check focus order, open and close menus, submit forms with errors, and confirm that no control becomes unreachable.",
+      "Use a screen reader to review headings, links, form labels, and status messages.",
+      "Test text resizing, browser zoom, contrast, and mobile layouts.",
+      "Review important user journeys rather than checking isolated components only."
+    ],
+  },
+  {
+    type: "p",
+    text: "For a service business, that may mean locating a service, understanding the offer, opening a case study, and sending an enquiry.",
+  },
+  {
+    type: "p",
+    text: "For an online store, it may include finding a product, changing options, adding it to a cart, and completing checkout.",
+  },
+  {
+    type: "p",
+    text: "When possible, invite people with different access needs to test the site. Their feedback can reveal problems technical checks miss.",
+  },
+  {
+    type: "p",
+    text: "Record issues, prioritise them by severity and impact, and retest after fixes.",
+  },
+  {
+    type: "p",
+    text: "Accessibility is ongoing because websites change as new pages, features, and integrations are introduced.",
+  },
+
+  {
+    type: "h2",
+    text: "7. A Realistic Improvement Plan",
+  },
+  {
+    type: "h3",
+    text: "Week 1: Review Important Pages",
+  },
+  {
+    type: "p",
+    text: "Review high-value pages, including the homepage, service pages, contact form, and key blog posts. Identify navigation, contrast, text, image, and form problems.",
+  },
+  {
+    type: "h3",
+    text: "Week 2: Fix High-Impact Barriers",
+  },
+  {
+    type: "p",
+    text: "Ensure headings and labels are meaningful, keyboard focus is visible, links are descriptive, and form errors explain how to recover. Check that core actions can be completed without a mouse.",
+  },
+  {
+    type: "h3",
+    text: "Week 3: Review Media and Responsive Behaviour",
+  },
+  {
+    type: "p",
+    text: "Review media, responsive behaviour, and technical components. Add appropriate alternative text, captions, and transcripts where needed. Test zoom and mobile layouts, and check custom menus, modals, or dynamic content.",
+  },
+  {
+    type: "h3",
+    text: "Week 4: Retest and Document",
+  },
+  {
+    type: "p",
+    text: "Retest main user journeys, document changes, and create a process for checking new pages before publication. Assign an owner so accessibility issues do not disappear into an untracked backlog.",
+  },
+  {
+    type: "p",
+    text: "The exact schedule depends on website size and complexity. The goal is steady, measurable progress rather than treating accessibility as a one-time project.",
+  },
+
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Accessible design helps more people use a website with confidence. It improves the clarity of navigation, content, forms, and interactions while supporting a more inclusive digital experience.",
+  },
+  {
+    type: "p",
+    text: "It also encourages teams to build with clear structure and predictable behaviour instead of relying only on visual appearance.",
+  },
+  {
+    type: "p",
+    text: "Businesses should start with the tasks that matter most to visitors, test those journeys carefully, and fix barriers in a planned order.",
+  },
+  {
+    type: "p",
+    text: "No automated tool or single widget can guarantee that a website is accessible to everyone, so ongoing testing and feedback are essential.",
+  },
+  {
+    type: "p",
+    text: "ZeGenX provides web development and digital solutions for businesses looking to build stronger online experiences. By including accessibility in design reviews, development standards, and quality assurance, companies can create websites that are more usable, resilient, and welcoming to a wider audience.",
+  },
+
+  {
+    type: "cta",
+    heading: "Build a More Accessible Website With ZeGenX",
+    text: "Looking to improve your website's usability and inclusivity? ZeGenX can help you build clearer, more accessible digital experiences through thoughtful web development and UI/UX design.",
+    buttonText: "Talk to ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+
+
 
 
 //---------------------------------------------------<> <>-----------------------------------------------------------------------
