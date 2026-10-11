@@ -33,6 +33,9 @@ import apiintegrationBusinessesContent from "../assets/api-integration-for-busin
 import aisearchvisibilityin2026 from "../assets/ai-search-visibility-in-2026.webp";
 import manualtaskstosmartworkflows from "../assets/from-manual-tasks-to-smart-workflows.webp";
 import websiteAccessibility2026content from "../assets/accessible-web-design-hero-banner.webp";
+import choosingRightcrm2026Content from "../assets/choosing-the-right-crm-for-growth.webp";
+import aiAutomationindiaContent from "../assets/ai-automation-for-indian-businesses.webp";
+import customMobileAppDevelopmentcontent from "../assets/custom-mobile-app-development.webp";
 
 import {
   webDevContent,
@@ -66,6 +69,9 @@ import {
   aiSearchVisibilityIndia2026Content,
   manualTasksSmartWorkflowsContent,
   websiteAccessibility2026Content,
+  choosingRightCRM2026Content,
+  aiAutomationIndiaContent,
+  customMobileAppDevelopmentContent1,
 
   
 } from "./articleContent";
@@ -936,6 +942,78 @@ export const articles = [
   featured: false,
   indexable: true,
   content: websiteAccessibility2026Content,
+},
+// =========================================----------------==============================================
+
+{
+  slug: "choosing-the-right-crm-for-a-growing-business-2026",
+  tag: "Business Solutions",
+  date: "Oct 2026",
+  read: "12 min",
+  title: "Choosing the Right CRM for a Growing Business: A Practical Guide for 2026",
+  excerpt:
+    "Learn how growing Indian businesses can choose the right CRM, compare cloud and custom solutions, prepare customer data, automate follow-ups, and improve adoption.",
+  metaTitle:
+    "Choosing the Right CRM for a Growing Business in 2026 | ZeGenX",
+  metaDescription:
+    "Discover how to choose the right CRM for your growing business. Compare CRM options, plan data migration, automate workflows, and improve adoption.",
+  datePublished: "2026-10-11",
+  dateModified: "2026-10-11",
+  author: "ZeGenX",
+  img: choosingRightcrm2026Content,
+  imgAlt:
+    "Business team organising customer relationships and digital workflows",
+  featured: false,
+  indexable: true,
+  content: choosingRightCRM2026Content,
+},
+// ===========================-============================-----------============================================
+{
+  slug: "ai-automation-for-businesses-in-india",
+  tag: "AI & Automation",
+  date: "Oct 2026",
+  read: "12 min",
+  title: "How AI Automation Can Help Businesses in India Save Time and Grow Faster",
+  excerpt:
+    "Discover how AI automation helps Indian businesses reduce repetitive work, improve customer response times, organize sales leads, and connect business tools.",
+  metaTitle: "AI Automation for Businesses in India | ZeGenX",
+  metaDescription:
+    "Discover how AI automation helps Indian businesses save time, automate repetitive tasks, improve customer service, and scale operations with ZeGenX.",
+  datePublished: "2026-10-11",
+  dateModified: "2026-10-11",
+  author: "ZeGenX",
+  img: aiAutomationindiaContent,
+  imgAlt:
+    "AI automation and connected digital workflows for growing businesses",
+  featured: false,
+  indexable: true,
+  content: aiAutomationIndiaContent,
+},
+// ======================================------------======================================================================
+
+
+{
+  slug: "custom-mobile-app-development-for-business-growth",
+  tag: "Mobile App Development",
+  date: "Oct 2026",
+  read: "12 min",
+  title:
+    "Custom Mobile App Development: How Businesses in India Can Build Apps That Drive Growth",
+  excerpt:
+    "Learn how custom mobile app development helps Indian businesses improve customer experience, streamline operations, and support long-term growth with ZeGenX.",
+  metaTitle:
+    "Custom Mobile App Development Company in India | ZeGenX",
+  metaDescription:
+    "Learn how custom mobile app development helps Indian businesses improve customer experience, streamline operations, and support long-term growth with ZeGenX.",
+  datePublished: "2026-10-11",
+  dateModified: "2026-10-11",
+  author: "ZeGenX",
+  img: customMobileAppDevelopmentcontent,
+  imgAlt:
+    "Custom mobile app development for business growth in India",
+  featured: false,
+  indexable: true,
+  content: customMobileAppDevelopmentContent1,
 },
 
 
