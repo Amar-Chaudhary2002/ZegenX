@@ -36,6 +36,11 @@ import websiteAccessibility2026content from "../assets/accessible-web-design-her
 import choosingRightcrm2026Content from "../assets/choosing-the-right-crm-for-growth.webp";
 import aiAutomationindiaContent from "../assets/ai-automation-for-indian-businesses.webp";
 import customMobileAppDevelopmentcontent from "../assets/custom-mobile-app-development.webp";
+import automationboostsBusinessgrowth from "../assets/automation-boosts-business-growth.webp";
+import apiIntegrationForbusinesses from "../assets/api integration-for-businesses.webp";
+import crmsoftwareforIndianBusinesses from "../assets/crm-software-for-indian-businesses.webp";
+import cloudbasedbusinessSoftwareSolutions from "../assets/cloud-based-business-software-solutions.webp";
+
 
 import {
   webDevContent,
@@ -72,6 +77,11 @@ import {
   choosingRightCRM2026Content,
   aiAutomationIndiaContent,
   customMobileAppDevelopmentContent1,
+  businessProcessAutomationIndiaContent,
+  apiIntegrationbusinessesContent,
+  crmSoftwareBusinessesContent,
+  cloudBasedBusinessSoftwareContent,
+  
 
   
 } from "./articleContent";
@@ -1014,6 +1024,115 @@ export const articles = [
   featured: false,
   indexable: true,
   content: customMobileAppDevelopmentContent1,
+},
+// =========================-------------------------------==================================================
+
+
+// Add this object inside your existing articles array:
+{
+  slug: "business-process-automation-india",
+  tag: "AI & Automation",
+  date: "Oct 2026",
+  read: "10 min",
+  title:
+    "How Business Process Automation Helps Indian Companies Save Time and Scale Faster",
+  excerpt:
+    "Learn how business process automation helps Indian businesses reduce repetitive work, improve accuracy, and scale operations with practical digital solutions.",
+  metaTitle:
+    "Business Process Automation in India | ZeGenX",
+  metaDescription:
+    "Learn how business process automation helps Indian businesses reduce repetitive work, improve accuracy, and scale operations with practical digital solutions.",
+  datePublished: "2026-10-14",
+  dateModified: "2026-10-14",
+  author: "ZeGenX",
+  img: automationboostsBusinessgrowth,
+  imgAlt:
+    "Business process automation helping Indian companies streamline workflows",
+  featured: false,
+  indexable: true,
+  content: businessProcessAutomationIndiaContent,
+},
+// ==================================apiIntegrationBusinessesContent======================================
+
+
+
+{
+  slug: "api-integration-for-businesses",
+  tag: "Software Development",
+  date: "Oct 2026",
+  read: "12 min",
+  title:
+    "API Integration for Businesses: How Connected Software Improves Efficiency and Customer Experience",
+  excerpt:
+    "Discover how API integration connects business software, reduces duplicate data entry, streamlines workflows, and creates a smoother customer experience.",
+  metaTitle:
+    "API Integration Services for Businesses in India | ZeGenX",
+  metaDescription:
+    "Discover how API integration connects business software, reduces duplicate data entry, streamlines workflows, and creates a smoother customer experience.",
+  datePublished: "2026-10-14",
+  dateModified: "2026-10-14",
+  author: "ZeGenX",
+  img: apiIntegrationForbusinesses,
+  imgAlt:
+    "API integration connecting business software and workflows",
+  featured: false,
+  indexable: true,
+  content: apiIntegrationbusinessesContent,
+},
+// ========================================-=================================================
+
+
+
+// Add this object inside your existing articles array.
+{
+  slug: "how-crm-software-helps-businesses",
+  tag: "Business Automation",
+  date: "Oct 2026",
+  read: "12 min",
+  title:
+    "How CRM Software Helps Indian Businesses Turn Leads Into Long-Term Customers",
+  excerpt:
+    "Learn how CRM software helps Indian businesses manage leads, improve follow-ups, strengthen customer relationships and grow sales with a practical CRM strategy.",
+  metaTitle: "CRM Software for Businesses in India | ZeGenX",
+  metaDescription:
+    "Learn how CRM software helps Indian businesses manage leads, improve follow-ups, strengthen customer relationships and grow sales with a practical CRM strategy.",
+  datePublished: "2026-10-14",
+  dateModified: "2026-10-14",
+  author: "ZeGenX",
+  img: crmsoftwareforIndianBusinesses,
+  imgAlt:
+    "CRM software dashboard for lead management, sales follow-ups and customer relationships",
+  featured: false,
+  indexable: true,
+  content: crmSoftwareBusinessesContent,
+},
+
+// ================================cloudBasedBusinessSoftwareContent=================================================
+
+
+// Add this object inside your existing articles array.
+{
+  slug: "cloud-based-business-software-guide",
+  tag: "Cloud Solutions",
+  date: "Oct 2026",
+  read: "12 min",
+  title:
+    "Cloud-Based Business Software: Benefits, Costs, and How to Choose the Right Solution",
+  excerpt:
+    "Explore cloud-based business software, its benefits, security questions, cost factors and a practical checklist for choosing a cloud solution for your company.",
+  metaTitle:
+    "Cloud-Based Business Software for Indian Companies | ZeGenX",
+  metaDescription:
+    "Explore cloud-based business software, its benefits, security questions, cost factors and a practical checklist for choosing a cloud solution for your company.",
+  datePublished: "2026-10-14",
+  dateModified: "2026-10-14",
+  author: "ZeGenX",
+  img: cloudbasedbusinessSoftwareSolutions,
+  imgAlt:
+    "Cloud-based business software connecting business applications, data and workflows",
+  featured: false,
+  indexable: true,
+  content: cloudBasedBusinessSoftwareContent,
 },
 
 
