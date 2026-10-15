@@ -12,6 +12,7 @@ import {
 import { articles } from "../data/articles";
 import { linkifyBlocks } from "../utils/linkify";
 import SEO from "../components/SEO";
+import ImageFit from "../components/ImageFit";
 
 const INK = "#12224a";
 const INK_MUTED = "#5c6a86";
@@ -309,17 +310,14 @@ function Block({ block }) {
       );
 
     case "image":
+      // Inline article image: shown in full (no crop) in a 16:10 frame.
       return (
         <figure className="my-9">
           <div className="rounded-2xl overflow-hidden border border-[#12224a]/10 shadow-sm">
-            <img
+            <ImageFit
               src={block.src}
               alt={block.alt || ""}
-              width={1200}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-auto object-cover"
+              className="w-full aspect-[16/10]"
             />
           </div>
 
@@ -550,19 +548,18 @@ export default function BlogPostPage() {
         </div>
       </div>
 
-      {/* ---- Hero image ---- */}
+      {/* ---- Hero image ----
+          Full image is always visible (no crop). The frame is 16:10 on
+          phones and 2:1 from tablet up so it never gets too tall. */}
 
       <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
         <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl overflow-hidden shadow-md max-h-70 sm:max-h-110">
-            <img
+          <div className="rounded-2xl overflow-hidden shadow-md border border-[#12224a]/10">
+            <ImageFit
               src={article.img}
               alt={article.imgAlt || `Featured image for ${article.title}`}
-              width={1200}
-              height={800}
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-full object-cover"
+              priority
+              className="w-full aspect-[16/10] sm:aspect-[2/1]"
             />
           </div>
         </div>
@@ -626,17 +623,14 @@ export default function BlogPostPage() {
                     to={`/insights/${a.slug}`}
                     className="group rounded-xl overflow-hidden border border-[#12224a]/10 bg-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-[#e7b24c]/50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e7b24c] focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   >
-                    <div className="h-28 overflow-hidden">
-                      <img
-                        src={a.img}
-                        alt={a.imgAlt || `Featured image for ${a.title}`}
-                        width={800}
-                        height={533}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      />
-                    </div>
+                    <ImageFit
+                      src={a.img}
+                      alt={a.imgAlt || `Featured image for ${a.title}`}
+                      width={800}
+                      height={500}
+                      className="w-full aspect-[16/10]"
+                      imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
 
                     <div className="p-3.5">
                       <span

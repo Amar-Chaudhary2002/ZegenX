@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { articles } from "../../data/articles";
+import ImageFit from "../ImageFit";
 
 const BODY_PX = "16px";
 const BTN_PX = "15px";
@@ -31,11 +32,12 @@ function writeExpanded(value) {
   }
 }
 
-function ArticleCard({ article, index, isNew }) {
+function ArticleCard({ article, index, isNew, horizontal = false }) {
   return (
     <Link
       to={`/insights/${article.slug}`}
-      className="
+      className={`
+        ${horizontal ? "zx-card-h" : ""}
         group
         relative
         rounded-2xl
@@ -58,36 +60,25 @@ function ArticleCard({ article, index, isNew }) {
         focus-visible:ring-2
         focus-visible:ring-[#12224a]
         focus-visible:ring-offset-2
-      "
-      style={{
-        ...(isNew
+      `}
+      style={
+        isNew
           ? {
               animation: "zxFadeSlideIn 0.45s ease-out both",
               animationDelay: `${(index % 4) * 70}ms`,
             }
-          : {}),
-      }}
+          : undefined
+      }
     >
-      {/* Article image */}
+      {/* Article image: fixed 2:1 frame, object-contain so the full banner
+          (including the text inside the image) is always visible. */}
 
-      <div className="relative h-36 sm:h-40 overflow-hidden">
-        <img
+      <div className="zx-card-media relative">
+        <ImageFit
           src={article.img}
           alt={article.imgAlt || `Illustration for ${article.title}`}
-          width="800"
-          height="500"
-          loading="lazy"
-          decoding="async"
-          className="
-            absolute
-            inset-0
-            h-full
-            w-full
-            object-cover
-            transition-transform
-            duration-500
-            group-hover:scale-105
-          "
+          className="zx-img-frame w-full"
+          imgClassName="zx-card-img"
         />
 
         {/* Decorative arrow */}
@@ -103,7 +94,7 @@ function ArticleCard({ article, index, isNew }) {
             items-center
             justify-center
             rounded-full
-            bg-white/85
+            bg-white/90
             backdrop-blur-sm
             shadow-sm
           "
@@ -214,12 +205,58 @@ export default function InsightsSection() {
           }
         }
 
-        .zx-featured .zx-featured-img {
-          transition: transform 0.6s ease;
+        /* Image frames: banners are 2:1, so the frame is 2:1 and nothing
+           gets cropped. The tint matches the light-blue banner background,
+           so any spare space (if a banner has a different ratio) blends in. */
+        /* One consistent frame for every card. ImageFit shows the full
+           image inside it and blurs the leftover space. */
+        .zx-img-frame {
+          aspect-ratio: 16 / 10;
+        }
+
+        .zx-card-img,
+        .zx-featured-img {
+          transition: transform 0.5s ease;
+        }
+
+        .group:hover .zx-card-img {
+          transform: scale(1.03);
         }
 
         .zx-featured:hover .zx-featured-img {
-          transform: scale(1.05);
+          transform: scale(1.02);
+        }
+
+        /* On large screens the featured card stretches to match the
+           height of the right-hand column. The image area grows with it
+           and the image stays centred and fully visible. */
+        @media (min-width: 1024px) {
+          /* Featured image keeps a fixed shape and a max height, so it
+             never balloons when the right column is tall. */
+          .zx-featured-frame {
+            aspect-ratio: 2 / 1;
+            max-height: 440px;
+          }
+
+          .zx-featured-body {
+            flex: 1 1 auto;
+          }
+
+          /* Right-hand recent cards: compact side-by-side layout */
+          .zx-card-h {
+            flex-direction: row !important;
+          }
+
+          .zx-card-h .zx-card-media {
+            width: 42%;
+            flex-shrink: 0;
+          }
+
+          .zx-card-h .zx-img-frame {
+            aspect-ratio: auto;
+            height: 100%;
+            min-height: 170px;
+          }
         }
 
         .zx-view-btn {
@@ -236,10 +273,12 @@ export default function InsightsSection() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .zx-featured .zx-featured-img {
+          .zx-card-img,
+          .zx-featured-img {
             transition: none !important;
           }
 
+          .group:hover .zx-card-img,
           .zx-featured:hover .zx-featured-img {
             transform: none !important;
           }
@@ -333,7 +372,8 @@ export default function InsightsSection() {
               gap-4
             "
           >
-            {/* Featured article */}
+            {/* Featured article: image on top (fully visible), text below.
+                The banner already contains its own title, so no overlay. */}
 
             <Link
               to={`/insights/${featured.slug}`}
@@ -347,12 +387,9 @@ export default function InsightsSection() {
                 bg-white/60
                 flex
                 flex-col
-                justify-end
                 overflow-hidden
                 backdrop-blur-sm
                 shadow-sm
-                min-h-75
-                sm:min-h-95
                 lg:col-span-3
                 transition-all
                 duration-300
@@ -366,90 +403,63 @@ export default function InsightsSection() {
                 focus-visible:ring-offset-2
               "
             >
-              <img
-                src={featured.img}
-                alt={featured.imgAlt || `Featured article: ${featured.title}`}
-                width="1200"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                className="
-                  zx-featured-img
-                  absolute
-                  inset-0
-                  h-full
-                  w-full
-                  object-cover
-                "
-              />
-
-              {/* Overlay */}
-
-              <div
-                aria-hidden="true"
-                className="
-                  pointer-events-none
-                  absolute
-                  inset-0
-                "
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(9,16,35,0) 30%, rgba(9,16,35,0.55) 65%, rgba(9,16,35,0.85) 100%)",
-                }}
-              />
-
-              {/* Decorative arrow */}
-
-              <span
-                className="
-                  absolute
-                  right-4
-                  top-4
-                  z-10
-                  flex
-                  h-9
-                  w-9
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-white/85
-                  backdrop-blur-sm
-                  shadow-sm
-                "
-                aria-hidden="true"
-              >
-                <ArrowUpRight
-                  size={18}
-                  strokeWidth={2}
-                  className="
-                    transition-transform
-                    duration-300
-                    ease-out
-                    group-hover:translate-x-0.5
-                    group-hover:-translate-y-0.5
-                  "
-                  style={{
-                    color: INK,
-                  }}
+              <div className="zx-featured-wrap relative">
+                <ImageFit
+                  src={featured.img}
+                  alt={featured.imgAlt || `Featured article: ${featured.title}`}
+                  priority
+                  className="zx-img-frame zx-featured-frame w-full"
+                  imgClassName="zx-featured-img"
                 />
-              </span>
+
+                {/* Decorative arrow */}
+
+                <span
+                  className="
+                    absolute
+                    right-4
+                    top-4
+                    z-10
+                    flex
+                    h-9
+                    w-9
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-white/90
+                    backdrop-blur-sm
+                    shadow-sm
+                  "
+                  aria-hidden="true"
+                >
+                  <ArrowUpRight
+                    size={18}
+                    strokeWidth={2}
+                    className="
+                      transition-transform
+                      duration-300
+                      ease-out
+                      group-hover:translate-x-0.5
+                      group-hover:-translate-y-0.5
+                    "
+                    style={{
+                      color: INK,
+                    }}
+                  />
+                </span>
+              </div>
 
               {/* Featured content */}
 
-              <div
-                className="
-                  relative
-                  z-10
-                  p-6
-                  sm:p-8
-                "
-              >
+              <div className="zx-featured-body p-5 sm:p-7">
                 <div
                   className="
-                    mb-4
+                    mb-3
                     flex
+                    flex-wrap
                     items-center
-                    gap-3
+                    gap-x-3
+                    gap-y-2
                     text-xs
                     font-medium
                     uppercase
@@ -473,33 +483,29 @@ export default function InsightsSection() {
                     {featured.tag}
                   </span>
 
-                  <span className="text-white/80">{featured.date}</span>
+                  <span style={{ color: INK_MUTED }}>{featured.date}</span>
 
                   <span
                     className="
                       h-1
                       w-1
                       rounded-full
-                      bg-white/50
                     "
+                    style={{ background: "rgba(18,34,74,0.3)" }}
                     aria-hidden="true"
                   />
 
-                  <span className="text-white/80">{featured.read} read</span>
+                  <span style={{ color: INK_MUTED }}>{featured.read} read</span>
                 </div>
 
                 <h3
-                  className="
-                    font-bold
-                    max-w-lg
-                    mb-3
-                    text-white
-                  "
+                  className="mb-2"
                   style={{
                     fontFamily: '"Helvetica Neue", sans-serif',
-                    fontWeight: 400,
-                    fontSize: "clamp(22px, 4vw, 34px)",
-                    lineHeight: "1.15",
+                    fontWeight: 500,
+                    fontSize: "clamp(20px, 3.2vw, 28px)",
+                    lineHeight: "1.2",
+                    color: INK,
                   }}
                 >
                   {featured.title}
@@ -507,12 +513,13 @@ export default function InsightsSection() {
 
                 <p
                   className="
-                    max-w-md
+                    max-w-xl
                     leading-relaxed
-                    text-white/85
+                    line-clamp-3
                   "
                   style={{
                     fontFamily: "var(--font-sans)",
+                    color: INK_MUTED,
                     fontSize: BODY_PX,
                   }}
                 >
@@ -537,6 +544,7 @@ export default function InsightsSection() {
                   article={article}
                   index={index}
                   isNew={false}
+                  horizontal
                 />
               ))}
             </div>
@@ -551,15 +559,14 @@ export default function InsightsSection() {
           <div
             id="additional-insights"
             className="
-                grid
-                grid-cols-1
-                xs:grid-cols-2
-                sm:grid-cols-2
-                lg:grid-cols-3
-                xl:grid-cols-4
-                gap-4
-                mt-4
-              "
+              grid
+              grid-cols-1
+              sm:grid-cols-2
+              lg:grid-cols-3
+              xl:grid-cols-4
+              gap-4
+              mt-4
+            "
           >
             {rest.slice(VISIBLE_COUNT).map((article, index) => (
               <ArticleCard
