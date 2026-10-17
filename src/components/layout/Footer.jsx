@@ -81,7 +81,7 @@ const socials = [
   {
     name: "Instagram",
     icon: instagramIcon,
-    href: "https://www.instagram.com/zegenx9977/?utm_source=ig_web_button_share_sheet",
+    href: "https://www.instagram.com/zegenx",
   },
   {
     name: "Facebook",
