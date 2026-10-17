@@ -40,6 +40,8 @@ import automationboostsBusinessgrowth from "../assets/automation-boosts-business
 import apiIntegrationForbusinesses from "../assets/api integration-for-businesses.webp";
 import crmsoftwareforIndianBusinesses from "../assets/crm-software-for-indian-businesses.webp";
 import cloudbasedbusinessSoftwareSolutions from "../assets/cloud-based-business-software-solutions.webp";
+import aiautomationSmarterBusinessGrowth from "../assets/ai-automation-smarter-business-growth.webp";
+import customWebApplicationsworldwide from "../assets/custom-web-applications-worldwide.webp";
 
 
 import {
@@ -81,6 +83,8 @@ import {
   apiIntegrationbusinessesContent,
   crmSoftwareBusinessesContent,
   cloudBasedBusinessSoftwareContent,
+  aiAutomationBusinessGrowthContent,
+  customWebApplicationDevelopmentContent,
   
 
   
@@ -1134,6 +1138,59 @@ export const articles = [
   indexable: true,
   content: cloudBasedBusinessSoftwareContent,
 },
+// ====================================aiAutomationBusinessGrowthContent==============================================
+
+
+// Add this object inside your existing articles array.
+{
+  slug: "ai-automation-for-business-growth",
+  tag: "AI Automation",
+  date: "Oct 2026",
+  read: "10 min",
+  title:
+    "How AI Automation Is Helping Businesses Work Smarter and Grow Faster in 2026",
+  excerpt:
+    "Discover how AI automation helps businesses streamline workflows, reduce repetitive tasks, improve customer experiences, and scale operations with smarter technology.",
+  metaTitle:
+    "AI Automation for Business Growth: A Complete Guide for 2026",
+  metaDescription:
+    "Discover how AI automation helps businesses streamline workflows, reduce repetitive tasks, improve customer experiences, and scale operations with smarter technology.",
+  datePublished: "2026-10-17",
+  dateModified: "2026-10-17",
+  author: "ZeGenX",
+  img: aiautomationSmarterBusinessGrowth,
+  imgAlt:
+    "AI automation helping businesses streamline workflows and improve productivity",
+  featured: false,
+  indexable: true,
+  content: aiAutomationBusinessGrowthContent,
+},
+// =================================customWebApplicationDevelopmentContent========================================
+
+{
+  slug: "custom-web-application-development-business",
+  tag: "Web Development & Software Development",
+  date: "Oct 2026",
+  read: "9 min",
+  title:
+    "Custom Web Application Development: How to Build Scalable Digital Solutions for Global Businesses",
+  excerpt:
+    "Learn how custom web application development helps businesses streamline operations, improve customer experiences, integrate software, and scale globally.",
+  metaTitle:
+    "Custom Web Application Development for Growing Businesses",
+  metaDescription:
+    "Learn how custom web application development helps businesses streamline operations, improve customer experiences, integrate software, and scale globally.",
+  datePublished: "2026-10-17",
+  dateModified: "2026-10-17",
+  author: "ZeGenX",
+  img: customWebApplicationsworldwide,
+  imgAlt:
+    "Custom web application development for scalable business operations",
+  featured: false,
+  indexable: true,
+  content: customWebApplicationDevelopmentContent,
+},
+
 
 
 ];
