@@ -50,6 +50,12 @@ import beyondchatbotsaiworkflowautomation from "../assets/beyond-chatbots-ai-wor
 import fromfirstclicktoloyalcustomer from "../assets/from-first-click-to-loyal-customer.webp";
 import aiworkflowautomation from "../assets/ai_workflow_automation.webp";
 import websiteconversionoptimization from "../assets/website_conversion_optimization.webp";
+import cloudMigrationPlanningImg from "../assets/cloud_migration.webp";
+import MobileappDevelopment from "../assets/mobile-app-development.webp";
+import erpImplementationChecklistcontent from "../assets/erp_implementation.webp";
+import seoFriendlyWebsiteStructureImg from "../assets/seo_friendly_website_structure.webp";
+
+
 
 
 import {
@@ -101,6 +107,10 @@ import {
   websiteConversionOptimizationContent,
   beyondChatbotAIWorkflowAutomationContent,
   websiteUXBusinessGrowthContent,
+  mobileAppDevelopmentStartupsContent,
+  cloudMigrationPlanningChecklistContent,
+  erpImplementationChecklistContent,
+  seoFriendlyWebsiteStructureContent,
   
   
 
@@ -1415,5 +1425,105 @@ export const articles = [
   indexable: true,
   content: websiteUXBusinessGrowthContent,
 },
+// ==================================================================================================
+
+{
+  slug: "mobile-app-development-for-startups",
+  tag: "Mobile App Development",
+  date: "Oct 2026",
+  read: "5 min",
+  title: "Mobile App Development for Startups: From Idea to Launch",
+  excerpt:
+    "Learn how startups can validate an app idea, choose a suitable technical approach, plan development costs, design core user journeys, and prepare for launch.",
+  metaTitle:
+    "Mobile App Development for Startups: Idea to Launch | ZeGenX",
+  metaDescription:
+    "Explore the startup app development process, from validating your idea and choosing technology to budgeting, UX design, testing, launch, and maintenance.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: MobileappDevelopment,
+  imgAlt:
+    "Mobile app development process for startups from idea validation to launch",
+  featured: false,
+  indexable: true,
+  content: mobileAppDevelopmentStartupsContent,
+},
+// ======================================================================================================
+
+{
+  slug: "cloud-migration-planning-checklist",
+  tag: "Cloud Solutions",
+  date: "Oct 2026",
+  read: "5 min",
+  title: "Cloud Migration for Growing Companies: A Practical Planning Checklist",
+  excerpt:
+    "Plan a smoother cloud migration by assessing workloads, choosing migration strategies, controlling costs, strengthening security, testing recovery, and preparing your team.",
+  metaTitle:
+    "Cloud Migration Planning Checklist for Growing Companies | ZeGenX",
+  metaDescription:
+    "Plan a smoother cloud migration with a checklist for workloads, costs, security, testing, team readiness, and post-migration monitoring.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: cloudMigrationPlanningImg,
+  imgAlt:
+    "Cloud migration planning for business infrastructure, security, costs, and workloads",
+  featured: false,
+  indexable: true,
+  content: cloudMigrationPlanningChecklistContent,
+},
+
+//     ===========================================erpImplementationChecklistContent=========================================== 
+
+{
+  slug: "erp-implementation-checklist-business",
+  tag: "ERP Solutions",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "ERP Implementation Checklist: Preparing Your Business for Success",
+  excerpt:
+    "Prepare your business for ERP implementation with a practical checklist covering goals, requirements, data migration, integrations, permissions, testing, and staff training.",
+  metaTitle:
+    "ERP Implementation Checklist for Businesses | ZeGenX",
+  metaDescription:
+    "Use this ERP implementation checklist to define requirements, prepare data, align teams, test workflows, and support a smoother software rollout.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: erpImplementationChecklistcontent,
+  imgAlt:
+    "ERP implementation planning for business processes, data, integrations, and team readiness",
+  featured: false,
+  indexable: true,
+  content: erpImplementationChecklistContent,
+},
+
+// ================================================seoFriendlyWebsiteStructureContent=========================================
+
+
+{
+  slug: "seo-friendly-website-structure-guide",
+  tag: "SEO",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "SEO-Friendly Website Structure: A Practical Guide for Indian Businesses",
+  excerpt:
+    "Learn how to organise website pages, URLs, internal links, navigation, and service content for a clearer user journey and stronger SEO foundation.",
+  metaTitle:
+    "SEO-Friendly Website Structure Guide for Indian Businesses | ZeGenX",
+  metaDescription:
+    "Learn how to organise website pages, URLs, internal links, navigation, and service content for a clearer user journey and stronger SEO foundation.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: seoFriendlyWebsiteStructureImg,
+  imgAlt:
+    "SEO-friendly website structure showing organised pages, navigation, and internal links",
+  featured: false,
+  indexable: true,
+  content: seoFriendlyWebsiteStructureContent,
+},
+
 
 ];
