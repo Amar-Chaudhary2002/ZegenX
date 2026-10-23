@@ -172,7 +172,7 @@ function ServiceCard({ service, index, isNew }) {
       className="
         zx-card group relative rounded-2xl border border-black/10 bg-white p-6
         shadow-sm flex flex-col justify-between
-        min-h-[230px] sm:min-h-[260px]
+        min-h-57.5 sm:min-h-65
         cursor-pointer overflow-hidden
         focus-visible:outline-none
         focus-visible:ring-2
