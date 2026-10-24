@@ -42,6 +42,20 @@ import crmsoftwareforIndianBusinesses from "../assets/crm-software-for-indian-bu
 import cloudbasedbusinessSoftwareSolutions from "../assets/cloud-based-business-software-solutions.webp";
 import aiautomationSmarterBusinessGrowth from "../assets/ai-automation-smarter-business-growth.webp";
 import customWebApplicationsworldwide from "../assets/custom-web-applications-worldwide.webp";
+import headlesscmsflexiblescalablefutureready from "../assets/headless-cms-flexible-scalable-future-ready.webp";
+import apisecurityforsaferbusiness from "../assets/api-security-for-safer-business.webp";
+import crmintegrationsmarterSalesconnections from "../assets/crm-integration_-smarter-sales-connections.webp";
+import dashboardtobetterDecisions from "../assets/from-dashboard-to-better-decisions.webp";
+import beyondchatbotsaiworkflowautomation from "../assets/beyond-chatbots-ai-workflow-automation.webp";
+import fromfirstclicktoloyalcustomer from "../assets/from-first-click-to-loyal-customer.webp";
+import aiworkflowautomation from "../assets/ai_workflow_automation.webp";
+import websiteconversionoptimization from "../assets/website_conversion_optimization.webp";
+import cloudMigrationPlanningImg from "../assets/cloud_migration.webp";
+import MobileappDevelopment from "../assets/mobile-app-development.webp";
+import erpImplementationChecklistcontent from "../assets/erp_implementation.webp";
+import seoFriendlyWebsiteStructureImg from "../assets/seo_friendly_website_structure.webp";
+
+
 
 
 import {
@@ -85,6 +99,19 @@ import {
   cloudBasedBusinessSoftwareContent,
   aiAutomationBusinessGrowthContent,
   customWebApplicationDevelopmentContent,
+  headlessCMSGrowingBusinessContent,
+  apiSecurityBusinessApplicationsContent,
+  crmIntegrationSalesHandoffsContent,
+  businessIntelligenceReportsContent,
+  aiWorkflowAutomationIndianBusinessesContent,
+  websiteConversionOptimizationContent,
+  beyondChatbotAIWorkflowAutomationContent,
+  websiteUXBusinessGrowthContent,
+  mobileAppDevelopmentStartupsContent,
+  cloudMigrationPlanningChecklistContent,
+  erpImplementationChecklistContent,
+  seoFriendlyWebsiteStructureContent,
+  
   
 
   
@@ -1190,7 +1217,313 @@ export const articles = [
   indexable: true,
   content: customWebApplicationDevelopmentContent,
 },
+// ==============================================headlessCMSGrowingBusinessContent========================================
 
+
+// Add this object inside your existing articles array.
+{
+  slug: "headless-cms-for-growing-business",
+  tag: "Web Development",
+  date: "Oct 2026",
+  read: "7 min",
+  title:
+    "Headless CMS Explained: Is It the Right Choice for a Growing Business?",
+  excerpt:
+    "Understand how a headless CMS works, compare it with a traditional CMS, explore its benefits and trade-offs, and evaluate whether migration makes sense for your business.",
+  metaTitle:
+    "Headless CMS Explained: Is It Right for Your Business? | ZeGenX",
+  metaDescription:
+    "Learn how a headless CMS works, its benefits and trade-offs, SEO considerations, migration costs, and how to choose the right CMS for a growing business.",
+  datePublished: "2026-10-22",
+  dateModified: "2026-10-22",
+  author: "ZeGenX",
+  img: headlesscmsflexiblescalablefutureready,
+  imgAlt:
+    "Headless CMS architecture connecting structured content to websites and applications through APIs",
+  featured: false,
+  indexable: true,
+  content: headlessCMSGrowingBusinessContent,
+},
+// ==========================================apiSecurityBusinessapplicationsContent============================
+
+
+// Add this object inside your existing articles array.
+{
+  slug: "api-security-business-applications",
+  tag: "API Development",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "API Security for Business Applications: Practical Steps to Reduce Risk",
+  excerpt:
+    "Learn practical API security measures, from authentication and least-privilege access to input validation, rate limiting, monitoring, and testing.",
+  metaTitle:
+    "API Security for Business Applications: Practical Steps",
+  metaDescription:
+    "Explore practical API security steps for business applications, including access control, input validation, rate limits, secure logging, and testing.",
+  datePublished: "2026-10-22",
+  dateModified: "2026-10-22",
+  author: "ZeGenX",
+  img: apisecurityforsaferbusiness,
+  imgAlt:
+    "API security and access control for connected business applications",
+  featured: false,
+  indexable: true,
+  content: apiSecurityBusinessApplicationsContent,
+},
+
+// =====================================crmIntegrationSalesHandoffsContent===============================================
+
+
+// Add this object inside your existing articles array.
+{
+  slug: "crm-integration-improve-sales-handoffs",
+  tag: "CRM Integration",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "CRM Integration: How Connected Systems Improve Sales Handoffs",
+  excerpt:
+    "Learn how CRM integration connects website leads, sales tools, and customer records to improve follow-up, reduce duplicate work, and track the sales journey.",
+  metaTitle:
+    "CRM Integration: Improve Sales Handoffs | ZeGenX",
+  metaDescription:
+    "Learn how CRM integration connects website leads, sales tools, and customer records to improve follow-up, reduce duplicate work, and track the sales journey.",
+  datePublished: "2026-10-22",
+  dateModified: "2026-10-22",
+  author: "ZeGenX",
+  img: crmintegrationsmarterSalesconnections,
+  imgAlt:
+    "CRM integration connecting website leads, sales tools, and customer records",
+  featured: false,
+  indexable: true,
+  content: crmIntegrationSalesHandoffsContent,
+},
+
+// ============================================businessIntelligenceReportsContent=============================================
+
+
+
+// Add this object inside your existing articles array.
+{
+  slug: "business-intelligence-reports-better-decisions",
+  tag: "Business Intelligence",
+  date: "Oct 2026",
+  read: "7 min",
+  title: "From Dashboard to Decisions: Building Useful Business Intelligence Reports",
+  excerpt:
+    "Learn how to design business intelligence reports with clear KPIs, reliable data, useful visualizations, and reporting routines that support better decisions.",
+  metaTitle:
+    "Business Intelligence Reporting for Better Decisions | ZeGenX",
+  metaDescription:
+    "Learn how to design business intelligence reports with clear KPIs, reliable data, useful visualizations, and reporting routines that support better decisions.",
+  datePublished: "2026-10-22",
+  dateModified: "2026-10-22",
+  author: "ZeGenX",
+  img: dashboardtobetterDecisions,
+  imgAlt:
+    "Business intelligence dashboard showing data visualization and performance metrics",
+  featured: false,
+  indexable: true,
+  content: businessIntelligenceReportsContent,
+},
+
+// =======================================aiWorkflowAutomationIndianBusinessesContent===================================================
+
+{
+  slug: "ai-workflow-automation-indian-businesses",
+  tag: "AI Automation",
+  date: "Oct 2026",
+  read: "5 min",
+  title: "AI Workflow Automation for Indian Businesses: Where to Start in 2026",
+  excerpt:
+    "Learn how AI workflow automation helps Indian businesses reduce repetitive work, improve response times, and build more efficient operations.",
+  metaTitle:
+    "AI Workflow Automation for Indian Businesses in 2026 | ZeGenX",
+  metaDescription:
+    "Learn how AI workflow automation helps Indian businesses reduce repetitive work, improve response times, and build more efficient operations.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: aiworkflowautomation,
+  imgAlt:
+    "AI workflow automation connecting business processes and improving operational efficiency",
+  featured: false,
+  indexable: true,
+  content: aiWorkflowAutomationIndianBusinessesContent,
+},
+
+// ============================================websiteConversionOptimizationContent======================================
+
+{
+  slug: "website-conversion-optimization-enquiries",
+  tag: "Web Development",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "Website Conversion Optimization: Turning More Visitors into Enquiries",
+  excerpt:
+    "Discover practical website conversion optimization tips to improve user experience, build trust, and turn more website visitors into qualified enquiries.",
+  metaTitle:
+    "Website Conversion Optimization: Get More Enquiries | ZeGenX",
+  metaDescription:
+    "Practical website conversion optimization tips to improve user experience, build trust, and turn more website visitors into qualified enquiries.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: websiteconversionoptimization,
+  imgAlt:
+    "Business website designed to improve user experience and generate enquiries",
+  featured: false,
+  indexable: true,
+  content: websiteConversionOptimizationContent,
+},
+
+// ===========================================beyondChatbotAIWorkflowAutomationContent==================================================
+
+
+{
+  slug: "beyond-chatbot-ai-workflow-automation",
+  tag: "AI Automation",
+  date: "Oct 2026",
+  read: "9 min",
+  title: "Beyond the Chatbot: How AI Workflow Automation Can Reduce Repetitive Business Work",
+  excerpt:
+    "Discover how AI workflow automation can streamline lead management, customer support, reporting, document processing, and project handoffs while keeping people involved in important decisions.",
+  metaTitle:
+    "AI Workflow Automation for Businesses | ZeGenX",
+  metaDescription:
+    "Discover how AI workflow automation reduces repetitive business work through connected systems, practical workflows, human review, and measurable results.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: beyondchatbotsaiworkflowautomation,
+  imgAlt:
+    "AI workflow automation connecting business applications and streamlining repetitive tasks",
+  featured: false,
+  indexable: true,
+  content: beyondChatbotAIWorkflowAutomationContent,
+},
+// ===========================================websiteUXBusinessGrowthContent====================================================
+
+{
+  slug: "website-ux-business-growth",
+  tag: "UI/UX Design",
+  date: "Oct 2026",
+  read: "8 min",
+  title: "From First Click to Repeat Customer: How Better Website UX Supports Business Growth",
+  excerpt:
+    "Discover how better website UX helps businesses build trust, simplify customer journeys, improve enquiries, and create more useful digital experiences.",
+  metaTitle:
+    "Website UX for Business Growth: Improve Customer Experience | ZeGenX",
+  metaDescription:
+    "Learn how website UX improves customer journeys, mobile usability, enquiry forms, trust, and conversion measurement to support sustainable business growth.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img:fromfirstclicktoloyalcustomer,
+  imgAlt:
+    "Website UX design focused on customer journeys, mobile usability, and business growth",
+  featured: false,
+  indexable: true,
+  content: websiteUXBusinessGrowthContent,
+},
+// ==================================================================================================
+
+{
+  slug: "mobile-app-development-for-startups",
+  tag: "Mobile App Development",
+  date: "Oct 2026",
+  read: "5 min",
+  title: "Mobile App Development for Startups: From Idea to Launch",
+  excerpt:
+    "Learn how startups can validate an app idea, choose a suitable technical approach, plan development costs, design core user journeys, and prepare for launch.",
+  metaTitle:
+    "Mobile App Development for Startups: Idea to Launch | ZeGenX",
+  metaDescription:
+    "Explore the startup app development process, from validating your idea and choosing technology to budgeting, UX design, testing, launch, and maintenance.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: MobileappDevelopment,
+  imgAlt:
+    "Mobile app development process for startups from idea validation to launch",
+  featured: false,
+  indexable: true,
+  content: mobileAppDevelopmentStartupsContent,
+},
+// ======================================================================================================
+
+{
+  slug: "cloud-migration-planning-checklist",
+  tag: "Cloud Solutions",
+  date: "Oct 2026",
+  read: "5 min",
+  title: "Cloud Migration for Growing Companies: A Practical Planning Checklist",
+  excerpt:
+    "Plan a smoother cloud migration by assessing workloads, choosing migration strategies, controlling costs, strengthening security, testing recovery, and preparing your team.",
+  metaTitle:
+    "Cloud Migration Planning Checklist for Growing Companies | ZeGenX",
+  metaDescription:
+    "Plan a smoother cloud migration with a checklist for workloads, costs, security, testing, team readiness, and post-migration monitoring.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: cloudMigrationPlanningImg,
+  imgAlt:
+    "Cloud migration planning for business infrastructure, security, costs, and workloads",
+  featured: false,
+  indexable: true,
+  content: cloudMigrationPlanningChecklistContent,
+},
+
+//     ===========================================erpImplementationChecklistContent=========================================== 
+
+{
+  slug: "erp-implementation-checklist-business",
+  tag: "ERP Solutions",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "ERP Implementation Checklist: Preparing Your Business for Success",
+  excerpt:
+    "Prepare your business for ERP implementation with a practical checklist covering goals, requirements, data migration, integrations, permissions, testing, and staff training.",
+  metaTitle:
+    "ERP Implementation Checklist for Businesses | ZeGenX",
+  metaDescription:
+    "Use this ERP implementation checklist to define requirements, prepare data, align teams, test workflows, and support a smoother software rollout.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: erpImplementationChecklistcontent,
+  imgAlt:
+    "ERP implementation planning for business processes, data, integrations, and team readiness",
+  featured: false,
+  indexable: true,
+  content: erpImplementationChecklistContent,
+},
+
+// ================================================seoFriendlyWebsiteStructureContent=========================================
+
+
+{
+  slug: "seo-friendly-website-structure-guide",
+  tag: "SEO",
+  date: "Oct 2026",
+  read: "6 min",
+  title: "SEO-Friendly Website Structure: A Practical Guide for Indian Businesses",
+  excerpt:
+    "Learn how to organise website pages, URLs, internal links, navigation, and service content for a clearer user journey and stronger SEO foundation.",
+  metaTitle:
+    "SEO-Friendly Website Structure Guide for Indian Businesses | ZeGenX",
+  metaDescription:
+    "Learn how to organise website pages, URLs, internal links, navigation, and service content for a clearer user journey and stronger SEO foundation.",
+  datePublished: "2026-10-23",
+  dateModified: "2026-10-23",
+  author: "ZeGenX",
+  img: seoFriendlyWebsiteStructureImg,
+  imgAlt:
+    "SEO-friendly website structure showing organised pages, navigation, and internal links",
+  featured: false,
+  indexable: true,
+  content: seoFriendlyWebsiteStructureContent,
+},
 
 
 ];
