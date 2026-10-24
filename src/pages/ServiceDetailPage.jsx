@@ -1,7 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import servicesData from "../data/servicesData";
 import { pageSeo } from "../data/pageSeo";
-
 import ServiceHero from "../components/ServiceHero";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/layout/Breadcrumbs";
@@ -9,20 +8,10 @@ import Breadcrumbs from "../components/layout/Breadcrumbs";
 export default function ServiceDetailPage() {
   const { slug } = useParams();
 
-  /*
-   * ============================================================
-   * FIND SERVICE
-   * ============================================================
-   */
-
+  // Find the requested service.
   const service = servicesData.find((item) => item.slug === slug);
 
-  /*
-   * ============================================================
-   * HANDLE INVALID SERVICE
-   * ============================================================
-   */
-
+  // Handle invalid service URLs.
   if (!service) {
     return (
       <>
@@ -50,68 +39,41 @@ export default function ServiceDetailPage() {
     );
   }
 
-  /*
-   * ============================================================
-   * CANONICAL PATH
-   * ============================================================
-   *
-   * Always derive the canonical route from the actual slug.
-   *
-   * Do NOT rely on pageSeo[slug].path for the canonical URL.
-   */
-
+  // Derive the canonical path from the existing service slug.
   const canonicalPath = `/services/${service.slug}`;
 
-  /*
-   * ============================================================
-   * PAGE SEO DATA
-   * ============================================================
-   *
-   * pageSeo provides optimized metadata when available.
-   *
-   * If a service is missing from pageSeo, we still generate
-   * valid SEO metadata from servicesData instead of rendering
-   * no SEO tags at all.
-   */
-
+  // Read page-specific SEO configuration.
   const seo = pageSeo?.[service.slug] || {};
 
-  const seoTitle = seo.title || `${service.title} | ZeGenX Solutions`;
+  const completeServiceName = [service.title, service.highlight]
+    .filter(Boolean)
+    .join(" ");
+
+  const seoTitle = seo.title || `${completeServiceName} | ZeGenX Solutions`;
 
   const seoDescription =
     seo.description ||
     service.description ||
-    `Explore ${service.title} services from ZeGenX Solutions.`;
+    `Explore ${completeServiceName} from ZeGenX Solutions.`;
 
   const serviceType = seo.serviceType || service.highlight || service.title;
 
-  /*
-   * ============================================================
-   * BREADCRUMBS
-   * ============================================================
-   *
-   * There is currently no /services route in App.jsx.
-   *
-   * Therefore we don't create a breadcrumb link to /services,
-   * because that URL currently doesn't exist as a route.
-   */
-
+  // Keep breadcrumbs consistent with the actual routes.
   const breadcrumbs = [
     {
       name: "Home",
       path: "/",
     },
     {
-      name: service.highlight || service.title,
+      name: completeServiceName,
       path: canonicalPath,
     },
   ];
 
-  /*
-   * ============================================================
-   * PAGE
-   * ============================================================
-   */
+  // Select related services from existing service data.
+  const relatedServices = servicesData
+    .filter((item) => item.slug !== service.slug)
+    .slice(0, 3);
 
   return (
     <>
@@ -121,7 +83,7 @@ export default function ServiceDetailPage() {
         path={canonicalPath}
         breadcrumbs={breadcrumbs}
         serviceSchema={{
-          name: service.title,
+          name: completeServiceName,
           serviceType,
           description: seoDescription,
           serviceId: service.slug,
@@ -131,6 +93,7 @@ export default function ServiceDetailPage() {
       <main>
         <Breadcrumbs items={breadcrumbs} />
 
+        {/* Existing service hero */}
         <ServiceHero
           title={service.title}
           highlight={service.highlight}
@@ -139,20 +102,86 @@ export default function ServiceDetailPage() {
           heroImage={service.heroImage}
         />
 
-        {/*
-         * Additional service sections can be added here:
-         *
-         * - Benefits
-         * - Features
-         * - Development process
-         * - Technologies
-         * - FAQs
-         * - Related projects
-         * - CTA
-         *
-         * These should contain genuinely useful, unique content
-         * for each service rather than duplicated SEO text.
-         */}
+        {/* Service benefits and deliverables */}
+        <section className="py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-3xl">
+              <h2 className="mb-4 text-3xl font-semibold">
+                What Our {serviceType} Include
+              </h2>
+
+              <p className="mb-8 leading-7 text-gray-600">
+                Explore the key capabilities of our {serviceType.toLowerCase()}{" "}
+                services. The scope and deliverables are aligned with your
+                business objectives, project requirements, and technical needs.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {service.features.map((feature) => (
+                <div
+                  key={feature}
+                  className="rounded-xl border border-gray-200 p-6"
+                >
+                  <h3 className="text-lg font-semibold">{feature}</h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Project enquiry CTA */}
+        <section className="py-16">
+          <div className="mx-auto max-w-4xl px-6 text-center">
+            <h2 className="mb-4 text-3xl font-semibold">
+              Discuss Your Project With ZeGenX
+            </h2>
+
+            <p className="mb-6 leading-7 text-gray-600">
+              Tell us about your business requirements and the solution you want
+              to build. Our team can discuss the scope and suitable next steps
+              for your project.
+            </p>
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center rounded-lg bg-[#2E7BEE] px-6 py-3 font-medium text-white transition hover:opacity-90"
+            >
+              Discuss Your Project
+            </Link>
+          </div>
+        </section>
+
+        {/* Links to existing service pages */}
+        <section className="bg-gray-50 py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <h2 className="mb-8 text-3xl font-semibold">
+              Explore Related Services
+            </h2>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {relatedServices.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/services/${item.slug}`}
+                  className="rounded-xl border border-gray-200 bg-white p-6 transition hover:shadow-md"
+                >
+                  <h3 className="mb-2 text-lg font-semibold">
+                    {item.highlight || item.title}
+                  </h3>
+
+                  <p className="text-sm leading-6 text-gray-600">
+                    {item.description}
+                  </p>
+
+                  <span className="mt-4 inline-block text-sm font-medium text-[#2E7BEE]">
+                    Explore Service →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );

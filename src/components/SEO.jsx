@@ -228,10 +228,11 @@ export default function SEO({
             "@id": `${SITE_URL}/#organization`,
           },
 
-          areaServed: {
-            "@type": "Country",
-            name: "India",
-          },
+          ...(serviceSchema.areaServed
+            ? {
+                areaServed: serviceSchema.areaServed,
+              }
+            : {}),
         }
       : null;
 

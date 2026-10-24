@@ -45,14 +45,14 @@ export const pageSeo = {
 
   "web-development-services": {
     path: "/services/web-development-services",
-    title: "Web Development Company in Mumbai | ZeGenX",
+    title: "Web Development Services for Businesses | ZeGenX",
     description:
-      "Custom web development services in Mumbai for business websites, e-commerce platforms, and full-stack applications built for performance and growth.",
-    primaryKeyword: "Web Development Company in Mumbai",
+      "Build a website or web application tailored to your business goals. ZeGenX delivers custom web development, integrations, and ongoing support.",
+    primaryKeyword: "Web Development Services",
     secondaryKeywords: [
-      "Website Development Company in Mumbai",
-      "Web Development Company in Andheri East",
-      "Custom Web Development",
+      "Custom Website Development",
+      "Business Website Development",
+      "Web Application Development",
     ],
     serviceType: "Web Development",
     status: "Not started",
@@ -64,33 +64,34 @@ export const pageSeo = {
 
   "digital-marketing-services": {
     path: "/services/digital-marketing-services",
-    title: "Digital Marketing Agency in Mumbai | ZeGenX",
+    title: "Digital Marketing Services for Businesses | ZeGenX",
     description:
-      "Digital marketing services in Mumbai covering SEO, performance marketing, social media, and Google and Meta Ads to help businesses increase qualified leads.",
-    primaryKeyword: "Digital Marketing Agency in Mumbai",
+      "Plan digital marketing around your audience and business goals with suitable channels, campaign measurement, and reporting.",
+    primaryKeyword: "Digital Marketing Services",
     secondaryKeywords: [
-      "Digital Marketing Company in Mumbai",
-      "Digital Marketing Agency in Andheri East",
-      "Performance Marketing",
+      "Digital Marketing for Businesses",
+      "Content Marketing",
+      "PPC Management",
+      "Social Media Marketing",
     ],
     serviceType: "Digital Marketing",
     status: "Not started",
   },
 
   // ============================================================
-  // AI DEVELOPMENT
+  // AI DEVELOPMENT AND AUTOMATION
   // ============================================================
 
   "ai-development-services": {
     path: "/services/ai-development-services",
-    title: "AI Development Company in India | ZeGenX",
+    title: "AI Development & Automation Services | ZeGenX",
     description:
-      "AI development and automation services including custom AI solutions, chatbots, and business AI integration from ZeGenX in Mumbai.",
-    primaryKeyword: "AI Development Company in India",
+      "Explore AI development and workflow automation solutions tailored to your business needs, data, systems, and operational goals.",
+    primaryKeyword: "AI Development Services",
     secondaryKeywords: [
-      "AI Automation Services",
-      "AI Chatbot Development",
-      "AI Development Company in Mumbai",
+      "AI Integration",
+      "Workflow Automation",
+      "Business Process Automation",
     ],
     serviceType: "AI Development",
     status: "Not started",
@@ -102,15 +103,14 @@ export const pageSeo = {
 
   "custom-app-development": {
     path: "/services/custom-app-development",
-    title: "Mobile App Development Company in Mumbai | ZeGenX",
+    title: "Mobile App Development Services | ZeGenX",
     description:
-      "Custom mobile app development for Android and iOS, with scalable solutions for startups and enterprises from ZeGenX in Mumbai.",
-    primaryKeyword: "Mobile App Development Company in Mumbai",
+      "Plan and build mobile applications around your users and business goals. Discuss your app requirements, features, and delivery approach with ZeGenX.",
+    primaryKeyword: "Mobile App Development Services",
     secondaryKeywords: [
-      "Custom App Development",
       "Android App Development",
       "iOS App Development",
-      "App Development Company in India",
+      "Cross-Platform App Development",
     ],
     serviceType: "Mobile App Development",
     status: "Not started",
@@ -122,14 +122,14 @@ export const pageSeo = {
 
   "erp-software-development": {
     path: "/services/erp-software-development",
-    title: "Custom ERP Software Development in Mumbai | ZeGenX",
+    title: "ERP Software Solutions & Development | ZeGenX",
     description:
-      "Custom ERP software development for businesses in Mumbai and across India, designed around real workflows, integrations, reporting, and operations.",
-    primaryKeyword: "Custom ERP Software Development",
+      "Explore ERP solutions for business workflows, systems integration, and operational needs. Discuss your requirements with ZeGenX.",
+    primaryKeyword: "ERP Software Development",
     secondaryKeywords: [
-      "ERP Development Company",
-      "ERP Software Development Company in Mumbai",
-      "Custom Software Development Company in Mumbai",
+      "ERP Implementation",
+      "Business Workflow Systems",
+      "ERP Systems Integration",
     ],
     serviceType: "ERP Software Development",
     status: "Not started",
@@ -141,52 +141,52 @@ export const pageSeo = {
 
   "lms-solution": {
     path: "/services/lms-solution",
-    title: "LMS Development Company in Mumbai | ZeGenX",
+    title: "Learning Management System Development | ZeGenX",
     description:
-      "Custom LMS development for online courses, virtual classrooms, assessments, and certifications for educators and businesses.",
-    primaryKeyword: "LMS Development Company in Mumbai",
+      "Explore learning platform features for courses, learners, assessments, and administration. Discuss your LMS requirements with ZeGenX.",
+    primaryKeyword: "Learning Management System Development",
     secondaryKeywords: [
-      "Learning Management System Development",
-      "Custom LMS Solutions",
-      "LMS Development Company",
+      "Custom LMS Development",
+      "E-Learning Platforms",
+      "Learning Administration Systems",
     ],
     serviceType: "LMS Development",
     status: "Not started",
   },
 
   // ============================================================
-  // AUTOMATED TESTING
+  // AUTOMATED TESTING AND QA
   // ============================================================
 
   "automated-testing": {
     path: "/services/automated-testing",
-    title: "Automated Testing Services in Mumbai | ZeGenX",
+    title: "Software Test Automation & QA Services | ZeGenX",
     description:
-      "Automated software testing services including QA automation, end-to-end testing, and reliability testing for web and mobile products.",
-    primaryKeyword: "Automated Testing Services",
+      "Improve software quality with test automation, end-to-end testing, and QA workflows tailored to your application and release process.",
+    primaryKeyword: "Test Automation Services",
     secondaryKeywords: [
-      "QA Testing Company",
-      "Software Testing Services in Mumbai",
-      "Test Automation Services",
+      "QA Automation",
+      "Software Testing Services",
+      "End-to-End Testing",
     ],
     serviceType: "Automated Testing",
     status: "Not started",
   },
 
   // ============================================================
-  // UI/UX DESIGN
+  // UI/UX AND PRODUCT DESIGN
   // ============================================================
 
   "design-services": {
     path: "/services/design-services",
-    title: "UI/UX Design Company in Mumbai | ZeGenX",
+    title: "UI/UX Design Services for Digital Products | ZeGenX",
     description:
-      "UI/UX design services for websites and mobile apps, focused on intuitive user experiences, accessible interfaces, and conversion-focused design.",
-    primaryKeyword: "UI UX Design Company in Mumbai",
+      "Create clearer digital experiences with user-focused UI/UX design, wireframes, and prototypes tailored to your product and business goals.",
+    primaryKeyword: "UI/UX Design Services",
     secondaryKeywords: [
-      "UI UX Design Services",
-      "Product Design Company",
-      "UI UX Design Company in India",
+      "Product Design",
+      "Website User Experience",
+      "App Interface Design",
     ],
     serviceType: "UI/UX Design",
     status: "Not started",
