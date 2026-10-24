@@ -20,13 +20,13 @@ const servicesData = [
     highlight: "ERP Software Development",
 
     description:
-      "Our custom ERP software development services help businesses manage operations, workflows, reporting, and integrations through solutions built around their specific requirements. We design scalable ERP platforms that improve efficiency, centralize business data, and support better decision-making.",
+      "ZeGenX provides ERP software development solutions tailored to business workflows, operational requirements, and reporting needs. We help businesses plan connected systems that centralize information, streamline processes, and support better operational visibility. Each solution is shaped around the organization's requirements and integration needs.",
 
     features: [
       "Custom ERP Solutions",
       "Business Process Automation",
       "Workflow & Data Management",
-      "Reports & Analytics",
+      "Reporting & Analytics",
     ],
 
     heroImage: ErpHero,
@@ -39,18 +39,18 @@ const servicesData = [
   {
     slug: "automated-testing",
 
-    title: "Ensure Software Quality With",
+    title: "Improve Software Quality With",
 
-    highlight: "Automated Testing Services",
+    highlight: "Test Automation & QA",
 
     description:
-      "Our automated testing services help businesses deliver reliable, high-performance software through structured quality assurance and continuous testing. We combine test automation, end-to-end testing, modern QA practices, and detailed analysis to identify issues early and improve product reliability.",
+      "ZeGenX provides software testing and QA automation services to help businesses assess application quality and identify defects throughout development. Depending on project requirements, testing can cover automated checks, end-to-end workflows, and release validation to support more consistent software delivery.",
 
     features: [
-      "Expert QA Solutions",
+      "QA Automation",
       "End-to-End Testing",
-      "Advanced Testing Tools",
-      "Agile & DevOps Ready",
+      "Software Quality Assurance",
+      "Testing for Development & Releases",
     ],
 
     heroImage: automatedtestingHero,
@@ -63,18 +63,18 @@ const servicesData = [
   {
     slug: "web-development-services",
 
-    title: "Custom Web Development Tailored",
+    title: "Build Digital Experiences With",
 
-    highlight: "to Your Business Needs",
+    highlight: "Custom Web Development",
 
     description:
-      "Our web development services help businesses build fast, responsive, and scalable digital experiences. From business websites and e-commerce platforms to custom web applications, we combine modern development practices, responsive design, and reliable technology to create websites aligned with your business goals.",
+      "ZeGenX develops business websites and web applications tailored to organizational goals, user needs, and technical requirements. From business websites and e-commerce platforms to custom web applications, we focus on responsive experiences, practical functionality, integrations, and performance suited to each project.",
 
     features: [
-      "Responsive Web Development",
+      "Business Website Development",
       "Custom Web Applications",
       "E-Commerce Development",
-      "Performance-Focused Solutions",
+      "Responsive & Performance-Focused Development",
     ],
 
     heroImage: webdevelopmentHero,
@@ -87,66 +87,66 @@ const servicesData = [
   {
     slug: "digital-marketing-services",
 
-    title: "Grow Your Business With",
+    title: "Reach the Right Audience With",
 
     highlight: "Digital Marketing Services",
 
     description:
-      "Our digital marketing services help businesses strengthen their online presence and reach the right audience through data-driven strategies. We provide SEO, performance marketing, social media marketing, search campaigns, and conversion-focused digital strategies designed to generate qualified traffic and business growth.",
+      "ZeGenX helps businesses plan digital marketing activities around their audiences, services, and growth objectives. Depending on the engagement, services can include search engine optimization, content marketing, social media marketing, and paid advertising, supported by relevant campaign measurement and reporting.",
 
     features: [
       "Search Engine Optimization",
-      "Performance Marketing",
+      "Content & Digital Marketing",
       "Social Media Marketing",
-      "Google & Meta Ads",
+      "Paid Advertising Campaigns",
     ],
 
     heroImage: digitalHero,
   },
 
   // ============================================================
-  // DESIGN SERVICES
+  // UI/UX AND PRODUCT DESIGN
   // ============================================================
 
   {
     slug: "design-services",
 
-    title: "Elevate Your Business With",
+    title: "Create Better Digital Experiences With",
 
-    highlight: "Custom Design Services",
+    highlight: "UI/UX Design Services",
 
     description:
-      "Our UI/UX and custom design services help businesses create intuitive digital experiences that align with their brand and customer expectations. We focus on clear user journeys, modern interfaces, responsive experiences, and thoughtful design systems for websites and applications.",
+      "ZeGenX helps businesses design user-focused digital experiences for websites, mobile applications, and digital products. Our design approach can include user flows, wireframes, interface design, prototypes, and design systems, aligned with the product's audience, brand, and technical requirements.",
 
     features: [
       "UI/UX Design",
-      "Website Design",
+      "Website Interface Design",
       "Mobile App Design",
-      "Design Systems",
+      "Wireframes & Prototypes",
     ],
 
     heroImage: designserviceHero,
   },
 
   // ============================================================
-  // AI DEVELOPMENT
+  // AI DEVELOPMENT AND AUTOMATION
   // ============================================================
 
   {
     slug: "ai-development-services",
 
-    title: "Accelerate Innovation With Custom",
+    title: "Solve Business Challenges With",
 
-    highlight: "AI Development Services",
+    highlight: "AI Development & Automation",
 
     description:
-      "Our AI development services help businesses integrate artificial intelligence into products, workflows, and everyday operations. From AI-powered applications and intelligent automation to conversational solutions and business integrations, we develop scalable solutions designed around practical business use cases.",
+      "ZeGenX helps businesses explore AI-powered applications, system integrations, and workflow automation based on practical business needs. Solutions are planned around the intended use case, available data, existing systems, and operational goals, with appropriate testing and human oversight where needed.",
 
     features: [
       "Custom AI Solutions",
-      "AI Automation",
+      "Workflow Automation",
       "AI-Powered Applications",
-      "Intelligent Business Integrations",
+      "AI & Business System Integration",
     ],
 
     heroImage: aidevelopmentHero,
@@ -159,18 +159,18 @@ const servicesData = [
   {
     slug: "custom-app-development",
 
-    title: "Custom Apps Built for",
+    title: "Turn Your App Idea Into Reality With",
 
-    highlight: "Performance",
+    highlight: "Mobile App Development",
 
     description:
-      "Our custom mobile app development services help startups and businesses turn ideas into reliable Android and iOS applications. We build feature-rich mobile experiences with modern interfaces, scalable architecture, seamless functionality, and performance across supported devices.",
+      "ZeGenX helps businesses plan and develop mobile applications around user needs, product goals, and technical requirements. Depending on project scope, development can cover Android, iOS, or cross-platform applications, including interface design, core functionality, integrations, and testing.",
 
     features: [
       "Android App Development",
       "iOS App Development",
       "Cross-Platform Applications",
-      "Scalable Mobile Solutions",
+      "Mobile App Testing & Integration",
     ],
 
     heroImage: appdevelopmentHero,
@@ -183,18 +183,18 @@ const servicesData = [
   {
     slug: "lms-solution",
 
-    title: "Transform the Way You",
+    title: "Build Engaging Learning Experiences With",
 
-    highlight: "Teach and Train",
+    highlight: "LMS Development",
 
     description:
-      "Our custom LMS development services help educators, organizations, and businesses deliver structured online learning experiences. From courses and virtual classrooms to assessments, learner management, and certifications, we create secure and user-friendly learning platforms accessible across devices.",
+      "ZeGenX helps educational institutions and businesses plan learning management systems around their training and administration requirements. Depending on the project scope, platforms can support course management, learner administration, assessments, and other learning features that fit the organization's needs.",
 
     features: [
       "Custom LMS Development",
       "Online Course Management",
-      "Assessments & Certifications",
-      "Virtual Learning Solutions",
+      "Learner & Assessment Management",
+      "Learning Platform Integrations",
     ],
 
     heroImage: lmsHero,
