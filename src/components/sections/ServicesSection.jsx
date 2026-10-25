@@ -164,8 +164,11 @@ function ServiceCard({ service, index, isNew }) {
 
   return (
     <Link
+      // eslint-disable-next-line react-hooks/refs
       ref={tilt.ref}
+      // eslint-disable-next-line react-hooks/refs
       onMouseMove={tilt.onMouseMove}
+      // eslint-disable-next-line react-hooks/refs
       onMouseLeave={tilt.onMouseLeave}
       to={`/services/${service.slug}`}
       aria-label={`Learn more about ${service.title}`}
@@ -299,7 +302,9 @@ function StatItem({ stat }) {
 
   return (
     <div
+      // eslint-disable-next-line react-hooks/refs
       ref={tilt.ref}
+      // eslint-disable-next-line react-hooks/refs
       onMouseMove={tilt.onMouseMove}
       onMouseEnter={startCountUp}
       onMouseLeave={handleMouseLeave}
@@ -740,7 +745,7 @@ export default function ServicesSection({ defaultExpanded = false }) {
               group
               flex items-center justify-center
               gap-3
-              w-[140px] h-[45px]
+              w-35 h-11.25
               font-medium text-black
               border border-black/15
               rounded-full

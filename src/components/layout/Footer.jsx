@@ -1,4 +1,4 @@
-import React from "react";
+
 import { Link } from "react-router-dom";
 
 import zegenxLogo from "../../assets/logo.webp";
@@ -110,7 +110,7 @@ function ArrowIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="text-white/50 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0"
+      className="text-white/50 transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
       aria-hidden="true"
       focusable="false"
     >
@@ -150,7 +150,7 @@ export default function Footer() {
               <img
                 src={zegenxLogo}
                 alt="ZeGenX"
-                className="h-9 sm:h-10 md:h-12 w-auto select-none flex-shrink-0"
+                className="h-9 sm:h-10 md:h-12 w-auto select-none shrink-0"
                 draggable={false}
               />
 
@@ -166,7 +166,7 @@ export default function Footer() {
             </Link>
 
             <p
-              className="text-white/80 text-[15px] sm:text-sm font-semibold leading-7 max-w-sm break-words"
+              className="text-white/80 text-[15px] sm:text-sm font-semibold leading-7 max-w-sm wrap-break-word"
               style={{ fontFamily: "var(--font-sans)" }}
             >
               ZeGenX is a next-generation digital marketing and IT company
@@ -226,7 +226,7 @@ export default function Footer() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-words"
+                      className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 wrap-break-word"
                       style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {item.label}
@@ -251,7 +251,7 @@ export default function Footer() {
               <div className="flex flex-col gap-4">
                 <a
                   href={`tel:${SALES_PHONE}`}
-                  className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-words"
+                  className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 wrap-break-word"
                   style={{ fontFamily: "var(--font-sans)" }}
                   aria-label={`Call ZeGenX at ${SALES_PHONE_DISPLAY}`}
                 >
@@ -260,7 +260,7 @@ export default function Footer() {
 
                 <a
                   href={`mailto:${SALES_EMAIL}`}
-                  className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-all sm:break-words"
+                  className="text-white/80 text-[15px] sm:text-sm hover:text-white transition-colors duration-200 break-all sm:wrap-break-word"
                   style={{ fontFamily: "var(--font-sans)" }}
                   aria-label={`Email ZeGenX at ${SALES_EMAIL}`}
                 >
@@ -268,7 +268,7 @@ export default function Footer() {
                 </a>
 
                 <address
-                  className="not-italic text-white/80 text-[15px] sm:text-sm leading-6 break-words max-w-sm"
+                  className="not-italic text-white/80 text-[15px] sm:text-sm leading-6 wrap-break-word max-w-sm"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   204, Royal Enclave, Parsi Panchayat Road,
@@ -304,7 +304,7 @@ export default function Footer() {
             >
               <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                 <span
-                  className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center flex-shrink-0 overflow-hidden transition-colors duration-300"
+                  className="w-9 h-9 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center shrink-0 overflow-hidden transition-colors duration-300"
                   aria-hidden="true"
                 >
                   <img

@@ -1,6 +1,6 @@
 // src/services/leadApi.js
 
-const LEAD_FORM_ENDPOINT = "https://aryan-09.app.n8n.cloud/webhook/lead-form";
+const LEAD_FORM_ENDPOINT = "https://aryan-007.app.n8n.cloud/webhook/zegenx-service-request";
 
 /**
  * Sends a lead/contact form submission to the n8n webhook.

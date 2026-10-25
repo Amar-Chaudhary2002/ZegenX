@@ -111,7 +111,7 @@ export default function BrandSection() {
                 height="36"
                 loading="lazy"
                 decoding="async"
-                className="h-7 sm:h-8 md:h-9 w-auto max-w-[40px] object-contain shrink-0"
+                className="h-7 sm:h-8 md:h-9 w-auto max-w-10 object-contain shrink-0"
               />
 
               <span
@@ -134,7 +134,7 @@ export default function BrandSection() {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-16 lg:px-20 py-12 sm:py-16 flex flex-col md:flex-row items-center gap-8 sm:gap-10">
         <div className="flex-1 w-full min-w-0">
           <h3
-            className="text-[#23004F] leading-[1.0] text-center md:text-left"
+            className="text-[#23004F] leading-none text-center md:text-left"
             style={{
               fontFamily: "var(--font-garamond)",
               fontWeight: 500,
@@ -155,7 +155,7 @@ export default function BrandSection() {
             height="300"
             loading="lazy"
             decoding="async"
-            className="w-full h-[170px] sm:h-[230px] md:h-[300px] object-cover rounded-sm"
+            className="w-full h-42.5 sm:h-57.5 md:h-75 object-cover rounded-sm"
           />
         </div>
       </div>
@@ -165,7 +165,7 @@ export default function BrandSection() {
       -------------------------------------------------- */}
       <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-16 lg:px-20 pb-16 sm:pb-20 flex flex-col md:flex-row items-stretch gap-8 sm:gap-10">
         {/* Left: supporting image */}
-        <div className="flex-[1] md:flex-[1.3] min-w-0">
+        <div className="flex-1 md:flex-[1.3] min-w-0">
           <img
             src={casaImg}
             alt="ZeGenX digital experience and business project"
@@ -173,7 +173,7 @@ export default function BrandSection() {
             height="500"
             loading="lazy"
             decoding="async"
-            className="w-full h-[200px] sm:h-[260px] md:h-full object-cover rounded-[2px]"
+            className="w-full h-50 sm:h-65 md:h-full object-cover rounded-xs"
           />
         </div>
 
@@ -209,7 +209,7 @@ export default function BrandSection() {
         </div>
 
         {/* Right: project thumbnails */}
-        <div className="flex-[1] min-w-0 flex flex-col justify-end items-start md:items-end">
+        <div className="flex-1 min-w-0 flex flex-col justify-end items-start md:items-end">
           <div
             className="flex flex-row gap-1 sm:gap-2 flex-nowrap"
             aria-label="Selected ZeGenX project examples"
@@ -223,7 +223,7 @@ export default function BrandSection() {
                 height="125"
                 loading="lazy"
                 decoding="async"
-                className="w-[64px] h-[76px] xs:w-[80px] xs:h-[92px] sm:w-[90px] sm:h-[100px] md:w-[105px] md:h-[125px] object-cover rounded-[2px] shrink-0"
+                className="w-16 h-19 xs:w-[80px] xs:h-[92px] sm:w-22.5 sm:h-25 md:w-26.25 md:h-31.25 object-cover rounded-xs shrink-0"
               />
             ))}
           </div>
