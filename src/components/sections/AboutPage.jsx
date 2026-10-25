@@ -1,4 +1,3 @@
-import React from "react";
 import StatsSection from "./StatsSection";
 import aboutBg from "../../assets/about-bg.webp";
 import { useNavigate } from "react-router-dom";
@@ -269,7 +268,7 @@ export default function AboutPage() {
 
           <button
             onClick={() => navigate("/contact")}
-            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition flex-shrink-0"
+            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition shrink-0"
             style={{
               fontFamily: "var(--font-sans)",
               fontSize: BTN_PX,
@@ -319,9 +318,9 @@ export default function AboutPage() {
                     relative
                     overflow-hidden
                     rounded-2xl
-                    aspect-[16/10]
-                    sm:aspect-[4/3]
-                    lg:aspect-[16/11]
+                    aspect-16/10
+                    sm:aspect-4/3
+                    lg:aspect-16/11
                     mb-5
                     bg-[#23004F]
                     transition-transform
@@ -444,7 +443,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* ── Story ── */}
-                <div className="min-h-0 lg:min-h-[145px]">
+                <div className="min-h-0 lg:min-h-36.25">
                   <p
                     className="
                       text-gray-600
@@ -463,7 +462,7 @@ export default function AboutPage() {
                   {/* Quote */}
                   <div className="relative pl-4 mb-5">
                     <div
-                      className="absolute left-0 top-1 bottom-1 w-[2px] rounded-full bg-[#EEAD58]"
+                      className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-[#EEAD58]"
                       aria-hidden="true"
                     />
 
@@ -494,13 +493,13 @@ export default function AboutPage() {
                       w-9
                       h-9
                       rounded-full
-                      bg-gradient-to-br
+                      bg-linear-to-br
                       from-purple-300
                       to-purple-500
                       text-white
                       text-xs
                       font-semibold
-                      flex-shrink-0
+                      shrink-0
                     "
                     style={{
                       fontFamily: "var(--font-sans)",

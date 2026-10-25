@@ -981,7 +981,7 @@ export default function FaqSection() {
                         flex
                         h-5
                         w-5
-                        flex-shrink-0
+                        shrink-0
                         items-center
                         justify-center
                         rounded-full
@@ -1031,7 +1031,7 @@ export default function FaqSection() {
                               <span
                                 className="
                                   text-[#23004F]
-                                  flex-shrink-0
+                                  shrink-0
                                 "
                                 aria-hidden="true"
                               >

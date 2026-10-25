@@ -317,7 +317,7 @@ function Block({ block }) {
             <ImageFit
               src={block.src}
               alt={block.alt || ""}
-              className="w-full aspect-[16/10]"
+              className="w-full aspect-16/10"
             />
           </div>
 
@@ -559,7 +559,7 @@ export default function BlogPostPage() {
               src={article.img}
               alt={article.imgAlt || `Featured image for ${article.title}`}
               priority
-              className="w-full aspect-[16/10] sm:aspect-[2/1]"
+              className="w-full aspect-16/10 sm:aspect-2/1"
             />
           </div>
         </div>
@@ -628,7 +628,7 @@ export default function BlogPostPage() {
                       alt={a.imgAlt || `Featured image for ${a.title}`}
                       width={800}
                       height={500}
-                      className="w-full aspect-[16/10]"
+                      className="w-full aspect-16/10"
                       imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
 
