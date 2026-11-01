@@ -133,10 +133,10 @@ function HeroBanner() {
           right-0
           top-1/2
           -translate-y-1/2
-          w-[340px]
-          h-[340px]
-          sm:w-[480px]
-          sm:h-[480px]
+          w-85
+          h-85
+          sm:w-120
+          sm:h-120
           rounded-full
           opacity-70
           blur-3xl
@@ -158,8 +158,8 @@ function HeroBanner() {
           absolute
           inset-x-0
           top-0
-          h-[150px]
-          sm:h-[190px]
+          h-37.5
+          sm:h-47.5
           z-30
         "
         style={{
@@ -303,9 +303,9 @@ function HeroBanner() {
         <div
           className="
             relative
-            h-[220px]
-            sm:h-[280px]
-            lg:h-[320px]
+            h-55
+            sm:h-70
+            lg:h-80
           "
           aria-label="ZeGenX capabilities overview"
         >
@@ -317,8 +317,8 @@ function HeroBanner() {
               sm:left-4
               top-2
               sm:top-8
-              w-[220px]
-              sm:w-[240px]
+              w-55
+              sm:w-60
               bg-white
               rounded-2xl
               shadow-xl

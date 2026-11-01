@@ -95,7 +95,7 @@ const contactInfo = [
   {
     label: "Address",
     value:
-      "ZEGENX Pvt Ltd, Nawadih, 8 lane road, near Birsa munda Park. Dhanbad - 826001",
+      "ZeGenX Pvt Ltd, Nawadih, 8 lane road, near Birsa munda Park. Dhanbad - 826001",
     href: "#",
     icon: (
       <svg
