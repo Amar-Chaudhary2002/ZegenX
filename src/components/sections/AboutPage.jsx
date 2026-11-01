@@ -154,7 +154,7 @@ export default function AboutPage() {
               fontSize: BODY_PX,
             }}
           >
-            Zegenx IT Solutions and Marketing Pvt. Ltd. is a forward-thinking
+            ZeGenX Solutions Pvt. Ltd. is a forward-thinking
             company dedicated to delivering innovative IT solutions and
             strategic digital marketing services. We help startups, small
             businesses, and enterprises accelerate growth through custom
@@ -309,9 +309,12 @@ export default function AboutPage() {
           </p>
 
           {/* Responsive testimonial grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 lg:gap-x-5 items-stretch">
             {testimonials.map((t, i) => (
-              <article key={t.name} className="group min-w-0">
+              <article
+                key={t.name}
+                className="group min-w-0 flex flex-col h-full"
+              >
                 {/* ── Testimonial visual card ── */}
                 <div
                   className="
@@ -443,14 +446,10 @@ export default function AboutPage() {
                 </div>
 
                 {/* ── Story ── */}
-                <div className="min-h-0 lg:min-h-36.25">
+                {/* ── Story ── */}
+                <div className="flex flex-col grow pt-1">
                   <p
-                    className="
-                      text-gray-600
-                      leading-6
-                      sm:leading-7
-                      mb-4
-                    "
+                    className="text-gray-600 leading-6 sm:leading-7 mb-4"
                     style={{
                       fontFamily: "var(--font-sans)",
                       fontSize: BODY_PX,
@@ -467,13 +466,7 @@ export default function AboutPage() {
                     />
 
                     <p
-                      className="
-                        text-gray-800
-                        text-sm
-                        sm:text-[15px]
-                        leading-6
-                        italic
-                      "
+                      className="text-gray-800 text-sm sm:text-[15px] leading-6 italic"
                       style={{
                         fontFamily: "var(--font-sans)",
                       }}
@@ -484,7 +477,7 @@ export default function AboutPage() {
                 </div>
 
                 {/* ── Client ── */}
-                <div className="flex items-center gap-3 pt-1">
+                <div className="flex items-center gap-3 pt-3 mt-auto">
                   <span
                     className="
                       flex
