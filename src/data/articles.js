@@ -64,6 +64,14 @@ import aiAgentsBusinessAutomationcontent from "../assets/ai_agents_for_business_
 import scalableEcommerceWebsitecontent from "../assets/how_to_build_a_scalable_e_commerce_website_for_global_customers.webp";
 import headlessCMSModernBusinesscontent from "../assets/headless_cms_explained__benefits_for_modern_business_websites.webp";
 import websiteAccessibilitycontent from "../assets/website_accessibility__how_to_make_your_website_more_inclusive.webp";
+import uiUxDesignCustomerEngagementcontent from "../assets/ui_ux_design_principles_that_improve_customer_engagement.webp";
+import websiteSecurityBestPracticescontent from "../assets/how_to_improve_website_security__essential_practices_for_businesses.webp";
+import crmIntegrationSalesMarketingSupportcontent from "../assets/crm_integration__connecting_sales__marketing_and_customer_support.webp";
+import erpIntegrationBusinessOperationscontent from "../assets/erp_integration__how_connected_systems_improve_business_operations.webp";
+import learningManagementSystemDevelopmentcontent from "../assets/learning_management_system_development__features_every_organization_needs.webp";
+import businessIntelligenceSolutionscontent from "../assets/business_intelligence_solutions__turning_business_data_into_better_decisions.webp";
+
+
 
 
 
@@ -132,9 +140,12 @@ import {
   scalableEcommerceWebsiteContent,
   headlessCMSModernBusinessContent,
   websiteAccessibilityContent,
-  
-  
-
+  uiUxDesignCustomerEngagementContent,
+  websiteSecurityBestPracticesContent,
+  crmIntegrationSalesMarketingSupportContent,
+  erpIntegrationBusinessOperationsContent,
+  learningManagementSystemDevelopmentContent,
+  businessIntelligenceSolutionsContent,
   
 } from "./articleContent";
 
@@ -1766,6 +1777,137 @@ export const articles = [
   indexable: true,
   content: websiteAccessibilityContent,
 },
+// ===============================uiUxDesignCustomerEngagementContent====================================
+{
+  slug: "ui-ux-design-principles-that-improve-customer-engagement",
+  tag: "UI/UX Design",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "UI/UX Design Principles That Improve Customer Engagement",
+  excerpt:
+    "Explore UI/UX design services for modern businesses. Learn how user experience planning, intuitive interfaces, usability testing, and thoughtful design can improve customer engagement.",
+  metaTitle:
+    "UI/UX Design Principles That Improve Customer Engagement | ZeGenX",
+  metaDescription:
+    "Explore UI/UX design services for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-13",
+  dateModified: "2026-11-13",
+  author: "ZeGenX",
+  img: uiUxDesignCustomerEngagementcontent,
+  imgAlt:
+    "UI/UX design principles for intuitive websites and better customer engagement",
+  featured: false,
+  indexable: true,
+  content: uiUxDesignCustomerEngagementContent,
+},
+// ======================================================================================
 
 
+{
+  slug: "how-to-improve-website-security-essential-practices-for-businesses",
+  tag: "Web Development",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "How to Improve Website Security: Essential Practices for Businesses",
+  excerpt:
+    "Explore website security best practices for modern businesses, including security planning, authentication, updates, backups, monitoring, implementation, and risk management.",
+  metaTitle:
+    "How to Improve Website Security: Essential Practices for Businesses | ZeGenX",
+  metaDescription:
+    "Explore website security best practices for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-13",
+  dateModified: "2026-11-13",
+  author: "ZeGenX",
+  img: websiteSecurityBestPracticescontent,
+  imgAlt:
+    "Website security best practices for protecting business websites and digital information",
+  featured: false,
+  indexable: true,
+  content: websiteSecurityBestPracticesContent,
+},
+// ================================================crmIntegrationSalesMarketingSupportContent================================================
+
+{
+  slug: "crm-integration-connecting-sales-marketing-and-customer-support",
+  tag: "CRM",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "CRM Integration: Connecting Sales, Marketing and Customer Support",
+  excerpt:
+    "Discover how CRM integration connects sales, marketing, and customer support systems, reduces duplicate records, improves information consistency, and creates more connected customer experiences.",
+  metaTitle:
+    "CRM Integration: Connecting Sales, Marketing and Customer Support | ZeGenX",
+  metaDescription:
+    "Explore CRM integration services for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
+  author: "ZeGenX",
+  img: crmIntegrationSalesMarketingSupportcontent,
+  imgAlt:
+    "CRM integration connecting sales, marketing, and customer support systems",
+  featured: false,
+  indexable: true,
+  content: crmIntegrationSalesMarketingSupportContent,
+},
+// =================================erpIntegrationBusinessOperationsContent================================  
+{
+  slug: "erp-integration-how-connected-systems-improve-business-operations",
+  tag: "ERP",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "ERP Integration: How Connected Systems Improve Business Operations",
+  excerpt:
+    "Explore how ERP integration connects business systems across inventory, finance, procurement, sales, and operations to improve information consistency and business workflows.",
+  metaTitle:
+    "ERP Integration: How Connected Systems Improve Business Operations | ZeGenX",
+  metaDescription:
+    "Explore ERP integration for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
+  author: "ZeGenX",
+  img: erpIntegrationBusinessOperationscontent,
+  imgAlt:
+    "ERP integration connecting finance, inventory, procurement, sales, and business operations",
+  featured: false,
+  indexable: true,
+  content: erpIntegrationBusinessOperationsContent,
+},
+// =================================learningManagementSystemDevelopmentContent================================  
+{
+  slug: "learning-management-system-development-features-every-organization-needs",
+  tag: "LMS",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "Learning Management System Development: Features Every Organization Needs",
+  excerpt: "Explore LMS development, essential learning management capabilities, implementation planning, security considerations, and ways to measure results for modern organizations.",
+  metaTitle: "Learning Management System Development: Features Every Organization Needs | ZeGenX",
+  metaDescription: "Explore LMS development for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
+  author: "ZeGenX",
+  img: learningManagementSystemDevelopmentcontent,
+  imgAlt: "Learning management system development and online training platform",
+  featured: false,
+  indexable: true,
+  content: learningManagementSystemDevelopmentContent,
+},
+// ====================================businessIntelligenceSolutionsContent=====================================
+{
+  slug: "business-intelligence-solutions-turning-business-data-into-better-decisions",
+  tag: "Software Solutions",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "Business Intelligence Solutions: Turning Business Data into Better Decisions",
+  excerpt: "Explore business intelligence solutions, data integration, useful dashboards, implementation planning, and how organisations can turn business data into better decisions.",
+  metaTitle: "Business Intelligence Solutions: Turning Business Data into Better Decisions | ZeGenX",
+  metaDescription: "Explore business intelligence solutions for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
+  author: "ZeGenX",
+  img: businessIntelligenceSolutionscontent,
+  imgAlt: "Business intelligence dashboards displaying business data and performance insights",
+  featured: false,
+  indexable: true,
+  content: businessIntelligenceSolutionsContent,
+},
 ];
