@@ -70,11 +70,10 @@ import crmIntegrationSalesMarketingSupportcontent from "../assets/crm_integratio
 import erpIntegrationBusinessOperationscontent from "../assets/erp_integration__how_connected_systems_improve_business_operations.webp";
 import learningManagementSystemDevelopmentcontent from "../assets/learning_management_system_development__features_every_organization_needs.webp";
 import businessIntelligenceSolutionscontent from "../assets/business_intelligence_solutions__turning_business_data_into_better_decisions.webp";
-
-
-
-
-
+import digitalTransformationStrategycontent from "../assets/digital_transformation_strategy__a_roadmap_for_modern_businesses.webp";
+import technicalSEOAuditcontent from "../assets/technical_seo_audit__how_to_identify_and_fix_website_issues.webp";
+import internationalSEOcontent from "../assets/international_seo__how_to_optimize_your_website_for_multiple_countries.webp";
+import conversionRateOptimizationcontent from "../assets/conversion_rate_optimization_strategies_for_growing_online_businesses.webp";
 
 
 import {
@@ -146,6 +145,10 @@ import {
   erpIntegrationBusinessOperationsContent,
   learningManagementSystemDevelopmentContent,
   businessIntelligenceSolutionsContent,
+  digitalTransformationStrategyContent,
+  technicalSEOAuditContent,
+  internationalSEOContent,
+  conversionRateOptimizationContent,
   
 } from "./articleContent";
 
@@ -1909,5 +1912,81 @@ export const articles = [
   featured: false,
   indexable: true,
   content: businessIntelligenceSolutionsContent,
+},
+// =========================================digitalTransformationStrategyContent====================================
+{
+  slug: "digital-transformation-strategy-a-roadmap-for-modern-businesses",
+  tag: "Digital Solutions",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "Digital Transformation Strategy: A Roadmap for Modern Businesses",
+  excerpt: "Explore digital transformation strategy, business process improvements, technology planning, implementation roadmaps, and ways to measure digital transformation success.",
+  metaTitle: "Digital Transformation Strategy: A Roadmap for Modern Businesses | ZeGenX",
+  metaDescription: "Explore digital transformation strategy for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-15",
+  dateModified: "2026-11-15",
+  author: "ZeGenX",
+  img: digitalTransformationStrategycontent,
+  imgAlt: "Digital transformation strategy connecting business processes, people, data, and technology",
+  featured: false,
+  indexable: true,
+  content: digitalTransformationStrategyContent,
+},
+// ==============================================================================================
+{
+  slug: "technical-seo-audit-how-to-identify-and-fix-website-issues",
+  tag: "SEO",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "Technical SEO Audit: How to Identify and Fix Website Issues",
+  excerpt: "Discover how a technical SEO audit helps identify website issues, improve search accessibility, and create a stronger technical foundation for business growth.",
+  metaTitle: "Technical SEO Audit: How to Identify and Fix Website Issues | ZeGenX",
+  metaDescription: "Explore technical SEO audit for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-15",
+  dateModified: "2026-11-15",
+  author: "ZeGenX",
+  img: technicalSEOAuditcontent,
+  imgAlt: "Technical SEO audit and website performance analysis",
+  featured: false,
+  indexable: true,
+  content: technicalSEOAuditContent,
+},
+// ============================================internationalSEOContent=================================================
+{
+  slug: "international-seo-how-to-optimize-your-website-for-multiple-countries",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "International SEO: How to Optimize Your Website for Multiple Countries",
+  excerpt: "Learn how international SEO helps businesses reach audiences across multiple countries through regional targeting, localised content, and a well-planned website strategy.",
+  metaTitle: "International SEO: How to Optimize Your Website for Multiple Countries | ZeGenX",
+  metaDescription: "Explore international SEO for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-15",
+  dateModified: "2026-11-15",
+  author: "ZeGenX",
+  img: internationalSEOcontent,
+  imgAlt: "International SEO strategy for reaching customers in multiple countries",
+  featured: false,
+  indexable: true,
+  content: internationalSEOContent,
+},
+// =====================================conversionRateOptimizationContent========================================
+{
+  slug: "conversion-rate-optimization-strategies-for-growing-online-businesses",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "10 min",
+  title: "Conversion Rate Optimization Strategies for Growing Online Businesses",
+  excerpt: "Discover how conversion rate optimization helps growing businesses turn website visitors into enquiries and sales through better user experiences, research, and continuous improvements.",
+  metaTitle: "Conversion Rate Optimization Strategies for Growing Online Businesses | ZeGenX",
+  metaDescription: "Explore conversion rate optimization for modern businesses. Learn benefits, planning steps, implementation considerations, risks, and ways to measure results.",
+  datePublished: "2026-11-15",
+  dateModified: "2026-11-15",
+  author: "ZeGenX",
+  img: conversionRateOptimizationcontent,
+  imgAlt: "Conversion rate optimization strategies for improving website performance",
+  featured: false,
+  indexable: true,
+  content: conversionRateOptimizationContent,
 },
 ];
