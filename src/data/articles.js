@@ -74,6 +74,10 @@ import digitalTransformationStrategycontent from "../assets/digital_transformati
 import technicalSEOAuditcontent from "../assets/technical_seo_audit__how_to_identify_and_fix_website_issues.webp";
 import internationalSEOcontent from "../assets/international_seo__how_to_optimize_your_website_for_multiple_countries.webp";
 import conversionRateOptimizationcontent from "../assets/conversion_rate_optimization_strategies_for_growing_online_businesses.webp";
+import websiteSpeedRevenueMetriccontent from "../assets/why-website-speed-is-a-revenue-metric-not-just-a-technical-score.webp";
+import customSoftwareVsReadyMadecontent from "../assets/custom-software-vs-ready-made-software-how-indian-businesses-should-decide.webp";
+
+
 
 
 import {
@@ -149,6 +153,8 @@ import {
   technicalSEOAuditContent,
   internationalSEOContent,
   conversionRateOptimizationContent,
+  websiteSpeedRevenueMetricContent,
+  customSoftwareVsReadyMadeContent,
   
 } from "./articleContent";
 
@@ -1988,5 +1994,43 @@ export const articles = [
   featured: false,
   indexable: true,
   content: conversionRateOptimizationContent,
+},
+// ====================================websiteSpeedRevenueMetricContent========================================
+{
+  slug: "why-website-speed-is-a-revenue-metric-not-just-a-technical-score",
+  tag: "Web Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "Why Website Speed Is a Revenue Metric, Not Just a Technical Score",
+  excerpt: "Discover why website speed is a business priority and how practical optimization can improve user experience, reduce abandonment and support better customer journeys.",
+  metaTitle: "Why Website Speed Is a Revenue Metric, Not Just a Technical Score | ZeGenX",
+  metaDescription: "Explore why website speed is a revenue metric, not just a technical score with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-16",
+  dateModified: "2026-11-16",
+  author: "ZeGenX",
+  img: websiteSpeedRevenueMetriccontent,
+  imgAlt: "Website speed optimization and performance monitoring for business growth",
+  featured: false,
+  indexable: true,
+  content: websiteSpeedRevenueMetricContent,
+},
+// =====================================customSoftwareVsReadyMadeContent=========================================
+{
+  slug: "custom-software-vs-ready-made-software-how-indian-businesses-should-decide",
+  tag: "Software Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "Custom Software vs Ready-Made Software: How Indian Businesses Should Decide",
+  excerpt: "Understand how Indian businesses can compare custom and ready-made software by evaluating workflows, integrations, costs and long-term operational requirements.",
+  metaTitle: "Custom Software vs Ready-Made Software: How Indian Businesses Should Decide | ZeGenX",
+  metaDescription: "Explore custom software vs ready-made software: how Indian businesses should decide with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-16",
+  dateModified: "2026-11-16",
+  author: "ZeGenX",
+  img: customSoftwareVsReadyMadecontent,
+  imgAlt: "Custom software development and ready-made software solutions for Indian businesses",
+  featured: false,
+  indexable: true,
+  content: customSoftwareVsReadyMadeContent,
 },
 ];
