@@ -91,6 +91,14 @@ import headlessCMSContentHeavyBusinessescontent from "../assets/why-headless-cms
 import softwareProjectPlanningcontent from "../assets/how-to-plan-a-software-project-before-writing-the-first-line-of-code.webp";
 import digitalMarketingMetricscontent from "../assets/digital-marketing-metrics-that-matter-more-than-likes.webp";
 import contentClustersTopicalAuthoritycontent from "../assets/how-content-clusters-build-topical-authority-for-a-service-website.webp";
+import b2bSocialMediaMarketingcontent from "../assets/social-media-marketing-for-b2b-companies-a-useful-content-framework.webp";
+import websiteLeadQualitycontent from "../assets/how-to-improve-lead-quality-from-a-business-website.webp";
+import predictiveAnalyticsInventorycontent from "../assets/how-predictive-analytics-can-support-better-inventory-planning.webp";
+import customerPortalDevelopmentcontent from "../assets/building-a-customer-portal-that-reduces-repetitive-support-requests.webp";
+import accessibilityWebsiteDesignBriefcontent from "../assets/why-accessibility-should-be-part-of-every-website-design-brief.webp";
+import whatsappBusinessLeadManagementcontent from "../assets/how-whatsapp-business-can-fit-into-a-responsible-lead-management-process.webp";
+import websiteContentAuditcontent from "../assets/a-website-content-audit-what-to-keep-improve-merge-or-remove.webp";
+import hrmsSoftwareDevelopmentcontent from "../assets/how-an-hrms-can-simplify-employee-records-and-routine-hr-work.webp";
 
 
 
@@ -186,6 +194,14 @@ import {
   softwareProjectPlanningContent,
   digitalMarketingMetricsContent,
   contentClustersTopicalAuthorityContent,
+  b2bSocialMediaMarketingContent,
+  websiteLeadQualityContent,
+  predictiveAnalyticsInventoryContent,
+  customerPortalDevelopmentContent,
+  accessibilityWebsiteDesignBriefContent,
+  whatsappBusinessLeadManagementContent,
+  websiteContentAuditContent,
+  hrmsSoftwareDevelopmentContent,
 
 
 } from "./articleContent";
@@ -2350,5 +2366,156 @@ export const articles = [
   indexable: true,
   content: contentClustersTopicalAuthorityContent,
 },
-
+// ====================================b2bSocialMediaMarketingContent======================================
+{
+  slug: "social-media-marketing-for-b2b-companies-a-useful-content-framework",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "Social Media Marketing for B2B Companies: A Useful Content Framework",
+  excerpt: "Discover how B2B companies can create useful social media content around customer questions, practical insights, team expertise and service education.",
+  metaTitle: "Social Media Marketing for B2B Companies: A Useful Content Framework | ZeGenX",
+  metaDescription: "Explore social media marketing for b2b companies: a useful content framework with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-24",
+  dateModified: "2026-11-24",
+  author: "ZeGenX",
+  img: b2bSocialMediaMarketingcontent,
+  imgAlt: "B2B social media marketing content planning and strategy",
+  featured: false,
+  indexable: true,
+  content: b2bSocialMediaMarketingContent,
+},
+// ========================================websiteLeadQualityContent==============================================
+{
+  slug: "how-to-improve-lead-quality-from-a-business-website",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How to Improve Lead Quality from a Business Website",
+  excerpt: "Learn how to attract more relevant website enquiries by clarifying service offerings, improving calls to action, setting expectations and connecting marketing activity with sales outcomes.",
+  metaTitle: "How to Improve Lead Quality from a Business Website | ZeGenX",
+  metaDescription: "Explore how to improve lead quality from a business website with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: websiteLeadQualitycontent,
+  imgAlt: "Business website lead generation and qualified enquiry analytics",
+  featured: false,
+  indexable: true,
+  content: websiteLeadQualityContent,
+},
+// ============================predictiveAnalyticsInventoryContent===================================
+{
+  slug: "how-predictive-analytics-can-support-better-inventory-planning",
+  tag: "Data Analytics",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How Predictive Analytics Can Support Better Inventory Planning",
+  excerpt: "Discover how predictive analytics can help businesses identify demand patterns, improve replenishment decisions and make inventory planning more informed.",
+  metaTitle: "How Predictive Analytics Can Support Better Inventory Planning | ZeGenX",
+  metaDescription: "Explore how predictive analytics can support better inventory planning with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: predictiveAnalyticsInventorycontent,
+  imgAlt: "Predictive analytics dashboard displaying inventory and demand planning data",
+  featured: false,
+  indexable: true,
+  content: predictiveAnalyticsInventoryContent,
+},
+// ==========================================customerPortalDevelopmentContent=======================================
+{
+  slug: "building-a-customer-portal-that-reduces-repetitive-support-requests",
+  tag: "Software Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "Building a Customer Portal That Reduces Repetitive Support Requests",
+  excerpt: "Discover how a well-planned customer portal can simplify self-service, make routine information easier to access and reduce repetitive support requests.",
+  metaTitle: "Building a Customer Portal That Reduces Repetitive Support Requests | ZeGenX",
+  metaDescription: "Explore building a customer portal that reduces repetitive support requests with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: customerPortalDevelopmentcontent,
+  imgAlt: "Customer portal interface displaying account information and self-service options",
+  featured: false,
+  indexable: true,
+  content: customerPortalDevelopmentContent,
+},
+// ================================accessibilityWebsiteDesignBriefContent=======================
+{
+  slug: "why-accessibility-should-be-part-of-every-website-design-brief",
+  tag: "Web Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "Why Accessibility Should Be Part of Every Website Design Brief",
+  excerpt: "Discover why website accessibility should be considered from the beginning of every design project and how businesses can create more inclusive digital experiences.",
+  metaTitle: "Why Accessibility Should Be Part of Every Website Design Brief | ZeGenX",
+  metaDescription: "Explore why accessibility should be part of every website design brief with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: accessibilityWebsiteDesignBriefcontent,
+  imgAlt: "Accessible website design displayed on a desktop and mobile screen",
+  featured: false,
+  indexable: true,
+  content: accessibilityWebsiteDesignBriefContent,
+},
+// ====================================whatsappBusinessLeadManagementContent========================
+{
+  slug: "how-whatsapp-business-can-fit-into-a-responsible-lead-management-process",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How WhatsApp Business Can Fit into a Responsible Lead Management Process",
+  excerpt: "Learn how WhatsApp Business can support organised lead management through clear ownership, customer consent, consistent communication and reliable follow-ups.",
+  metaTitle: "How WhatsApp Business Can Fit into a Responsible Lead Management Process | ZeGenX",
+  metaDescription: "Explore how WhatsApp Business can fit into a responsible lead management process with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: whatsappBusinessLeadManagementcontent,
+  imgAlt: "WhatsApp Business messaging interface used for organised customer communication",
+  featured: false,
+  indexable: true,
+  content: whatsappBusinessLeadManagementContent,
+},
+// ========================================websiteContentAuditContent================================================
+{
+  slug: "a-website-content-audit-what-to-keep-improve-merge-or-remove",
+  tag: "SEO",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "A Website Content Audit: What to Keep, Improve, Merge or Remove",
+  excerpt: "Learn how a structured website content audit helps businesses identify outdated, overlapping and valuable pages to create a more useful and organised website.",
+  metaTitle: "A Website Content Audit: What to Keep, Improve, Merge or Remove | ZeGenX",
+  metaDescription: "Explore a website content audit: what to keep, improve, merge or remove with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: websiteContentAuditcontent,
+  imgAlt: "Website content audit dashboard showing website pages and performance data",
+  featured: false,
+  indexable: true,
+  content: websiteContentAuditContent,
+},
+// ==================================hrmsSoftwareDevelopmentContent==============================================
+{
+  slug: "how-an-hrms-can-simplify-employee-records-and-routine-hr-work",
+  tag: "Software Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How an HRMS Can Simplify Employee Records and Routine HR Work",
+  excerpt: "Discover how an HRMS can help businesses organise employee records, simplify routine HR processes and improve the management of everyday employee information.",
+  metaTitle: "How an HRMS Can Simplify Employee Records and Routine HR Work | ZeGenX",
+  metaDescription: "Explore how an HRMS can simplify employee records and routine HR work with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-25",
+  dateModified: "2026-11-25",
+  author: "ZeGenX",
+  img: hrmsSoftwareDevelopmentcontent,
+  imgAlt: "Human resource management system dashboard displaying employee records and HR information",
+  featured: false,
+  indexable: true,
+  content: hrmsSoftwareDevelopmentContent,
+},
 ];
