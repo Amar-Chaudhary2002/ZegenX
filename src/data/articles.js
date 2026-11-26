@@ -99,6 +99,12 @@ import accessibilityWebsiteDesignBriefcontent from "../assets/why-accessibility-
 import whatsappBusinessLeadManagementcontent from "../assets/how-whatsapp-business-can-fit-into-a-responsible-lead-management-process.webp";
 import websiteContentAuditcontent from "../assets/a-website-content-audit-what-to-keep-improve-merge-or-remove.webp";
 import hrmsSoftwareDevelopmentcontent from "../assets/how-an-hrms-can-simplify-employee-records-and-routine-hr-work.webp";
+import choosingAppDevelopmentApproachcontent from "../assets/how-conversion-rate-optimisation-turns-website-insights-into-action.webp";
+import conversionRateOptimisationInsightscontent from "../assets/how-conversion-rate-optimisation-turns-website-insights-into-action.webp";
+import websiteLaunchChecklistcontent from "../assets/the-role-of-branding-in-building-trust-for-technology-companies.webp";
+import saasContinuousUserFeedbackcontent from "../assets/why-saas-product-teams-need-continuous-user-feedback.webp";
+import documentManagementInformationControlcontent from "../assets/how-document-management-software-improves-information-control.webp";
+import highConvertingLandingPagecontent from "../assets/what-makes-a-high-converting-landing-page-for-a-digital-campaign.webp";
 
 
 
@@ -202,6 +208,13 @@ import {
   whatsappBusinessLeadManagementContent,
   websiteContentAuditContent,
   hrmsSoftwareDevelopmentContent,
+  choosingAppDevelopmentApproachContent,
+  conversionRateOptimisationInsightsContent,
+  brandingTechnologyCompaniesContent,
+  saasContinuousUserFeedbackContent,
+  documentManagementInformationControlContent,
+  highConvertingLandingPageContent,
+  
 
 
 } from "./articleContent";
@@ -2517,5 +2530,119 @@ export const articles = [
   featured: false,
   indexable: true,
   content: hrmsSoftwareDevelopmentContent,
+},
+// ===================================choosingAppDevelopmentApproachContent========================================
+{
+  slug: "how-conversion-rate-optimisation-turns-website-insights-into-action",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How Conversion Rate Optimisation Turns Website Insights into Action",
+  excerpt: "Discover how conversion rate optimisation helps businesses turn website data into practical improvements through evidence, testing and a better understanding of visitor behaviour.",
+  metaTitle: "How Conversion Rate Optimisation Turns Website Insights into Action | ZeGenX",
+  metaDescription: "Explore how conversion rate optimisation turns website insights into action with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-26",
+  dateModified: "2026-11-26",
+  author: "ZeGenX",
+  img: choosingAppDevelopmentApproachcontent,
+  imgAlt: "Website analytics dashboard showing visitor behaviour and conversion performance",
+  featured: false,
+  indexable: true,
+  content: choosingAppDevelopmentApproachContent,
+},
+// ====================================conversionRateOptimisationInsightsContent========================================
+{
+  slug: "how-conversion-rate-optimisation-turns-website-insights-into-action",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How Conversion Rate Optimisation Turns Website Insights into Action",
+  excerpt: "Traffic reports show what happened, but they rarely explain why visitors hesitate. Discover how conversion optimisation uses evidence, hypotheses and controlled changes to improve meaningful website outcomes.",
+  metaTitle: "How Conversion Rate Optimisation Turns Website Insights into Action | ZeGenX",
+  metaDescription: "Explore how conversion rate optimisation turns website insights into action with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-26",
+  dateModified: "2026-11-26",
+  author: "ZeGenX",
+  img: conversionRateOptimisationInsightscontent,
+  imgAlt: "Conversion rate optimisation using website insights and performance analysis",
+  featured: false,
+  indexable: true,
+  content: conversionRateOptimisationInsightsContent,
+}, 
+// ==============================================brandingTechnologyCompaniesContent========================================
+{
+  slug: "the-role-of-branding-in-building-trust-for-technology-companies",
+  tag: "Branding",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "The Role of Branding in Building Trust for Technology Companies",
+  excerpt: "Technology buyers compare providers on more than features. Learn how consistent messaging, visual identity and clear positioning can help technology companies build recognition and trust.",
+  metaTitle: "The Role of Branding in Building Trust for Technology Companies | ZeGenX",
+  metaDescription: "Explore the role of branding in building trust for technology companies with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-26",
+  dateModified: "2026-11-26",
+  author: "ZeGenX",
+  img: websiteLaunchChecklistcontent,
+  imgAlt: "Brand identity and visual branding for technology companies",
+  featured: false,
+  indexable: true,
+  content: brandingTechnologyCompaniesContent,
+},
+// =====================================saasContinuousUserFeedbackContent=====================================
+{
+  slug: "why-saas-product-teams-need-continuous-user-feedback",
+  tag: "Software Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "Why SaaS Product Teams Need Continuous User Feedback",
+  excerpt: "Explore why SaaS product teams need continuous user feedback with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  metaTitle: "Why SaaS Product Teams Need Continuous User Feedback | ZeGenX",
+  metaDescription: "Explore why SaaS product teams need continuous user feedback with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-26",
+  dateModified: "2026-11-26",
+  author: "ZeGenX",
+  img: saasContinuousUserFeedbackcontent,
+  imgAlt: "SaaS product team reviewing user feedback and product analytics",
+  featured: false,
+  indexable: true,
+  content: saasContinuousUserFeedbackContent,
+},
+// ================================documentManagementInformationControlContent===================
+{
+  slug: "how-document-management-software-improves-information-control",
+  tag: "Software Development",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "How Document Management Software Improves Information Control",
+  excerpt: "Explore how document management software improves information control with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  metaTitle: "How Document Management Software Improves Information Control | ZeGenX",
+  metaDescription: "Explore how document management software improves information control with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-26",
+  dateModified: "2026-11-26",
+  author: "ZeGenX",
+  img: documentManagementInformationControlcontent,
+  imgAlt: "Business document management system for organising and controlling digital files",
+  featured: false,
+  indexable: true,
+  content: documentManagementInformationControlContent,
+},
+// ====================================================================
+{
+  slug: "what-makes-a-high-converting-landing-page-for-a-digital-campaign",
+  tag: "Digital Marketing",
+  date: "Nov 2026",
+  read: "8 min",
+  title: "What Makes a High-Converting Landing Page for a Digital Campaign?",
+  excerpt: "Explore what makes a high-converting landing page for a digital campaign with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  metaTitle: "What Makes a High-Converting Landing Page for a Digital Campaign? | ZeGenX",
+  metaDescription: "Explore what makes a high-converting landing page for a digital campaign with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
+  datePublished: "2026-11-26",
+  dateModified: "2026-11-26",
+  author: "ZeGenX",
+  img: highConvertingLandingPagecontent,
+  imgAlt: "High-converting digital campaign landing page displayed on a desktop and mobile screen",
+  featured: false,
+  indexable: true,
+  content: highConvertingLandingPageContent,
 },
 ];
