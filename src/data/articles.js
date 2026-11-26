@@ -99,7 +99,6 @@ import accessibilityWebsiteDesignBriefcontent from "../assets/why-accessibility-
 import whatsappBusinessLeadManagementcontent from "../assets/how-whatsapp-business-can-fit-into-a-responsible-lead-management-process.webp";
 import websiteContentAuditcontent from "../assets/a-website-content-audit-what-to-keep-improve-merge-or-remove.webp";
 import hrmsSoftwareDevelopmentcontent from "../assets/how-an-hrms-can-simplify-employee-records-and-routine-hr-work.webp";
-import choosingAppDevelopmentApproachcontent from "../assets/choosing-between-native-cross-platform-and-progressive-web-apps.webp";
 
 
 
@@ -203,8 +202,6 @@ import {
   whatsappBusinessLeadManagementContent,
   websiteContentAuditContent,
   hrmsSoftwareDevelopmentContent,
-  choosingAppDevelopmentApproachContent,
- 
 
 
 } from "./articleContent";
@@ -2520,24 +2517,5 @@ export const articles = [
   featured: false,
   indexable: true,
   content: hrmsSoftwareDevelopmentContent,
-},
-// ==========================================choosingAppDevelopmentApproachContent================================
-{
-  slug: "choosing-between-native-cross-platform-and-progressive-web-apps",
-  tag: "App Development",
-  date: "Nov 2026",
-  read: "8 min",
-  title: "Choosing Between Native, Cross-Platform and Progressive Web Apps",
-  excerpt: "Explore the differences between native, cross-platform and progressive web apps to understand which approach best fits your business requirements, user experience and maintenance needs.",
-  metaTitle: "Choosing Between Native, Cross-Platform and Progressive Web Apps | ZeGenX",
-  metaDescription: "Explore choosing between native, cross-platform and progressive web apps with practical guidance for Indian businesses. Learn key decisions, implementation steps and how ZeGenX can help.",
-  datePublished: "2026-11-25",
-  dateModified: "2026-11-25",
-  author: "ZeGenX",
-  img: choosingAppDevelopmentApproachcontent,
-  imgAlt: "Comparison of native, cross-platform and progressive web application experiences across devices",
-  featured: false,
-  indexable: true,
-  content: choosingAppDevelopmentApproachContent,
 },
 ];

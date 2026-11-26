@@ -109,7 +109,6 @@ export default function AdvantagesSection() {
 
   const timerRef = useRef(null);
   const rootRef = useRef(null);
-  const imageRef = useRef(null);
   const cardRef = useRef(null);
 
   // Remembers which way the carousel moved (1 = forward, -1 = back)
@@ -658,6 +657,7 @@ export default function AdvantagesSection() {
                   style={{
                     width: 96,
                     height: 96,
+                    // eslint-disable-next-line react-hooks/refs
                     "--dx": `${dirRef.current * 28}px`,
                     boxShadow: `0 10px 24px -10px ${current.accent}80`,
                   }}
