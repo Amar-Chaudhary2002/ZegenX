@@ -1,5 +1,44 @@
 # React + Vite
 
+## Team publishing dashboard
+
+Open `/publisher/` on the Netlify deployment your administrator shares. Sign in
+with your invited email, paste the article, and fill in its title, category,
+author and publication date. Use `Preview` to check the layout. You can optionally
+choose a hero image and describe it. `Publish article` commits both the article
+and image together and shows the GitHub commit link. Check the Netlify build for
+deployment status and then open the article in Insights.
+
+Paragraphs, headings, and numbered or bulleted lists are supported. The editor
+accepts plain text and recognizes matching headings on paste from apps like Word.
+Use `##` for headings, `###` for subheadings, and `-` or `1.` for list items
+when entering formatting in the editor. If you leave the excerpt empty, the
+dashboard uses the first paragraph verbatim. Reading time is estimated at 200
+words per minute. Hero images up to 4 MiB upload as supplied. For larger PNG or
+JPEG images up to 25 MiB, the browser creates a smaller WebP and shows it in the
+preview. Other large images need to be resized before upload.
+
+### Administrator setup
+
+1. Deploy a GitHub test branch containing the dashboard and the JSON integration
+   using the existing Netlify project. Use Node.js 22.12 or later for the Identity
+   library and a Node.js version that satisfies Vite's requirements. Use the site's
+   existing `npm run build` command and `dist` publish directory. Verify the dashboard
+   opens at `/publisher/` on that deployment.
+2. Enable Netlify Identity and set registration to **Invite only**. Invite each
+   employee who should publish and assign the `blog-publisher` role in their
+   Identity user details. Share the deployment's dashboard link. Employees sign
+   in with their own accounts and any new role takes effect after re-signing in.
+3. In Netlify, set `BLOG_PUBLISH_GITHUB_TOKEN` as a secret environment variable
+   scoped to **Functions**, and set `BLOG_PUBLISH_BRANCH` to the target GitHub test
+   branch. Use a fine-grained GitHub token restricted to `ZegenX`, with
+   **Contents: Read and write**. Set these variables for the intended deployment
+   context. The function sends writes only to `Amar-Chaudhary2002/ZegenX`. Confirm
+   the test branch publish and Netlify build before enabling production publishing.
+
+The Python CLI is still available for articles already prepared as JSON.
+Run the dashboard checks with `node --test scripts/test_dashboard.mjs`.
+
 ## Publish a ZeGenX article
 
 Use Python 3.10 or newer. From this repository, copy `.env.example` to `.env` and
