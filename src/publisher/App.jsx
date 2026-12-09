@@ -74,14 +74,33 @@ function AuthForm({ callback, error, onSignedIn }) {
         setStatus("Check your inbox for a password reset link.");
         return;
       }
-      if (mode === "invite") await acceptInvite(callback.token, values.get("password"));
-      else if (mode === "recovery") await recoverPassword(callback.token, values.get("password"));
-      else await login(values.get("email"), values.get("password"));
-      await onSignedIn();
-    } catch {
-      setStatus(mode === "login"
-        ? "Sign-in failed. Check your email and password."
-        : "The request could not be completed. Check your details or request a new link.");
+      if (newPassword) {
+        const password = values.get("password");
+        if (mode === "invite") await acceptInvite(callback.token, password);
+        else await recoverPassword(callback.token, password);
+        setMode("login");
+        setStatus("Password saved. Sign in with your email and new password.");
+      } else {
+        await login(values.get("email"), values.get("password"));
+        await onSignedIn();
+      }
+    } catch (err) {
+      const responseStatus = err.status ?? err.cause?.status;
+      if (responseStatus === 429) {
+        setStatus("Too many requests. Wait 15 minutes before requesting another link.");
+      } else if (mode === "login") {
+        setStatus("Sign-in failed. Check your email and password.");
+      } else if (newPassword && /weak password|password.*(?:length|characters|strength|too short|must)/i.test(err.message)) {
+        setStatus("Netlify rejected this password. Try a longer password with a mix of characters.");
+      } else if (newPassword && /token|expir/i.test(err.message)) {
+        setStatus(mode === "invite"
+          ? "This invitation is invalid, expired, or already used. Ask your administrator for a new invitation."
+          : "This reset link is invalid, expired, or already used. Request a new link. If you've never signed in, use your invitation email.");
+      } else {
+        setStatus(newPassword
+          ? "Netlify could not save the password. Use the newest email link. If this is your first sign-in, open your invitation email."
+          : "Could not send the reset email. Check that you entered the email address your administrator invited.");
+      }
     } finally {
       setBusy(false);
     }
@@ -89,7 +108,7 @@ function AuthForm({ callback, error, onSignedIn }) {
 
   return (
     <main className="auth-shell">
-      <form className="panel auth" onSubmit={submit} aria-label={title}>
+      <form key={mode} className="panel auth" onSubmit={submit} aria-label={title}>
         <h1>{title}</h1>
         {mode === "login" && <p>Use the email address your team administrator invited.</p>}
         {!newPassword && <label>Email<input name="email" type="email" autoComplete="email" required /></label>}
@@ -104,7 +123,10 @@ function AuthForm({ callback, error, onSignedIn }) {
         {mode === "login" && <button type="button" className="text-button" onClick={() => { setStatus(""); setMode("reset"); }}>
           Forgot password?
         </button>}
-        {mode === "reset" && <button type="button" className="text-button" onClick={() => { setStatus(""); setMode("login"); }}>
+        {newPassword && <button type="button" className="text-button" onClick={() => { setStatus(""); setMode("reset"); }}>
+          Request a password reset
+        </button>}
+        {mode !== "login" && <button type="button" className="text-button" onClick={() => { setStatus(""); setMode("login"); }}>
           Back to sign in
         </button>}
       </form>
