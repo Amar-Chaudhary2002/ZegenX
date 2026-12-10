@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Local publisher settings and Python artifacts
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

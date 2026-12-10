@@ -37,7 +37,7 @@ function ArticleCard({ article, index, isNew, horizontal = false }) {
     <Link
       to={`/insights/${article.slug}`}
       className={`
-        ${horizontal ? "zx-card-h" : ""}
+        ${horizontal && article.img ? "zx-card-h" : ""}
         group
         relative
         rounded-2xl
@@ -73,49 +73,51 @@ function ArticleCard({ article, index, isNew, horizontal = false }) {
       {/* Article image: fixed 2:1 frame, object-contain so the full banner
           (including the text inside the image) is always visible. */}
 
-      <div className="zx-card-media relative">
-        <ImageFit
-          src={article.img}
-          alt={article.imgAlt || `Illustration for ${article.title}`}
-          className="zx-img-frame w-full"
-          imgClassName="zx-card-img"
-        />
-
-        {/* Decorative arrow */}
-
-        <span
-          className="
-            absolute
-            right-3
-            top-3
-            flex
-            h-8
-            w-8
-            items-center
-            justify-center
-            rounded-full
-            bg-white/90
-            backdrop-blur-sm
-            shadow-sm
-          "
-          aria-hidden="true"
-        >
-          <ArrowUpRight
-            size={18}
-            strokeWidth={1.75}
-            className="
-              transition-transform
-              duration-300
-              ease-out
-              group-hover:translate-x-0.5
-              group-hover:-translate-y-0.5
-            "
-            style={{
-              color: INK,
-            }}
+      {article.img && (
+        <div className="zx-card-media relative">
+          <ImageFit
+            src={article.img}
+            alt={article.imgAlt || `Illustration for ${article.title}`}
+            className="zx-img-frame w-full"
+            imgClassName="zx-card-img"
           />
-        </span>
-      </div>
+
+          {/* Decorative arrow */}
+
+          <span
+            className="
+              absolute
+              right-3
+              top-3
+              flex
+              h-8
+              w-8
+              items-center
+              justify-center
+              rounded-full
+              bg-white/90
+              backdrop-blur-sm
+              shadow-sm
+            "
+            aria-hidden="true"
+          >
+            <ArrowUpRight
+              size={18}
+              strokeWidth={1.75}
+              className="
+                transition-transform
+                duration-300
+                ease-out
+                group-hover:translate-x-0.5
+                group-hover:-translate-y-0.5
+              "
+              style={{
+                color: INK,
+              }}
+            />
+          </span>
+        </div>
+      )}
 
       {/* Article content */}
 

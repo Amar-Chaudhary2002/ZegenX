@@ -1,4 +1,5 @@
 import buildingImg from "../assets/Building.webp";
+import generatedArticles from "./generatedArticles.json";
 // import scalableProductImg from "../assets/Scalable-Product.webp";
 // import brandingImg from "../assets/Branding.webp";
 // import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
@@ -2917,4 +2918,5 @@ export const articles = [
   indexable: true,
   content: digitalTechnologyPartnerGrowthContent,
 },
+  ...generatedArticles,
 ];
