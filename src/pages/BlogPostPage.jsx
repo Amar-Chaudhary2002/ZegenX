@@ -552,18 +552,20 @@ export default function BlogPostPage() {
           Full image is always visible (no crop). The frame is 16:10 on
           phones and 2:1 from tablet up so it never gets too tall. */}
 
-      <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
-        <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl overflow-hidden shadow-md border border-[#12224a]/10">
-            <ImageFit
-              src={article.img}
-              alt={article.imgAlt || `Featured image for ${article.title}`}
-              priority
-              className="w-full aspect-16/10 sm:aspect-2/1"
-            />
+      {article.img && (
+        <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
+          <div className="max-w-4xl mx-auto">
+            <div className="rounded-2xl overflow-hidden shadow-md border border-[#12224a]/10">
+              <ImageFit
+                src={article.img}
+                alt={article.imgAlt || `Featured image for ${article.title}`}
+                priority
+                className="w-full aspect-16/10 sm:aspect-2/1"
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* ---- Body ---- */}
 
