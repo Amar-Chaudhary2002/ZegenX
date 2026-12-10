@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "slug": "amar-bhaiya",
+    "title": "amar bhaiya",
+    "tag": "tech",
+    "author": "utakrsh",
+    "date": "December 11, 2026",
+    "datePublished": "2026-12-11",
+    "read": "1 min",
+    "excerpt": "amar bhaiya Assistant manager",
+    "content": [
+      {
+        "type": "p",
+        "text": "amar bhaiya Assistant manager"
+      }
+    ],
+    "img": "/blogs/amar-bhaiya.webp",
+    "imgAlt": "medicine"
+  }
+]
