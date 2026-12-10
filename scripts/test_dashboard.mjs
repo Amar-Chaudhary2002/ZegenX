@@ -61,8 +61,22 @@ test("the session exposes the destination, while an invalid image prevents GitHu
   const response = await handler(post({ hero: new File(["Fixture"], "fixture.png", { type: "image/png" }) }));
   assert.equal(response.status, 400);
   assert.match((await response.json()).error, /does not match/);
-  const unconfigured = createPublisherHandler({ verifyUser: async () => publisher, getSettings: () => ({}) });
-  assert.equal((await unconfigured(post())).status, 503);
+});
+
+test("configuration errors identify only the variable names missing from the deployment", async () => {
+  for (const [config, expected] of [
+    [{ token: settings.token }, "BLOG_PUBLISH_BRANCH"],
+    [{ branch: settings.branch, token: "  " }, "BLOG_PUBLISH_GITHUB_TOKEN"],
+    [{}, "BLOG_PUBLISH_BRANCH, BLOG_PUBLISH_GITHUB_TOKEN"],
+  ]) {
+    const handler = createPublisherHandler({
+      verifyUser: async () => publisher, getSettings: () => config,
+      publish: () => assert.fail("An unconfigured dashboard must never publish"),
+    });
+    const response = await handler(post());
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { error: "Missing on this Netlify deployment: " + expected + "." });
+  }
 });
 
 function gitHubMock({ generated = [], updateStatus = 200, existingImage = false } = {}) {

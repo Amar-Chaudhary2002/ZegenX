@@ -1,6 +1,6 @@
 import { getUser } from "@netlify/identity";
 import { Buffer } from "node:buffer";
-import { env } from "node:process";
+import process from "node:process";
 import { MAX_DRAFT_BYTES, MAX_HERO_BYTES, toArticle } from "../../src/publisher/draft.js";
 import { checkImage, publishArticle, PublisherError } from "../lib/publishArticle.js";
 
@@ -21,9 +21,14 @@ export function createPublisherHandler({ verifyUser, getSettings, publish }) {
       if (!user.roles.includes("blog-publisher")) {
         return json({ error: "Your account needs the blog-publisher role." }, 403);
       }
-      const settings = getSettings();
-      if (!settings.token || !settings.branch) {
-        return json({ error: "Ask an administrator to configure the publishing token and target branch." }, 503);
+      const { token, branch } = getSettings();
+      const settings = { token: token?.trim(), branch: branch?.trim() };
+      const missing = [
+        !settings.branch && "BLOG_PUBLISH_BRANCH",
+        !settings.token && "BLOG_PUBLISH_GITHUB_TOKEN",
+      ].filter(Boolean);
+      if (missing.length) {
+        return json({ error: "Missing on this Netlify deployment: " + missing.join(", ") + "." }, 503);
       }
       if (method === "GET") return json({ email: user.email, branch: settings.branch });
       if (!request.headers.get("content-type")?.startsWith("multipart/form-data;")) {
@@ -76,6 +81,9 @@ export function createPublisherHandler({ verifyUser, getSettings, publish }) {
 
 export default createPublisherHandler({
   verifyUser: getUser,
-  getSettings: () => ({ token: env.BLOG_PUBLISH_GITHUB_TOKEN, branch: env.BLOG_PUBLISH_BRANCH }),
+  getSettings: () => ({
+    token: process.env.BLOG_PUBLISH_GITHUB_TOKEN,
+    branch: process.env.BLOG_PUBLISH_BRANCH,
+  }),
   publish: publishArticle,
 });

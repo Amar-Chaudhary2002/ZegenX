@@ -365,7 +365,9 @@ export default function App({ callback, callbackError }) {
       {loading ? <main className="auth-shell" role="status">Checking your session…</main>
         : session ? <Composer session={session} />
           : issue ? <main className="auth-shell"><div className="panel auth"><h1>Dashboard unavailable</h1>
-            <p role="alert">{issue}</p><button className="button secondary" onClick={signOut}>Back to sign in</button>
+            <p role="alert">{issue}</p>
+            <button className="button primary" onClick={() => { setLoading(true); refreshSession(); }}>Check again</button>
+            <button className="button secondary" onClick={signOut}>Back to sign in</button>
           </div></main>
             : <AuthForm callback={callback} error={callbackError} onSignedIn={refreshSession} />}
     </>
