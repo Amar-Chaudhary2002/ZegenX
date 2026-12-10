@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "slug": "hi",
+    "title": "hi",
+    "tag": "tech",
+    "author": "utkarsh",
+    "date": "December 11, 2026",
+    "datePublished": "2026-12-11",
+    "read": "1 min",
+    "excerpt": "amar bhaiya is here",
+    "content": [
+      {
+        "type": "p",
+        "text": "amar bhaiya is here"
+      }
+    ],
+    "img": "/blogs/hi.webp",
+    "imgAlt": "vites"
+  }
+]
