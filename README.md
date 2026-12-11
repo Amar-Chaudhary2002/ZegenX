@@ -20,7 +20,13 @@ preview. Other large images need to be resized before upload.
 
 ### Import several articles
 
-Choose **Import PDF** and upload a PDF containing selectable text. The dashboard
+Choose **Import PDF or ZIP** and upload a PDF containing selectable text or a ZIP
+with PDFs and their image files. ZIP images are paired by a unique match to the
+article title or supplied slug, with optional numbering at the start of the
+image filename. The ZeGenX batch format preserves supplied SEO titles, meta
+descriptions, and suggested URL slugs as article settings.
+
+The dashboard
 suggests article breaks using PDF bookmarks and prominent headings, then offers
 images from each article's page range. Review the drafts before publishing. If a
 break is incorrect, enter the correct starting page numbers or put the cursor
