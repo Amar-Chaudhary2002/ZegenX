@@ -293,7 +293,7 @@ function Dashboard({ session }) {
     <>
       <nav className="publisher-nav" aria-label="Publisher tools">
         <button aria-pressed={view === "article"} onClick={() => setView("article")}>Single article</button>
-        <button aria-pressed={view === "batch"} onClick={() => setView("batch")}>Import PDF</button>
+        <button aria-pressed={view === "batch"} onClick={() => setView("batch")}>Import PDF or ZIP</button>
         <button aria-pressed={view === "audit"} onClick={() => setView("audit")}>Audit log</button>
       </nav>
       <div hidden={view !== "article"}><Composer session={session} /></div>

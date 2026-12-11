@@ -43,7 +43,7 @@ function DraftCard({ draft, images, disabled, change, split }) {
 
   return (
     <details className="panel pdf-draft">
-      <summary>{draft.title || "Untitled article"} <small>Pages {draft.first}–{draft.last}</small>
+      <summary>{draft.title || "Untitled article"} <small>{draft.sourceName && draft.sourceName + " · "}Pages {draft.first}–{draft.last}</small>
         {status && <span className="branch">{status === "committed" ? "Committed" : status === "failed" ? "Failed" : "Unconfirmed"}</span>}
       </summary>
       <fieldset disabled={locked}>
@@ -59,13 +59,17 @@ function DraftCard({ draft, images, disabled, change, split }) {
           <label>Publication date (optional) <input {...field("date")} type="date" /></label>
           <label>URL slug (optional) <input {...field("slug")} /></label>
         </div>
+        {(draft.metaTitle !== undefined || draft.metaDescription !== undefined) && <div className="optional-details">
+          <label>SEO title <input {...field("metaTitle")} /></label>
+          <label>Meta description <textarea rows={3} {...field("metaDescription")} /></label>
+        </div>}
         {draft.hero && <Thumbnail file={draft.hero} />}
-        <label>Hero image from PDF
+        <label>Hero image from import
           <select value={images.find(({ file }) => file === draft.hero)?.id ?? (draft.hero ? "uploaded" : "")}
             onChange={(event) => change({ hero: images.find(({ id }) => id === event.target.value)?.file ?? null })}>
             <option value="">No image</option>
             {draft.hero && !images.some(({ file }) => file === draft.hero) && <option value="uploaded">Uploaded image</option>}
-            {images.map(({ id, page }) => <option key={id} value={id}>Page {page}, image {id.split("-")[1]}</option>)}
+            {images.map(({ id, page, label, file }) => <option key={id} value={id}>{label || "Page " + page + " · " + file.name}</option>)}
           </select>
         </label>
         <label>{loadingImage ? "Preparing image…" : "Upload a replacement image (optional)"}
@@ -105,26 +109,33 @@ export default function BatchPublisher({ session }) {
   const [publishing, setPublishing] = useState(false);
   const eligible = drafts.filter((draft) => draft.selected && !["committed", "unconfirmed"].includes(draft.status));
   const completed = drafts.some((draft) => draft.status === "committed" || draft.status === "unconfirmed");
-  const images = source?.pages.flatMap((page) => page.images) ?? [];
+  const images = source ? [...(source.externalImages ?? []), ...source.pages.flatMap((page) => page.images)] : [];
   const pagesWithoutText = source?.pages.filter((page) => !page.lines.length).map((page) => page.number) ?? [];
 
   function replaceDrafts(result, pages) {
-    setDrafts(draftsFromPages(result.pages, pages).map((draft) => ({ ...draft, selected: true })));
+    setDrafts(draftsFromPages(result.pages, pages, result.externalImages).map((draft) => ({ ...draft, selected: true })));
   }
 
-  async function importPdf(event) {
+  async function importFiles(event) {
     const file = event.target.files[0];
     event.target.value = "";
     if (!file) return;
     setError("");
     setImporting(true);
     try {
-      const { readPdf } = await import("./readPdf");
-      const result = await readPdf(file, (page, total) => setProgress("Reading page " + page + " of " + total + "…"));
+      let result;
+      if (/\.zip$/i.test(file.name)) {
+        setProgress("Opening " + file.name + "…");
+        const { readArchive } = await import("./readArchive");
+        result = await readArchive(file, setProgress);
+      } else {
+        const { readPdf } = await import("./readPdf");
+        result = await readPdf(file, (page, total) => setProgress("Reading page " + page + " of " + total + "…"));
+      }
       setSource(result);
       setStarts(result.starts.join(", "));
       replaceDrafts(result, result.starts);
-      setProgress(file.name + " · " + result.pages.length + " pages");
+      setProgress(file.name + " · " + (result.pdfCount ? result.pdfCount + " PDFs · " : "") + result.pages.length + " pages");
     } catch (err) {
       setError(err.message || "The PDF could not be read.");
       setProgress("");
@@ -171,9 +182,9 @@ export default function BatchPublisher({ session }) {
     try {
       for (const [index, draft] of eligible.entries()) {
         setProgress("Submitting article " + (index + 1) + " of " + eligible.length + "…");
-        const { title, body, tag, author, date, slug, imgAlt, hero } = draft;
+        const { title, body, tag, author, date, slug, imgAlt, metaTitle, metaDescription, hero } = draft;
         try {
-          const result = await submitDraft({ title, body, tag, author, date, slug, imgAlt }, hero);
+          const result = await submitDraft({ title, body, tag, author, date, slug, imgAlt, metaTitle, metaDescription }, hero);
           change(draft.id, { status: "committed", result, selected: false });
         } catch (err) {
           change(draft.id, { status: err.unconfirmed ? "unconfirmed" : "failed", result: { message: err.message } });
@@ -191,15 +202,18 @@ export default function BatchPublisher({ session }) {
 
   return (
     <main className="workspace bulk-workspace">
-      <div className="workspace-heading"><div><h1>Import blogs from PDF</h1>
+      <div className="workspace-heading"><div><h1>Import blogs from PDF or ZIP</h1>
         <p>Review the suggested article breaks, text, and hero images before publishing.</p></div></div>
       <div className="panel bulk-panel">
-        <label htmlFor={uploadId}>Choose a PDF with selectable text</label>
-        <input id={uploadId} type="file" accept="application/pdf,.pdf" onChange={importPdf} disabled={importing || publishing} />
+        <label htmlFor={uploadId}>Choose a PDF or ZIP</label>
+        <input id={uploadId} type="file" accept="application/pdf,.pdf,.zip,application/zip" onChange={importFiles} disabled={importing || publishing} />
         {progress && <p role="status">{progress}</p>}
         {pagesWithoutText.length > 0 && <p className="notice">
           No selectable text on pages {pagesWithoutText.join(", ")}. Check these pages against the original.
         </p>}
+        {source?.warnings?.length > 0 && <ul className="notice">
+          {source.warnings.map((warning, index) => <li key={index}>{warning}</li>)}
+        </ul>}
         {source && <div className="page-starts">
           <label>First page of each article <input value={starts} onChange={(event) => setStarts(event.target.value)}
             disabled={completed || publishing || importing} /></label>
@@ -212,7 +226,8 @@ export default function BatchPublisher({ session }) {
       {drafts.length > 0 && (
         <>
           <div className="batch-results" role="status">
-            {drafts.length} drafts · {drafts.filter(({ status }) => status === "committed").length} committed
+            {drafts.length} drafts · {drafts.filter(({ hero }) => hero).length} with images
+            {" · "}{drafts.filter(({ status }) => status === "committed").length} committed
             {" · "}{drafts.filter(({ status }) => status === "failed").length} failed
             {" · "}{drafts.filter(({ status }) => status === "unconfirmed").length} unconfirmed
           </div>

@@ -95,6 +95,9 @@ export function toArticle(draft, imageType) {
     read: Math.ceil(draft.body.trim().split(/\s+/).length / 200) + " min",
     excerpt, content,
   };
+  for (const field of ["metaTitle", "metaDescription"]) {
+    if (typeof draft[field] === "string" && draft[field].trim()) article[field] = draft[field].trim();
+  }
   if (imageType) {
     if (!Object.hasOwn(IMAGE_TYPES, imageType)) throw new Error("Choose a supported image file.");
     article.img = "/blogs/" + slug + "." + IMAGE_TYPES[imageType];

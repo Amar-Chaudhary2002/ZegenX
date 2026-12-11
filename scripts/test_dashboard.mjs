@@ -71,6 +71,30 @@ test("drafts retain their own page range, text and candidate image", () => {
   assert.doesNotMatch(drafts[1].body, /First fixture/);
 });
 
+test("ZeGenX batch metadata is kept apart from article prose and filenames match only unambiguous titles", () => {
+  const lines = [
+    "ZEGENX / BLOG", "Fixture: A Title", "SEO title: Fixture SEO title",
+    "Meta description: The exact description spans", "two lines.",
+    "Suggested URL: /blogs/fixture-slug", "Primary keyword: Fixture",
+    "Secondary keywords: Related terms", "Introduction",
+    "The original article text remains in the draft.",
+  ].map((text, index) => ({ text, x: 35, y: 30 + index * 18, size: 12, pageHeight: 800 }));
+  const pages = [{ number: 1, height: 800, lines, images: [] }];
+  const hero = new File([image], "11_fixture_a_title.png", { type: "image/png" });
+  const [record] = draftsFromPages(pages, [1], [{ file: hero }]);
+  assert.equal(record.title, "Fixture: A Title");
+  assert.equal(record.slug, "fixture-slug");
+  assert.equal(record.metaTitle, "Fixture SEO title");
+  assert.equal(record.metaDescription, "The exact description spans two lines.");
+  assert.doesNotMatch(record.body, /SEO title|Primary keyword|ZEGENX \/ BLOG/);
+  assert.match(record.body, /The original article text remains in the draft/);
+  assert.equal(record.hero, hero);
+  assert.equal(toArticle(record).metaTitle, record.metaTitle);
+  const duplicate = new File([image], "12_fixture_a_title.png", { type: "image/png" });
+  const [unmatched] = draftsFromPages(pages, [1], [{ file: hero }, { file: duplicate }]);
+  assert.equal(unmatched.hero, null);
+});
+
 test("the audit log keeps branch-specific outcomes and handles the India date boundary", async () => {
   assert.equal(auditDate(new Date("2026-12-10T18:30:00Z")), "2026-12-11");
   const stored = [];
