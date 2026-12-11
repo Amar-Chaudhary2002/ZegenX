@@ -95,7 +95,14 @@ def validate_article(article, hero_file=None):
     if not isinstance(article, dict):
         raise PublishError("Article JSON must contain one object.")
     article = dict(article)
-    require_text(article, "title tag date read excerpt datePublished author", "article")
+    require_text(article, "title read excerpt", "article")
+    for field in ("tag", "date", "datePublished", "author", "imgAlt"):
+        value = article.get(field)
+        if value is not None and not isinstance(value, str):
+            raise PublishError(f"article.{field} must be text when supplied.")
+        if not value or not value.strip():
+            article.pop(field, None)
+    article.setdefault("author", None)
     if "slug" not in article:
         title = unicodedata.normalize("NFKD", article["title"]).encode("ascii", "ignore").decode()
         article["slug"] = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
@@ -130,7 +137,7 @@ def validate_article(article, hero_file=None):
     if hero_file and "img" not in article:
         article["img"] = f"/blogs/{slug}{hero_file.suffix.lower()}"
     if "img" in article:
-        require_text(article, "imgAlt", "article")
+        article.setdefault("imgAlt", "")
         references.add(image_path(article["img"], "article.img"))
     upload = None
     if hero_file:

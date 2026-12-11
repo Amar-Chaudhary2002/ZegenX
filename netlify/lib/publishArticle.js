@@ -5,9 +5,10 @@ const LEGACY = "src/data/articles.js";
 const LEGACY_SLUGS = /^\s*slug\s*:\s*(['"])([^'"\r\n]+)\1\s*,/gm;
 
 export class PublisherError extends Error {
-  constructor(status, message) {
+  constructor(status, message, unconfirmed = false) {
     super(message);
     this.status = status;
+    this.unconfirmed = unconfirmed;
   }
 }
 
@@ -42,7 +43,7 @@ export async function publishArticle({ branch, token }, article, image, fetchGit
         body: body === undefined ? undefined : JSON.stringify(body),
       });
     } catch {
-      throw new PublisherError(502, "GitHub could not be reached. Check the target branch before retrying.");
+      throw new PublisherError(502, "GitHub could not be reached. Check the target branch before retrying.", method === "PATCH");
     }
     if (response.status === 404 && allowMissing) return null;
     if (response.status === 409 || response.status === 422) {
@@ -52,9 +53,10 @@ export async function publishArticle({ branch, token }, article, image, fetchGit
       const message = response.status === 404
         ? "GitHub could not find the branch or its article files. Ask an administrator to check the target branch."
         : "GitHub rejected the request (HTTP " + response.status + "). Ask an administrator to check publishing access.";
-      throw new PublisherError(502, message);
+      throw new PublisherError(502, message, method === "PATCH" && response.status >= 500);
     }
     if (allowMissing) return true;
+    if (method === "PATCH") return;
     try {
       return await (raw ? response.text() : response.json());
     } catch {

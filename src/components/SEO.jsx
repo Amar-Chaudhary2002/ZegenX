@@ -281,17 +281,13 @@ export default function SEO({
               }
             : {}),
 
-          author: {
-            "@type": articleSchema.authorType || "Organization",
-
-            name: articleSchema.authorName || "ZeGenX Solutions",
-
-            ...(articleSchema.authorUrl
-              ? {
-                  url: articleSchema.authorUrl,
-                }
-              : {}),
-          },
+          ...(articleSchema.authorName === null ? {} : {
+            author: {
+              "@type": articleSchema.authorType || "Organization",
+              name: articleSchema.authorName || "ZeGenX Solutions",
+              ...(articleSchema.authorUrl ? { url: articleSchema.authorUrl } : {}),
+            },
+          }),
 
           publisher: {
             "@id": `${SITE_URL}/#organization`,

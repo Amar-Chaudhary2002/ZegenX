@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { createPublisherHandler } from "../netlify/functions/blog-publisher.js";
+import { createPublisherHandler as createHandler } from "../netlify/functions/blog-publisher.js";
 import { publishArticle } from "../netlify/lib/publishArticle.js";
 import { toArticle } from "../src/publisher/draft.js";
+import { auditDate } from "../src/publisher/auditDate.js";
+import { draftsFromPages, suggestPageStarts } from "../src/publisher/pdfDrafts.js";
 
 const origin = "https://dashboard.example";
 const endpoint = origin + "/.netlify/functions/blog-publisher";
@@ -16,6 +18,10 @@ const draft = {
 const image = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZkAAAAASUVORK5CYII=", "base64",
 );
+
+function createPublisherHandler(options) {
+  return createHandler({ audit: { start: async () => ({}), finish: async () => {} }, ...options });
+}
 
 function post({ useOrigin = origin, input = draft, hero = new File([image], "fixture.png", { type: "image/png" }) } = {}) {
   const form = new FormData();
@@ -34,7 +40,56 @@ test("pasted text becomes article blocks with its original wording", () => {
     { type: "h2", text: "Fixture" }, { type: "ul", items: ["first", "second"] },
   ]);
   assert.throws(() => toArticle({ ...draft, date: "2026-02-30" }), /valid publication date/);
-  assert.throws(() => toArticle({ ...draft, imgAlt: "" }, "image/png"), /Describe/);
+});
+
+test("category, author, publication date, and hero description can all be omitted", () => {
+  const article = toArticle({ title: draft.title, body: draft.body }, "image/png");
+  assert.equal(article.author, null);
+  assert.equal(article.imgAlt, "");
+  assert.equal(article.tag, undefined);
+  assert.equal(article.date, undefined);
+  assert.equal(article.datePublished, undefined);
+});
+
+test("drafts retain their own page range, text and candidate image", () => {
+  const first = new File([image], "first.png", { type: "image/png" });
+  const second = new File([image], "second.png", { type: "image/png" });
+  const line = (text, y, size = 12) => ({ text, x: 35, y, size, pageHeight: 800 });
+  const page = (number, lines, file) => ({ number, lines, height: 800, images: file ? [{ file }] : [] });
+  const pages = [
+    page(1, [line("First fixture", 60, 28), line("First fixture body content appears here.", 150)], first),
+    page(2, [line("The first fixture continues on this page.", 70)]),
+    page(3, [line("Second fixture", 60, 27), line("Second fixture body content appears here.", 150)], second),
+  ];
+  const starts = suggestPageStarts(pages);
+  assert.deepEqual(starts, [1, 3]);
+  const drafts = draftsFromPages(pages, starts);
+  assert.deepEqual(drafts.map(({ title, first, last, hero }) => [title, first, last, hero]), [
+    ["First fixture", 1, 2, first], ["Second fixture", 3, 3, second],
+  ]);
+  assert.match(drafts[0].body, /continues/);
+  assert.doesNotMatch(drafts[1].body, /First fixture/);
+});
+
+test("the audit log keeps branch-specific outcomes and handles the India date boundary", async () => {
+  assert.equal(auditDate(new Date("2026-12-10T18:30:00Z")), "2026-12-11");
+  const stored = [];
+  const handler = createPublisherHandler({
+    verifyUser: async () => publisher,
+    getSettings: () => settings,
+    publish: async () => "audit-commit",
+    audit: {
+      start: async (branch) => ({ branch }),
+      finish: async (item) => stored.push(item),
+      list: async (branch, date) => { assert.equal(date, "2026-12-11"); return stored.filter((item) => item.branch === branch); },
+    },
+  });
+  assert.equal((await handler(post({ hero: null }))).status, 201);
+  assert.equal((await handler(post({ hero: null, input: { ...draft, body: "" } }))).status, 400);
+  const { records } = await (await handler(new Request(endpoint + "?audit=2026-12-11"))).json();
+  assert.deepEqual(records.map(({ title, status }) => [title, status]), [
+    [draft.title, "committed"], [draft.title, "failed"],
+  ]);
 });
 
 test("publishing rejects unauthenticated, unprivileged, and off-origin requests", async () => {

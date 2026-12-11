@@ -77,7 +77,7 @@ function ArticleCard({ article, index, isNew, horizontal = false }) {
         <div className="zx-card-media relative">
           <ImageFit
             src={article.img}
-            alt={article.imgAlt || `Illustration for ${article.title}`}
+            alt={article.imgAlt ?? `Illustration for ${article.title}`}
             className="zx-img-frame w-full"
             imgClassName="zx-card-img"
           />
@@ -122,7 +122,7 @@ function ArticleCard({ article, index, isNew, horizontal = false }) {
       {/* Article content */}
 
       <div className="flex flex-1 flex-col p-5">
-        <div
+        {article.tag && <div
           className="
             flex
             items-center
@@ -138,7 +138,7 @@ function ArticleCard({ article, index, isNew, horizontal = false }) {
           }}
         >
           <span>{article.tag}</span>
-        </div>
+        </div>}
 
         <h3
           className="
