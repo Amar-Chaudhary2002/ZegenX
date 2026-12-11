@@ -59,17 +59,23 @@ export function parseBody(body) {
 export function toArticle(draft, imageType) {
   if (!draft || typeof draft !== "object") throw new Error("Enter an article to publish.");
   for (const [field, label] of [
-    ["title", "a title"], ["body", "the article text"], ["tag", "a category"],
-    ["author", "the author"], ["date", "the publication date"],
+    ["title", "a title"], ["body", "the article text"],
   ]) {
     if (typeof draft[field] !== "string" || !draft[field].trim()) {
       throw new Error("Enter " + label + ".");
     }
   }
-  const date = new Date(draft.date + "T00:00:00Z");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date) || draft.date.startsWith("0000-") ||
-      !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== draft.date) {
-    throw new Error("Enter a valid publication date.");
+  const { tag, author, date: suppliedDate, imgAlt } = draft;
+  for (const value of [tag, author, suppliedDate, imgAlt]) {
+    if (value != null && typeof value !== "string") throw new Error("Article details must be text.");
+  }
+  let date;
+  if (suppliedDate?.trim()) {
+    date = new Date(suppliedDate + "T00:00:00Z");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(suppliedDate) || suppliedDate.startsWith("0000-") ||
+        !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== suppliedDate) {
+      throw new Error("Enter a valid publication date.");
+    }
   }
   const slug = typeof draft.slug === "string" && draft.slug.trim()
     ? draft.slug.trim()
@@ -83,18 +89,16 @@ export function toArticle(draft, imageType) {
     : content.find((block) => block.type === "p")?.text;
   if (!excerpt) throw new Error("Enter an excerpt or add a paragraph to the article.");
   const article = {
-    slug, title: draft.title.trim(), tag: draft.tag.trim(), author: draft.author.trim(),
-    date: displayDate.format(date), datePublished: draft.date,
+    slug, title: draft.title.trim(), author: author?.trim() || null,
+    ...(tag?.trim() ? { tag: tag.trim() } : {}),
+    ...(date ? { date: displayDate.format(date), datePublished: suppliedDate } : {}),
     read: Math.ceil(draft.body.trim().split(/\s+/).length / 200) + " min",
     excerpt, content,
   };
   if (imageType) {
     if (!Object.hasOwn(IMAGE_TYPES, imageType)) throw new Error("Choose a supported image file.");
-    if (typeof draft.imgAlt !== "string" || !draft.imgAlt.trim()) {
-      throw new Error("Describe the hero image for readers using screen readers.");
-    }
     article.img = "/blogs/" + slug + "." + IMAGE_TYPES[imageType];
-    article.imgAlt = draft.imgAlt.trim();
+    article.imgAlt = imgAlt?.trim() || "";
   }
   return article;
 }

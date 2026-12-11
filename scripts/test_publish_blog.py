@@ -51,7 +51,7 @@ class ValidationTests(unittest.TestCase):
     def test_rejects_invalid_metadata_and_blocks(self):
         invalid = [
             ({"slug": "../invalid"}, "article.slug"),
-            ({"author": ""}, "article.author"),
+            ({"author": 3}, "article.author"),
             ({"datePublished": "2026-02-30"}, "article.datePublished"),
             ({"indexable": "true"}, "article.indexable"),
             ({"content": []}, "article.content"),
@@ -61,7 +61,7 @@ class ValidationTests(unittest.TestCase):
             ({"content": [{"type": "image", "src": "/blogs/../hero.webp", "alt": "Fixture"}]}, "filename"),
             ({"content": [{"type": "cta", "heading": "Fixture", "text": "Fixture",
                            "buttonText": "Fixture", "buttonLink": "//example.org"}]}, "site-relative"),
-            ({"img": "/blogs/hero.webp"}, "imgAlt"),
+            ({"img": "/blogs/hero.webp", "imgAlt": 3}, "imgAlt"),
         ]
         for changes, message in invalid:
             with self.subTest(changes=changes), self.assertRaisesRegex(PublishError, message):
@@ -85,6 +85,18 @@ class ValidationTests(unittest.TestCase):
         for slug in ("legacy-slug", "generated-slug"):
             with self.subTest(slug=slug), self.assertRaisesRegex(PublishError, "already exists"):
                 append_article('[{"slug": "generated-slug"}]', LEGACY_SOURCE, {"slug": slug})
+
+    def test_allows_optional_details_to_be_omitted(self):
+        draft = supplied(img="/blogs/hero.webp")
+        for field in ("tag", "date", "datePublished", "author"):
+            draft.pop(field)
+        article, references, upload = validate_article(draft)
+        self.assertIsNone(article["author"])
+        self.assertEqual(article["imgAlt"], "")
+        self.assertNotIn("datePublished", article)
+        self.assertNotIn("tag", article)
+        self.assertEqual(references, {"public/blogs/hero.webp"})
+        self.assertIsNone(upload)
 
 
 class GitHubTests(unittest.TestCase):
