@@ -1,3 +1,5 @@
+import { slugFromTitle } from "./draft.js";
+
 function bodySize(lines) {
   const sizes = lines.filter((line) => line.text.length > 30).map((line) => line.size).sort((a, b) => a - b);
   return sizes[Math.floor(sizes.length / 2)] || 12;
@@ -12,6 +14,36 @@ function removeFooters(lines) {
 const blogMarker = /\b(?:blog|article)\s+(?:no\.?\s*)?#?\d+\b/i;
 const titledBlogMarker = /^(?:blog|article)\s+(?:no\.?\s*)?#?\d+\s*[:—–-]\s*\S/i;
 const numberedHeading = /^\d+[.)]\s/;
+const zeGenXHeader = /^ZEGENX\s*\/\s*BLOG$/i;
+const metadataField = /^(SEO title|Meta description|Suggested URL|Primary keyword|Secondary keywords)\s*:\s*(.*)$/i;
+
+function suppliedMetadata(page, lines) {
+  if (!page.lines.slice(0, 3).some(({ text }) => zeGenXHeader.test(text))) return null;
+  const header = lines.findIndex(({ text }) => zeGenXHeader.test(text));
+  const firstField = lines.findIndex(({ text }, index) => index > header && metadataField.test(text));
+  const introduction = lines.findIndex(({ text }, index) => index > firstField && /^introduction$/i.test(text));
+  if (header < 0 || firstField <= header + 1 || introduction <= firstField) return null;
+
+  const fields = new Map();
+  let active;
+  for (const { text } of lines.slice(firstField, introduction)) {
+    const match = metadataField.exec(text);
+    if (match) {
+      active = match[1].toLowerCase();
+      fields.set(active, match[2]);
+    } else if (active) {
+      fields.set(active, (fields.get(active) + " " + text).trim());
+    }
+  }
+  const title = lines.slice(header + 1, firstField).map(({ text }) => text).join(" ");
+  return {
+    title,
+    bodyStart: introduction,
+    metaTitle: fields.get("seo title"),
+    metaDescription: fields.get("meta description"),
+    slug: /^\/(?:blogs|insights)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(fields.get("suggested url"))?.[1],
+  };
+}
 
 function headlineLines(page) {
   const main = removeFooters(page.lines);
@@ -33,6 +65,8 @@ function headlineLines(page) {
 }
 
 export function suggestPageStarts(pages, outlineStarts = []) {
+  const labelled = pages.filter((page) => suppliedMetadata(page, removeFooters(page.lines)));
+  if (labelled.length) return Array.from(new Set([1, ...labelled.map(({ number }) => number)]));
   const starts = new Set([1, ...outlineStarts]);
   for (const page of pages.slice(1)) {
     const marked = page.lines.some((line) => line.y < page.height * .40 && blogMarker.test(line.text));
@@ -61,23 +95,49 @@ function asText(lines, size) {
   return paragraphs.join("\n");
 }
 
-export function draftsFromPages(pages, starts) {
-  return starts.map((pageNumber, index) => {
+export function draftsFromPages(pages, starts, externalImages = []) {
+  const drafts = starts.map((pageNumber, index) => {
     const last = (starts[index + 1] ?? pages.length + 1) - 1;
     const section = pages.slice(pageNumber - 1, last);
     const firstPage = section.find((page) => page.lines.length) ?? section[0];
-    const titles = headlineLines(firstPage);
-    const titleLines = titles.length ? titles : removeFooters(firstPage.lines).slice(0, 1);
+    const visibleLines = removeFooters(firstPage.lines);
+    const supplied = suppliedMetadata(firstPage, visibleLines);
+    const titles = supplied ? [] : headlineLines(firstPage);
+    const titleLines = titles.length ? titles : visibleLines.slice(0, 1);
     const size = bodySize(section.flatMap((page) => page.lines));
     const body = section.map((page) => {
-      const lines = removeFooters(page.lines).filter((line) => !titleLines.includes(line));
+      const lines = page === firstPage && supplied
+        ? visibleLines.slice(supplied.bodyStart)
+        : removeFooters(page.lines).filter((line) => !titleLines.includes(line));
       return asText(lines, size);
     }).filter(Boolean).join("\n\n");
     const candidates = section.flatMap((page) => page.images);
     return {
       id: "page-" + pageNumber, first: pageNumber, last,
-      title: titleLines.map(({ text }) => text).join(" "), body,
+      title: supplied?.title || titleLines.map(({ text }) => text).join(" "), body,
+      ...(supplied && { metaTitle: supplied.metaTitle, metaDescription: supplied.metaDescription, slug: supplied.slug }),
       hero: candidates[0]?.file ?? null,
+      sourceName: section[0].sourceName,
     };
+  });
+
+  const imagesByName = new Map();
+  for (const { file } of externalImages) {
+    const basename = file.name.replace(/\.[^.]+$/, "");
+    const variants = new Set([slugFromTitle(basename), slugFromTitle(basename.replace(/^\d+[ _.-]+/, ""))]);
+    for (const key of variants) imagesByName.set(key, [...(imagesByName.get(key) ?? []), file]);
+  }
+  const matches = drafts.map(({ title, metaTitle, slug }) => {
+    const keys = new Set([slugFromTitle(title), slugFromTitle(metaTitle || ""), slug || ""]);
+    return new Set([...keys].flatMap((key) => key ? (imagesByName.get(key) ?? []) : []));
+  });
+  const used = new Map();
+  for (const match of matches) {
+    for (const file of match) used.set(file, (used.get(file) ?? 0) + 1);
+  }
+  return drafts.map((draft, index) => {
+    const match = matches[index];
+    const [file] = match;
+    return match.size === 1 && used.get(file) === 1 ? { ...draft, hero: file } : draft;
   });
 }
