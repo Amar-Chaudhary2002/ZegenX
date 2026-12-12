@@ -444,7 +444,7 @@ export default function BlogPostPage() {
 
         ...(article.dateModified ? { dateModified: article.dateModified } : {}),
 
-        authorName: article.author || "ZeGenX Solutions",
+        authorName: article.author === null ? null : article.author || "ZeGenX Solutions",
 
         authorType: article.authorType || "Organization",
 
@@ -491,7 +491,7 @@ export default function BlogPostPage() {
               fontFamily: "var(--font-sans)",
             }}
           >
-            <span
+            {article.tag && <span
               className="rounded-full px-3 py-1"
               style={{
                 background: "rgba(231,178,76,0.9)",
@@ -499,16 +499,16 @@ export default function BlogPostPage() {
               }}
             >
               {article.tag}
-            </span>
+            </span>}
 
-            <span
+            {article.date && <span
               className="flex items-center gap-1.5"
               style={{ color: INK_MUTED }}
             >
               <Calendar size={13} aria-hidden="true" />
 
               <time dateTime={article.datePublished}>{article.date}</time>
-            </span>
+            </span>}
 
             {/* Read-time (hidden for now)
             <span
@@ -558,7 +558,7 @@ export default function BlogPostPage() {
             <div className="rounded-2xl overflow-hidden shadow-md border border-[#12224a]/10">
               <ImageFit
                 src={article.img}
-                alt={article.imgAlt || `Featured image for ${article.title}`}
+                alt={article.imgAlt ?? `Featured image for ${article.title}`}
                 priority
                 className="w-full aspect-16/10 sm:aspect-2/1"
               />
@@ -627,7 +627,7 @@ export default function BlogPostPage() {
                   >
                     <ImageFit
                       src={a.img}
-                      alt={a.imgAlt || `Featured image for ${a.title}`}
+                      alt={a.imgAlt ?? `Featured image for ${a.title}`}
                       width={800}
                       height={500}
                       className="w-full aspect-16/10"

@@ -1,55 +1,19 @@
 import { useEffect, useState } from "react";
 import { acceptInvite, login, logout, recoverPassword, requestPasswordRecovery } from "@netlify/identity";
 import { ArrowUpRight, CheckCircle2, FileText, ImagePlus, LogOut, Upload, X } from "lucide-react";
-import { IMAGE_TYPES, MAX_DRAFT_BYTES, MAX_HERO_BYTES, parseBody, slugFromTitle, toArticle } from "./draft";
+import { IMAGE_TYPES, parseBody, slugFromTitle, toArticle } from "./draft";
+import { prepareImage, request, submitDraft } from "./publisherApi";
+import BatchPublisher from "./BatchPublisher";
+import AuditLog from "./AuditLog";
 import logo from "../assets/zegenx-logo.webp";
 
-const ENDPOINT = "/.netlify/functions/blog-publisher";
 const EMPTY_DRAFT = { title: "", body: "", tag: "", author: "", date: "", slug: "", excerpt: "", imgAlt: "" };
-
-async function request(options) {
-  const response = await fetch(ENDPOINT, options);
-  if (!response.headers.get("content-type")?.includes("application/json")) {
-    throw new Error("Publishing is unavailable here. Open your team's Netlify dashboard link.");
-  }
-  const data = await response.json();
-  if (!response.ok) {
-    const error = new Error(data.error || "The dashboard could not complete the request.");
-    error.status = response.status;
-    throw error;
-  }
-  return data;
-}
 
 async function loadSession() {
   try {
     return { session: await request(), issue: "" };
   } catch (error) {
     return { session: null, issue: error.status === 401 ? "" : error.message };
-  }
-}
-
-async function prepareImage(file) {
-  if (!Object.hasOwn(IMAGE_TYPES, file.type)) throw new Error("Choose a PNG, JPEG, WebP, GIF or AVIF image.");
-  if (!file.size) throw new Error("The image is empty.");
-  if (file.size <= MAX_HERO_BYTES) return file;
-  if (!["image/png", "image/jpeg"].includes(file.type) || file.size > 25 * 1024 * 1024) {
-    throw new Error("Choose an image under 4 MiB. PNG and JPEG files up to 25 MiB can be resized here.");
-  }
-  const bitmap = await createImageBitmap(file);
-  try {
-    const canvas = document.createElement("canvas");
-    const scale = Math.min(1, 2200 / Math.max(bitmap.width, bitmap.height));
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    const webp = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.86));
-    if (!webp || webp.type !== "image/webp" || webp.size > MAX_HERO_BYTES) {
-      throw new Error("This image could not fit within the upload limit. Choose a smaller image.");
-    }
-    return new File([webp], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
-  } finally {
-    bitmap.close();
   }
 }
 
@@ -230,12 +194,7 @@ function Composer({ session }) {
     setResult(null);
     try {
       toArticle(draft, hero?.file.type);
-      const body = JSON.stringify(draft);
-      if (new Blob([body]).size > MAX_DRAFT_BYTES) throw new Error("The article exceeds the dashboard's text limit.");
-      const upload = new FormData();
-      upload.set("draft", body);
-      if (hero) upload.set("hero", hero.file);
-      const published = await request({ method: "POST", body: upload });
+      const published = await submitDraft(draft, hero?.file);
       setResult(published);
       setLockedPath(slug);
     } catch (err) {
@@ -275,9 +234,9 @@ function Composer({ session }) {
         <aside className="sidebar" aria-label="Publishing details">
           <section className="panel details">
             <h2>Article details</h2>
-            <label>Category <input {...field("tag")} placeholder="e.g. Technology" required /></label>
-            <label>Author <input {...field("author")} placeholder="Author name" required /></label>
-            <label>Publication date <input {...field("date")} type="date" required /></label>
+            <label>Category (optional) <input {...field("tag")} placeholder="e.g. Technology" /></label>
+            <label>Author (optional) <input {...field("author")} placeholder="Author name" /></label>
+            <label>Publication date (optional) <input {...field("date")} type="date" /></label>
             <details>
               <summary>Excerpt and URL</summary>
               <label>Excerpt <textarea {...field("excerpt")} placeholder="Uses your first paragraph by default" rows={3} /></label>
@@ -299,7 +258,7 @@ function Composer({ session }) {
               <span>{preparing ? "Preparing image…" : hero ? "Replace image" : "Choose an image"}</span>
               <input type="file" accept={Object.keys(IMAGE_TYPES).join(",")} onChange={selectImage} disabled={preparing || busy} />
             </label>
-            {hero && <label>Image description <input {...field("imgAlt")} required placeholder="Describe what the image shows" /></label>}
+            {hero && <label>Image description (optional) <input {...field("imgAlt")} placeholder="Describe what the image shows" /></label>}
             {hero && <small>{hero.file.name}{hero.optimized ? " · Resized to fit the upload limit" : ""}</small>}
           </section>
         </aside>
@@ -315,6 +274,7 @@ function Composer({ session }) {
             <div className="notice success" role="status">
               <CheckCircle2 size={19} />
               <div>Committed to <strong>{result.branch}</strong>. Check Netlify for the build result.
+                {result.auditWarning && <p>{result.auditWarning}</p>}
                 <p><a href={result.commitUrl} target="_blank" rel="noreferrer">View GitHub commit <ArrowUpRight size={14} /></a>
                   <span>{result.articlePath}</span>
                 </p>
@@ -324,6 +284,22 @@ function Composer({ session }) {
         </section>
       </form>
     </main>
+  );
+}
+
+function Dashboard({ session }) {
+  const [view, setView] = useState("article");
+  return (
+    <>
+      <nav className="publisher-nav" aria-label="Publisher tools">
+        <button aria-pressed={view === "article"} onClick={() => setView("article")}>Single article</button>
+        <button aria-pressed={view === "batch"} onClick={() => setView("batch")}>Import PDF or ZIP</button>
+        <button aria-pressed={view === "audit"} onClick={() => setView("audit")}>Audit log</button>
+      </nav>
+      <div hidden={view !== "article"}><Composer session={session} /></div>
+      <div hidden={view !== "batch"}><BatchPublisher session={session} /></div>
+      {view === "audit" && <AuditLog session={session} />}
+    </>
   );
 }
 
@@ -363,7 +339,7 @@ export default function App({ callback, callbackError }) {
         </div>
       </header>
       {loading ? <main className="auth-shell" role="status">Checking your session…</main>
-        : session ? <Composer session={session} />
+        : session ? <Dashboard session={session} />
           : issue ? <main className="auth-shell"><div className="panel auth"><h1>Dashboard unavailable</h1>
             <p role="alert">{issue}</p>
             <button className="button primary" onClick={() => { setLoading(true); refreshSession(); }}>Check again</button>
