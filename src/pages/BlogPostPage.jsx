@@ -444,7 +444,7 @@ export default function BlogPostPage() {
 
         ...(article.dateModified ? { dateModified: article.dateModified } : {}),
 
-        authorName: article.author || "ZeGenX Solutions",
+        authorName: article.author === null ? null : article.author || "ZeGenX Solutions",
 
         authorType: article.authorType || "Organization",
 
@@ -491,7 +491,7 @@ export default function BlogPostPage() {
               fontFamily: "var(--font-sans)",
             }}
           >
-            <span
+            {article.tag && <span
               className="rounded-full px-3 py-1"
               style={{
                 background: "rgba(231,178,76,0.9)",
@@ -499,16 +499,16 @@ export default function BlogPostPage() {
               }}
             >
               {article.tag}
-            </span>
+            </span>}
 
-            <span
+            {article.date && <span
               className="flex items-center gap-1.5"
               style={{ color: INK_MUTED }}
             >
               <Calendar size={13} aria-hidden="true" />
 
               <time dateTime={article.datePublished}>{article.date}</time>
-            </span>
+            </span>}
 
             {/* Read-time (hidden for now)
             <span
@@ -552,18 +552,20 @@ export default function BlogPostPage() {
           Full image is always visible (no crop). The frame is 16:10 on
           phones and 2:1 from tablet up so it never gets too tall. */}
 
-      <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
-        <div className="max-w-4xl mx-auto">
-          <div className="rounded-2xl overflow-hidden shadow-md border border-[#12224a]/10">
-            <ImageFit
-              src={article.img}
-              alt={article.imgAlt || `Featured image for ${article.title}`}
-              priority
-              className="w-full aspect-16/10 sm:aspect-2/1"
-            />
+      {article.img && (
+        <div className="w-full px-5 sm:px-8 md:px-14 mb-10 sm:mb-14">
+          <div className="max-w-4xl mx-auto">
+            <div className="rounded-2xl overflow-hidden shadow-md border border-[#12224a]/10">
+              <ImageFit
+                src={article.img}
+                alt={article.imgAlt ?? `Featured image for ${article.title}`}
+                priority
+                className="w-full aspect-16/10 sm:aspect-2/1"
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* ---- Body ---- */}
 
@@ -625,7 +627,7 @@ export default function BlogPostPage() {
                   >
                     <ImageFit
                       src={a.img}
-                      alt={a.imgAlt || `Featured image for ${a.title}`}
+                      alt={a.imgAlt ?? `Featured image for ${a.title}`}
                       width={800}
                       height={500}
                       className="w-full aspect-16/10"

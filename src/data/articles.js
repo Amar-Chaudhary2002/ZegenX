@@ -1,4 +1,5 @@
 import buildingImg from "../assets/Building.webp";
+import generatedArticles from "./generatedArticles.json";
 // import scalableProductImg from "../assets/Scalable-Product.webp";
 // import brandingImg from "../assets/Branding.webp";
 // import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
@@ -2941,6 +2942,7 @@ export const articles = [
   indexable: true,
   content: digitalTechnologyPartnerGrowthContent,
 },
+<<<<<<< HEAD
 // ======================================saasPricingModelsContent=====================================
 {
   slug: "saas-pricing-models-sustainable-growth",
@@ -3174,3 +3176,7 @@ export const articles = [
 //=============================================================================================
 
 ];
+=======
+  ...generatedArticles,
+];
+>>>>>>> 5930b8ced0366feae93ee3353175b0488ef33e5b
