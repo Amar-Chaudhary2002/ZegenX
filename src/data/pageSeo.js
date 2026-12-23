@@ -191,4 +191,23 @@ export const pageSeo = {
     serviceType: "UI/UX Design",
     status: "Not started",
   },
+
+  // ============================================================
+  // IT CONSULTING, CLOUD, SECURITY AND SUPPORT
+  // ============================================================
+
+  "it-consulting-support": {
+    path: "/services/it-consulting-support",
+    title: "Cloud, Security & IT Support Services | ZeGenX",
+    description:
+      "Plan a cloud move, improve website and application security, and keep live products maintained with IT consulting and support from ZeGenX.",
+    primaryKeyword: "IT Consulting Services",
+    secondaryKeywords: [
+      "Cloud Migration",
+      "Website Security",
+      "Website Maintenance and Support",
+    ],
+    serviceType: "IT Consulting & Support",
+    status: "Not started",
+  },
 };

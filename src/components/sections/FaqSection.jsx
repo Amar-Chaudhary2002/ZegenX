@@ -8,7 +8,7 @@ const BTN_PX = "15px";
 const faqs = [
   {
     q: "What services does ZeGenX offer?",
-    a: "ZeGenX provides web development, custom application development, AI solutions, automated testing, UI/UX design, ERP software development, LMS solutions, SEO, digital marketing, and other technology services.",
+    a: "ZeGenX provides web development, custom application development, AI solutions, automated testing, UI/UX design, ERP software development, LMS solutions, cloud and IT consulting, maintenance and support, SEO, and digital marketing.",
   },
   {
     q: "Do you work with startups and established businesses?",
@@ -816,7 +816,7 @@ export default function FaqSection() {
                 fontFamily: "var(--font-Helvetica Neue)",
               }}
             >
-              Do you have any other thoughts?
+              Still have a question?
             </h3>
 
             <p

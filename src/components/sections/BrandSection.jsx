@@ -6,39 +6,11 @@ import img1 from "../../assets/img-1.webp";
 import img2 from "../../assets/img-2.webp";
 import img3 from "../../assets/img-3.webp";
 
-// Logos
-import vnk from "../../assets/vnk.webp";
-import flowrich from "../../assets/flowrich.webp";
-import taviar from "../../assets/taviar.webp";
-import qrchats from "../../assets/qrchats.webp";
-import redeemfly from "../../assets/redeemfly.webp";
+import { clients } from "../../data/clientProof";
 
 // Shared type scale — fixed size on every screen.
 const BODY_PX = "16px";
 const BTN_PX = "15px";
-
-const logos = [
-  {
-    name: "VNK",
-    logo: vnk,
-  },
-  {
-    name: "FlowRich",
-    logo: flowrich,
-  },
-  {
-    name: "Taviar",
-    logo: taviar,
-  },
-  {
-    name: "QRChats",
-    logo: qrchats,
-  },
-  {
-    name: "RedeemFly",
-    logo: redeemfly,
-  },
-];
 
 const projectImages = [
   {
@@ -77,7 +49,7 @@ export default function BrandSection() {
             letterSpacing: "0",
           }}
         >
-          Collaborating with global industry leaders
+          Businesses we have worked with
         </h2>
       </div>
 
@@ -90,8 +62,11 @@ export default function BrandSection() {
       -------------------------------------------------- */}
       <div
         className="relative w-full overflow-hidden border-y border-gray-200 py-4 sm:py-5"
-        aria-label="Brands and businesses ZeGenX has collaborated with"
       >
+        <p className="sr-only">
+          {clients.map((client) => client.name).join(", ")}
+        </p>
+
         <div
           className="flex gap-10 sm:gap-14 md:gap-16 w-max"
           style={{
@@ -99,7 +74,7 @@ export default function BrandSection() {
           }}
           aria-hidden="true"
         >
-          {[...logos, ...logos, ...logos, ...logos].map((brand, index) => (
+          {[...clients, ...clients, ...clients, ...clients].map((brand, index) => (
             <div
               key={`${brand.name}-${index}`}
               className="flex items-center gap-2.5 shrink-0"

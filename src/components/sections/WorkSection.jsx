@@ -105,15 +105,15 @@ const services = [
     ],
   },
   {
-    slug: "erp-software-development",
+    slug: "it-consulting-support",
     title: "IT Consulting & Digital Solutions",
     short: "IT Consulting",
     group: "Build",
-    desc: "Get practical technology guidance and digital solutions that support business growth and innovation.",
+    desc: "Get practical guidance on cloud, security and technology choices, with support after launch.",
     points: [
-      "Technology roadmap",
-      "ERP and custom software",
-      "Process and system review",
+      "Cloud and technology planning",
+      "Security guidance",
+      "Maintenance and support",
     ],
   },
 ];
@@ -274,7 +274,7 @@ function Hero() {
               className="text-[#676767] max-w-md leading-6 mb-8"
               style={{ fontFamily: "var(--font-sans)", fontSize: "16px" }}
             >
-              Nine services, one team. From the first sketch to long-term
+              Nine services, from strategy to support. From the first sketch to long-term
               growth, ZeGenX handles the full digital journey.
             </p>
 
@@ -305,7 +305,6 @@ function Hero() {
           >
             <Stat target={9} label="Services" />
             <Stat target={3} label="Disciplines" />
-            <Stat target={1} label="Team" />
           </div>
         </div>
       </div>

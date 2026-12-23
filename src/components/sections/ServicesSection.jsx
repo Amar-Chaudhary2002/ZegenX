@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ShieldCheck } from "lucide-react";
 
 import aiIcon from "../../assets/ai.webp";
 import appDevelopmentIcon from "../../assets/app-development.webp";
@@ -11,7 +11,7 @@ import socialMediaIcon from "../../assets/social-media.webp";
 import manufacturingIcon from "../../assets/manufacturing.webp";
 import lmsSolutionIcon from "../../assets/lms-solution.webp";
 
-// Stat icons
+// Commitment icons
 import projectsIcon from "../../assets/creative.webp";
 import satisfactionIcon from "../../assets/Client-satisfaction.webp";
 import brandsIcon from "../../assets/brands-scaled.webp";
@@ -73,6 +73,13 @@ const services = [
     iconSrc: erpSystemIcon,
   },
   {
+    slug: "it-consulting-support",
+    title: "IT Consulting & Support",
+    description:
+      "Plan cloud moves, tighten website and application security, and keep live products maintained after launch.",
+    Icon: ShieldCheck,
+  },
+  {
     slug: "lms-solution",
     title: "LMS Solutions",
     description:
@@ -89,28 +96,31 @@ const services = [
 ];
 
 /* -------------------------------------------------------
-   Business statistics
+   How we work
+
+   Commitments, not metrics. Add numbers here only when they can be
+   backed up with records.
 ------------------------------------------------------- */
 
-const stats = [
+const commitments = [
   {
-    value: "120+",
-    label: "Creative Projects\nDelivered",
+    title: "Clear scope",
+    text: "Deliverables agreed before work begins",
     iconSrc: projectsIcon,
   },
   {
-    value: "98%",
-    label: "Client\nSatisfaction Rate",
-    iconSrc: satisfactionIcon,
-  },
-  {
-    value: "50+",
-    label: "Brands Scaled\nDigitally",
+    title: "Staged delivery",
+    text: "Progress shared as we build",
     iconSrc: brandsIcon,
   },
   {
-    value: "24/7",
-    label: "Creative & Tech\nSupport",
+    title: "Tested releases",
+    text: "Key workflows checked before launch",
+    iconSrc: satisfactionIcon,
+  },
+  {
+    title: "Ongoing support",
+    text: "Maintenance available after launch",
     iconSrc: supportIcon,
   },
 ];
@@ -207,8 +217,10 @@ function ServiceCard({ service, index, isNew }) {
             className="zx-card-icon w-14 h-14 object-contain shrink-0"
           />
         ) : (
-          <div
-            className="w-14 h-14 rounded-full bg-gray-100 shrink-0"
+          <service.Icon
+            size={56}
+            strokeWidth={1.25}
+            className="zx-card-icon shrink-0 text-[#23004F]"
             aria-hidden="true"
           />
         )}
@@ -244,61 +256,12 @@ function ServiceCard({ service, index, isNew }) {
 }
 
 /* -------------------------------------------------------
-   Stat Item
-   - Same tilt + spotlight hover as the service cards
-   - Number counts up from 0 every time you hover it
-   - Number turns gold and grows
+   Commitment Item
+   Same tilt hover as the service cards.
 ------------------------------------------------------- */
 
-function StatItem({ stat }) {
+function CommitmentItem({ item }) {
   const tilt = useTilt(10);
-  const frameRef = useRef(null);
-  const [display, setDisplay] = useState(stat.value);
-
-  // Splits "120+" -> 120 and "+", "98%" -> 98 and "%", "24/7" -> 24 and "/7"
-  const match = String(stat.value).match(/^(\d+)(.*)$/);
-  const target = match ? parseInt(match[1], 10) : null;
-  const suffix = match ? match[2] : "";
-
-  // Stop any running animation when the component unmounts
-  useEffect(() => {
-    return () => cancelAnimationFrame(frameRef.current);
-  }, []);
-
-  const startCountUp = () => {
-    if (target === null) return;
-
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-
-    cancelAnimationFrame(frameRef.current);
-
-    const duration = 900; // ms
-    const startTime = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out
-
-      setDisplay(`${Math.round(target * eased)}${suffix}`);
-
-      if (progress < 1) {
-        frameRef.current = requestAnimationFrame(tick);
-      }
-    };
-
-    frameRef.current = requestAnimationFrame(tick);
-  };
-
-  const handleMouseLeave = () => {
-    cancelAnimationFrame(frameRef.current);
-    setDisplay(stat.value);
-    tilt.onMouseLeave();
-  };
 
   return (
     <div
@@ -306,83 +269,31 @@ function StatItem({ stat }) {
       ref={tilt.ref}
       // eslint-disable-next-line react-hooks/refs
       onMouseMove={tilt.onMouseMove}
-      onMouseEnter={startCountUp}
-      onMouseLeave={handleMouseLeave}
-      className="
-        zx-stat
-        flex
-        flex-col
-        items-center
-        text-center
-      "
+      // eslint-disable-next-line react-hooks/refs
+      onMouseLeave={tilt.onMouseLeave}
+      className="zx-stat flex flex-col items-center text-center"
+      style={{ fontFamily: "var(--font-sans)" }}
     >
-      {stat.iconSrc ? (
-        <img
-          src={stat.iconSrc}
-          alt=""
-          aria-hidden="true"
-          width="44"
-          height="44"
-          loading="lazy"
-          decoding="async"
-          className="
-            zx-stat-icon
-            w-10 h-10
-            sm:w-11 sm:h-11
-            object-contain
-            mb-3
-          "
-        />
-      ) : (
-        <div
-          className="
-            zx-stat-icon
-            w-10 h-10
-            rounded-full
-            bg-gray-100
-            mb-3
-          "
-          aria-hidden="true"
-        />
-      )}
+      <img
+        src={item.iconSrc}
+        alt=""
+        width="44"
+        height="44"
+        loading="lazy"
+        decoding="async"
+        className="zx-stat-icon w-10 h-10 sm:w-11 sm:h-11 object-contain mb-3"
+      />
 
-      {/* The hidden copy keeps the width fixed so the layout
-          does not jump while the number is counting */}
-      <span
-        className="zx-stat-value relative inline-block text-black font-medium mb-1"
-        aria-label={stat.value}
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: "clamp(26px, 5vw, 44px)",
-          lineHeight: 1,
-        }}
+      <h3 className="zx-stat-value text-black text-xl font-medium leading-tight mb-2">
+        {item.title}
+      </h3>
+
+      <p
+        className="text-[#676767] leading-relaxed"
+        style={{ fontSize: BODY_PX }}
       >
-        <span className="invisible" aria-hidden="true">
-          {stat.value}
-        </span>
-
-        <span
-          className="absolute inset-0 flex items-center justify-center"
-          aria-hidden="true"
-        >
-          {display}
-        </span>
-      </span>
-
-      <span
-        className="
-          text-[#676767]
-          text-center
-          leading-relaxed
-          whitespace-pre-line
-        "
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontSize: BODY_PX,
-        }}
-      >
-        {stat.label}
-      </span>
+        {item.text}
+      </p>
     </div>
   );
 }
@@ -778,7 +689,7 @@ export default function ServicesSection({ defaultExpanded = false }) {
       </section>
 
       {/* =================================================
-          BUSINESS STATS
+          HOW WE WORK
       ================================================== */}
 
       <section
@@ -789,7 +700,7 @@ export default function ServicesSection({ defaultExpanded = false }) {
           py-10 sm:py-12 md:py-14
           border-t border-gray-100
         "
-        aria-labelledby="business-results-heading"
+        aria-labelledby="how-we-work-heading"
       >
         <div
           className="
@@ -803,7 +714,7 @@ export default function ServicesSection({ defaultExpanded = false }) {
           {/* Intro */}
           <div className="w-full lg:w-[38%]">
             <h2
-              id="business-results-heading"
+              id="how-we-work-heading"
               className="text-black mb-3 sm:mb-4"
               style={{
                 fontFamily: '"Helvetica Neue", sans-serif',
@@ -869,20 +780,19 @@ export default function ServicesSection({ defaultExpanded = false }) {
             </Link>
           </div>
 
-          {/* Statistics */}
+          {/* Commitments */}
           <div
             className="
               w-full
               flex-1
               grid
               grid-cols-2
-              sm:grid-cols-4
+              xl:grid-cols-4
               gap-4
             "
-            aria-label="ZeGenX business results"
           >
-            {stats.map((stat) => (
-              <StatItem key={stat.value} stat={stat} />
+            {commitments.map((item) => (
+              <CommitmentItem key={item.title} item={item} />
             ))}
           </div>
         </div>

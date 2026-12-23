@@ -1,3 +1,5 @@
+import { COMPANY } from "../data/companyInfo";
+
 export default function PrivacyPolicyPage() {
   return (
     <main className="w-full bg-white pt-32 sm:pt-36 md:pt-40 pb-16 sm:pb-20 px-5 sm:px-8 md:px-14 lg:px-20">
@@ -17,7 +19,7 @@ export default function PrivacyPolicyPage() {
           className="text-gray-400 text-sm mb-12"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          Last updated: July 2026
+          Last updated: December 2026
         </p>
 
         <div
@@ -29,7 +31,7 @@ export default function PrivacyPolicyPage() {
               1. Introduction
             </h2>
             <p>
-              This Privacy Policy explains how ZeGenX collects, uses, and
+              This Privacy Policy explains how {COMPANY.legalName} ("ZeGenX") collects, uses, and
               protects information when you visit our website or engage our
               services.
             </p>
@@ -133,10 +135,10 @@ export default function PrivacyPolicyPage() {
             <p>
               For any privacy-related questions, please reach out to us at{" "}
               <a
-                href="mailto:hello@zegenx.com"
+                href={`mailto:${COMPANY.email}`}
                 className="text-[#23004F] underline hover:no-underline"
               >
-                hello@zegenx.com
+                {COMPANY.email}
               </a>
               .
             </p>

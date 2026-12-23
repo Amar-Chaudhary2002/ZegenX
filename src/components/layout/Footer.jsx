@@ -6,6 +6,7 @@ import whatsappIcon from "../../assets/whatsaap.webp";
 import instagramIcon from "../../assets/instagram.webp";
 import facebookIcon from "../../assets/facebook.webp";
 import linkedinIcon from "../../assets/linkedin.webp";
+import { COMPANY } from "../../data/companyInfo";
 
 // ============================================================
 // QUICK LINKS
@@ -50,6 +51,10 @@ const services = [
     to: "/services/erp-software-development",
   },
   {
+    label: "IT Consulting & Support",
+    to: "/services/it-consulting-support",
+  },
+  {
     label: "LMS Solutions",
     to: "/services/lms-solution",
   },
@@ -63,10 +68,10 @@ const services = [
 // CONTACT
 // ============================================================
 
-const WHATSAPP_NUMBER = "917235878241";
-const SALES_PHONE = "+917235878241";
-const SALES_PHONE_DISPLAY = "+91 7235878241";
-const SALES_EMAIL = "info@zegenx.com";
+const WHATSAPP_NUMBER = COMPANY.whatsapp;
+const SALES_PHONE = COMPANY.phone;
+const SALES_PHONE_DISPLAY = COMPANY.phoneDisplay;
+const SALES_EMAIL = COMPANY.email;
 
 // ============================================================
 // SOCIAL LINKS
@@ -271,11 +276,11 @@ export default function Footer() {
                   className="not-italic text-white/80 text-[15px] sm:text-sm leading-6 wrap-break-word max-w-sm"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  204, Royal Enclave, Parsi Panchayat Road,
-                  <br />
-                  Ambawadi Marg, Andheri East,
-                  <br />
-                  Mumbai - 400069
+                  {COMPANY.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </address>
               </div>
             </div>
@@ -372,7 +377,7 @@ export default function Footer() {
             className="text-white/80 text-[13px] sm:text-xs text-center"
             style={{ fontFamily: "var(--font-sans)" }}
           >
-            © 2026, ZeGenX Ltd. All rights reserved.
+            © 2026, {COMPANY.legalName} All rights reserved.
           </p>
         </div>
       </div>

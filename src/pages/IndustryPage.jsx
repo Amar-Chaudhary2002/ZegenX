@@ -1,4 +1,5 @@
 import IndustrySection from "../components/sections/IndustrySection";
+import SectorSection from "../components/sections/SectorSection";
 import SEO from "../components/SEO";
 
 export default function IndustryPage() {
@@ -20,6 +21,7 @@ export default function IndustryPage() {
         ]}
       />
       <IndustrySection />
+      <SectorSection />
     </>
   );
 }

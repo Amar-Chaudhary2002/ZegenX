@@ -11,6 +11,7 @@ import xIcon from "../../assets/x.webp";
 import { submitLeadForm } from "../../services/leadApi";
 
 import SEO from "../SEO";
+import { COMPANY, COMPANY_ADDRESS } from "../../data/companyInfo";
 
 // Shared type scale — fixed size on every screen.
 // Font families and visual design remain unchanged.
@@ -53,8 +54,8 @@ const socials = [
 const contactInfo = [
   {
     label: "Email",
-    value: "info@zegenx.com",
-    href: "mailto:info@zegenx.com",
+    value: COMPANY.email,
+    href: `mailto:${COMPANY.email}`,
     icon: (
       <svg
         width="18"
@@ -74,8 +75,8 @@ const contactInfo = [
   },
   {
     label: "Phone / WhatsApp",
-    value: "+91 7235878241",
-    href: "tel:+917235878241",
+    value: COMPANY.phoneDisplay,
+    href: `tel:${COMPANY.phone}`,
     icon: (
       <svg
         width="18"
@@ -94,8 +95,7 @@ const contactInfo = [
   },
   {
     label: "Address",
-    value:
-      "ZeGenX Pvt Ltd, Nawadih, 8 lane road, near Birsa munda Park. Dhanbad - 826001",
+    value: `${COMPANY.legalName}, ${COMPANY_ADDRESS}`,
     href: "#",
     icon: (
       <svg
@@ -119,7 +119,7 @@ const contactInfo = [
 const faqs = [
   {
     q: "What services does ZeGenX offer?",
-    a: "ZeGenX provides web development, custom application development, AI solutions, automated testing, UI/UX design, ERP software development, LMS solutions, SEO, digital marketing, and other technology services.",
+    a: "ZeGenX provides web development, custom application development, AI solutions, automated testing, UI/UX design, ERP software development, LMS solutions, cloud and IT consulting, maintenance and support, SEO, and digital marketing.",
   },
   {
     q: "Do you work with startups and established businesses?",
@@ -438,7 +438,7 @@ export default function ContactPage() {
             >
               Email:{" "}
               <a
-                href="mailto:info@zegenx.com"
+                href={`mailto:${COMPANY.email}`}
                 className="
                   hover:underline
                   focus-visible:outline-none
@@ -448,7 +448,7 @@ export default function ContactPage() {
                   rounded-sm
                 "
               >
-                info@zegenx.com
+                {COMPANY.email}
               </a>
             </p>
 

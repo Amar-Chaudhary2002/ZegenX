@@ -3,6 +3,7 @@ import servicesData from "../data/servicesData";
 import { pageSeo } from "../data/pageSeo";
 import { SERVICE_LINKS } from "../data/serviceLinks";
 import ServiceHero from "../components/ServiceHero";
+import { caseStudies } from "../data/clientProof";
 import SEO from "../components/SEO";
 import Breadcrumbs from "../components/layout/Breadcrumbs";
 
@@ -160,10 +161,13 @@ export default function ServiceDetailPage() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {service.features.map((feature) => (
                 <div
-                  key={feature}
+                  key={feature.title}
                   className="rounded-xl border border-gray-200 bg-white p-6"
                 >
-                  <h3 className="text-lg font-semibold">{feature}</h3>
+                  <h3 className="mb-2 text-lg font-semibold">{feature.title}</h3>
+                  <p className="text-sm leading-6 text-gray-600">
+                    {feature.text}
+                  </p>
                 </div>
               ))}
             </div>
@@ -222,7 +226,9 @@ export default function ServiceDetailPage() {
               </div>
             ) : (
               <p className="max-w-3xl leading-7 text-gray-600">
-                See examples of our projects on the{" "}
+                {caseStudies.length > 0
+                  ? "Read our case studies on the"
+                  : "See the businesses we have worked with and how we run projects on the"}{" "}
                 <Link to="/work" className="text-[#2E7BEE] underline">
                   Work page
                 </Link>

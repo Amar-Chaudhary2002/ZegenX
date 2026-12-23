@@ -16,7 +16,7 @@ import { Link } from "react-router-dom";
  *  - title       (string) plain part of the headline
  *  - highlight   (string) the accented part of the headline
  *  - description (string)
- *  - features    (string[]) optional checklist items
+ *  - features    ({ title, text }[]) optional checklist items (titles shown)
  *  - heroImage   (string) imported image path for the right-side visual
  */
 
@@ -143,7 +143,7 @@ export default function ServiceHero({
               <div className="hero-fade-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-7">
                 {features.map((feature) => (
                   <div
-                    key={feature}
+                    key={feature.title}
                     className="flex items-center gap-2.5 bg-white/70 border border-black/5 rounded-xl px-3.5 py-2.5"
                   >
                     <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#2E7BEE]/10 shrink-0">
@@ -156,7 +156,7 @@ export default function ServiceHero({
                         fontSize: BODY_PX,
                       }}
                     >
-                      {feature}
+                      {feature.title}
                     </span>
                   </div>
                 ))}

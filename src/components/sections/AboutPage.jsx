@@ -1,6 +1,10 @@
-import StatsSection from "./StatsSection";
+import { Link, useNavigate } from "react-router-dom";
 import aboutBg from "../../assets/about-bg.webp";
-import { useNavigate } from "react-router-dom";
+import { testimonials } from "../../data/clientProof";
+import { COMPANY } from "../../data/companyInfo";
+import { SERVICE_LINKS } from "../../data/serviceLinks";
+import servicesData from "../../data/servicesData";
+import TeamSection from "./TeamSection";
 
 // Hero gradient you provided
 const HERO_GRADIENT =
@@ -10,108 +14,11 @@ const HERO_GRADIENT =
 const BODY_PX = "16px";
 const BTN_PX = "15px";
 
-const team = Array.from({ length: 4 }, () => ({
-  name: "John Doe",
-  role: "Founder of ZeGenX",
+const services = servicesData.map(({ slug, highlight }) => ({
+  slug,
+  name: highlight,
+  description: SERVICE_LINKS.find((link) => link.slug === slug)?.description,
 }));
-
-const testimonials = [
-  {
-    name: "Oliver Davis",
-    storyLabel: "A smoother daily workflow",
-    story:
-      "The team helped turn a complicated digital process into something simple and reliable. What started as a small project quickly became a solution we could confidently use every day.",
-    quote:
-      "I was skeptical at first, but the results were both reliable and impressive. We have been using it daily and it has helped immensely.",
-  },
-  {
-    name: "Charlotte King",
-    storyLabel: "Built with attention to detail",
-    story:
-      "From the first conversation to the final delivery, communication stayed clear and focused. Every detail was handled carefully, making the entire project feel seamless.",
-    quote:
-      "Working with the team was seamless. The quality of delivery and attention to detail exceeded our expectations across the board.",
-  },
-  {
-    name: "Isabella Moore",
-    storyLabel: "Strategy with purpose",
-    story:
-      "The focus was not simply on creating something that looked good. The team connected design, technology, and strategy to create a stronger foundation for long-term growth.",
-    quote:
-      "Their approach is my go-to for growth. The strategy is sharp, and it is great for building long-term brand value.",
-  },
-  {
-    name: "Sophia Parker",
-    storyLabel: "A partnership built on trust",
-    story:
-      "What stood out most was the consistency. The team understood the bigger goals, stayed responsive throughout the process, and continued to deliver with care.",
-    quote:
-      "As a long-time client, I could not be happier with the support. The team targets the right goals and delivers every time.",
-  },
-];
-
-const contactInfo = [
-  {
-    label: "Email",
-    value: "support@zegenx.com",
-    href: "mailto:support@zegenx.com",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-10 6L2 7" />
-      </svg>
-    ),
-  },
-  {
-    label: "Phone / WhatsApp",
-    value: "+91 98765 43210",
-    href: "tel:+919876543210",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Address",
-    value:
-      "JCBL India Pvt. Ltd., Plot No. 583, Industrial Area, Phase 9, Mohali 160083 (Punjab), India",
-    href: "#",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-    ),
-  },
-];
 
 export default function AboutPage() {
   const navigate = useNavigate();
@@ -154,8 +61,7 @@ export default function AboutPage() {
               fontSize: BODY_PX,
             }}
           >
-            ZeGenX Solutions Pvt. Ltd. is a forward-thinking
-            company dedicated to delivering innovative IT solutions and
+            {COMPANY.legalName} is a forward-thinking company dedicated to delivering innovative IT solutions and
             strategic digital marketing services. We help startups, small
             businesses, and enterprises accelerate growth through custom
             software development, website and mobile app development, cloud
@@ -170,7 +76,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Explore services + stats ── */}
+      {/* ── Explore services ── */}
       <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
@@ -196,14 +102,30 @@ export default function AboutPage() {
                   fontSize: BODY_PX,
                 }}
               >
-                Discover a range of premium picks &mdash; explore our categories
-                and find what suits your needs the best.
+                From a first website to cloud, security and long-term support,
+                choose the service you need or combine several in one project.
               </p>
             </div>
           </div>
 
-          {/* stat cards — bottom-aligned, staggered heights, gradient tints */}
-          <StatsSection />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  to={`/services/${service.slug}`}
+                  className="block h-full rounded-2xl border border-[#23004F]/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-24px_rgba(35,0,79,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#23004F]"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  <h3 className="text-xl font-semibold text-[#23004F]">
+                    {service.name}
+                  </h3>
+                  <p className="mt-2 text-base leading-6 text-[#676767]">
+                    {service.description}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -239,7 +161,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Wanna Join Us CTA ── */}
+      <TeamSection />
+
+      {/* ── Project CTA ── */}
       <section className="px-6 sm:px-8 md:px-14 lg:px-20 pb-14 md:pb-20 pt-15">
         <div
           className="max-w-7xl mx-auto rounded-2xl px-7 sm:px-10 md:px-14 py-10 md:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6"
@@ -250,7 +174,7 @@ export default function AboutPage() {
               className="text-white text-2xl sm:text-3xl md:text-4xl leading-snug mb-2"
               style={{ fontFamily: "var(--font-Helvetica Neue)" }}
             >
-              Wanna Join Us?
+              Have a project in mind?
             </h3>
 
             <p
@@ -260,9 +184,8 @@ export default function AboutPage() {
                 fontSize: BODY_PX,
               }}
             >
-              We handle all the logistics &mdash; scheduling around complex
-              calendars, providing background information, ensuring
-              confidentiality, and delivering high-quality work every time.
+              Tell us what you want to build or improve. We will discuss your
+              requirements and suggest where to start.
             </p>
           </div>
 
@@ -274,12 +197,13 @@ export default function AboutPage() {
               fontSize: BTN_PX,
             }}
           >
-            Hire us
+            Contact us
           </button>
         </div>
       </section>
 
-      {/* ── Trusted By testimonials ── */}
+      {/* ── Client testimonials (hidden until there are approved ones) ── */}
+      {testimonials.length > 0 && (
       <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <h2
@@ -293,7 +217,7 @@ export default function AboutPage() {
               letterSpacing: "0",
             }}
           >
-            Trusted By leaders from various industries
+            What our clients say
           </h2>
 
           <p
@@ -303,9 +227,7 @@ export default function AboutPage() {
               fontSize: BODY_PX,
             }}
           >
-            At ZeGenX, we merge creativity, technology, and strategy to build
-            futuristic brand experiences that help businesses grow, stand out,
-            and scale in the modern digital world.
+            Feedback from the people we have built for.
           </p>
 
           {/* Responsive testimonial grid */}
@@ -424,39 +346,26 @@ export default function AboutPage() {
                           fontFamily: "var(--font-sans)",
                         }}
                       >
-                        {t.storyLabel}
+                        {t.storyLabel || t.company}
                       </p>
 
-                      <p
-                        className="
-                          text-white/65
-                          text-xs
-                          sm:text-sm
-                          leading-5
-                          mt-2
-                        "
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                        }}
-                      >
-                        A glimpse into the experience behind the partnership.
-                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* ── Story ── */}
-                {/* ── Story ── */}
                 <div className="flex flex-col grow pt-1">
-                  <p
-                    className="text-gray-600 leading-6 sm:leading-7 mb-4"
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: BODY_PX,
-                    }}
-                  >
-                    {t.story}
-                  </p>
+                  {t.story && (
+                    <p
+                      className="text-gray-600 leading-6 sm:leading-7 mb-4"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: BODY_PX,
+                      }}
+                    >
+                      {t.story}
+                    </p>
+                  )}
 
                   {/* Quote */}
                   <div className="relative pl-4 mb-5">
@@ -526,7 +435,7 @@ export default function AboutPage() {
                         fontFamily: "var(--font-sans)",
                       }}
                     >
-                      Client
+                      {[t.role, t.company].filter(Boolean).join(", ")}
                     </span>
                   </div>
                 </div>
@@ -535,6 +444,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

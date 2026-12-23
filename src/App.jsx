@@ -80,14 +80,13 @@ function App() {
           {/* Dynamic service pages */}
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
 
+          {/* Legal pages */}
+          <Route path="/terms-and-conditions" element={<TermsPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+
           {/* Any unknown URL (including /services) gets a noindex 404 page */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
-
-        {/* Legal pages */}
-        <Route path="/terms-and-conditions" element={<TermsPage />} />
-
-        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       </Routes>
     </BrowserRouter>
   );

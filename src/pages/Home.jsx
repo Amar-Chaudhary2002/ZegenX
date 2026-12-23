@@ -3,6 +3,7 @@ import BrandSection from "../components/sections/BrandSection";
 import ServicesSection from "../components/sections/ServicesSection";
 import AdvantagesSection from "../components/sections/AdvantagesSection";
 import TestimonialsSection from "../components/sections/TestimonialsSection";
+import EngagementSection from "../components/sections/EngagementSection";
 import FaqSection from "../components/sections/FaqSection";
 
 import SEO from "../components/SEO";
@@ -30,6 +31,8 @@ export default function Home() {
       <ServicesSection />
 
       <AdvantagesSection />
+
+      <EngagementSection className="bg-[#F7F4FC]" />
 
       <TestimonialsSection />
 

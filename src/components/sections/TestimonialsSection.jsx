@@ -1,4 +1,5 @@
 import { useRef, useState, useCallback, useEffect } from "react";
+import { testimonials } from "../../data/clientProof";
 
 // Shared type scale — fixed size on every screen.
 const QUOTE_PX = "16px";
@@ -6,29 +7,13 @@ const QUOTE_PX = "16px";
 /* -------------------------------------------------------
    Testimonials
 
-   Client identities have not been supplied in the
-   original content, so no names or companies are invented.
+   Only named, approved quotes from src/data/clientProof.js.
+   The looping carousel repeats cards, so it stays hidden
+   until there are at least MIN_TESTIMONIALS of them.
 ------------------------------------------------------- */
 
-const base = [
-  {
-    body: "We came to Zegenx with a rough idea for our website, and they turned it into something our customers genuinely enjoy using. The communication was clear, deadlines were met, and the final product exceeded what we had envisioned.",
-  },
-  {
-    body: "The team didn't just build what we asked for—they suggested improvements we hadn't even considered. Their attention to detail and willingness to solve problems made the entire process smooth.",
-  },
-  {
-    body: "Within weeks of launching our new digital campaigns, we noticed better-quality inquiries and stronger online engagement. Zegenx focused on results instead of just delivering reports.",
-  },
-  {
-    body: "What stood out was their responsiveness. Whenever we had questions or needed changes, the team was quick to respond and always offered practical solutions instead of complicated explanations.",
-  },
-  {
-    body: "Working with Zegenx felt like having an extension of our own team. From branding to development, every decision was made with our business goals in mind, and that made a real difference.",
-  },
-];
-
-const LEN = base.length;
+const MIN_TESTIMONIALS = 3;
+const LEN = testimonials.length;
 
 const CARD_W = 340;
 const GAP = 24;
@@ -66,34 +51,6 @@ function SplitWords({ text, start = 0, step = 18 }) {
 }
 
 /* -------------------------------------------------------
-   Star rating icon
-------------------------------------------------------- */
-
-const Stars = ({ isActive }) => (
-  <div className="flex gap-1 mb-4" aria-label="5 out of 5 stars" role="img">
-    {[...Array(5)].map((_, index) => (
-      <svg
-        key={index}
-        width="16"
-        height="16"
-        viewBox="0 0 20 20"
-        fill={isActive ? "#facc15" : "#c4b5fd"}
-        className={isActive ? "zx-star-on" : ""}
-        style={{
-          "--i": index,
-          transition: "transform 0.3s ease, fill 0.3s ease",
-          transitionDelay: `${index * 40}ms`,
-        }}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-      </svg>
-    ))}
-  </div>
-);
-
-/* -------------------------------------------------------
    Quote mark
 ------------------------------------------------------- */
 
@@ -122,7 +79,7 @@ const QuoteMark = ({ isActive }) => (
    Testimonials Section
 ------------------------------------------------------- */
 
-export default function TestimonialsSection() {
+function TestimonialsCarousel() {
   const [pos, setPos] = useState(BASE_POS + 2);
 
   const [hoverPaused, setHoverPaused] = useState(false);
@@ -484,17 +441,6 @@ export default function TestimonialsSection() {
           animation: zxQuoteIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
 
-        .zx-star-on {
-          transform-box: fill-box;
-          transform-origin: center;
-          animation:
-            zxStarPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both,
-            zxTwinkle 3.6s ease-in-out infinite;
-          animation-delay:
-            calc(var(--i) * 80ms + 150ms),
-            calc(var(--i) * 180ms + 1500ms);
-        }
-
         /* ---------- Arrows + dots ---------- */
 
         .zx-arrow-icon {
@@ -659,7 +605,6 @@ export default function TestimonialsSection() {
           .zx-glow,
           .zx-sweep,
           .zx-quote-on,
-          .zx-star-on,
           .zx-dot-on {
             animation: none !important;
           }
@@ -824,7 +769,7 @@ export default function TestimonialsSection() {
             />
 
             {positions.map((p) => {
-              const testimonial = base[mod(p)];
+              const testimonial = testimonials[mod(p)];
 
               const diff = p - pos;
 
@@ -918,8 +863,6 @@ export default function TestimonialsSection() {
                   <div className="relative flex flex-col h-full">
                     <QuoteMark isActive={isActive} />
 
-                    <Stars isActive={isActive} />
-
                     <p
                       className="
                           leading-relaxed
@@ -934,10 +877,25 @@ export default function TestimonialsSection() {
                       }}
                     >
                       {isActive ? (
-                        <SplitWords text={testimonial.body} start={220} />
+                        <SplitWords text={testimonial.quote} start={220} />
                       ) : (
-                        testimonial.body
+                        testimonial.quote
                       )}
+                    </p>
+
+                    <p
+                      className="mt-6 text-sm leading-5"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        color: isActive ? "#ffffff" : "#374151",
+                      }}
+                    >
+                      <span className="block font-semibold">
+                        {testimonial.name}
+                      </span>
+                      {[testimonial.role, testimonial.company]
+                        .filter(Boolean)
+                        .join(", ")}
                     </p>
 
                     {/* Bottom accent bar */}
@@ -1073,12 +1031,12 @@ export default function TestimonialsSection() {
         role="tablist"
         aria-label="Select a testimonial"
       >
-        {base.map((testimonial, index) => {
+        {testimonials.map((testimonial, index) => {
           const isActive = dotActive === index;
 
           return (
             <button
-              key={`dot-${index}`}
+              key={testimonial.name}
               type="button"
               role="tab"
               aria-selected={isActive}
@@ -1106,4 +1064,8 @@ export default function TestimonialsSection() {
       </div>
     </section>
   );
+}
+
+export default function TestimonialsSection() {
+  return LEN >= MIN_TESTIMONIALS ? <TestimonialsCarousel /> : null;
 }

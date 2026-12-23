@@ -6,6 +6,7 @@ import appdevelopmentHero from "../assets/custom-app-development.webp";
 import aidevelopmentHero from "../assets/AI-Development-Services.webp";
 import automatedtestingHero from "../assets/Automated-testing.webp";
 import lmsHero from "../assets/lms-web.webp";
+import itSupportHero from "../assets/it-consulting-support.webp";
 
 // Each service also carries its page content (audience, problems, process,
 // proof, faqs, related). Rules: describe only what ZeGenX genuinely offers,
@@ -28,10 +29,22 @@ const servicesData = [
       "ZeGenX provides ERP software development solutions tailored to business workflows, operational requirements, and reporting needs. We help businesses plan connected systems that centralize information, streamline processes, and support better operational visibility. Each solution is shaped around the organization's requirements and integration needs.",
 
     features: [
-      "Custom ERP Solutions",
-      "Business Process Automation",
-      "Workflow & Data Management",
-      "Reporting & Analytics",
+      {
+        title: "Custom ERP Solutions",
+        text: "Modules built around the way your teams work, starting with the workflows that matter most.",
+      },
+      {
+        title: "Business Process Automation",
+        text: "Approvals, notifications and routine updates that run without manual follow-up.",
+      },
+      {
+        title: "Workflow & Data Management",
+        text: "One shared record for orders, stock, customers and tasks, with access set by role.",
+      },
+      {
+        title: "Reporting & Analytics",
+        text: "Reports and dashboards drawn from live data instead of merged spreadsheets.",
+      },
     ],
 
     audience:
@@ -99,10 +112,22 @@ const servicesData = [
       "ZeGenX provides software testing and QA automation services to help businesses assess application quality and identify defects throughout development. Depending on project requirements, testing can cover automated checks, end-to-end workflows, and release validation to support more consistent software delivery.",
 
     features: [
-      "QA Automation",
-      "End-to-End Testing",
-      "Software Quality Assurance",
-      "Testing for Development & Releases",
+      {
+        title: "QA Automation",
+        text: "Repeatable checks for the workflows you test on every release.",
+      },
+      {
+        title: "End-to-End Testing",
+        text: "Complete user journeys, such as sign-up or checkout, tested as a customer would use them.",
+      },
+      {
+        title: "Software Quality Assurance",
+        text: "Test plans, defect tracking and clear reports your developers can act on.",
+      },
+      {
+        title: "Testing for Development & Releases",
+        text: "Checks timed to your release process, so problems surface before launch.",
+      },
     ],
 
     audience:
@@ -170,10 +195,22 @@ const servicesData = [
       "ZeGenX develops business websites and web applications tailored to organizational goals, user needs, and technical requirements. From business websites and e-commerce platforms to custom web applications, we focus on responsive experiences, practical functionality, integrations, and performance suited to each project.",
 
     features: [
-      "Business Website Development",
-      "Custom Web Applications",
-      "E-Commerce Development",
-      "Responsive & Performance-Focused Development",
+      {
+        title: "Business Website Development",
+        text: "Clear, structured sites that explain your offer and make it easy to enquire.",
+      },
+      {
+        title: "Custom Web Applications",
+        text: "Portals, dashboards and internal tools built for a specific process.",
+      },
+      {
+        title: "E-Commerce Development",
+        text: "Product catalogues, carts, checkout and payment integration.",
+      },
+      {
+        title: "Responsive & Performance-Focused Development",
+        text: "Layouts that work across screen sizes, with attention to loading speed.",
+      },
     ],
 
     audience:
@@ -241,10 +278,22 @@ const servicesData = [
       "ZeGenX helps businesses plan digital marketing activities around their audiences, services, and growth objectives. Depending on the engagement, services can include search engine optimization, content marketing, social media marketing, and paid advertising, supported by relevant campaign measurement and reporting.",
 
     features: [
-      "Search Engine Optimization",
-      "Content & Digital Marketing",
-      "Social Media Marketing",
-      "Paid Advertising Campaigns",
+      {
+        title: "Search Engine Optimization",
+        text: "Technical fixes, on-page improvements and content planned around what customers search for.",
+      },
+      {
+        title: "Content & Digital Marketing",
+        text: "Articles, landing pages and emails that follow a consistent plan.",
+      },
+      {
+        title: "Social Media Marketing",
+        text: "Content calendars, post creation and campaign planning for the channels your audience uses.",
+      },
+      {
+        title: "Paid Advertising Campaigns",
+        text: "Google and Meta campaigns with agreed budgets, targeting and conversion tracking.",
+      },
     ],
 
     audience:
@@ -312,10 +361,22 @@ const servicesData = [
       "ZeGenX helps businesses design user-focused digital experiences for websites, mobile applications, and digital products. Our design approach can include user flows, wireframes, interface design, prototypes, and design systems, aligned with the product's audience, brand, and technical requirements.",
 
     features: [
-      "UI/UX Design",
-      "Website Interface Design",
-      "Mobile App Design",
-      "Wireframes & Prototypes",
+      {
+        title: "UI/UX Design",
+        text: "User flows and interfaces designed around the tasks people need to finish.",
+      },
+      {
+        title: "Website Interface Design",
+        text: "Page layouts and reusable components that match your brand.",
+      },
+      {
+        title: "Mobile App Design",
+        text: "Screens and navigation designed for touch and for Android and iOS conventions.",
+      },
+      {
+        title: "Wireframes & Prototypes",
+        text: "Early layouts and clickable prototypes you can review before development.",
+      },
     ],
 
     audience:
@@ -383,10 +444,22 @@ const servicesData = [
       "ZeGenX helps businesses explore AI-powered applications, system integrations, and workflow automation based on practical business needs. Solutions are planned around the intended use case, available data, existing systems, and operational goals, with appropriate testing and human oversight where needed.",
 
     features: [
-      "Custom AI Solutions",
-      "Workflow Automation",
-      "AI-Powered Applications",
-      "AI & Business System Integration",
+      {
+        title: "Custom AI Solutions",
+        text: "Tools built for a defined use case, using the data you already have.",
+      },
+      {
+        title: "Workflow Automation",
+        text: "Repetitive steps such as data entry, routing and follow-ups handled automatically.",
+      },
+      {
+        title: "AI-Powered Applications",
+        text: "Assistants, search and document tools added to a new or existing product.",
+      },
+      {
+        title: "AI & Business System Integration",
+        text: "AI connected to your CRM, website or internal tools, with human review where needed.",
+      },
     ],
 
     audience:
@@ -454,10 +527,22 @@ const servicesData = [
       "ZeGenX helps businesses plan and develop mobile applications around user needs, product goals, and technical requirements. Depending on project scope, development can cover Android, iOS, or cross-platform applications, including interface design, core functionality, integrations, and testing.",
 
     features: [
-      "Android App Development",
-      "iOS App Development",
-      "Cross-Platform Applications",
-      "Mobile App Testing & Integration",
+      {
+        title: "Android App Development",
+        text: "Apps for Android phones and tablets, from first screens to store release.",
+      },
+      {
+        title: "iOS App Development",
+        text: "Apps for iPhone and iPad, prepared for App Store submission.",
+      },
+      {
+        title: "Cross-Platform Applications",
+        text: "One shared codebase for Android and iOS when it suits your features and budget.",
+      },
+      {
+        title: "Mobile App Testing & Integration",
+        text: "Device testing, plus connections to your backend, payments and other services.",
+      },
     ],
 
     audience:
@@ -525,10 +610,22 @@ const servicesData = [
       "ZeGenX helps educational institutions and businesses plan learning management systems around their training and administration requirements. Depending on the project scope, platforms can support course management, learner administration, assessments, and other learning features that fit the organization's needs.",
 
     features: [
-      "Custom LMS Development",
-      "Online Course Management",
-      "Learner & Assessment Management",
-      "Learning Platform Integrations",
+      {
+        title: "Custom LMS Development",
+        text: "A learning platform shaped around your courses, roles and administration.",
+      },
+      {
+        title: "Online Course Management",
+        text: "Create, organise and update courses, lessons and learning materials.",
+      },
+      {
+        title: "Learner & Assessment Management",
+        text: "Enrolments, quizzes, results and progress tracked in one place.",
+      },
+      {
+        title: "Learning Platform Integrations",
+        text: "Connections to tools such as payments, video or your existing business systems.",
+      },
     ],
 
     audience:
@@ -579,6 +676,93 @@ const servicesData = [
     ],
 
     heroImage: lmsHero,
+  },
+
+  // ============================================================
+  // IT CONSULTING, CLOUD, SECURITY AND SUPPORT
+  // ============================================================
+
+  {
+    slug: "it-consulting-support",
+
+    title: "Keep Your Systems Running With",
+
+    highlight: "IT Consulting & Support",
+
+    description:
+      "ZeGenX helps businesses plan cloud moves, improve website and application security, and maintain products after launch. We review what you use today, explain the options in plain language, and agree the work and support arrangement that fits your needs.",
+
+    features: [
+      {
+        title: "Cloud Migration & Hosting",
+        text: "A plan for moving websites, applications and data, including order of work and rollback.",
+      },
+      {
+        title: "Security Guidance",
+        text: "A review of access, updates, backups and common website risks, with prioritised fixes.",
+      },
+      {
+        title: "Maintenance & Support",
+        text: "Software updates, bug fixes and technical assistance under an agreed support plan.",
+      },
+      {
+        title: "Technology Planning",
+        text: "Practical advice on which tools to keep, replace or connect, and in what order.",
+      },
+    ],
+
+    audience:
+      "For businesses that need help choosing, securing or maintaining the technology they rely on.",
+    problems: [
+      "Hosting has grown over time and nobody is sure what runs where.",
+      "Updates and backups are irregular, or depend on one person.",
+      "You are considering a cloud move but the cost, risk and order of work are unclear.",
+      "Your website or application is live, but no one is responsible for maintaining it.",
+    ],
+    process: [
+      {
+        title: "Review",
+        text: "We look at your current systems, hosting, access and pain points.",
+      },
+      {
+        title: "Recommendations",
+        text: "We share prioritised options, with the trade-offs explained.",
+      },
+      {
+        title: "Implementation",
+        text: "We carry out the agreed changes in stages to limit disruption.",
+      },
+      {
+        title: "Ongoing support",
+        text: "We maintain and improve the setup if you choose a support plan.",
+      },
+    ],
+    proof: [],
+    faqs: [
+      {
+        q: "Can you support a website or application you did not build?",
+        a: "Often, yes. We review the code, hosting and access first, then confirm what we can support.",
+      },
+      {
+        q: "Which cloud provider should we use?",
+        a: "It depends on your application, budget, data location and in-house skills. We compare suitable options with you before recommending one.",
+      },
+      {
+        q: "What does a support plan cover?",
+        a: "Typically updates, bug fixes and technical assistance. The exact scope and response times are agreed in writing before the plan starts.",
+      },
+      {
+        q: "Can you guarantee our systems will never be breached?",
+        a: "No provider can. We focus on reducing common risks and on making recovery easier through access control, updates and backups.",
+      },
+    ],
+    related: [
+      "web-development-services",
+      "erp-software-development",
+      "automated-testing",
+    ],
+
+    heroImage: itSupportHero,
   },
 ];
 

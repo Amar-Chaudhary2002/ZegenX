@@ -1,6 +1,6 @@
 // Save as: src/data/serviceLinks.js
 //
-// One entry per service in the Services menu (8 total).
+// One entry per service in the Services menu (9 total).
 // - `slug` must match the /services/:slug route.
 // - Keywords are matched case-insensitively, longest phrase first.
 // - Plurals ("s" / "es") are matched automatically, so write the singular.
@@ -118,6 +118,17 @@ export const SERVICE_LINKS = [
       "ERP solution",
       "enterprise resource planning",
       "ERP",
+    ],
+  },
+  {
+    slug: "it-consulting-support",
+    description: "Cloud planning, security guidance, and ongoing maintenance.",
+    keywords: [
+      "IT consulting",
+      "cloud migration",
+      "cloud solution",
+      "website maintenance",
+      "software maintenance",
     ],
   },
   {

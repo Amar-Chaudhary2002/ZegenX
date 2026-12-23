@@ -52,6 +52,11 @@ const services = [
     to: "/services/erp-software-development",
   },
   {
+    title: "IT Consulting & Support",
+    desc: "Cloud, security guidance, and ongoing maintenance",
+    to: "/services/it-consulting-support",
+  },
+  {
     title: "LMS Solutions",
     desc: "Custom learning management systems and platforms",
     to: "/services/lms-solution",

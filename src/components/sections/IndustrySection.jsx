@@ -67,21 +67,6 @@ const PILLARS = [
   },
 ];
 
-const STATS = [
-  {
-    value: "24/7",
-    label: "Always evolving",
-  },
-  {
-    value: "∞",
-    label: "Possibilities explored",
-  },
-  {
-    value: "1:1",
-    label: "Customer-first focus",
-  },
-];
-
 function useReveal() {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
@@ -244,7 +229,7 @@ export default function IndustrySection() {
         </div>
 
         {/* =================================================
-            CLOSING STATEMENT + STATS
+            CLOSING STATEMENT
         ================================================== */}
 
         <div ref={statRef} className={`zx-foot ${statShown ? "zx-in" : ""}`}>
@@ -253,16 +238,6 @@ export default function IndustrySection() {
             adapting and exploring new possibilities — helping businesses grow,
             stay competitive and prepare for a smarter, more connected future.
           </p>
-
-          <div className="zx-stats" aria-label="ZeGenX industry statistics">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="zx-stat">
-                <span className="zx-stat-value">{stat.value}</span>
-
-                <span className="zx-stat-label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -583,7 +558,7 @@ export default function IndustrySection() {
         }
 
         /* =================================================
-           FOOTER / STATS
+           FOOTER
         ================================================== */
 
         .zx-foot {
@@ -604,74 +579,15 @@ export default function IndustrySection() {
           transform: none;
         }
 
-        @media (min-width: 860px) {
-          .zx-foot {
-            grid-template-columns: 1.4fr 1fr;
-          }
-        }
-
         .zx-foot-text {
           margin: 0;
+          max-width: 780px;
           font-family: var(--font-sans);
           font-weight: 400;
           font-size: 16px;
           line-height: 1.5;
           letter-spacing: 0;
           color: #16233a;
-        }
-
-        .zx-stats {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1rem;
-        }
-
-        .zx-stat {
-          padding: 0 0.4rem;
-          text-align: center;
-          border-left: 1px solid rgba(22, 35, 58, 0.12);
-        }
-
-        .zx-stat:first-child {
-          border-left: none;
-        }
-
-        .zx-stat-value {
-          display: block;
-          font-family: var(--font-sans);
-          font-weight: 600;
-          font-size: clamp(24px, 4vw, 32px);
-          background: linear-gradient(120deg, #0ea5b7, #7c5cff);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-
-        .zx-stat-label {
-          display: block;
-          margin-top: 0.35rem;
-          font-family: var(--font-sans);
-          font-size: 12px;
-          font-weight: 600;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #676767;
-          overflow-wrap: anywhere;
-        }
-
-        @media (max-width: 480px) {
-          .zx-stats {
-            gap: 0.5rem;
-          }
-
-          .zx-stat {
-            padding: 0 0.25rem;
-          }
-
-          .zx-stat-label {
-            font-size: 10.5px;
-            letter-spacing: 0.06em;
-          }
         }
 
         /* =================================================
