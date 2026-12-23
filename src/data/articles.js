@@ -131,6 +131,7 @@ import applicationMonitoringLogsMetricsTracescontent from "../assets/application
 import databaseDesignScalableApplicationscontent from "../assets/database_design_for_scalable_applications.webp";
 import dataGovernanceModernBusinessescontent from "../assets/data_governance_for_modern_businesses.webp";
 import businessDataWarehousecontent from "../assets/building_a_reliable_business_data_warehouse.webp";
+import dataMigrationWithoutDisruptioncontent  from "../assets/building_a_reliable_business_data_warehouse.webp";
 
 
 
@@ -265,6 +266,7 @@ import {
   databaseDesignScalableApplicationsContent,
   dataGovernanceModernBusinessesContent,
   businessDataWarehouseContent,
+  dataMigrationWithoutDisruptionContent ,
 
 } from "./articleContent";
 
@@ -2942,7 +2944,7 @@ export const articles = [
   indexable: true,
   content: digitalTechnologyPartnerGrowthContent,
 },
-<<<<<<< HEAD
+
 // ======================================saasPricingModelsContent=====================================
 {
   slug: "saas-pricing-models-sustainable-growth",
@@ -3173,10 +3175,25 @@ export const articles = [
   indexable: true,
   content: businessDataWarehouseContent,
 },
-//=============================================================================================
+//======================================dataMigrationWithoutDisruptionContent========================
+
+{
+  slug: "data-migration-without-disruption",
+  tag: "Data Migration",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "Data Migration Without Business Disruption",
+  excerpt: "Plan a controlled data migration with discovery, mapping, validation, rehearsals and post-launch monitoring.",
+  metaTitle: "Data Migration Without Business Disruption",
+  metaDescription: "Plan a controlled data migration with discovery, mapping, validation, rehearsals and post-launch monitoring.",
+  datePublished: "2026-12-23",
+  dateModified: "2026-12-23",
+  author: "ZeGenX",
+  img: dataMigrationWithoutDisruptioncontent ,
+  imgAlt: "Business data migration process showing data mapping, validation, system transfer and monitoring",
+  featured: false,
+  indexable: true,
+  content: dataMigrationWithoutDisruptionContent,
+},
 
 ];
-=======
-  ...generatedArticles,
-];
->>>>>>> 5930b8ced0366feae93ee3353175b0488ef33e5b
