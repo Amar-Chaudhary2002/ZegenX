@@ -26457,4 +26457,192 @@ export const dataMigrationWithoutDisruptionContent = [
     buttonLink: "/contact",
   },
 ];
+// ====================================masterDataManagementGrowingCompaniesContent====================================
+
+export const masterDataManagementGrowingCompaniesContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "Master Data Management for Growing Companies is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change.",
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters",
+  },
+  {
+    type: "p",
+    text: "For many organisations, master data management influences more than the technology team. It can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear.",
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution",
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software.",
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale",
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps.",
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap",
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once.",
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve",
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch.",
+  },
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Successful master data management depends on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap.",
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions",
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology.",
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan.",
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience.",
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective",
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements.",
+  },
+  {
+    type: "cta",
+    heading: "Planning a Better Master Data Management Strategy?",
+    text: "Connect with ZeGenX to explore digital solutions and integrations that improve data consistency, reduce duplication and support your business as it grows.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+
+// ====================================roboticProcessAutomationRightProcessesContent=============================
+export const roboticProcessAutomationRightProcessesContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "Robotic Process Automation: Finding the Right Processes is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change.",
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters",
+  },
+  {
+    type: "p",
+    text: "For many organisations, robotic process automation influences more than the technology team. It can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear.",
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution",
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software.",
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale",
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps.",
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap",
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once.",
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve",
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch.",
+  },
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Successful robotic process automation depends on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap.",
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions",
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology.",
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan.",
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience.",
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective",
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements.",
+  },
+  {
+    type: "cta",
+    heading: "Finding the Right Processes for Automation?",
+    text: "Connect with ZeGenX to explore workflow automation solutions that reduce repetitive work, improve operational efficiency and support your business requirements.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact",
+  },
+];
 

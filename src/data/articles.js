@@ -131,7 +131,9 @@ import applicationMonitoringLogsMetricsTracescontent from "../assets/application
 import databaseDesignScalableApplicationscontent from "../assets/database_design_for_scalable_applications.webp";
 import dataGovernanceModernBusinessescontent from "../assets/data_governance_for_modern_businesses.webp";
 import businessDataWarehousecontent from "../assets/building_a_reliable_business_data_warehouse.webp";
-import dataMigrationWithoutDisruptioncontent  from "../assets/building_a_reliable_business_data_warehouse.webp";
+import dataMigrationWithoutDisruptioncontent  from "../assets/data_migration_without_business_disruption.webp";
+import masterDataManagementGrowingCompaniescontent  from "../assets/master_data_management_for_growing_companies.webp";
+import roboticProcessAutomationRightProcessescontent  from "../assets/robotic_process_automation_finding_the_right_processes.webp";
 
 
 
@@ -267,6 +269,8 @@ import {
   dataGovernanceModernBusinessesContent,
   businessDataWarehouseContent,
   dataMigrationWithoutDisruptionContent ,
+  masterDataManagementGrowingCompaniesContent,
+  roboticProcessAutomationRightProcessesContent,
 
 } from "./articleContent";
 
@@ -3194,6 +3198,45 @@ export const articles = [
   featured: false,
   indexable: true,
   content: dataMigrationWithoutDisruptionContent,
+},
+// ======================================masterDataManagementForGrowingCompanies========================
+{
+  slug: "master-data-management-growing-companies",
+  tag: "Master Data Management",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "Master Data Management for Growing Companies",
+  excerpt: "Learn how master data management reduces duplicates and creates consistent core records across business systems.",
+  metaTitle: "Master Data Management for Growing Companies",
+  metaDescription: "Learn how master data management reduces duplicates and creates consistent core records across business systems.",
+  datePublished: "2026-12-24",
+  dateModified: "2026-12-24",
+  author: "ZeGenX",
+  img: masterDataManagementGrowingCompaniescontent,
+  imgAlt: "Master data management dashboard showing consistent customer, product and business records across connected systems",
+  featured: false,
+  indexable: true,
+  content: masterDataManagementGrowingCompaniesContent,
+},
+// ====================================roboticProcessAutomationRightProcessesContent========================
+
+{
+  slug: "robotic-process-automation-right-processes",
+  tag: "Robotic Process Automation",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "Robotic Process Automation: Finding the Right Processes",
+  excerpt: "Identify suitable processes for robotic process automation and assess controls, exceptions and return on investment.",
+  metaTitle: "Robotic Process Automation: Finding the Right Processes",
+  metaDescription: "Identify suitable processes for robotic process automation and assess controls, exceptions and return on investment.",
+  datePublished: "2026-12-24",
+  dateModified: "2026-12-24",
+  author: "ZeGenX",
+  img: roboticProcessAutomationRightProcessescontent,
+  imgAlt: "Robotic process automation workflow showing software bots handling repetitive business tasks across connected applications",
+  featured: false,
+  indexable: true,
+  content: roboticProcessAutomationRightProcessesContent,
 },
 
 ];
