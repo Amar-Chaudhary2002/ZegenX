@@ -26645,4 +26645,461 @@ export const roboticProcessAutomationRightProcessesContent = [
     buttonLink: "/contact",
   },
 ];
+// =========================================aiAgentsVsBusinessAutomationContent================================================
+export const aiAgentsVsBusinessAutomationContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "AI Agents vs Traditional Business Automation is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change.",
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters",
+  },
+  {
+    type: "p",
+    text: "For many organisations, AI agents vs business automation influences more than the technology team. It can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear.",
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution",
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software.",
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale",
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps.",
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap",
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once.",
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve",
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch.",
+  },
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Successful AI agents vs business automation depends on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap.",
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions",
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology.",
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan.",
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience.",
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective",
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements.",
+  },
+  {
+    type: "cta",
+    heading: "Choosing Between AI Agents and Business Automation?",
+    text: "Connect with ZeGenX to explore practical AI and workflow automation solutions that support your business processes, improve efficiency and meet your operational goals.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+// =================================responsibleAIAdoptionBusinessContent=====================================================
+export const responsibleAIAdoptionBusinessContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "Responsible AI Adoption in Business is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change.",
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters",
+  },
+  {
+    type: "p",
+    text: "For many organisations, responsible AI adoption influences more than the technology team. It can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear.",
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution",
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software.",
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale",
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps.",
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap",
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once.",
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve",
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch.",
+  },
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Successful responsible AI adoption depends on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap.",
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions",
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology.",
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan.",
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience.",
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective",
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements.",
+  },
+  {
+    type: "cta",
+    heading: "Planning a Responsible AI Adoption Strategy?",
+    text: "Connect with ZeGenX to explore AI solutions that balance business value, human oversight, data privacy and responsible technology implementation.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+// ======================================aiReadinessAssessmentCompaniesContent===============================================
 
+export const aiReadinessAssessmentCompaniesContent = [
+  {
+    type: "h2",
+    text: "Introduction",
+  },
+  {
+    type: "p",
+    text: "AI Readiness Assessment for Companies is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change.",
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters",
+  },
+  {
+    type: "p",
+    text: "For many organisations, AI readiness assessment influences more than the technology team. It can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear.",
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution",
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software.",
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale",
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps.",
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap",
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once.",
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve",
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch.",
+  },
+  {
+    type: "h2",
+    text: "Conclusion",
+  },
+  {
+    type: "p",
+    text: "Successful AI readiness assessment depends on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap.",
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions",
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology.",
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan.",
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience.",
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective",
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements.",
+  },
+  {
+    type: "cta",
+    heading: "Assessing Your Company's AI Readiness?",
+    text: "Connect with ZeGenX to evaluate your business requirements, data infrastructure and technology capabilities and create a practical roadmap for AI adoption.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact",
+  },
+];
+// ====================================intelligentDocumentProcessingOCRContent================================================
+export const intelligentDocumentProcessingOCRContent = [
+  {
+    type: "p",
+    text: "Intelligent Document Processing with OCR is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change."
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters"
+  },
+  {
+    type: "p",
+    text: "For many organisations, intelligent document processing influences more than the technology team. It can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear."
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution"
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software."
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale"
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps."
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap"
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once."
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve"
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch."
+  },
+  {
+    type: "h2",
+    text: "Conclusion"
+  },
+  {
+    type: "p",
+    text: "Successful intelligent document processing depends on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap."
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions"
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology."
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan."
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience."
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective"
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements."
+  },
+  {
+    type: "cta",
+    heading: "Planning an Intelligent Document Processing Solution?",
+    text: "Connect with ZeGenX to explore document automation, OCR integration and custom digital solutions that support your business workflows.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact"
+  }
+];
+// ==========================================recommendationEnginesEcommerceContent=====================================
+export const recommendationEnginesEcommerceContent = [
+  {
+    type: "p",
+    text: "Recommendation Engines for Ecommerce is increasingly relevant to organisations that want dependable digital operations and a better customer experience. As teams add tools, channels and data sources, disconnected processes can create delays, duplicated work and limited visibility. A thoughtful approach begins with the business problem—not with a technology purchase. The goal is to choose capabilities that support a measurable outcome and can be maintained as requirements change."
+  },
+  {
+    type: "h2",
+    text: "Why the Topic Matters"
+  },
+  {
+    type: "p",
+    text: "For many organisations, ecommerce recommendation engines influence more than the technology team. They can affect customer satisfaction, employee productivity, operating cost, risk and the ability to respond to change. A process that works at a small scale may become difficult when transaction volumes, users, locations or integrations increase. Reviewing the current workflow helps reveal where information is delayed, where manual effort is repeated and where ownership is unclear."
+  },
+  {
+    type: "h2",
+    text: "Assess Requirements Before Choosing a Solution"
+  },
+  {
+    type: "p",
+    text: "Start by documenting the people, tasks and decisions involved. Speak with the employees who use the process every day, as well as managers who rely on its results. Record the systems involved, the information exchanged, approval points, exceptions and reporting needs. Separate essential requirements from preferences. This prevents teams from selecting a platform because of an impressive feature list while overlooking practical needs such as permissions, accessibility, data export, support and integration with existing software."
+  },
+  {
+    type: "h2",
+    text: "Design for Integration, Security and Scale"
+  },
+  {
+    type: "p",
+    text: "A useful digital solution should fit into the wider technology environment. Define how data enters and leaves the system, which application is the source of truth and how errors will be handled. Apply role-based access, secure authentication, appropriate retention rules and regular backups. Consider performance under realistic workloads, not only during a small pilot. Document interfaces and operational responsibilities so the solution does not become dependent on one individual or undocumented manual steps."
+  },
+  {
+    type: "h2",
+    text: "Implementation Roadmap"
+  },
+  {
+    type: "p",
+    text: "Use a phased rollout. First establish a baseline and agree on success measures. Next validate the workflow with a small pilot group and representative data. Resolve usability issues, train users and prepare support guidance before expanding access. During launch, monitor errors, completion times, adoption and user feedback. Keep a rollback or contingency plan for changes that affect critical operations. A phased approach makes it easier to learn and reduces the risk of disrupting the whole organisation at once."
+  },
+  {
+    type: "h2",
+    text: "Measure Outcomes and Improve"
+  },
+  {
+    type: "p",
+    text: "Choose a small set of metrics linked to the original business problem. Depending on the use case, these may include processing time, error rate, cost per transaction, customer response time, adoption, data completeness or service availability. Review the measures with the people responsible for the process. If a metric does not change, investigate whether the technology is being used, whether the workflow itself needs redesign or whether the chosen measure does not reflect the intended outcome. Improvement should continue after launch."
+  },
+  {
+    type: "h2",
+    text: "Conclusion"
+  },
+  {
+    type: "p",
+    text: "Successful ecommerce recommendation engines depend on clear requirements, thoughtful implementation and ongoing measurement. Technology creates value when it makes a real process easier, safer or more reliable—not simply when a new tool is installed. ZeGenX helps businesses plan and build digital solutions, integrations and user experiences around practical operational goals. A focused discovery conversation can turn a broad idea into a prioritised, achievable roadmap."
+  },
+  {
+    type: "h2",
+    text: "Frequently Asked Questions"
+  },
+  {
+    type: "faq",
+    question: "What should a business do first?",
+    answer: "Begin with the business outcome and map the current process, users, systems and pain points before evaluating technology."
+  },
+  {
+    type: "faq",
+    question: "How can implementation risk be reduced?",
+    answer: "Use a limited pilot, validate representative data, train users, monitor results and keep a documented contingency plan."
+  },
+  {
+    type: "faq",
+    question: "How should success be measured?",
+    answer: "Choose baseline and target measures tied to the original objective, such as time, error rate, adoption, cost or customer experience."
+  },
+  {
+    type: "h2",
+    text: "ZeGenX Perspective"
+  },
+  {
+    type: "p",
+    text: "Need help turning this topic into a practical digital solution? ZeGenX can support discovery, UI/UX design, custom software development, integrations and ongoing improvement based on your business requirements."
+  },
+  {
+    type: "cta",
+    heading: "Planning an Ecommerce Recommendation Engine?",
+    text: "Connect with ZeGenX to explore ecommerce personalisation, product recommendation algorithms and custom digital solutions that improve product discovery.",
+    buttonText: "Contact ZeGenX",
+    buttonLink: "/contact"
+  }
+];

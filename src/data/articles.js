@@ -134,6 +134,11 @@ import businessDataWarehousecontent from "../assets/building_a_reliable_business
 import dataMigrationWithoutDisruptioncontent  from "../assets/data_migration_without_business_disruption.webp";
 import masterDataManagementGrowingCompaniescontent  from "../assets/master_data_management_for_growing_companies.webp";
 import roboticProcessAutomationRightProcessescontent  from "../assets/robotic_process_automation_finding_the_right_processes.webp";
+import aiAgentsVsBusinessAutomationcontent  from "../assets/ai_agents_vs_traditional_business_automation.webp";
+import responsibleAIAdoptionBusinesscontent  from "../assets/responsible_ai_adoption_in_business.webp";
+import aiReadinessAssessmentCompaniescontent  from "../assets/ai_readiness_assessment_for_companies.webp";
+import intelligentDocumentProcessingOCRcontent  from "../assets/intelligent_document_processing_with_ocr.webp";
+import recommendationEnginesEcommercecontent  from "../assets/recommendation_engines_for_ecommerce.webp";
 
 
 
@@ -271,6 +276,11 @@ import {
   dataMigrationWithoutDisruptionContent ,
   masterDataManagementGrowingCompaniesContent,
   roboticProcessAutomationRightProcessesContent,
+  aiAgentsVsBusinessAutomationContent,
+  responsibleAIAdoptionBusinessContent,
+  aiReadinessAssessmentCompaniesContent,
+  intelligentDocumentProcessingOCRContent,
+  recommendationEnginesEcommerceContent,
 
 } from "./articleContent";
 
@@ -3237,6 +3247,104 @@ export const articles = [
   featured: false,
   indexable: true,
   content: roboticProcessAutomationRightProcessesContent,
+},
+// ====================================aiAgentsVsBusinessAutomationContent========================
+
+{
+  slug: "ai-agents-vs-business-automation",
+  tag: "AI Automation",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "AI Agents vs Traditional Business Automation",
+  excerpt: "Compare rule-based automation and AI agents to decide which tasks need predictable workflows and which need flexible reasoning.",
+  metaTitle: "AI Agents vs Traditional Business Automation",
+  metaDescription: "Compare rule-based automation and AI agents to decide which tasks need predictable workflows and which need flexible reasoning.",
+  datePublished: "2026-12-27",
+  dateModified: "2026-12-27",
+  author: "ZeGenX",
+  img: aiAgentsVsBusinessAutomationcontent,
+  imgAlt: "Comparison of traditional rule-based business automation and AI agents handling flexible business workflows",
+  featured: false,
+  indexable: true,
+  content: aiAgentsVsBusinessAutomationContent,
+},
+// ====================================responsibleAIAdoptionBusinessContent========================
+
+{
+  slug: "responsible-ai-adoption-business",
+  tag: "AI Governance",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "Responsible AI Adoption in Business",
+  excerpt: "Explore practical governance principles for adopting AI with human oversight, privacy, security and measurable value.",
+  metaTitle: "Responsible AI Adoption in Business",
+  metaDescription: "Explore practical governance principles for adopting AI with human oversight, privacy, security and measurable value.",
+  datePublished: "2026-12-27",
+  dateModified: "2026-12-27",
+  author: "ZeGenX",
+  img: responsibleAIAdoptionBusinesscontent,
+  imgAlt: "Responsible AI governance dashboard showing human oversight, data privacy, security and AI risk management",
+  featured: false,
+  indexable: true,
+  content: responsibleAIAdoptionBusinessContent,
+},
+// =======================aiReadinessAssessmentCompaniesContent========================
+{
+  slug: "ai-readiness-assessment-companies",
+  tag: "AI Strategy",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "AI Readiness Assessment for Companies",
+  excerpt: "Assess business goals, data, skills, technology and governance before investing in AI initiatives.",
+  metaTitle: "AI Readiness Assessment for Companies",
+  metaDescription: "Assess business goals, data, skills, technology and governance before investing in AI initiatives.",
+  datePublished: "2026-12-27",
+  dateModified: "2026-12-27",
+  author: "ZeGenX",
+  img: aiReadinessAssessmentCompaniescontent,
+  imgAlt: "AI readiness assessment dashboard evaluating business goals, data quality, technology infrastructure, skills and governance",
+  featured: false,
+  indexable: true,
+  content: aiReadinessAssessmentCompaniesContent,
+},
+// ===================================intelligentDocumentProcessingOCRContent==============================================
+{
+  slug: "intelligent-document-processing-ocr",
+  tag: "Document Automation",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "Intelligent Document Processing with OCR",
+  excerpt: "Learn how OCR and intelligent document processing can extract information from forms, invoices and business documents.",
+  metaTitle: "Intelligent Document Processing with OCR",
+  metaDescription: "Learn how OCR and intelligent document processing can extract information from forms, invoices and business documents.",
+  datePublished: "2026-12-27",
+  dateModified: "2026-12-27",
+  author: "ZeGenX",
+  img: intelligentDocumentProcessingOCRcontent,
+  imgAlt: "Intelligent document processing system using OCR to extract information from invoices, forms and business documents",
+  featured: false,
+  indexable: true,
+  content: intelligentDocumentProcessingOCRContent,
+},
+// -========================================recommendationEnginesEcommerceContent=====================================
+
+{
+  slug: "recommendation-engines-ecommerce",
+  tag: "Ecommerce",
+  date: "Dec 2026",
+  read: "8 min",
+  title: "Recommendation Engines for Ecommerce",
+  excerpt: "Explore how product recommendation engines can improve discovery and relevance across ecommerce journeys.",
+  metaTitle: "Recommendation Engines for Ecommerce",
+  metaDescription: "Explore how product recommendation engines can improve discovery and relevance across ecommerce journeys.",
+  datePublished: "2026-12-27",
+  dateModified: "2026-12-27",
+  author: "ZeGenX",
+  img: recommendationEnginesEcommercecontent,
+  imgAlt: "Ecommerce recommendation engine displaying personalised product suggestions based on customer interests and shopping behaviour",
+  featured: false,
+  indexable: true,
+  content: recommendationEnginesEcommerceContent,
 },
 
 ];
