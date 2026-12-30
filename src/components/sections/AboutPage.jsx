@@ -10,11 +10,6 @@ const HERO_GRADIENT =
 const BODY_PX = "16px";
 const BTN_PX = "15px";
 
-const team = Array.from({ length: 4 }, () => ({
-  name: "John Doe",
-  role: "Founder of ZeGenX",
-}));
-
 const testimonials = [
   {
     name: "Oliver Davis",

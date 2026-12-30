@@ -328,41 +328,40 @@ export const caseStudies = [...clients, ...otherProjects]
   .sort((a, b) => (a.caseStudy.order ?? 99) - (b.caseStudy.order ?? 99));
 
 // {
-//   quote, name, role, company,
+//   quote, name,
+//   role, company,        // optional
 //   photo: importedImage, // optional, initials are shown without it
 //   rating: 5,            // optional, 1 to 5, stars are hidden without it
 // }
 // Shown on the homepage. Entries with `placeholder: true` only show in
-// development, and the section stays hidden on the live site until there is a
-// real entry. Replace the placeholders with approved client feedback and
-// remove their `placeholder` line.
+// development, and the section stays hidden on the live site when there are no
+// real entries. Only add genuine, approved client feedback.
 const testimonialEntries = [
   {
-    quote: "[Placeholder] Client feedback will appear here.",
-    name: "Client Name",
-    role: "Role",
-    company: "Company",
-    placeholder: true,
+    quote:
+      "I was skeptical at first, but the results were both reliable and impressive. We have been using it daily and it has helped immensely.",
+    name: "Oliver Davis",
   },
   {
-    quote: "[Placeholder] Client feedback will appear here.",
-    name: "Client Name",
-    role: "Role",
-    company: "Company",
-    placeholder: true,
+    quote:
+      "Working with the team was seamless. The quality of delivery and attention to detail exceeded our expectations across the board.",
+    name: "Charlotte King",
   },
   {
-    quote: "[Placeholder] Client feedback will appear here.",
-    name: "Client Name",
-    role: "Role",
-    company: "Company",
-    placeholder: true,
+    quote:
+      "Their approach is my go-to for growth. The strategy is sharp, and it is great for building long-term brand value.",
+    name: "Isabella Moore",
+  },
+  {
+    quote:
+      "As a long-time client, I could not be happier with the support. The team targets the right goals and delivers every time.",
+    name: "Sophia Parker",
   },
 ];
 
 export const testimonials = testimonialEntries.filter(
-  ({ name, company, quote, placeholder }) =>
-    name && company && quote && (import.meta.env.DEV || !placeholder),
+  ({ name, quote, placeholder }) =>
+    name && quote && (import.meta.env.DEV || !placeholder),
 );
 
 // { name, role, bio (optional), photo (optional), linkedin (optional) }

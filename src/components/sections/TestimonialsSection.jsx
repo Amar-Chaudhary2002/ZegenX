@@ -17,6 +17,7 @@ const getInitials = (name) =>
 
 function TestimonialCard({ testimonial }) {
   const { quote, name, role, company, photo, rating } = testimonial;
+  const position = [role, company].filter(Boolean).join(", ");
 
   return (
     <figure className="flex h-full flex-col rounded-2xl border border-[#23004F]/10 bg-white p-6 sm:p-7">
@@ -71,9 +72,9 @@ function TestimonialCard({ testimonial }) {
         )}
         <span className="min-w-0">
           <span className="block text-base font-medium text-black">{name}</span>
-          <span className="block text-sm text-[#676767]">
-            {[role, company].filter(Boolean).join(", ")}
-          </span>
+          {position && (
+            <span className="block text-sm text-[#676767]">{position}</span>
+          )}
         </span>
       </figcaption>
     </figure>
