@@ -31,3 +31,9 @@ __pycache__/
 *.njsproj
 *.sln
 *.sw?
+
+# Local Claude Code files
+.claude/
+
+# Original case study screenshots (may show personal details); use the WebP copies
+src/assets/case-study/*.png
