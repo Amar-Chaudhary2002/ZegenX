@@ -215,7 +215,7 @@ function Stat({ target, label }) {
    HERO
 ======================================================= */
 
-function Hero() {
+export function WorkHero() {
   return (
     <section
       className="relative w-full overflow-hidden"
@@ -230,10 +230,6 @@ function Hero() {
         }}
       />
 
-      {/* Slow aurora blobs: transform-only, GPU friendly */}
-      <div aria-hidden="true" className="wk-blob wk-blob-a" />
-      <div aria-hidden="true" className="wk-blob wk-blob-b" />
-
       {/* Navbar contrast band */}
       <div
         aria-hidden="true"
@@ -244,92 +240,26 @@ function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 lg:px-20 pt-40 sm:pt-44 md:pt-52 pb-14 sm:pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 lg:px-20 pt-36 sm:pt-44 md:pt-48 pb-10 sm:pb-14">
         <h1
           id="work-hero-heading"
           className="text-black max-w-4xl"
           style={{
             fontFamily: '"Helvetica Neue", sans-serif',
             fontWeight: 400,
-            fontSize: "clamp(36px, 7.5vw, 84px)",
+            fontSize: "clamp(40px, 6vw, 68px)",
             lineHeight: 1.02,
             letterSpacing: "-0.03em",
           }}
         >
-          <span className="wk-mask">
-            <span className="wk-line" style={{ "--d": "0ms" }}>
-              Everything you need,
-            </span>
-          </span>
-          <span className="wk-mask">
-            <span className="wk-line" style={{ "--d": "120ms" }}>
-              under one roof.
-            </span>
-          </span>
+          Our work
         </h1>
-
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-10">
-          <div className="wk-fade" style={{ "--d": "380ms" }}>
-            <p
-              className="text-[#676767] max-w-md leading-6 mb-8"
-              style={{ fontFamily: "var(--font-sans)", fontSize: "16px" }}
-            >
-              Nine services, one team. From the first sketch to long-term
-              growth, ZeGenX handles the full digital journey.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                to="/contact"
-                className="wk-btn inline-flex items-center gap-2 bg-black text-white font-medium px-7 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7B24C] focus-visible:ring-offset-2"
-                style={{ fontFamily: "var(--font-sans)", fontSize: "15px" }}
-              >
-                Start a Project
-                <span className="wk-btn-arrow">
-                  <Arrow />
-                </span>
-              </Link>
-              <a
-                href="#capabilities"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-black/15 text-black hover:border-[#23004F] hover:text-[#23004F] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7B24C] focus-visible:ring-offset-2"
-                style={{ fontFamily: "var(--font-sans)", fontSize: "15px" }}
-              >
-                Browse services
-              </a>
-            </div>
-          </div>
-
-          <div
-            className="wk-fade flex gap-10 sm:gap-14"
-            style={{ "--d": "520ms" }}
-          >
-            <Stat target={9} label="Services" />
-            <Stat target={3} label="Disciplines" />
-            <Stat target={1} label="Team" />
-          </div>
-        </div>
-      </div>
-
-      {/* Marquee ticker */}
-      <div
-        className="relative z-10 border-y border-[#23004F]/10 bg-white/60 backdrop-blur-sm overflow-hidden wk-marquee"
-        aria-hidden="true"
-      >
-        <div className="wk-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="wk-set">
-              {services.map((s) => (
-                <li key={`${copy}-${s.short}`} className="wk-chip">
-                  <span
-                    className="wk-dot"
-                    style={{ background: GROUPS[s.group].accent }}
-                  />
-                  {s.short}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+        <p
+          className="text-[#676767] mt-5 max-w-xl leading-7"
+          style={{ fontFamily: "var(--font-sans)", fontSize: "18px" }}
+        >
+          Apps and websites we have built, for our clients and for ourselves.
+        </p>
       </div>
     </section>
   );
@@ -442,7 +372,7 @@ function Spotlight({ service }) {
    CAPABILITY INDEX
 ======================================================= */
 
-function CapabilityIndex() {
+export function WorkServices() {
   const [filter, setFilter] = useState("All");
   const [activeTitle, setActiveTitle] = useState(services[0].title);
   const listRef = useRef(null);
@@ -470,7 +400,7 @@ function CapabilityIndex() {
   return (
     <section
       id="capabilities"
-      className="w-full bg-white px-5 sm:px-8 md:px-14 lg:px-20 py-16 sm:py-20 md:py-24 scroll-mt-24"
+      className="w-full bg-white px-5 sm:px-8 md:px-14 lg:px-20 py-14 sm:py-20 scroll-mt-24"
       aria-labelledby="capabilities-heading"
     >
       <div className="max-w-7xl mx-auto">
@@ -513,6 +443,40 @@ function CapabilityIndex() {
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+          <div>
+            <p
+              className="text-black"
+              style={{ fontFamily: "var(--font-sans)", fontSize: "20px" }}
+            >
+              Everything you need, under one roof.
+            </p>
+            <p
+              className="text-[#676767] max-w-md leading-6 mt-2 mb-6"
+              style={{ fontFamily: "var(--font-sans)", fontSize: "16px" }}
+            >
+              Nine services, one team. From the first sketch to long-term
+              growth, ZeGenX handles the full digital journey.
+            </p>
+            <Link
+              to="/contact"
+              className="wk-btn inline-flex items-center gap-2 bg-black text-white font-medium px-7 py-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E7B24C] focus-visible:ring-offset-2"
+              style={{ fontFamily: "var(--font-sans)", fontSize: "15px" }}
+            >
+              Start a Project
+              <span className="wk-btn-arrow">
+                <Arrow />
+              </span>
+            </Link>
+          </div>
+
+          <div className="flex gap-10 sm:gap-14">
+            <Stat target={9} label="Services" />
+            <Stat target={3} label="Disciplines" />
+            <Stat target={1} label="Team" />
           </div>
         </div>
 
@@ -590,16 +554,31 @@ function CapabilityIndex() {
 
           <Spotlight service={active} />
         </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* Closing CTA */}
-        <div className="mt-20 sm:mt-24 rounded-3xl bg-[#23004F] text-white px-7 sm:px-12 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-8 relative overflow-hidden">
+/* =======================================================
+   CALL BANNER
+======================================================= */
+
+export function WorkCallBanner() {
+  return (
+    <section
+      className="w-full bg-white px-5 sm:px-8 md:px-14 lg:px-20 pb-16 sm:pb-24"
+      aria-labelledby="work-call-heading"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="rounded-3xl bg-[#23004F] text-white px-7 sm:px-12 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-8 relative overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute -right-24 -top-24 w-72 h-72 rounded-full opacity-50 blur-3xl"
             style={{ background: "#7A4FCC" }}
           />
           <div className="relative">
-            <h3
+            <h2
+              id="work-call-heading"
               style={{
                 fontFamily: '"Helvetica Neue", sans-serif',
                 fontWeight: 400,
@@ -609,7 +588,7 @@ function CapabilityIndex() {
               }}
             >
               Not sure which service fits?
-            </h3>
+            </h2>
             <p
               className="mt-3 text-white/70 max-w-md leading-6"
               style={{ fontFamily: "var(--font-sans)", fontSize: "16px" }}
@@ -635,67 +614,13 @@ function CapabilityIndex() {
 }
 
 /* =======================================================
-   PAGE
+   SHARED STYLES
 ======================================================= */
 
-export default function WorkSection() {
+export function WorkStyles() {
   return (
-    <>
-      <Hero />
-      <CapabilityIndex />
-
-      <style>{`
-        /* ---------- Load sequence (runs once) ---------- */
-        .wk-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
-        .wk-line {
-          display: block;
-          transform: translateY(105%);
-          animation: wk-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-          animation-delay: var(--d, 0ms);
-        }
-        .wk-fade {
-          opacity: 0;
-          transform: translateY(14px);
-          animation: wk-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-          animation-delay: var(--d, 0ms);
-        }
-        @keyframes wk-rise { to { transform: translateY(0); } }
+    <style>{`
         @keyframes wk-in { to { opacity: 1; transform: translateY(0); } }
-
-        /* ---------- Aurora blobs ---------- */
-        .wk-blob {
-          position: absolute;
-          border-radius: 9999px;
-          filter: blur(70px);
-          pointer-events: none;
-          will-change: transform;
-        }
-        .wk-blob-a {
-          right: -8%; top: 12%; width: 480px; height: 480px;
-          background: radial-gradient(circle, #7A4FCC 0%, rgba(122,79,204,0) 70%);
-          opacity: 0.55;
-          animation: wk-drift-a 14s ease-in-out infinite;
-        }
-        .wk-blob-b {
-          right: 22%; bottom: -12%; width: 360px; height: 360px;
-          background: radial-gradient(circle, #E7B24C 0%, rgba(231,178,76,0) 70%);
-          opacity: 0.28;
-          animation: wk-drift-b 18s ease-in-out infinite;
-        }
-        @keyframes wk-drift-a { 50% { transform: translate3d(-60px, 40px, 0) scale(1.08); } }
-        @keyframes wk-drift-b { 50% { transform: translate3d(50px, -30px, 0) scale(1.12); } }
-
-        /* ---------- Marquee ---------- */
-        .wk-track { display: flex; width: max-content; animation: wk-scroll 38s linear infinite; }
-        .wk-marquee:hover .wk-track { animation-play-state: paused; }
-        .wk-set { display: flex; flex-shrink: 0; list-style: none; margin: 0; padding: 0; }
-        .wk-chip {
-          display: inline-flex; align-items: center; gap: 10px;
-          padding: 16px 28px; white-space: nowrap;
-          font-family: var(--font-sans); font-size: 15px; color: #23004F;
-        }
-        .wk-dot { width: 6px; height: 6px; border-radius: 9999px; }
-        @keyframes wk-scroll { to { transform: translate3d(-50%, 0, 0); } }
 
         /* ---------- Buttons ---------- */
         .wk-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
@@ -759,11 +684,10 @@ export default function WorkSection() {
 
         /* ---------- Reduced motion ---------- */
         @media (prefers-reduced-motion: reduce) {
-          .wk-line, .wk-fade, .wk-row { animation: none; opacity: 1; transform: none; }
-          .wk-blob, .wk-track, .wk-orbit span, .wk-swap { animation: none; }
+          .wk-row { animation: none; opacity: 1; transform: none; }
+          .wk-orbit span, .wk-swap { animation: none; }
           .wk-btn, .wk-btn-arrow, .wk-shift, .wk-rail, .wk-go { transition: none; }
         }
       `}</style>
-    </>
   );
 }
