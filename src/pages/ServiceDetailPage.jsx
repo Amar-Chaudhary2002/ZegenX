@@ -19,7 +19,6 @@ import { caseStudies } from "../data/clientProof";
 import { techStack } from "../data/delivery";
 import { headlineScreens } from "../data/homeShowcase";
 import servicesData from "../data/servicesData";
-import useOpenFromTop from "../hooks/useOpenFromTop";
 
 /* ---------- Section content. Each one receives its service and tone. ---------- */
 
@@ -236,8 +235,6 @@ function ServiceNotFound({ slug }) {
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const service = servicesData.find((item) => item.slug === slug);
-
-  useOpenFromTop();
 
   if (!service) return <ServiceNotFound slug={slug} />;
 

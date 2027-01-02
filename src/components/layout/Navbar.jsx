@@ -289,7 +289,8 @@ export default function Navbar() {
             MAIN NAVBAR ROW
             ====================================================== */}
 
-        <div className="flex items-center justify-between py-2 sm:py-2">
+        {/* The other 1rem of the navbar is its padding, accent and divider. */}
+        <div className="flex h-[calc(var(--navbar-height)-1rem)] items-center justify-between">
           {/* ====================================================
               LOGO
               ==================================================== */}

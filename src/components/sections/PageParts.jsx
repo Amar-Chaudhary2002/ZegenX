@@ -19,7 +19,9 @@ export function PageHero({ titleId, compact = false, children }) {
   return (
     <section
       className={`relative overflow-hidden bg-[#23004F] ${
-        compact ? "pb-12 pt-28" : "pb-16 pt-32 sm:pb-20 md:pb-24 md:pt-44"
+        compact
+          ? "pb-12 pt-[calc(var(--navbar-height)+2.25rem)]"
+          : "pb-16 pt-[calc(var(--navbar-height)+3.75rem)] sm:pb-20 md:pb-24 md:pt-[calc(var(--navbar-height)+6.25rem)]"
       } ${GUTTER}`}
       aria-labelledby={titleId}
     >

@@ -186,7 +186,7 @@ function Block({ block }) {
     case "h2":
       return (
         <h2
-          className="font-bold mt-12 mb-4 first:mt-0 scroll-mt-24"
+          className="font-bold mt-12 mb-4 first:mt-0"
           style={{
             fontFamily: '"Helvetica Neue", sans-serif',
             fontSize: "clamp(21px, 3.2vw, 28px)",
@@ -471,7 +471,7 @@ export default function BlogPostPage() {
 
       {/* ---- Hero ---- */}
 
-      <div className="w-full px-5 sm:px-8 md:px-14 pt-28 sm:pt-32 md:pt-16">
+      <div className="w-full px-5 sm:px-8 md:px-14 pt-[calc(var(--navbar-height)+2.75rem)] sm:pt-[calc(var(--navbar-height)+3.5rem)]">
         <div className="max-w-3xl mx-auto">
           <Link
             to="/insights"

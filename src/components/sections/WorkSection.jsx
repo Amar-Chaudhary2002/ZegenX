@@ -240,7 +240,7 @@ export function WorkHero() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 lg:px-20 pt-36 sm:pt-44 md:pt-48 pb-10 sm:pb-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-14 lg:px-20 pt-[calc(var(--navbar-height)+4.75rem)] sm:pt-[calc(var(--navbar-height)+6.5rem)] md:pt-[calc(var(--navbar-height)+7.25rem)] pb-10 sm:pb-14">
         <h1
           id="work-hero-heading"
           className="text-black max-w-4xl"
@@ -400,7 +400,7 @@ export function WorkServices() {
   return (
     <section
       id="capabilities"
-      className="w-full bg-white px-5 sm:px-8 md:px-14 lg:px-20 py-14 sm:py-20 scroll-mt-24"
+      className="w-full bg-white px-5 sm:px-8 md:px-14 lg:px-20 py-14 sm:py-20"
       aria-labelledby="capabilities-heading"
     >
       <div className="max-w-7xl mx-auto">

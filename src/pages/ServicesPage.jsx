@@ -11,7 +11,6 @@ import {
 import { MEASURE, TONES, toneAt } from "../components/sections/pageStyles";
 import { processSteps } from "../data/ourStory";
 import servicesData from "../data/servicesData";
-import useOpenFromTop from "../hooks/useOpenFromTop";
 
 function ServiceCard({ service, tone }) {
   const t = TONES[tone];
@@ -40,8 +39,6 @@ function ServiceCard({ service, tone }) {
 
 // The main page at /services. Each service has its own page at /services/:slug.
 export default function ServicesPage() {
-  useOpenFromTop();
-
   return (
     <main className="w-full" style={{ fontFamily: "var(--font-sans)" }}>
       <SEO

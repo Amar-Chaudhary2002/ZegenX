@@ -36,7 +36,7 @@ function NotFoundPage() {
         noindex
       />
 
-      <main className="w-full py-24 text-center">
+      <main className="w-full pb-24 pt-[calc(var(--navbar-height)+1.25rem)] text-center">
         <div className="mx-auto max-w-2xl px-6">
           <h1 className="mb-4 text-3xl font-semibold">Page Not Found</h1>
 

@@ -298,9 +298,8 @@ export default function InsightsSection() {
           px-5
           sm:px-8
           md:px-14
-          pt-28
-          sm:pt-32
-          md:pt-14
+          pt-[calc(var(--navbar-height)+2.75rem)]
+          sm:pt-[calc(var(--navbar-height)+3.5rem)]
           pb-10
           sm:pb-12
           md:pb-14

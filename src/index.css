@@ -41,6 +41,27 @@
   --bg-gy: 30%;
   --bg-ga: 0.55;
   --bg-sheen: -20%;
+
+  /* Height of the fixed navbar. The navbar takes its height from this, and so
+     does the space above page content and anchor targets. */
+  --navbar-height: 68px;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --navbar-height: 72px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --navbar-height: 76px;
+  }
+}
+
+/* Anything scrolled to (anchor links, focused fields) stops below the navbar. */
+html {
+  scroll-padding-top: calc(var(--navbar-height) + 1rem);
 }
 
 /* Allow native pull-to-refresh on mobile.

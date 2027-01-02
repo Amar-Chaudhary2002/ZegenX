@@ -43,9 +43,10 @@ function IndustryCard({ industry, tone }) {
   const { id, icon, name, problems, solutions, service } = industry;
 
   return (
+    // The scroll margin makes up for the 20px that zx-reveal moves the card.
     <li
       id={id}
-      className={`zx-reveal flex scroll-mt-28 flex-col rounded-2xl border p-6 transition-[translate,box-shadow,border-color] duration-300 hover:border-[#6B3FC0]/50 hover:shadow-[0_16px_32px_-16px_rgba(35,0,79,0.35)] motion-safe:hover:-translate-y-1 sm:p-7 ${t.card}`}
+      className={`zx-reveal flex scroll-mt-5 flex-col rounded-2xl border p-6 transition-[translate,box-shadow,border-color] duration-300 hover:border-[#6B3FC0]/50 hover:shadow-[0_16px_32px_-16px_rgba(35,0,79,0.35)] motion-safe:hover:-translate-y-1 sm:p-7 ${t.card}`}
     >
       <IconBadge icon={INDUSTRY_ICONS[icon]} />
       <h3 className={`mt-5 text-2xl ${t.heading}`}>{name}</h3>

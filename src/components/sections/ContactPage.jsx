@@ -204,7 +204,7 @@ function Field({ name, label, error, children }) {
         required: true,
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? errorId : undefined,
-        className: `block w-full scroll-mt-40 rounded-lg border bg-white px-4 py-3 text-base text-gray-900 transition-shadow focus:outline-none focus:ring-3 ${
+        className: `block w-full scroll-mt-17 rounded-lg border bg-white px-4 py-3 text-base text-gray-900 transition-shadow focus:outline-none focus:ring-3 ${
           error
             ? "border-red-600 focus:ring-red-600/20"
             : "border-gray-400 hover:border-gray-500 focus:border-[#23004F] focus:ring-[#23004F]/20"
@@ -326,7 +326,7 @@ export default function ContactPage() {
 
       {/* Hero: top padding clears the fixed navbar */}
       <section
-        className="relative overflow-hidden bg-[#23004F] px-5 pb-10 pt-30 text-center sm:px-8 md:pb-14 md:pt-39"
+        className="relative overflow-hidden bg-[#23004F] px-5 pb-10 pt-[calc(var(--navbar-height)+3.25rem)] text-center sm:px-8 md:pb-14 md:pt-[calc(var(--navbar-height)+5rem)]"
         aria-labelledby="contact-page-title"
       >
         <img

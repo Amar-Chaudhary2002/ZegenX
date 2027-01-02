@@ -303,7 +303,7 @@ export default function ClientWorkSection() {
       {caseStudies.length > 0 && (
         <section
           id="case-studies"
-          className="w-full scroll-mt-24 bg-white px-5 py-14 sm:px-8 sm:py-20 md:px-14 lg:px-20"
+          className="w-full bg-white px-5 py-14 sm:px-8 sm:py-20 md:px-14 lg:px-20"
           aria-labelledby="case-studies-heading"
           style={{ fontFamily: "var(--font-sans)" }}
         >
@@ -330,7 +330,7 @@ export default function ClientWorkSection() {
 
       <section
         id="clients"
-        className="w-full scroll-mt-24 bg-[#F7F4FC] px-5 py-14 sm:px-8 sm:py-20 md:px-14 lg:px-20"
+        className="w-full bg-[#F7F4FC] px-5 py-14 sm:px-8 sm:py-20 md:px-14 lg:px-20"
         aria-labelledby="clients-heading"
         style={{ fontFamily: "var(--font-sans)" }}
       >
