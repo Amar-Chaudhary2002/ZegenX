@@ -7,10 +7,11 @@ export const COMPANY = {
   phone: "+917235878241",
   phoneDisplay: "+91 7235878241",
   whatsapp: "917235878241",
+  xUrl: "https://x.com/zegenx",
   addressLines: [
-    "Nawadih, 8 Lane Road,",
-    "near Birsa Munda Park,",
-    "Dhanbad - 826001, Jharkhand",
+    "204, Royal Enclave, Parsi Panchayat Road,",
+    "Ambawadi Marg, Andheri East,",
+    "Mumbai - 400069",
   ],
 };
 

@@ -692,6 +692,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { CONTAINER, GUTTER } from "./pageStyles";
+
 const TITLE = "Technology & Digital Solutions for Growing Businesses";
 const TITLE_WORDS = TITLE.split(" ");
 
@@ -766,51 +768,6 @@ const hasFinePointer = () =>
 
 function HeroScene() {
   const stageRef = useRef(null);
-  const trafficRef = useRef(null);
-  const growthRef = useRef(null);
-
-  // Count-up numbers (direct DOM updates, so React never re-renders)
-  useEffect(() => {
-    const trafficEl = trafficRef.current;
-    const growthEl = growthRef.current;
-
-    if (!trafficEl || !growthEl) {
-      return undefined;
-    }
-
-    if (prefersReducedMotion()) {
-      trafficEl.textContent = (12480).toLocaleString("en-US");
-      growthEl.textContent = "72%";
-      return undefined;
-    }
-
-    const delay = 500;
-    const duration = 2000;
-    let start = null;
-    let raf = 0;
-
-    const tick = (now) => {
-      if (start === null) {
-        start = now;
-      }
-
-      const t = Math.min(1, Math.max(0, (now - start - delay) / duration));
-      const eased = 1 - Math.pow(1 - t, 3);
-
-      trafficEl.textContent = Math.round(12480 * eased).toLocaleString("en-US");
-      growthEl.textContent = `${Math.round(72 * eased)}%`;
-
-      if (t < 1) {
-        raf = requestAnimationFrame(tick);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(raf);
-    };
-  }, []);
 
   // Pointer parallax (desktop only; writes straight to each layer)
   useEffect(() => {
@@ -874,7 +831,7 @@ function HeroScene() {
       ref={stageRef}
       className="zs-stage"
       role="img"
-      aria-label="Animated preview of a ZeGenX analytics dashboard, mobile app, and code editor"
+      aria-label="Sample illustration of an analytics dashboard, a mobile app and a code editor"
     >
       <div className="zs-scene" aria-hidden="true">
         {/* ---------- Atmosphere ---------- */}
@@ -882,7 +839,8 @@ function HeroScene() {
         <div className="zs-blob zs-blob--gold" />
         <div className="zs-blob zs-blob--sky" />
 
-        {/* ---------- Main analytics card ---------- */}
+        {/* ---------- Main analytics card ----------
+            A drawing, not real data: keep figures out of this scene. */}
         <div
           className="zs-layer zs-l-main"
           data-d="12"
@@ -896,32 +854,11 @@ function HeroScene() {
                 <i />
               </span>
               <span className="zs-title">Website Traffic</span>
-              <span className="zs-live">
-                <b />
-                Live
-              </span>
+              <span className="zs-sample">Sample</span>
             </div>
 
             <div className="zs-stat">
-              <span className="zs-num" ref={trafficRef}>
-                0
-              </span>
-              <span className="zs-trend">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="100%"
-                  height="100%"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M7 17L17 7" />
-                  <path d="M8 7h9v9" />
-                </svg>
-                18.4%
-              </span>
+              <span className="zs-sk" />
             </div>
 
             <svg className="zs-chart" viewBox="0 0 300 110" fill="none">
@@ -1027,7 +964,6 @@ function HeroScene() {
                 <circle cx="50" cy="50" r="36" className="zs-ring-bar" />
               </svg>
               <div className="zs-ring-text">
-                <b ref={growthRef}>0%</b>
                 <span>Growth</span>
               </div>
             </div>
@@ -1060,7 +996,6 @@ function HeroScene() {
           <div className="zs-card zs-card--bars" style={{ "--in": "0.4s" }}>
             <div className="zs-bars-head">
               <span className="zs-title">Conversions</span>
-              <b className="zs-bars-num">4.8%</b>
             </div>
             <div className="zs-bars">
               {BARS.map((h, i) => (
@@ -1156,7 +1091,6 @@ function HeroScene() {
                 <path d="M12 19V5" />
                 <path d="M5 12l7-7 7 7" />
               </svg>
-              #1
             </span>
           </div>
         </div>
@@ -1166,7 +1100,7 @@ function HeroScene() {
           <div className="zs-card zs-chip zs-toast">
             <span className="zs-toast-dot" />
             <span className="zs-toast-text">
-              <b>+248 new leads</b>
+              <b>New message</b>
               <em>just now</em>
             </span>
           </div>
@@ -1387,85 +1321,87 @@ export default function Hero() {
           HERO CONTENT
           ======================================================== */}
 
-      <div className="zx-content">
-        {/* ======================================================
-            LEFT COLUMN
-            ====================================================== */}
+      <div className={`zx-content ${GUTTER}`}>
+        <div className={`zx-columns ${CONTAINER}`}>
+          {/* ======================================================
+              LEFT COLUMN
+              ====================================================== */}
 
-        <div ref={copyRef} className="zx-copy">
-          {/* Orbit rings behind the headline */}
-          <div className="zx-orbit" aria-hidden="true">
-            <span className="zx-ring zx-ring--a" />
-            <span className="zx-ring zx-ring--b" />
-            <span className="zx-core" />
-          </div>
+          <div ref={copyRef} className="zx-copy">
+            {/* Orbit rings behind the headline */}
+            <div className="zx-orbit" aria-hidden="true">
+              <span className="zx-ring zx-ring--a" />
+              <span className="zx-ring zx-ring--b" />
+              <span className="zx-core" />
+            </div>
 
-          <h1 id="hero-title" className="zx-title">
-            {/* Full text stays in the DOM for screen readers and SEO */}
-            <span className="zx-sr">{TITLE}</span>
+            <h1 id="hero-title" className="zx-title">
+              {/* Full text stays in the DOM for screen readers and SEO */}
+              <span className="zx-sr">{TITLE}</span>
 
-            <span className="zx-words" aria-hidden="true">
-              {TITLE_WORDS.map((word, index) => (
-                <span key={`${word}-${index}`}>
-                  <span className="zx-w">
-                    <span className="zx-wi" style={{ "--i": index }}>
-                      {word}
+              <span className="zx-words" aria-hidden="true">
+                {TITLE_WORDS.map((word, index) => (
+                  <span key={`${word}-${index}`}>
+                    <span className="zx-w">
+                      <span className="zx-wi" style={{ "--i": index }}>
+                        {word}
+                      </span>
                     </span>
+                    {index < TITLE_WORDS.length - 1 ? " " : null}
                   </span>
-                  {index < TITLE_WORDS.length - 1 ? " " : null}
-                </span>
-              ))}
-            </span>
-          </h1>
+                ))}
+              </span>
+            </h1>
 
-          <div className="zx-rule" aria-hidden="true">
-            <span className="zx-rule-dot" />
+            <div className="zx-rule" aria-hidden="true">
+              <span className="zx-rule-dot" />
+            </div>
+
+            <p className="zx-sub">
+              ZeGenX helps businesses build, optimize, and scale with web
+              development, custom software, AI solutions, mobile applications, and
+              digital marketing.
+            </p>
+
+            {/* ====================================================
+                CALL TO ACTIONS
+                ==================================================== */}
+
+            <div className="zx-cta">
+              <Link to="/contact" className="zx-btn zx-btn--gold zx-cta-1">
+                <span className="zx-btn-label">Schedule a call</span>
+                <svg
+                  className="zx-btn-arrow"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M13 6l6 6-6 6" />
+                </svg>
+              </Link>
+
+              <Link to="/work" className="zx-btn zx-btn--ghost zx-cta-2">
+                View our work
+              </Link>
+            </div>
           </div>
 
-          <p className="zx-sub">
-            ZeGenX helps businesses build, optimize, and scale with web
-            development, custom software, AI solutions, mobile applications, and
-            digital marketing.
-          </p>
+          {/* ======================================================
+              RIGHT COLUMN: animated scene
+              (an empty placeholder keeps the layout stable until
+              the scene mounts, so nothing jumps)
+              ====================================================== */}
 
-          {/* ====================================================
-              CALL TO ACTIONS
-              ==================================================== */}
-
-          <div className="zx-cta">
-            <Link to="/contact" className="zx-btn zx-btn--gold zx-cta-1">
-              <span className="zx-btn-label">Get started</span>
-              <svg
-                className="zx-btn-arrow"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="M13 6l6 6-6 6" />
-              </svg>
-            </Link>
-
-            <Link to="/work" className="zx-btn zx-btn--ghost zx-cta-2">
-              View our work
-            </Link>
+          <div className="zx-visual">
+            {sceneReady ? <HeroScene /> : <div className="zs-stage" />}
           </div>
-        </div>
-
-        {/* ======================================================
-            RIGHT COLUMN: animated scene
-            (an empty placeholder keeps the layout stable until
-            the scene mounts, so nothing jumps)
-            ====================================================== */}
-
-        <div className="zx-visual">
-          {sceneReady ? <HeroScene /> : <div className="zs-stage" />}
         </div>
       </div>
 
@@ -1742,15 +1678,15 @@ const STYLES = `
 
     flex: 1;
     width: 100%;
-    max-width: 1320px;
+    display: flex;
 
-    margin: 0 auto;
+    padding-top: clamp(104px, 14vh, 140px);
+    padding-bottom: clamp(40px, 6vh, 72px);
+  }
 
-    padding:
-      clamp(104px, 14vh, 140px)
-      clamp(20px, 5vw, 72px)
-      clamp(40px, 6vh, 72px);
-
+  /* Sides and width come from GUTTER and CONTAINER, like the navbar. */
+  .zx-columns {
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1.15fr;
     align-items: center;
@@ -2394,82 +2330,25 @@ const STYLES = `
     background: var(--gold);
   }
 
-  .zs-live {
+  .zs-sample {
     margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: calc(var(--u) * 0.7);
-    font-size: calc(var(--u) * 1.5);
+    font-size: calc(var(--u) * 1.7);
     font-weight: 600;
-    color: var(--gold-dk);
-    background: rgba(231, 178, 76, 0.16);
+    color: #7A5208;
+    background: rgba(231, 178, 76, 0.2);
     padding: calc(var(--u) * 0.5) calc(var(--u) * 1.3);
     border-radius: 999px;
   }
 
-  .zs-live b {
-    position: relative;
-    width: calc(var(--u) * 0.9);
-    height: calc(var(--u) * 0.9);
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  /* ping ring uses transform + opacity only (no box-shadow animation) */
-  .zs-live b::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--gold);
-    animation: zsPing 1.8s ease-out infinite;
-  }
-
-  @keyframes zsPing {
-    0% {
-      transform: scale(1);
-      opacity: 0.6;
-    }
-    100% {
-      transform: scale(2.6);
-      opacity: 0;
-    }
-  }
-
   .zs-stat {
     display: flex;
-    align-items: baseline;
-    gap: calc(var(--u) * 1.4);
-  }
-
-  .zs-num {
-    font-family:
-      "Cormorant Garamond",
-      Georgia,
-      serif;
-    font-size: calc(var(--u) * 6);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
-    min-width: calc(var(--u) * 17);
-  }
-
-  .zs-trend {
-    display: inline-flex;
     align-items: center;
-    gap: calc(var(--u) * 0.3);
-    font-size: calc(var(--u) * 1.6);
-    font-weight: 600;
-    color: #1E8E5A;
-    background: rgba(30, 142, 90, 0.12);
-    padding: calc(var(--u) * 0.5) calc(var(--u) * 1.1);
-    border-radius: 999px;
+    height: calc(var(--u) * 6);
   }
 
-  .zs-trend svg {
-    width: calc(var(--u) * 1.6);
-    height: calc(var(--u) * 1.6);
+  .zs-stat .zs-sk {
+    width: 32%;
+    height: calc(var(--u) * 2.2);
   }
 
   .zs-chart {
@@ -2656,15 +2535,10 @@ const STYLES = `
     line-height: 1.1;
   }
 
-  .zs-ring-text b {
-    font-size: calc(var(--u) * 3.6);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
   .zs-ring-text span {
-    font-size: calc(var(--u) * 1.4);
-    color: rgba(18, 34, 74, 0.5);
+    font-size: calc(var(--u) * 1.9);
+    font-weight: 600;
+    color: rgba(18, 34, 74, 0.82);
   }
 
   .zs-rows {
@@ -2722,12 +2596,6 @@ const STYLES = `
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-  }
-
-  .zs-bars-num {
-    font-size: calc(var(--u) * 2.2);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
   }
 
   .zs-bars {
@@ -3018,7 +2886,7 @@ const STYLES = `
      ====================================================== */
 
   @media (max-width: 1100px) and (min-width: 901px) {
-    .zx-content {
+    .zx-columns {
       grid-template-columns: 1fr 1.05fr;
       gap: clamp(20px, 3vw, 40px);
     }
@@ -3034,12 +2902,14 @@ const STYLES = `
 
   @media (max-width: 900px) {
     .zx-content {
+      padding-top:
+        clamp(96px, 15vh, 140px);
+    }
+
+    .zx-columns {
       grid-template-columns: 1fr;
 
       gap: clamp(28px, 5vw, 44px);
-
-      padding-top:
-        clamp(96px, 15vh, 140px);
 
       text-align: left;
     }
@@ -3143,7 +3013,6 @@ const STYLES = `
     .zs-blob,
     .zs-layer,
     .zs-card,
-    .zs-live b::after,
     .zs-line,
     .zs-area,
     .zs-end,
@@ -3178,10 +3047,6 @@ const STYLES = `
     }
 
     .zs-travel {
-      display: none;
-    }
-
-    .zs-live b::after {
       display: none;
     }
 
