@@ -251,7 +251,12 @@ export default function Navbar() {
                 onMouseEnter={handleServicesEnter}
                 onMouseLeave={handleServicesLeave}
                 onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                  // Safari does not focus links on click, so relatedTarget is null
+                  // there. Closing then would lose the click on a menu item.
+                  if (
+                    event.relatedTarget &&
+                    !event.currentTarget.contains(event.relatedTarget)
+                  ) {
                     closeDesktopServices();
                   }
                 }}
