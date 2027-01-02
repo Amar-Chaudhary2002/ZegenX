@@ -1,6 +1,13 @@
+import SEO from "../components/SEO";
+
 export default function TermsPage() {
   return (
     <main className="w-full bg-white pt-32 sm:pt-36 md:pt-40 pb-16 sm:pb-20 px-5 sm:px-8 md:px-14 lg:px-20">
+      <SEO
+        title="Terms and Conditions | ZeGenX Solutions"
+        description="Read the terms for using the ZeGenX website and services, including client responsibilities, payments, intellectual property and liability."
+        path="/terms-and-conditions"
+      />
       <div className="max-w-4xl mx-auto">
         <h1
           className="text-[#23004F] mb-2"

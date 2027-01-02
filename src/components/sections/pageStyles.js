@@ -1,4 +1,4 @@
-// Shared layout and colours for the Our Story and Industry pages.
+// Shared layout and colours for the home, Our Story and Industry pages.
 
 export const CONTAINER = "mx-auto max-w-7xl";
 export const GUTTER = "px-5 sm:px-8 md:px-14 lg:px-20";

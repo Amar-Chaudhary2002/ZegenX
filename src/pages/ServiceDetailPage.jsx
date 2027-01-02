@@ -1,324 +1,353 @@
-import { useParams, Link } from "react-router-dom";
-import servicesData from "../data/servicesData";
-import { pageSeo } from "../data/pageSeo";
-import { SERVICE_LINKS } from "../data/serviceLinks";
-import ServiceHero from "../components/ServiceHero";
+import { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
+import { Check } from "lucide-react";
+
 import SEO from "../components/SEO";
-import Breadcrumbs from "../components/layout/Breadcrumbs";
+import FaqList from "../components/sections/FaqList";
+import {
+  ArrowLink,
+  ClosingCta,
+  IconBadge,
+  PageHero,
+  PageSection,
+  PrimaryButton,
+  ProjectCard,
+  SecondaryButton,
+  StepList,
+} from "../components/sections/PageParts";
+import { MEASURE, TONES, toneAt } from "../components/sections/pageStyles";
+import { caseStudies } from "../data/clientProof";
+import { techStack } from "../data/delivery";
+import { headlineScreens } from "../data/homeShowcase";
+import servicesData from "../data/servicesData";
 
-export default function ServiceDetailPage() {
-  const { slug } = useParams();
+/* ---------- Section content. Each one receives its service and tone. ---------- */
 
-  // Find the requested service.
-  const service = servicesData.find((item) => item.slug === slug);
+function Challenges({ service, tone }) {
+  const t = TONES[tone];
 
-  // Handle invalid service URLs.
-  if (!service) {
-    return (
-      <>
-        <SEO
-          title="Service Not Found | ZeGenX Solutions"
-          description="The requested ZeGenX Solutions service could not be found."
-          path={`/services/${slug || ""}`}
-          noindex
-        />
+  return (
+    <ul className="grid gap-x-12 sm:grid-cols-2">
+      {service.problems.map((problem) => (
+        <li
+          key={problem}
+          className={`zx-reveal border-t py-5 text-base leading-7 ${t.line} ${t.body}`}
+        >
+          {problem}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-        <main className="w-full py-24 text-center">
-          <div className="mx-auto max-w-2xl px-6">
-            <h1 className="mb-4 text-3xl font-semibold">Service Not Found</h1>
+function Offers({ service, tone }) {
+  const t = TONES[tone];
 
-            <p className="mb-6 text-gray-500">
-              Sorry, we couldn't find the service you're looking for.
-            </p>
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {service.offers.map(({ title, text }) => (
+        <li
+          key={title}
+          className={`zx-reveal rounded-2xl border p-6 ${t.card}`}
+        >
+          <h3 className={`text-xl font-medium ${t.heading}`}>{title}</h3>
+          <p className={`mt-2 text-base leading-7 ${t.body}`}>{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-            <Link to="/" className="text-[#2E7BEE] underline">
-              Back to Home
-            </Link>
-          </div>
-        </main>
-      </>
-    );
-  }
+function Process({ service, tone }) {
+  return (
+    <StepList steps={service.process} tone={tone} columns="lg:grid-cols-4" />
+  );
+}
 
-  // Derive the canonical path from the existing service slug.
-  const canonicalPath = `/services/${service.slug}`;
+// Only tools that are also listed in delivery.js are shown.
+const getTechnologies = (service) =>
+  techStack
+    .map(({ group, items }) => ({
+      group,
+      items: items.filter((item) => service.technologies.includes(item)),
+    }))
+    .filter(({ items }) => items.length > 0);
 
-  // Page-specific SEO configuration and page content.
-  const seo = pageSeo?.[service.slug] || {};
-  const content = service;
+function Technologies({ service, tone }) {
+  const t = TONES[tone];
 
-  const completeServiceName = [service.title, service.highlight]
-    .filter(Boolean)
-    .join(" ");
+  return (
+    <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {getTechnologies(service).map(({ group, items }) => (
+        <div
+          key={group}
+          className={`zx-reveal rounded-2xl border p-6 ${t.card}`}
+        >
+          <dt className={`text-xl font-medium ${t.heading}`}>{group}</dt>
+          <dd className={`mt-3 text-base leading-7 ${t.body}`}>
+            <ul>
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
-  const seoTitle = seo.title || `${completeServiceName} | ZeGenX Solutions`;
+const getProjects = (service) =>
+  caseStudies.filter(({ name }) => service.projects.includes(name));
 
-  const seoDescription =
-    seo.description ||
-    service.description ||
-    `Explore ${completeServiceName} from ZeGenX Solutions.`;
-
-  const serviceType = seo.serviceType || service.highlight || service.title;
-
-  // Keep breadcrumbs consistent with the actual routes.
-  const breadcrumbs = [
-    { name: "Home", path: "/" },
-    { name: completeServiceName, path: canonicalPath },
-  ];
-
-  // Related services follow the internal-link map in servicesData.js.
-  const mappedServices = (content.related || [])
-    .map((relatedSlug) =>
-      servicesData.find((item) => item.slug === relatedSlug),
-    )
-    .filter(Boolean);
-
-  const relatedServices = mappedServices.length
-    ? mappedServices
-    : servicesData.filter((item) => item.slug !== service.slug).slice(0, 3);
-
-  const shortDescription = (item) =>
-    SERVICE_LINKS.find((link) => link.slug === item.slug)?.description ||
-    item.description;
-
-  const hasProof = Array.isArray(content.proof) && content.proof.length > 0;
+function Projects({ service, tone }) {
+  const projects = getProjects(service);
+  const columns = ["", "", "lg:grid-cols-2", "lg:grid-cols-3"][projects.length];
 
   return (
     <>
+      <ul className={`grid gap-5 ${columns}`}>
+        {projects.map((project) => {
+          // The cropped home page screens leave out customer and account data.
+          const screen = headlineScreens.find(
+            ({ name }) => name === project.name,
+          );
+
+          return (
+            <ProjectCard
+              key={project.name}
+              project={project}
+              label={project.caseStudy.label}
+              image={screen && { ...screen, width: 540, height: 850 }}
+              wide={projects.length === 1}
+              tone={tone}
+            />
+          );
+        })}
+      </ul>
+      <ArrowLink to="/work" tone={tone} className="mt-8">
+        {projects.length === 1
+          ? "Read the full case study"
+          : "Read the full case studies"}
+      </ArrowLink>
+    </>
+  );
+}
+
+function Faqs({ service }) {
+  return (
+    <div className="max-w-4xl">
+      <FaqList faqs={service.faqs} />
+    </div>
+  );
+}
+
+function OtherServices({ service, tone }) {
+  const t = TONES[tone];
+
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {servicesData
+        .filter(({ slug }) => slug !== service.slug)
+        .map(({ slug, name, icon, tagline }) => (
+          <li key={slug}>
+            <Link
+              to={`/services/${slug}`}
+              className={`zx-reveal flex h-full items-start gap-4 rounded-2xl border p-5 transition-[translate,border-color] duration-300 hover:border-[#E7B24C] focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:hover:-translate-y-1 ${t.card} ${t.focus}`}
+            >
+              <IconBadge icon={icon} />
+              <span>
+                <span className={`block text-lg font-medium ${t.heading}`}>
+                  {name}
+                </span>
+                <span className={`mt-1 block text-base leading-6 ${t.body}`}>
+                  {tagline}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
+/* ---------- Page order ---------- */
+
+const getSections = (service) =>
+  [
+    {
+      id: "challenges",
+      title: "Challenges we help solve",
+      intro: service.audience,
+      Content: Challenges,
+    },
+    {
+      id: "offer",
+      title: "What we offer",
+      intro:
+        "Some examples of what we can do. The exact scope depends on your project.",
+      Content: Offers,
+    },
+    { id: "process", title: "How we work", Content: Process },
+    {
+      id: "technologies",
+      title: "Technologies",
+      intro:
+        "We choose the tools for each project based on your requirements and the systems you already use.",
+      show: getTechnologies(service).length > 0,
+      Content: Technologies,
+    },
+    {
+      id: "work",
+      title: "Our work",
+      show: getProjects(service).length > 0,
+      Content: Projects,
+    },
+    { id: "faqs", title: "Common questions", Content: Faqs },
+    { id: "other-services", title: "Other services", Content: OtherServices },
+  ].filter(({ show = true }) => show);
+
+function ServiceNotFound({ slug }) {
+  return (
+    <main style={{ fontFamily: "var(--font-sans)" }}>
       <SEO
-        title={seoTitle}
-        description={seoDescription}
-        path={canonicalPath}
-        breadcrumbs={breadcrumbs}
+        title="Service Not Found | ZeGenX Solutions"
+        description="The requested ZeGenX Solutions service could not be found."
+        path={`/services/${slug}`}
+        noindex
+      />
+      <PageHero titleId="service-title">
+        <h1 id="service-title" className="text-4xl text-white">
+          Service not found
+        </h1>
+        <p className="mb-8 mt-4 text-lg text-white/85">
+          Sorry, we couldn&apos;t find the service you&apos;re looking for.
+        </p>
+        <PrimaryButton to="/" tone="dark">
+          Back to Home
+        </PrimaryButton>
+      </PageHero>
+    </main>
+  );
+}
+
+// The one template for every page at /services/:slug. Its text is in
+// src/data/servicesData.js.
+export default function ServiceDetailPage() {
+  const { slug } = useParams();
+  const service = servicesData.find((item) => item.slug === slug);
+
+  // Browsers return to the old scroll position after a refresh. These pages
+  // should open from the top instead.
+  useEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
+  if (!service) return <ServiceNotFound slug={slug} />;
+
+  const { name, intro, image, features, seo } = service;
+  const path = `/services/${slug}`;
+  const sections = getSections(service);
+
+  return (
+    // The key resets the open question when moving between services.
+    <main
+      key={slug}
+      className="w-full"
+      style={{ fontFamily: "var(--font-sans)" }}
+    >
+      <SEO
+        title={seo.title}
+        description={seo.description}
+        path={path}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name, path },
+        ]}
         serviceSchema={{
-          name: completeServiceName,
-          serviceType,
-          description: seoDescription,
-          serviceId: service.slug,
-          // Remove this line if ZeGenX does not serve clients worldwide.
-          areaServed: "Worldwide",
+          name,
+          serviceType: seo.serviceType,
+          description: seo.description,
         }}
       />
 
-      <main>
-        <Breadcrumbs items={breadcrumbs} />
-
-        {/* Hero */}
-        <ServiceHero
-          title={service.title}
-          highlight={service.highlight}
-          description={service.description}
-          features={service.features}
-          heroImage={service.heroImage}
-        />
-
-        {/* Customer problem */}
-        {content.problems?.length > 0 && (
-          <section className="py-16">
-            <div className="mx-auto max-w-7xl px-6">
-              <div className="max-w-3xl">
-                <h2 className="mb-4 text-3xl font-semibold">
-                  Challenges We Help Solve
-                </h2>
-
-                {content.audience && (
-                  <p className="mb-8 leading-7 text-gray-600">
-                    {content.audience}
-                  </p>
-                )}
-              </div>
-
-              <ul className="grid gap-6 sm:grid-cols-2">
-                {content.problems.map((problem) => (
-                  <li
-                    key={problem}
-                    className="rounded-xl border border-gray-200 p-6 leading-7 text-gray-700"
-                  >
-                    {problem}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {/* Deliverables */}
-        <section className="bg-gray-50 py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="max-w-3xl">
-              <h2 className="mb-4 text-3xl font-semibold">
-                What&apos;s Included in Our {serviceType} Services
-              </h2>
-
-              <p className="mb-8 leading-7 text-gray-600">
-                Explore the key capabilities of our {serviceType} services. The
-                scope and deliverables are aligned with your business
-                objectives, project requirements, and technical needs.
-              </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {service.features.map((feature) => (
-                <div
-                  key={feature}
-                  className="rounded-xl border border-gray-200 bg-white p-6"
-                >
-                  <h3 className="text-lg font-semibold">{feature}</h3>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Process */}
-        {content.process?.length > 0 && (
-          <section className="py-16">
-            <div className="mx-auto max-w-7xl px-6">
-              <h2 className="mb-8 text-3xl font-semibold">
-                How We Work on {serviceType} Projects
-              </h2>
-
-              <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {content.process.map((step, index) => (
-                  <li
-                    key={step.title}
-                    className="rounded-xl border border-gray-200 p-6"
-                  >
-                    <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#2E7BEE] text-sm font-semibold text-white">
-                      {index + 1}
-                    </span>
-
-                    <h3 className="mb-2 text-lg font-semibold">{step.title}</h3>
-
-                    <p className="text-sm leading-6 text-gray-600">
-                      {step.text}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
-        )}
-
-        {/* Proof: shows real case studies only; otherwise links to Work */}
-        <section className="bg-gray-50 py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <h2 className="mb-4 text-3xl font-semibold">Our Work</h2>
-
-            {hasProof ? (
-              <div className="grid gap-6 md:grid-cols-3">
-                {content.proof.map((item) => (
-                  <Link
-                    key={item.title}
-                    to={item.to}
-                    className="rounded-xl border border-gray-200 bg-white p-6 transition hover:shadow-md"
-                  >
-                    <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
-                    <p className="text-sm leading-6 text-gray-600">
-                      {item.text}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <p className="max-w-3xl leading-7 text-gray-600">
-                See examples of our projects on the{" "}
-                <Link to="/work" className="text-[#2E7BEE] underline">
-                  Work page
-                </Link>
-                .
-              </p>
-            )}
-          </div>
-        </section>
-
-        {/* FAQs (plain <details>, so the answers stay in the page HTML) */}
-        {content.faqs?.length > 0 && (
-          <section className="py-16">
-            <div className="mx-auto max-w-4xl px-6">
-              <h2 className="mb-8 text-3xl font-semibold">
-                {serviceType} FAQs
-              </h2>
-
-              <div className="space-y-4">
-                {content.faqs.map((faq) => (
-                  <details
-                    key={faq.q}
-                    className="rounded-xl border border-gray-200 p-5"
-                  >
-                    <summary className="cursor-pointer text-lg font-semibold">
-                      {faq.q}
-                    </summary>
-
-                    <p className="mt-3 leading-7 text-gray-600">{faq.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Related services and articles */}
-        <section className="bg-gray-50 py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <h2 className="mb-8 text-3xl font-semibold">
-              Explore Related Services
-            </h2>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              {relatedServices.map((item) => (
-                <Link
-                  key={item.slug}
-                  to={`/services/${item.slug}`}
-                  className="rounded-xl border border-gray-200 bg-white p-6 transition hover:shadow-md"
-                >
-                  <h3 className="mb-2 text-lg font-semibold">
-                    {item.highlight || item.title}
-                  </h3>
-
-                  <p className="text-sm leading-6 text-gray-600">
-                    {shortDescription(item)}
-                  </p>
-
-                  <span className="mt-4 inline-block text-sm font-medium text-[#2E7BEE]">
-                    Explore Service →
-                  </span>
-                </Link>
-              ))}
-            </div>
-
-            <p className="mt-8 text-gray-600">
-              Want to learn more? Read our{" "}
-              <Link to="/insights" className="text-[#2E7BEE] underline">
-                latest insights and articles
-              </Link>
-              .
-            </p>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="py-16">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <h2 className="mb-4 text-3xl font-semibold">
-              Discuss Your Project With ZeGenX
-            </h2>
-
-            <p className="mb-6 leading-7 text-gray-600">
-              Tell us about your business requirements and the solution you want
-              to build. Our team can discuss the scope and suitable next steps
-              for your project.
-            </p>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center rounded-lg bg-[#2E7BEE] px-6 py-3 font-medium text-white transition hover:opacity-90"
+      <PageHero titleId="service-title" compact>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h1
+              id="service-title"
+              className="text-balance text-white"
+              style={{
+                fontFamily: "var(--font-garamond)",
+                fontSize: "clamp(38px, 4.2vw, 60px)",
+                lineHeight: 1.08,
+                letterSpacing: "-0.02em",
+              }}
             >
-              Discuss Your Project
-            </Link>
+              {name}
+            </h1>
+            <p
+              className={`mt-4 text-base leading-7 text-white/85 sm:text-lg ${MEASURE}`}
+            >
+              {intro}
+            </p>
+            <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {features.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-2.5 text-base leading-6 text-white"
+                >
+                  <Check
+                    size={20}
+                    className="mt-0.5 shrink-0 text-[#E7B24C]"
+                    aria-hidden="true"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <PrimaryButton to="/contact" tone="dark">
+                Schedule a call
+              </PrimaryButton>
+              <SecondaryButton to="/work" tone="dark">
+                View our work
+              </SecondaryButton>
+            </div>
           </div>
-        </section>
-      </main>
-    </>
+
+          <img
+            src={image.src}
+            alt={image.alt}
+            fetchPriority="high"
+            className="aspect-3/2 w-full rounded-2xl object-cover"
+          />
+        </div>
+      </PageHero>
+
+      {sections.map(({ id, title, intro: text, Content }, index) => (
+        <PageSection
+          key={id}
+          id={id}
+          title={title}
+          intro={text}
+          tone={toneAt(index)}
+        >
+          <Content service={service} tone={toneAt(index)} />
+        </PageSection>
+      ))}
+
+      <ClosingCta
+        title="Let's talk about your project"
+        text="Tell us what you need and we will talk through the scope and next steps."
+        button="Contact Us"
+        tone={toneAt(sections.length)}
+      />
+    </main>
   );
 }

@@ -1,6 +1,13 @@
+import SEO from "../components/SEO";
+
 export default function PrivacyPolicyPage() {
   return (
     <main className="w-full bg-white pt-32 sm:pt-36 md:pt-40 pb-16 sm:pb-20 px-5 sm:px-8 md:px-14 lg:px-20">
+      <SEO
+        title="Privacy Policy | ZeGenX Solutions"
+        description="Read what information ZeGenX collects through this website, how we use and protect it, and how to ask us to correct or delete it."
+        path="/privacy-policy"
+      />
       <div className="max-w-4xl mx-auto">
         <h1
           className="text-[#23004F] mb-2"

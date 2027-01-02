@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { Helmet } from "react-helmet-async";
 
 /*
@@ -95,6 +96,24 @@ function breadcrumbUrl(path = "/") {
   return `${SITE_URL}${normalizePath(path)}`;
 }
 
+/**
+ * Put the page's description in the one description tag from index.html, so a
+ * page never has two. The default text returns when the page closes.
+ */
+function useMetaDescription(description) {
+  useLayoutEffect(() => {
+    const tag = document.querySelector('meta[name="description"]');
+    if (!tag || !description) return undefined;
+
+    const defaultDescription = tag.content;
+    tag.content = description;
+
+    return () => {
+      tag.content = defaultDescription;
+    };
+  }, [description]);
+}
+
 /*
  * ============================================================
  * SEO COMPONENT
@@ -111,6 +130,8 @@ export default function SEO({
   articleSchema = null,
   noindex = false,
 }) {
+  useMetaDescription(description);
+
   /*
    * ==========================================================
    * NORMALIZED URLS
@@ -227,12 +248,6 @@ export default function SEO({
           provider: {
             "@id": `${SITE_URL}/#organization`,
           },
-
-          ...(serviceSchema.areaServed
-            ? {
-                areaServed: serviceSchema.areaServed,
-              }
-            : {}),
         }
       : null;
 
@@ -330,7 +345,7 @@ export default function SEO({
 
       <title>{title}</title>
 
-      {description && <meta name="description" content={description} />}
+      {/* The description is set by useMetaDescription above. */}
 
       <meta name="robots" content={robotsContent} />
 

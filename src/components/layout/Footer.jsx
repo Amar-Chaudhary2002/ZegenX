@@ -1,6 +1,8 @@
 
 import { Link } from "react-router-dom";
 
+import servicesData from "../../data/servicesData";
+
 import zegenxLogo from "../../assets/logo.webp";
 import whatsappIcon from "../../assets/whatsaap.webp";
 import instagramIcon from "../../assets/instagram.webp";
@@ -24,40 +26,10 @@ const quickLinks = [
 // SERVICES
 // ============================================================
 
-const services = [
-  {
-    label: "AI Development Services",
-    to: "/services/ai-development-services",
-  },
-  {
-    label: "Automated Testing",
-    to: "/services/automated-testing",
-  },
-  {
-    label: "Custom App Development",
-    to: "/services/custom-app-development",
-  },
-  {
-    label: "Design Services",
-    to: "/services/design-services",
-  },
-  {
-    label: "Digital Marketing",
-    to: "/services/digital-marketing-services",
-  },
-  {
-    label: "ERP Software Development",
-    to: "/services/erp-software-development",
-  },
-  {
-    label: "LMS Solutions",
-    to: "/services/lms-solution",
-  },
-  {
-    label: "Web Development Services",
-    to: "/services/web-development-services",
-  },
-];
+const services = servicesData.map(({ slug, name }) => ({
+  label: name,
+  to: `/services/${slug}`,
+}));
 
 // ============================================================
 // CONTACT

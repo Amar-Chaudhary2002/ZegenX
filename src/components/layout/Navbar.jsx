@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 import zegenxLogo from "../../assets/zegenx-logo.webp";
+import services from "../../data/servicesData";
 
 // ============================================================
 // PRIMARY NAVIGATION
@@ -16,71 +18,54 @@ const navLinks = [
   { label: "Our Story", to: "/our-story" },
 ];
 
-// ============================================================
-// SERVICES
-// ============================================================
-
-const services = [
-  {
-    title: "AI Development Services",
-    desc: "Custom AI solutions, automation, and intelligent applications",
-    to: "/services/ai-development-services",
-  },
-  {
-    title: "Automated Testing",
-    desc: "QA automation, end-to-end testing, and continuous quality",
-    to: "/services/automated-testing",
-  },
-  {
-    title: "Custom App Development",
-    desc: "Android, iOS, and scalable mobile applications",
-    to: "/services/custom-app-development",
-  },
-  {
-    title: "Design Services",
-    desc: "UI/UX, website, mobile app, and product design",
-    to: "/services/design-services",
-  },
-  {
-    title: "Digital Marketing",
-    desc: "SEO, performance marketing, and social media",
-    to: "/services/digital-marketing-services",
-  },
-  {
-    title: "ERP Software Development",
-    desc: "Custom ERP solutions for business operations",
-    to: "/services/erp-software-development",
-  },
-  {
-    title: "LMS Solutions",
-    desc: "Custom learning management systems and platforms",
-    to: "/services/lms-solution",
-  },
-  {
-    title: "Web Development Services",
-    desc: "Business websites, e-commerce, and web applications",
-    to: "/services/web-development-services",
-  },
-];
+const MENU_FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23004F]";
 
 // ============================================================
-// SERVICE ICON
+// SERVICES MENU PARTS
 // ============================================================
 
-function ServiceIcon() {
+function ServiceLink({ service, onSelect }) {
+  const { slug, name, tagline, icon: Icon } = service;
+
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className="w-5 h-5"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
+    <NavLink
+      to={`/services/${slug}`}
+      onClick={onSelect}
+      className={({ isActive }) =>
+        `flex items-start gap-3 rounded-xl p-3 transition-colors duration-200 hover:bg-[#F7F4FC] ${MENU_FOCUS} ${
+          isActive ? "bg-[#F7F4FC]" : ""
+        }`
+      }
     >
-      <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" />
-    </svg>
+      <span
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E7B24C] text-[#23004F]"
+        aria-hidden="true"
+      >
+        <Icon size={20} />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-base font-medium leading-6 text-[#23004F]">
+          {name}
+        </span>
+        <span className="block text-sm leading-5 text-[#4B4B57]">
+          {tagline}
+        </span>
+      </span>
+    </NavLink>
+  );
+}
+
+function TalkToUs({ onSelect, className = "" }) {
+  return (
+    <Link
+      to="/contact"
+      onClick={onSelect}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#E7B24C] px-6 py-2.5 text-base font-medium text-black transition-colors hover:bg-[#F4D79A] ${MENU_FOCUS} ${className}`}
+    >
+      Talk to us
+      <ArrowRight size={18} aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -94,7 +79,17 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
+  const { pathname } = useLocation();
+  const onServicePage = pathname.startsWith("/services/");
+
+  const navRef = useRef(null);
+  const servicesButtonRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const closeTimer = useRef(null);
+
+  // True when a click, tap or key press opened the Services menu. It then
+  // stays open when the mouse moves away, unlike a menu opened by hovering.
+  const pinned = useRef(false);
 
   // ==========================================================
   // SCROLL STATE
@@ -132,26 +127,48 @@ export default function Navbar() {
   // DESKTOP SERVICES DROPDOWN
   // ==========================================================
 
-  const handleServicesEnter = () => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-    }
-
+  const openServices = () => {
+    clearTimeout(closeTimer.current);
     setServicesOpen(true);
   };
 
-  const handleServicesLeave = () => {
-    closeTimer.current = setTimeout(() => {
-      setServicesOpen(false);
-    }, 150);
+  const closeDesktopServices = () => {
+    clearTimeout(closeTimer.current);
+    pinned.current = false;
+    setServicesOpen(false);
   };
 
-  const closeDesktopServices = () => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-    }
+  const handleServicesEnter = (event) => {
+    if (event.pointerType === "mouse") openServices();
+  };
 
-    setServicesOpen(false);
+  const handleServicesLeave = (event) => {
+    if (event.pointerType !== "mouse" || pinned.current) return;
+
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 150);
+  };
+
+  const handleServicesClick = () => {
+    // Hovering has already opened the menu for mouse users, so their first
+    // click keeps it open instead of closing it.
+    if (servicesOpen && pinned.current) {
+      closeDesktopServices();
+    } else {
+      openServices();
+      pinned.current = true;
+    }
+  };
+
+  const handleServicesBlur = (event) => {
+    // Safari does not focus links on click, so relatedTarget is null there.
+    // Closing then would lose the click on a menu item.
+    if (
+      event.relatedTarget &&
+      !event.currentTarget.contains(event.relatedTarget)
+    ) {
+      closeDesktopServices();
+    }
   };
 
   // ==========================================================
@@ -164,16 +181,60 @@ export default function Navbar() {
   };
 
   const toggleMobileMenu = () => {
-    setOpen((current) => {
-      const nextState = !current;
-
-      if (!nextState) {
-        setMobileServicesOpen(false);
-      }
-
-      return nextState;
-    });
+    if (open) closeMobileMenu();
+    else setOpen(true);
   };
+
+  // Choosing the page you are already on does not change the route, so go to
+  // the top here.
+  const handleSelect = () => {
+    closeDesktopServices();
+    closeMobileMenu();
+    window.scrollTo(0, 0);
+  };
+
+  // ==========================================================
+  // CLOSE ON ESCAPE OR OUTSIDE CLICK
+  // ==========================================================
+
+  useEffect(() => {
+    if (!open && !servicesOpen) return undefined;
+
+    const closeAll = () => {
+      clearTimeout(closeTimer.current);
+      pinned.current = false;
+      setServicesOpen(false);
+      setOpen(false);
+      setMobileServicesOpen(false);
+    };
+
+    const onPointerDown = (event) => {
+      const menu = servicesOpen
+        ? servicesButtonRef.current.parentElement
+        : navRef.current;
+
+      if (!menu.contains(event.target)) closeAll();
+    };
+
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+
+      // Return focus to the button, so it is not lost in the closed menu.
+      if (navRef.current.contains(document.activeElement)) {
+        const button = open ? menuButtonRef.current : servicesButtonRef.current;
+        button.focus();
+      }
+      closeAll();
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, servicesOpen]);
 
   // ==========================================================
   // RENDER
@@ -181,6 +242,7 @@ export default function Navbar() {
 
   return (
     <nav
+      ref={navRef}
       aria-label="Primary navigation"
       className={`zx-nav fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-1 pb-1 backdrop-blur-md transition-all duration-500 ${
         scrolled
@@ -248,32 +310,27 @@ export default function Navbar() {
               <li
                 key={link.label}
                 className="relative"
-                onMouseEnter={handleServicesEnter}
-                onMouseLeave={handleServicesLeave}
-                onBlur={(event) => {
-                  // Safari does not focus links on click, so relatedTarget is null
-                  // there. Closing then would lose the click on a menu item.
-                  if (
-                    event.relatedTarget &&
-                    !event.currentTarget.contains(event.relatedTarget)
-                  ) {
-                    closeDesktopServices();
-                  }
-                }}
+                onPointerEnter={handleServicesEnter}
+                onPointerLeave={handleServicesLeave}
+                onBlur={handleServicesBlur}
               >
                 <button
+                  ref={servicesButtonRef}
                   type="button"
-                  aria-haspopup="true"
+                  onClick={handleServicesClick}
                   aria-expanded={servicesOpen}
-                  className={`relative flex items-center gap-1.5 py-1 text-sm lg:text-[0.95rem] transition-colors duration-200 hover:text-[#0E1233] group ${
-                    servicesOpen
+                  aria-controls="desktop-services-menu"
+                  aria-current={onServicePage ? "true" : undefined}
+                  className={`relative flex cursor-pointer items-center gap-1.5 py-1 text-sm lg:text-[0.95rem] transition-colors duration-200 hover:text-[#0E1233] ${
+                    onServicePage
                       ? "text-[#0E1233] font-semibold"
-                      : "text-[#0E1233]/65 font-normal"
+                      : servicesOpen
+                        ? "text-[#0E1233] font-normal"
+                        : "text-[#0E1233]/65 font-normal"
                   }`}
                   style={{
                     fontFamily: "var(--font-sans)",
                   }}
-                  onFocus={handleServicesEnter}
                 >
                   Services
                   <svg
@@ -290,12 +347,12 @@ export default function Navbar() {
                   >
                     <path d="M6 9l6 6 6-6" />
                   </svg>
-                  <span
-                    className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#F2A93B] transition-all duration-300 ${
-                      servicesOpen ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
-                    aria-hidden="true"
-                  />
+                  {onServicePage && (
+                    <span
+                      className="absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-[#F2A93B]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </button>
 
                 {/* ==================================================
@@ -304,68 +361,30 @@ export default function Navbar() {
 
                 <div
                   id="desktop-services-menu"
-                  className={`absolute left-1/2 -translate-x-1/2 top-full pt-4 transition-all duration-300 ease-out ${
+                  className={`absolute left-1/2 top-full -translate-x-1/2 pt-4 duration-200 ease-out motion-reduce:transition-none ${
                     servicesOpen
-                      ? "opacity-100 translate-y-0 pointer-events-auto"
-                      : "opacity-0 -translate-y-2 pointer-events-none"
+                      ? "visible translate-y-0 opacity-100 transition-[opacity,translate]"
+                      : "invisible -translate-y-2 opacity-0 transition-[opacity,translate,visibility]"
                   }`}
-                  onMouseEnter={handleServicesEnter}
-                  onMouseLeave={handleServicesLeave}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  <div className="w-140 lg:w-160 rounded-2xl border border-[#0E1233]/8 bg-white shadow-[0_20px_50px_rgba(14,18,51,0.14)] p-5">
-                    <div className="grid grid-cols-2 gap-1.5">
+                  <div className="max-h-[calc(100vh-6rem)] w-140 overflow-y-auto rounded-2xl border border-[#23004F]/10 bg-white p-4 shadow-[0_20px_50px_rgba(35,0,79,0.18)] lg:w-172">
+                    <ul className="grid grid-cols-2 gap-1">
                       {services.map((service) => (
-                        <Link
-                          key={service.to}
-                          to={service.to}
-                          onClick={closeDesktopServices}
-                          className="group/item flex items-start gap-3 rounded-xl p-3 transition-colors duration-200 hover:bg-[#F6F7FB]"
-                        >
-                          <span
-                            className="mt-0.5 shrink-0 flex items-center justify-center w-9 h-9 rounded-lg bg-[#F6F7FB] text-[#0E1233]/70 transition-colors duration-200 group-hover/item:bg-[#F2A93B] group-hover/item:text-white"
-                            aria-hidden="true"
-                          >
-                            <ServiceIcon />
-                          </span>
-
-                          <span className="min-w-0">
-                            <span
-                              className="block text-sm text-[#0E1233] font-medium"
-                              style={{
-                                fontFamily: "var(--font-sans)",
-                              }}
-                            >
-                              {service.title}
-                            </span>
-
-                            <span
-                              className="block text-xs text-[#0E1233]/50 mt-0.5 leading-snug"
-                              style={{
-                                fontFamily: "var(--font-sans)",
-                              }}
-                            >
-                              {service.desc}
-                            </span>
-                          </span>
-                        </Link>
+                        <li key={service.slug}>
+                          <ServiceLink
+                            service={service}
+                            onSelect={handleSelect}
+                          />
+                        </li>
                       ))}
-                    </div>
+                    </ul>
 
-                    {/* ==================================================
-                        CONTACT CTA
-                        ================================================== */}
-
-                    <div className="mt-3 pt-3 border-t border-[#0E1233]/8 flex items-end">
-                      <Link
-                        to="/contact"
-                        onClick={closeDesktopServices}
-                        className="text-xs font-medium text-[#0E1233] hover:underline underline-offset-4"
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                        }}
-                      >
-                        Talk to us →
-                      </Link>
+                    <div className="mt-3 flex items-center justify-between gap-4 border-t border-[#23004F]/10 px-3 pt-4">
+                      <p className="text-base text-[#4B4B57]">
+                        Not sure which service you need?
+                      </p>
+                      <TalkToUs onSelect={handleSelect} className="shrink-0" />
                     </div>
                   </div>
                 </div>
@@ -376,7 +395,7 @@ export default function Navbar() {
                   to={link.to}
                   end={link.to === "/"}
                   className={({ isActive }) =>
-                    `relative py-1 text-sm lg:text-[0.95rem] transition-colors duration-200 hover:text-[#0E1233] group ${
+                    `relative py-1 text-sm lg:text-[0.95rem] transition-colors duration-200 hover:text-[#0E1233] ${
                       isActive
                         ? "text-[#0E1233] font-semibold"
                         : "text-[#0E1233]/65 font-normal"
@@ -390,12 +409,12 @@ export default function Navbar() {
                     <>
                       {link.label}
 
-                      <span
-                        className={`absolute left-0 -bottom-0.5 h-0.5 rounded-full bg-[#F2A93B] transition-all duration-300 ease-out ${
-                          isActive ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
-                        aria-hidden="true"
-                      />
+                      {isActive && (
+                        <span
+                          className="absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-[#F2A93B]"
+                          aria-hidden="true"
+                        />
+                      )}
                     </>
                   )}
                 </NavLink>
@@ -423,6 +442,7 @@ export default function Navbar() {
             ==================================================== */}
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="md:hidden text-[#0E1233] relative w-8 h-8 flex items-center justify-center"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -491,7 +511,12 @@ export default function Navbar() {
                   aria-expanded={mobileServicesOpen}
                   aria-controls="mobile-services-menu"
                   onClick={() => setMobileServicesOpen((current) => !current)}
-                  className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-base text-[#0E1233]/80 font-normal hover:bg-[#F6F7FB] transition-colors"
+                  aria-current={onServicePage ? "true" : undefined}
+                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-base transition-colors ${
+                    onServicePage
+                      ? "text-[#0E1233] font-semibold bg-[#F6F7FB]"
+                      : "text-[#0E1233]/80 font-normal hover:bg-[#F6F7FB]"
+                  }`}
                   style={{
                     fontFamily: "var(--font-sans)",
                   }}
@@ -520,33 +545,28 @@ export default function Navbar() {
 
                 <div
                   id="mobile-services-menu"
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                  className={`grid duration-300 ease-out motion-reduce:transition-none ${
                     mobileServicesOpen
-                      ? "max-h-128 opacity-100"
-                      : "invisible max-h-0 opacity-0"
+                      ? "visible grid-rows-[1fr] transition-[grid-template-rows]"
+                      : "invisible grid-rows-[0fr] transition-[grid-template-rows,visibility]"
                   }`}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  <ul className="pl-2 pr-1 py-1 grid grid-cols-1 gap-0.5">
-                    {services.map((service) => (
-                      <li key={service.to}>
-                        <Link
-                          to={service.to}
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 px-3 py-3 rounded-lg text-sm text-[#0E1233]/65 hover:text-[#0E1233] hover:bg-[#F6F7FB] transition-colors"
-                          style={{
-                            fontFamily: "var(--font-sans)",
-                          }}
-                        >
-                          <span
-                            className="w-1 h-1 rounded-full bg-[#F2A93B] shrink-0"
-                            aria-hidden="true"
+                  <div className="min-h-0 overflow-hidden">
+                    <ul className="grid gap-0.5 p-1">
+                      {services.map((service) => (
+                        <li key={service.slug}>
+                          <ServiceLink
+                            service={service}
+                            onSelect={handleSelect}
                           />
-
-                          {service.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="px-1 pb-3 pt-2">
+                      <TalkToUs onSelect={handleSelect} className="w-full" />
+                    </div>
+                  </div>
                 </div>
               </li>
             ) : (

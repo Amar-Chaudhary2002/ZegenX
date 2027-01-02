@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import {
   Eye,
   LifeBuoy,
@@ -31,9 +30,10 @@ import {
   PageSection,
   PrimaryButton,
   ProjectCard,
+  SecondaryButton,
   StepList,
 } from "./PageParts";
-import { BUTTON, MEASURE, TONES, toneAt } from "./pageStyles";
+import { MEASURE, TONES, toneAt } from "./pageStyles";
 
 const VALUE_ICONS = {
   communication: MessagesSquare,
@@ -302,12 +302,9 @@ export default function AboutPage() {
           <PrimaryButton to="/contact" tone="dark">
             Schedule a call
           </PrimaryButton>
-          <Link
-            to="/work"
-            className={`${BUTTON} border border-white/60 text-white hover:bg-white hover:text-[#23004F] focus-visible:outline-white`}
-          >
+          <SecondaryButton to="/work" tone="dark">
             View our work
-          </Link>
+          </SecondaryButton>
         </div>
       </PageHero>
 

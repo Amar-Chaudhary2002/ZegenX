@@ -1,4 +1,4 @@
-// Building blocks shared by the Our Story and Industry pages.
+// Building blocks shared by the home, Our Story and Industry pages.
 
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -13,11 +13,14 @@ import {
   TONES,
 } from "./pageStyles";
 
-// Dark hero. Its top padding clears the fixed navbar.
-export function PageHero({ titleId, children }) {
+// Dark hero. Its top padding clears the fixed navbar. `compact` is shorter, for
+// heroes with more in them.
+export function PageHero({ titleId, compact = false, children }) {
   return (
     <section
-      className={`relative overflow-hidden bg-[#23004F] pb-16 pt-32 sm:pb-20 md:pb-24 md:pt-44 ${GUTTER}`}
+      className={`relative overflow-hidden bg-[#23004F] ${
+        compact ? "pb-12 pt-28" : "pb-16 pt-32 sm:pb-20 md:pb-24 md:pt-44"
+      } ${GUTTER}`}
       aria-labelledby={titleId}
     >
       <img
@@ -48,6 +51,21 @@ export function PrimaryButton({ to, tone, children }) {
     >
       {children}
       <ArrowRight size={18} aria-hidden="true" />
+    </Link>
+  );
+}
+
+export function SecondaryButton({ to, tone, children }) {
+  return (
+    <Link
+      to={to}
+      className={`${BUTTON} ${TONES[tone].focus} border ${
+        tone === "dark"
+          ? "border-white/60 text-white hover:bg-white hover:text-[#23004F]"
+          : "border-[#23004F]/40 text-[#23004F] hover:bg-[#23004F] hover:text-white"
+      }`}
+    >
+      {children}
     </Link>
   );
 }
@@ -123,26 +141,38 @@ export function StepList({ steps, tone, columns }) {
 }
 
 // One entry from `caseStudies` in src/data/clientProof.js, as a list item.
-export function ProjectCard({ project, label, tone }) {
+// `image` replaces the first screenshot. `wide` keeps the picture beside the text
+// on desktop, for a card that has the row to itself.
+export function ProjectCard({ project, label, tone, image, wide = false }) {
   const t = TONES[tone];
   const { name, caseStudy } = project;
   const { summary, result, screenshots = [] } = caseStudy;
-  const [image] = screenshots;
+  const picture = image ?? screenshots[0];
 
   return (
     <li
-      className={`zx-reveal overflow-hidden rounded-2xl border md:max-lg:grid md:max-lg:grid-cols-[2fr_3fr] ${t.card}`}
+      className={`zx-reveal overflow-hidden rounded-2xl border ${
+        wide
+          ? "md:grid md:grid-cols-[2fr_3fr]"
+          : "md:max-lg:grid md:max-lg:grid-cols-[2fr_3fr]"
+      } ${t.card}`}
     >
-      {image && (
-        <div className="flex h-72 justify-center overflow-hidden bg-[#E4DAF7] pt-8 md:max-lg:h-full">
+      {picture && (
+        <div
+          className={`flex h-72 justify-center overflow-hidden bg-[#E4DAF7] pt-8 ${
+            wide ? "md:h-full md:pb-8" : "md:max-lg:h-full"
+          }`}
+        >
           <img
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
+            src={picture.src}
+            alt={picture.alt}
+            width={picture.width}
+            height={picture.height}
             loading="lazy"
             decoding="async"
-            className="h-auto w-48 self-start rounded-t-xl border border-black/10"
+            className={`h-auto w-48 self-start rounded-t-xl border border-black/10 ${
+              wide ? "md:self-center md:rounded-xl" : ""
+            }`}
           />
         </div>
       )}
