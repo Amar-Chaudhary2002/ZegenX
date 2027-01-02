@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Check } from "lucide-react";
 
@@ -20,6 +19,7 @@ import { caseStudies } from "../data/clientProof";
 import { techStack } from "../data/delivery";
 import { headlineScreens } from "../data/homeShowcase";
 import servicesData from "../data/servicesData";
+import useOpenFromTop from "../hooks/useOpenFromTop";
 
 /* ---------- Section content. Each one receives its service and tone. ---------- */
 
@@ -237,16 +237,7 @@ export default function ServiceDetailPage() {
   const { slug } = useParams();
   const service = servicesData.find((item) => item.slug === slug);
 
-  // Browsers return to the old scroll position after a refresh. These pages
-  // should open from the top instead.
-  useEffect(() => {
-    const previous = window.history.scrollRestoration;
-    window.history.scrollRestoration = "manual";
-
-    return () => {
-      window.history.scrollRestoration = previous;
-    };
-  }, []);
+  useOpenFromTop();
 
   if (!service) return <ServiceNotFound slug={slug} />;
 
@@ -267,6 +258,7 @@ export default function ServiceDetailPage() {
         path={path}
         breadcrumbs={[
           { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
           { name, path },
         ]}
         serviceSchema={{

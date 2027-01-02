@@ -11,7 +11,7 @@ import services from "../../data/servicesData";
 
 const navLinks = [
   { label: "Home", to: "/" },
-  { label: "Services" },
+  { label: "Services", to: "/services" },
   { label: "Work", to: "/work" },
   { label: "Industry", to: "/industry" },
   { label: "Blogs", to: "/insights" },
@@ -56,6 +56,19 @@ function ServiceLink({ service, onSelect }) {
   );
 }
 
+function ViewAllServices({ onSelect, className = "" }) {
+  return (
+    <Link
+      to="/services"
+      onClick={onSelect}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-medium text-[#23004F] underline underline-offset-4 ${MENU_FOCUS} ${className}`}
+    >
+      View all services
+      <ArrowRight size={18} aria-hidden="true" />
+    </Link>
+  );
+}
+
 function TalkToUs({ onSelect, className = "" }) {
   return (
     <Link
@@ -80,14 +93,20 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const { pathname } = useLocation();
-  const onServicePage = pathname.startsWith("/services/");
+  const onServicePage = /^\/services(\/|$)/.test(pathname);
+
+  // "page" on /services itself, "true" on the page of one service.
+  const servicesCurrent = /^\/services\/?$/.test(pathname)
+    ? "page"
+    : onServicePage || undefined;
 
   const navRef = useRef(null);
+  const servicesItemRef = useRef(null);
   const servicesButtonRef = useRef(null);
   const menuButtonRef = useRef(null);
   const closeTimer = useRef(null);
 
-  // True when a click, tap or key press opened the Services menu. It then
+  // True when the arrow button opened the Services menu. It then
   // stays open when the mouse moves away, unlike a menu opened by hovering.
   const pinned = useRef(false);
 
@@ -210,7 +229,7 @@ export default function Navbar() {
 
     const onPointerDown = (event) => {
       const menu = servicesOpen
-        ? servicesButtonRef.current.parentElement
+        ? servicesItemRef.current
         : navRef.current;
 
       if (!menu.contains(event.target)) closeAll();
@@ -309,19 +328,16 @@ export default function Navbar() {
             link.label === "Services" ? (
               <li
                 key={link.label}
+                ref={servicesItemRef}
                 className="relative"
                 onPointerEnter={handleServicesEnter}
                 onPointerLeave={handleServicesLeave}
                 onBlur={handleServicesBlur}
               >
-                <button
-                  ref={servicesButtonRef}
-                  type="button"
-                  onClick={handleServicesClick}
-                  aria-expanded={servicesOpen}
-                  aria-controls="desktop-services-menu"
-                  aria-current={onServicePage ? "true" : undefined}
-                  className={`relative flex cursor-pointer items-center gap-1.5 py-1 text-sm lg:text-[0.95rem] transition-colors duration-200 hover:text-[#0E1233] ${
+                {/* The word opens /services. The arrow opens the dropdown, so it
+                    can also be reached by tap and keyboard. */}
+                <div
+                  className={`relative flex items-center text-sm lg:text-[0.95rem] transition-colors duration-200 hover:text-[#0E1233] ${
                     onServicePage
                       ? "text-[#0E1233] font-semibold"
                       : servicesOpen
@@ -332,28 +348,45 @@ export default function Navbar() {
                     fontFamily: "var(--font-sans)",
                   }}
                 >
-                  Services
-                  <svg
-                    viewBox="0 0 24 24"
-                    className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                      servicesOpen ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+                  <Link
+                    to={link.to}
+                    onClick={handleSelect}
+                    aria-current={servicesCurrent}
+                    className={`rounded-sm py-1 ${MENU_FOCUS}`}
                   >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                    {link.label}
+                  </Link>
+                  <button
+                    ref={servicesButtonRef}
+                    type="button"
+                    onClick={handleServicesClick}
+                    aria-label="Services menu"
+                    aria-expanded={servicesOpen}
+                    aria-controls="desktop-services-menu"
+                    className={`-my-2 flex h-10 w-7 cursor-pointer items-center justify-center rounded-sm ${MENU_FOCUS}`}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                        servicesOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
                   {onServicePage && (
                     <span
                       className="absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-[#F2A93B]"
                       aria-hidden="true"
                     />
                   )}
-                </button>
+                </div>
 
                 {/* ==================================================
                     DESKTOP SERVICES DROPDOWN
@@ -381,9 +414,7 @@ export default function Navbar() {
                     </ul>
 
                     <div className="mt-3 flex items-center justify-between gap-4 border-t border-[#23004F]/10 px-3 pt-4">
-                      <p className="text-base text-[#4B4B57]">
-                        Not sure which service you need?
-                      </p>
+                      <ViewAllServices onSelect={handleSelect} />
                       <TalkToUs onSelect={handleSelect} className="shrink-0" />
                     </div>
                   </div>
@@ -506,13 +537,8 @@ export default function Navbar() {
                   transform: open ? "translateX(0)" : "translateX(-8px)",
                 }}
               >
-                <button
-                  type="button"
-                  aria-expanded={mobileServicesOpen}
-                  aria-controls="mobile-services-menu"
-                  onClick={() => setMobileServicesOpen((current) => !current)}
-                  aria-current={onServicePage ? "true" : undefined}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-base transition-colors ${
+                <div
+                  className={`flex rounded-xl text-base transition-colors ${
                     onServicePage
                       ? "text-[#0E1233] font-semibold bg-[#F6F7FB]"
                       : "text-[#0E1233]/80 font-normal hover:bg-[#F6F7FB]"
@@ -521,23 +547,38 @@ export default function Navbar() {
                     fontFamily: "var(--font-sans)",
                   }}
                 >
-                  {link.label}
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      mobileServicesOpen ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+                  <Link
+                    to={link.to}
+                    onClick={handleSelect}
+                    aria-current={servicesCurrent}
+                    className="flex-1 rounded-l-xl px-4 py-3.5"
                   >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
+                    {link.label}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Services menu"
+                    aria-expanded={mobileServicesOpen}
+                    aria-controls="mobile-services-menu"
+                    onClick={() => setMobileServicesOpen((current) => !current)}
+                    className="flex w-14 items-center justify-center rounded-r-xl border-l border-[#0E1233]/10"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={`w-4 h-4 transition-transform duration-300 ${
+                        mobileServicesOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                </div>
 
                 {/* ==================================================
                     MOBILE SERVICES
@@ -564,6 +605,10 @@ export default function Navbar() {
                       ))}
                     </ul>
                     <div className="px-1 pb-3 pt-2">
+                      <ViewAllServices
+                        onSelect={handleSelect}
+                        className="mb-2 px-3"
+                      />
                       <TalkToUs onSelect={handleSelect} className="w-full" />
                     </div>
                   </div>

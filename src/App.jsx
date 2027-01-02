@@ -13,6 +13,7 @@ import InsightsPage from "./pages/InsightsPage";
 import BlogPostPage from "./pages/BlogPostPage";
 import TermsPage from "./pages/TermsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
 
 import ContactPage from "./components/sections/ContactPage";
@@ -77,10 +78,12 @@ function App() {
           {/* Dynamic insight/blog pages */}
           <Route path="/insights/:slug" element={<BlogPostPage />} />
 
-          {/* Dynamic service pages */}
+          {/* All services, then one page for each */}
+          <Route path="/services" element={<ServicesPage />} />
+
           <Route path="/services/:slug" element={<ServiceDetailPage />} />
 
-          {/* Any unknown URL (including /services) gets a noindex 404 page */}
+          {/* Any unknown URL gets a noindex 404 page */}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 

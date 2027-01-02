@@ -1,162 +1,113 @@
-// import { Link } from "react-router-dom";
-// import servicesData from "../data/servicesData";
-// import SEO from "../components/SEO";
+import SEO from "../components/SEO";
+import {
+  ArrowLink,
+  ClosingCta,
+  IconBadge,
+  PageHero,
+  PageSection,
+  PrimaryButton,
+  StepList,
+} from "../components/sections/PageParts";
+import { MEASURE, TONES, toneAt } from "../components/sections/pageStyles";
+import { processSteps } from "../data/ourStory";
+import servicesData from "../data/servicesData";
+import useOpenFromTop from "../hooks/useOpenFromTop";
 
-// export default function ServicesPage() {
-//   return (
-//     <>
-//       <SEO
-//         title="Our Services | Technology & Digital Solutions | ZeGenX"
-//         description="Explore ZeGenX services, including web development, mobile apps, AI automation, UI/UX design, ERP, LMS, software testing, and digital marketing."
-//         path="/services"
-//       />
+function ServiceCard({ service, tone }) {
+  const t = TONES[tone];
+  const { slug, name, icon, summary } = service;
 
-//       <main className="min-h-screen bg-white">
-//         {/* Hero section */}
-//         <section className="bg-gradient-to-br from-blue-50 via-white to-orange-50 px-6 py-16 md:py-24">
-//           <div className="mx-auto max-w-7xl">
-//             <div className="max-w-3xl">
-//               <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">
-//                 What We Do
-//               </p>
+  return (
+    <li
+      className={`zx-reveal relative flex flex-col rounded-2xl border p-6 transition-[translate,border-color] duration-300 hover:border-[#E7B24C] motion-safe:hover:-translate-y-1 ${t.card}`}
+    >
+      <IconBadge icon={icon} />
+      <h3 className={`mt-6 text-xl font-medium ${t.heading}`}>{name}</h3>
+      <p className={`mb-4 mt-2 text-base leading-7 ${t.body}`}>{summary}</p>
+      {/* The link covers the whole card, so a click anywhere opens the page. */}
+      <ArrowLink
+        to={`/services/${slug}`}
+        tone={tone}
+        className="mt-auto self-start after:absolute after:inset-0 after:rounded-2xl"
+      >
+        <span>
+          View details<span className="sr-only"> of {name}</span>
+        </span>
+      </ArrowLink>
+    </li>
+  );
+}
 
-//               <h1 className="text-4xl font-semibold leading-tight text-slate-900 md:text-6xl">
-//                 Technology &amp; Digital Solutions for Growing Businesses
-//               </h1>
+// The main page at /services. Each service has its own page at /services/:slug.
+export default function ServicesPage() {
+  useOpenFromTop();
 
-//               <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-//                 Explore our technology services designed to help businesses
-//                 build digital products, improve operations, automate workflows,
-//                 and create better customer experiences.
-//               </p>
+  return (
+    <main className="w-full" style={{ fontFamily: "var(--font-sans)" }}>
+      <SEO
+        title="Our Services | ZeGenX Solutions"
+        description="Compare all eight ZeGenX services, from websites, apps and AI to design, testing and digital marketing, and see how we work from first call to support."
+        path="/services"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
 
-//               <div className="mt-8 flex flex-wrap gap-4">
-//                 <Link
-//                   to="/contact"
-//                   className="inline-flex items-center rounded-full bg-slate-950 px-7 py-3.5 font-semibold text-white transition hover:bg-blue-700"
-//                 >
-//                   Discuss Your Project
-//                   <span className="ml-2" aria-hidden="true">
-//                     →
-//                   </span>
-//                 </Link>
+      <PageHero titleId="services-title" compact>
+        <h1
+          id="services-title"
+          className="text-balance text-white"
+          style={{
+            fontFamily: "var(--font-garamond)",
+            fontSize: "clamp(40px, 6vw, 72px)",
+            lineHeight: 1.08,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Our Services
+        </h1>
+        <p
+          className={`mb-8 mt-4 text-base leading-7 text-white/85 sm:text-lg ${MEASURE}`}
+        >
+          We design, build, test and market digital products. Choose a service
+          to see what it includes and how we work.
+        </p>
+        <PrimaryButton to="/contact" tone="dark">
+          Schedule a call
+        </PrimaryButton>
+      </PageHero>
 
-//                 <Link
-//                   to="/work"
-//                   className="inline-flex items-center rounded-full border border-slate-300 px-7 py-3.5 font-semibold text-slate-800 transition hover:border-blue-500 hover:text-blue-700"
-//                 >
-//                   View Our Work
-//                 </Link>
-//               </div>
-//             </div>
-//           </div>
-//         </section>
+      <PageSection
+        id="all-services"
+        title="What we can help with"
+        tone={toneAt(0)}
+      >
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {servicesData.map((service) => (
+            <ServiceCard
+              key={service.slug}
+              service={service}
+              tone={toneAt(0)}
+            />
+          ))}
+        </ul>
+      </PageSection>
 
-//         {/* Services listing */}
-//         <section className="px-6 py-16 md:py-20">
-//           <div className="mx-auto max-w-7xl">
-//             <div className="mb-10 max-w-2xl">
-//               <h2 className="text-3xl font-semibold text-slate-900 md:text-4xl">
-//                 Explore Our Services
-//               </h2>
+      <PageSection id="process" title="How we work" tone={toneAt(1)}>
+        <StepList
+          steps={processSteps}
+          tone={toneAt(1)}
+          columns="lg:grid-cols-3"
+        />
+      </PageSection>
 
-//               <p className="mt-4 leading-7 text-slate-600">
-//                 Find the right solution for your business goals and explore the
-//                 services we offer.
-//               </p>
-//             </div>
-
-//             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-//               {servicesData.map((service) => (
-//                 <article
-//                   key={service.slug}
-//                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
-//                 >
-//                   {service.heroImage && (
-//                     <Link
-//                       to={`/services/${service.slug}`}
-//                       aria-label={`Explore ${service.highlight || service.title}`}
-//                       className="block overflow-hidden bg-slate-100"
-//                     >
-//                       <img
-//                         src={service.heroImage}
-//                         alt={service.highlight || service.title}
-//                         loading="lazy"
-//                         className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
-//                       />
-//                     </Link>
-//                   )}
-
-//                   <div className="flex flex-1 flex-col p-6">
-//                     <h2 className="text-xl font-semibold leading-snug text-slate-900">
-//                       {service.title} {service.highlight}
-//                     </h2>
-
-//                     <p className="mt-3 line-clamp-3 leading-7 text-slate-600">
-//                       {service.description}
-//                     </p>
-
-//                     {service.features?.length > 0 && (
-//                       <ul className="mt-5 space-y-2">
-//                         {service.features.slice(0, 3).map((feature) => (
-//                           <li
-//                             key={feature}
-//                             className="flex items-start gap-2 text-sm text-slate-600"
-//                           >
-//                             <span
-//                               className="mt-0.5 font-semibold text-blue-600"
-//                               aria-hidden="true"
-//                             >
-//                               ✓
-//                             </span>
-//                             <span>{feature}</span>
-//                           </li>
-//                         ))}
-//                       </ul>
-//                     )}
-
-//                     <div className="mt-auto pt-6">
-//                       <Link
-//                         to={`/services/${service.slug}`}
-//                         className="inline-flex items-center font-semibold text-blue-700 transition hover:text-blue-900"
-//                       >
-//                         Explore Service
-//                         <span className="ml-2" aria-hidden="true">
-//                           →
-//                         </span>
-//                       </Link>
-//                     </div>
-//                   </div>
-//                 </article>
-//               ))}
-//             </div>
-//           </div>
-//         </section>
-
-//         {/* Final CTA */}
-//         <section className="px-6 pb-16 md:pb-20">
-//           <div className="mx-auto max-w-7xl rounded-3xl bg-slate-950 px-6 py-12 text-white md:px-12 md:py-16">
-//             <h2 className="max-w-2xl text-3xl font-semibold md:text-4xl">
-//               Have a project in mind?
-//             </h2>
-
-//             <p className="mt-4 max-w-2xl leading-7 text-slate-300">
-//               Tell us what you want to build, improve, or automate. Let's
-//               discuss a solution that fits your business requirements.
-//             </p>
-
-//             <Link
-//               to="/contact"
-//               className="mt-7 inline-flex items-center rounded-full bg-white px-7 py-3.5 font-semibold text-slate-950 transition hover:bg-blue-100"
-//             >
-//               Contact ZeGenX
-//               <span className="ml-2" aria-hidden="true">
-//                 →
-//               </span>
-//             </Link>
-//           </div>
-//         </section>
-//       </main>
-//     </>
-//   );
-// }
+      <ClosingCta
+        title="Not sure which service you need?"
+        text="Tell us what you want to do and we will talk through the options."
+        button="Contact Us"
+        tone={toneAt(2)}
+      />
+    </main>
+  );
+}
