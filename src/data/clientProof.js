@@ -40,6 +40,8 @@ import vahanSetuScreen4 from "../assets/case-study/4-vahan-setu.webp";
 //       { src: importedImage, alt: "What it shows", width: 1080, height: 2400 },
 //     ],
 //     url: "https://...",        // optional live link
+//     summary: { problem, solution, result }, // short text for the Our Story
+//                            // card, `result` above is used if left out
 //   },
 //
 // For a longer write-up, use `content` instead of overview, problem, solution,
@@ -62,6 +64,12 @@ export const clients = [
       order: 2,
       title: "VNK: wellness shopping made simple",
       label: "Client work",
+      summary: {
+        problem:
+          "VNK needed to present its range clearly and put shopping and information in one place.",
+        solution:
+          "We built a shopping experience that is easy to browse. Products are grouped for men, women and kids, with search and filters to narrow the choice.",
+      },
       overview:
         "VNK (Very Naturally Known) is a wellness brand. Its mobile app and website help people discover products and learn about them.",
       problem:
@@ -122,6 +130,12 @@ export const clients = [
       order: 1,
       title: "RedeemFly: earn coins, redeem game rewards",
       label: "Our product",
+      summary: {
+        problem:
+          "Mobile players want in-game items, such as Free Fire diamonds and PUBG UC, but many can't or don't want to spend money on them.",
+        solution:
+          "We built one app where playing and earning are connected. Users can see their coin balance, find ways to earn more and browse available codes in a few taps.",
+      },
       overview:
         "RedeemFly is an Android rewards app that brings games and rewards together. Users earn coins in the app and exchange them for redeem codes.",
       problem:
@@ -175,6 +189,14 @@ const otherProjects = [
       title:
         "Transforming Fleet & Tanker Operations Through a Unified Digital Management Platform",
       label: "Client work",
+      summary: {
+        problem:
+          "When fleet processes rely on disconnected records, spreadsheets, and manual coordination, maintaining accurate information becomes increasingly difficult.",
+        solution:
+          "ZeGenX designed and developed a centralized fleet and tanker management platform to bring these essential operations into one digital environment.",
+        result:
+          "A more organized and digitally accessible approach to tanker fleet management.",
+      },
       content: [
         {
           lines: [
@@ -332,7 +354,9 @@ export const caseStudies = [...clients, ...otherProjects]
 //   role, company,        // optional
 //   photo: importedImage, // optional, initials are shown without it
 //   rating: 5,            // optional, 1 to 5, stars are hidden without it
+//   permission: true,     // the client agreed to be quoted
 // }
+// The Our Story page only shows entries with a company and `permission: true`.
 // Shown on the homepage. Entries with `placeholder: true` only show in
 // development, and the section stays hidden on the live site when there are no
 // real entries. Only add genuine, approved client feedback.

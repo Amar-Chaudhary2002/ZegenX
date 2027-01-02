@@ -182,10 +182,10 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Primary navigation"
-      className={`zx-nav fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-2 pb-3 backdrop-blur-md transition-all duration-500 ${
+      className={`zx-nav fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-8 lg:px-14 pt-1 pb-1 backdrop-blur-md transition-all duration-500 ${
         scrolled
-          ? "bg-white/92 shadow-[0_6px_24px_rgba(14,18,51,0.08)]"
-          : "bg-white/80 shadow-none"
+          ? "bg-white/97 shadow-[0_6px_24px_rgba(14,18,51,0.08)]"
+          : "bg-white/95 shadow-none"
       }`}
     >
       {/* ======================================================
@@ -223,12 +223,12 @@ export default function Navbar() {
           <img
             src={zegenxLogo}
             alt="ZeGenX"
-            className="h-9 sm:h-10 md:h-12 lg:h-14 w-auto rounded-lg select-none transition-transform duration-300 ease-out group-hover:scale-105"
+            className="h-9 sm:h-10 lg:h-11 w-auto rounded-lg select-none transition-transform duration-300 ease-out group-hover:scale-105"
             draggable={false}
           />
 
           <span
-            className="text-[#0E1233] text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-none transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            className="text-[#0E1233] text-2xl sm:text-3xl lg:text-4xl leading-none transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             style={{
               fontFamily: "var(--font-Jedira)",
               letterSpacing: "-0.02em",
@@ -242,7 +242,7 @@ export default function Navbar() {
             DESKTOP NAVIGATION
             ==================================================== */}
 
-        <ul className="hidden md:flex items-center gap-8 lg:gap-11">
+        <ul className="hidden md:flex items-center gap-5 lg:gap-11">
           {navLinks.map((link) =>
             link.label === "Services" ? (
               <li
@@ -250,6 +250,11 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={handleServicesEnter}
                 onMouseLeave={handleServicesLeave}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    closeDesktopServices();
+                  }
+                }}
               >
                 <button
                   type="button"
@@ -400,7 +405,7 @@ export default function Navbar() {
 
         <Link
           to="/contact"
-          className="hidden md:inline-block bg-[#0E1233] text-white text-sm font-medium px-3 lg:px-4 py-2.5 lg:py-2 rounded-full hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,18,51,0.25)] active:scale-95 transition-all duration-200 shadow-sm"
+          className="hidden md:inline-block whitespace-nowrap bg-[#0E1233] text-white text-sm font-medium px-3 lg:px-4 py-2.5 lg:py-2 rounded-full hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,18,51,0.25)] active:scale-95 transition-all duration-200 shadow-sm"
           style={{
             fontFamily: "var(--font-sans)",
           }}
@@ -461,7 +466,7 @@ export default function Navbar() {
       <div
         id="mobile-navigation"
         className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-          open ? "max-h-144 mt-4 opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-144 mt-4 opacity-100" : "invisible max-h-0 opacity-0"
         }`}
       >
         <ul className="flex flex-col gap-1 rounded-2xl border border-[#0E1233]/8 bg-white shadow-[0_16px_40px_rgba(14,18,51,0.1)] p-3 max-h-[70vh] overflow-y-auto">
@@ -513,7 +518,7 @@ export default function Navbar() {
                   className={`overflow-hidden transition-all duration-300 ease-in-out ${
                     mobileServicesOpen
                       ? "max-h-128 opacity-100"
-                      : "max-h-0 opacity-0"
+                      : "invisible max-h-0 opacity-0"
                   }`}
                 >
                   <ul className="pl-2 pr-1 py-1 grid grid-cols-1 gap-0.5">

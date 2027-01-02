@@ -83,7 +83,7 @@ function TestimonialCard({ testimonial }) {
 
 // Three cards on desktop, two on tablet, one on mobile. Swipe, or use the
 // arrows below the cards, when there are more than fit.
-function TestimonialCards() {
+export function TestimonialCards({ items }) {
   const trackRef = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: true });
 
@@ -124,7 +124,7 @@ function TestimonialCards() {
         aria-label="Client testimonials"
         className={`flex snap-x snap-mandatory gap-5 overflow-x-auto rounded-2xl [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden ${FOCUS_RING}`}
       >
-        {testimonials.map((testimonial, index) => (
+        {items.map((testimonial, index) => (
           <li
             key={index}
             className="w-full shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
@@ -188,7 +188,7 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        <TestimonialCards />
+        <TestimonialCards items={testimonials} />
       </div>
     </section>
   );

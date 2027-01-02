@@ -1,535 +1,334 @@
-import StatsSection from "./StatsSection";
-import aboutBg from "../../assets/about-bg.webp";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import {
+  Eye,
+  LifeBuoy,
+  MessagesSquare,
+  Scale,
+  SearchCheck,
+  Target,
+} from "lucide-react";
 
-// Hero gradient you provided
-const HERO_GRADIENT =
-  "linear-gradient(180deg, #0D0016 0%, #1F0235 91.7%, #48027C 100%), linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4))";
+import { caseStudies, team, testimonials } from "../../data/clientProof";
+import { techStack } from "../../data/delivery";
+import {
+  founded,
+  milestones,
+  mission,
+  processSteps,
+  stats,
+  values,
+  vision,
+  whyWeStarted,
+} from "../../data/ourStory";
+import SEO from "../SEO";
+import TeamSection from "./TeamSection";
+import { TestimonialCards } from "./TestimonialsSection";
+import {
+  ArrowLink,
+  ClosingCta,
+  IconBadge,
+  PageHero,
+  PageSection,
+  PrimaryButton,
+  ProjectCard,
+  StepList,
+} from "./PageParts";
+import { BUTTON, MEASURE, TONES, toneAt } from "./pageStyles";
 
-// Shared type scale — fixed size on every screen. Font families are left untouched.
-const BODY_PX = "16px";
-const BTN_PX = "15px";
+const VALUE_ICONS = {
+  communication: MessagesSquare,
+  quality: SearchCheck,
+  honesty: Scale,
+  support: LifeBuoy,
+};
 
-const testimonials = [
-  {
-    name: "Oliver Davis",
-    storyLabel: "A smoother daily workflow",
-    story:
-      "The team helped turn a complicated digital process into something simple and reliable. What started as a small project quickly became a solution we could confidently use every day.",
-    quote:
-      "I was skeptical at first, but the results were both reliable and impressive. We have been using it daily and it has helped immensely.",
-  },
-  {
-    name: "Charlotte King",
-    storyLabel: "Built with attention to detail",
-    story:
-      "From the first conversation to the final delivery, communication stayed clear and focused. Every detail was handled carefully, making the entire project feel seamless.",
-    quote:
-      "Working with the team was seamless. The quality of delivery and attention to detail exceeded our expectations across the board.",
-  },
-  {
-    name: "Isabella Moore",
-    storyLabel: "Strategy with purpose",
-    story:
-      "The focus was not simply on creating something that looked good. The team connected design, technology, and strategy to create a stronger foundation for long-term growth.",
-    quote:
-      "Their approach is my go-to for growth. The strategy is sharp, and it is great for building long-term brand value.",
-  },
-  {
-    name: "Sophia Parker",
-    storyLabel: "A partnership built on trust",
-    story:
-      "What stood out most was the consistency. The team understood the bigger goals, stayed responsive throughout the process, and continued to deliver with care.",
-    quote:
-      "As a long-time client, I could not be happier with the support. The team targets the right goals and delivers every time.",
-  },
-];
+const approvedTestimonials = testimonials.filter(
+  ({ company, permission }) => company && permission === true,
+);
 
-const contactInfo = [
-  {
-    label: "Email",
-    value: "support@zegenx.com",
-    href: "mailto:support@zegenx.com",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-10 6L2 7" />
-      </svg>
-    ),
-  },
-  {
-    label: "Phone / WhatsApp",
-    value: "+91 98765 43210",
-    href: "tel:+919876543210",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
-      </svg>
-    ),
-  },
-  {
-    label: "Address",
-    value:
-      "JCBL India Pvt. Ltd., Plot No. 583, Industrial Area, Phase 9, Mohali 160083 (Punjab), India",
-    href: "#",
-    icon: (
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
-        <circle cx="12" cy="10" r="3" />
-      </svg>
-    ),
-  },
-];
+const projects = caseStudies.filter(({ caseStudy }) => caseStudy.summary);
 
-export default function AboutPage() {
-  const navigate = useNavigate();
+/* ---------- Section content. Each one receives its tone. ---------- */
+
+function Story({ tone }) {
+  const t = TONES[tone];
 
   return (
-    <div className="w-full bg-white">
-      {/* ── Hero ── */}
-      <section className="relative w-full min-h-[80vh] md:min-h-[90vh] flex items-end justify-center overflow-hidden pb-16 md:pb-20 pt-38">
-        <img
-          src={aboutBg}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
-          draggable={false}
-        />
-
-        <div
-          className="absolute inset-0"
-          style={{
-            background: HERO_GRADIENT,
-            opacity: 0.9,
-          }}
-        />
-
-        <div className="relative z-10 text-center px-4 max-w-5xl">
-          <h1
-            className="text-white text-6xl sm:text-7xl md:text-8xl mb-8"
-            style={{
-              fontFamily: "var(--font-garamond)",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            About Us
-          </h1>
-
-          <p
-            className="text-white font-normal leading-relaxed max-w-5xl mx-auto mb-10 sm:mb-10"
-            style={{
-              fontFamily: "var(--font-Helvetica Neue)",
-              fontSize: BODY_PX,
-            }}
-          >
-            ZeGenX Solutions Pvt. Ltd. is a forward-thinking
-            company dedicated to delivering innovative IT solutions and
-            strategic digital marketing services. We help startups, small
-            businesses, and enterprises accelerate growth through custom
-            software development, website and mobile app development, cloud
-            solutions, SEO, branding, and digital marketing. Our client-focused
-            approach combines technology, creativity, and data-driven strategies
-            to deliver measurable results. Committed to quality, innovation, and
-            customer satisfaction, we build reliable, scalable, and future-ready
-            solutions that empower businesses to strengthen their digital
-            presence, improve operational efficiency, and achieve long-term
-            success in an ever-evolving digital world.
+    <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className={`space-y-4 text-base leading-7 ${t.body} ${MEASURE}`}>
+        {founded && (
+          <p className={`text-xl ${t.heading}`}>
+            Founded in {founded.year} in {founded.city}.
           </p>
-        </div>
-      </section>
+        )}
+        {whyWeStarted.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
 
-      {/* ── Explore services + stats ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10">
-            <div>
-              <h2
-                className="text-black mb-3"
-                style={{
-                  fontFamily: '"Helvetica Neue", sans-serif',
-                  fontWeight: 400,
-                  fontStyle: "normal",
-                  fontSize: "clamp(26px, 5vw, 40px)",
-                  lineHeight: "1.1",
-                  letterSpacing: "0",
-                }}
-              >
-                Explore all the services
-              </h2>
-
-              <p
-                className="text-[#676767] max-w-1xl mx-auto"
-                style={{
-                  fontFamily: "var(--font-Helvetica Neue)",
-                  fontSize: BODY_PX,
-                }}
-              >
-                Discover a range of premium picks &mdash; explore our categories
-                and find what suits your needs the best.
+      {milestones.length > 0 && (
+        <ol className={`space-y-8 border-l pl-6 ${t.line}`}>
+          {milestones.map(({ year, event }) => (
+            <li key={`${year}-${event}`} className="relative">
+              <span
+                className="absolute -left-[30px] top-2 h-3 w-3 rounded-full bg-[#E7B24C]"
+                aria-hidden="true"
+              />
+              <p className={`text-xl font-medium ${t.accent}`}>{year}</p>
+              <p className={`mt-1 text-base leading-7 ${t.body} ${MEASURE}`}>
+                {event}
               </p>
-            </div>
-          </div>
-
-          {/* stat cards — bottom-aligned, staggered heights, gradient tints */}
-          <StatsSection />
-        </div>
-      </section>
-
-      {/* ── Vision / Mission band ── */}
-      <section
-        className="px-6 sm:px-8 md:px-14 py-12 md:py-16"
-        style={{ backgroundColor: "#23004F" }}
-      >
-        <div className="max-w-3xl mx-auto text-center">
-          <h2
-            className="text-white text-2xl sm:text-3xl md:text-4xl leading-snug mb-8"
-            style={{ fontFamily: "var(--font-Helvetica Neue)" }}
-          >
-            Our <span style={{ color: "#EEAD58" }}>vision</span> is to inspire
-            innovation,
-            <br className="hidden sm:block" /> and{" "}
-            <span style={{ color: "#EEAD58" }}>mission</span> is to refine every
-            detail.
-          </h2>
-
-          <p
-            className="text-white/80 mb-6 text-center leading-7 max-w-xl mx-auto"
-            style={{
-              fontFamily: "var(--font-Helvetica Neue)",
-              fontSize: BODY_PX,
-            }}
-          >
-            At ZeGenX, we don't just design websites or develop technology—we
-            create digital experiences that reflect your vision, earn customer
-            trust, and help your business thrive in a competitive digital
-            landscape.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Wanna Join Us CTA ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 pb-14 md:pb-20 pt-15">
-        <div
-          className="max-w-7xl mx-auto rounded-2xl px-7 sm:px-10 md:px-14 py-10 md:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6"
-          style={{ backgroundColor: "#23004F" }}
-        >
-          <div>
-            <h3
-              className="text-white text-2xl sm:text-3xl md:text-4xl leading-snug mb-2"
-              style={{ fontFamily: "var(--font-Helvetica Neue)" }}
-            >
-              Wanna Join Us?
-            </h3>
-
-            <p
-              className="text-white/80 mb-6 text-start leading-7 max-w-xl mx-auto"
-              style={{
-                fontFamily: "var(--font-Helvetica Neue)",
-                fontSize: BODY_PX,
-              }}
-            >
-              We handle all the logistics &mdash; scheduling around complex
-              calendars, providing background information, ensuring
-              confidentiality, and delivering high-quality work every time.
-            </p>
-          </div>
-
-          <button
-            onClick={() => navigate("/contact")}
-            className="self-start md:self-auto bg-white text-[#23004F] font-medium px-7 py-3 rounded-full hover:bg-white/90 transition shrink-0"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: BTN_PX,
-            }}
-          >
-            Hire us
-          </button>
-        </div>
-      </section>
-
-      {/* ── Trusted By testimonials ── */}
-      <section className="px-6 sm:px-8 md:px-14 lg:px-20 py-14 md:py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <h2
-            className="text-black mb-5 text-center"
-            style={{
-              fontFamily: '"Helvetica Neue", sans-serif',
-              fontWeight: 400,
-              fontStyle: "normal",
-              fontSize: "clamp(26px, 5vw, 40px)",
-              lineHeight: "1.1",
-              letterSpacing: "0",
-            }}
-          >
-            Trusted By leaders from various industries
-          </h2>
-
-          <p
-            className="text-[#676767] text-center max-w-2xl mx-auto mb-8 sm:mb-10"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: BODY_PX,
-            }}
-          >
-            At ZeGenX, we merge creativity, technology, and strategy to build
-            futuristic brand experiences that help businesses grow, stand out,
-            and scale in the modern digital world.
-          </p>
-
-          {/* Responsive testimonial grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 lg:gap-x-5 items-stretch">
-            {testimonials.map((t, i) => (
-              <article
-                key={t.name}
-                className="group min-w-0 flex flex-col h-full"
-              >
-                {/* ── Testimonial visual card ── */}
-                <div
-                  className="
-                    relative
-                    overflow-hidden
-                    rounded-2xl
-                    aspect-16/10
-                    sm:aspect-4/3
-                    lg:aspect-16/11
-                    mb-5
-                    bg-[#23004F]
-                    transition-transform
-                    duration-300
-                    group-hover:-translate-y-1
-                  "
-                >
-                  {/* Base gradient */}
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        i === 0
-                          ? "linear-gradient(135deg, #23004F 0%, #4A177A 55%, #8E4DCA 100%)"
-                          : i === 1
-                            ? "linear-gradient(135deg, #16002E 0%, #3D2360 55%, #B16BE0 100%)"
-                            : i === 2
-                              ? "linear-gradient(135deg, #23004F 0%, #51236E 55%, #EEAD58 140%)"
-                              : "linear-gradient(135deg, #180027 0%, #40205E 55%, #8C57B5 100%)",
-                    }}
-                  />
-
-                  {/* Soft glow */}
-                  <div
-                    className="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-white/10 blur-2xl"
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-[#EEAD58]/10 blur-2xl"
-                    aria-hidden="true"
-                  />
-
-                  {/* Decorative rings */}
-                  <div
-                    className="absolute -right-8 -top-8 w-32 h-32 rounded-full border border-white/10"
-                    aria-hidden="true"
-                  />
-
-                  <div
-                    className="absolute -right-2 -top-2 w-20 h-20 rounded-full border border-white/10"
-                    aria-hidden="true"
-                  />
-
-                  {/* Content */}
-                  <div className="relative z-10 h-full flex flex-col justify-between p-5 sm:p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <span
-                        className="
-                          inline-flex
-                          items-center
-                          rounded-full
-                          border border-white/15
-                          bg-white/5
-                          px-3
-                          py-1.5
-                          text-[10px]
-                          sm:text-xs
-                          tracking-[0.16em]
-                          uppercase
-                          text-white/70
-                        "
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                        }}
-                      >
-                        Client Story
-                      </span>
-
-                      <span
-                        className="
-                          text-[#EEAD58]
-                          text-5xl
-                          sm:text-6xl
-                          leading-none
-                          select-none
-                        "
-                        style={{
-                          fontFamily: "Georgia, serif",
-                        }}
-                        aria-hidden="true"
-                      >
-                        “
-                      </span>
-                    </div>
-
-                    <div className="max-w-[92%]">
-                      <p
-                        className="
-                          text-white
-                          text-base
-                          sm:text-[17px]
-                          leading-6
-                          sm:leading-7
-                          font-medium
-                        "
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                        }}
-                      >
-                        {t.storyLabel}
-                      </p>
-
-                      <p
-                        className="
-                          text-white/65
-                          text-xs
-                          sm:text-sm
-                          leading-5
-                          mt-2
-                        "
-                        style={{
-                          fontFamily: "var(--font-sans)",
-                        }}
-                      >
-                        A glimpse into the experience behind the partnership.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* ── Story ── */}
-                {/* ── Story ── */}
-                <div className="flex flex-col grow pt-1">
-                  <p
-                    className="text-gray-600 leading-6 sm:leading-7 mb-4"
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: BODY_PX,
-                    }}
-                  >
-                    {t.story}
-                  </p>
-
-                  {/* Quote */}
-                  <div className="relative pl-4 mb-5">
-                    <div
-                      className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-[#EEAD58]"
-                      aria-hidden="true"
-                    />
-
-                    <p
-                      className="text-gray-800 text-sm sm:text-[15px] leading-6 italic"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                      }}
-                    >
-                      “{t.quote}”
-                    </p>
-                  </div>
-                </div>
-
-                {/* ── Client ── */}
-                <div className="flex items-center gap-3 pt-3 mt-auto">
-                  <span
-                    className="
-                      flex
-                      items-center
-                      justify-center
-                      w-9
-                      h-9
-                      rounded-full
-                      bg-linear-to-br
-                      from-purple-300
-                      to-purple-500
-                      text-white
-                      text-xs
-                      font-semibold
-                      shrink-0
-                    "
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                    }}
-                  >
-                    {t.name
-                      .split(" ")
-                      .map((word) => word[0])
-                      .join("")}
-                  </span>
-
-                  <div className="min-w-0">
-                    <span
-                      className="
-                        block
-                        text-gray-900
-                        font-medium
-                        truncate
-                      "
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                        fontSize: BODY_PX,
-                      }}
-                    >
-                      {t.name}
-                    </span>
-
-                    <span
-                      className="block text-gray-500 text-xs mt-0.5"
-                      style={{
-                        fontFamily: "var(--font-sans)",
-                      }}
-                    >
-                      Client
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
+  );
+}
+
+function MissionVision({ tone }) {
+  const t = TONES[tone];
+
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {[
+        { ...mission, icon: Target },
+        { ...vision, icon: Eye },
+      ].map(({ title, lead, text, icon }) => (
+        <div
+          key={title}
+          className={`zx-reveal rounded-2xl border p-7 sm:p-9 ${t.card}`}
+        >
+          <IconBadge icon={icon} />
+          <h3 className={`mt-6 text-base font-medium ${t.accent}`}>{title}</h3>
+          <p className={`mt-2 text-2xl leading-snug ${t.heading}`}>{lead}</p>
+          <p className={`mt-3 text-base leading-7 ${t.body} ${MEASURE}`}>
+            {text}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Values({ tone }) {
+  const t = TONES[tone];
+
+  return (
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map(({ icon, title, text }) => (
+        <li
+          key={title}
+          className={`zx-reveal rounded-2xl border p-6 ${t.card}`}
+        >
+          <IconBadge icon={VALUE_ICONS[icon]} />
+          <h3 className={`mt-5 text-xl font-medium ${t.heading}`}>{title}</h3>
+          <p className={`mt-2 text-base leading-7 ${t.body}`}>{text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Process({ tone }) {
+  return (
+    <StepList steps={processSteps} tone={tone} columns="lg:grid-cols-3" />
+  );
+}
+
+function Stats({ tone }) {
+  const t = TONES[tone];
+
+  return (
+    <ul className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map(({ value, label }) => (
+        <li
+          key={label}
+          className={`zx-reveal rounded-2xl border p-6 ${t.card}`}
+        >
+          <p className={`text-4xl ${t.heading}`}>{value}</p>
+          <p className={`mt-2 text-base leading-7 ${t.body}`}>{label}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function TechStack({ tone }) {
+  const t = TONES[tone];
+
+  return (
+    <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {techStack.map(({ group, items }) => (
+        <div
+          key={group}
+          className={`zx-reveal rounded-2xl border p-6 ${t.card}`}
+        >
+          <dt className={`text-xl font-medium ${t.heading}`}>{group}</dt>
+          <dd className={`mt-3 text-base leading-7 ${t.body}`}>
+            <ul>
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Projects({ tone }) {
+  return (
+    <>
+      <ul className="grid gap-5 lg:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.name}
+            project={project}
+            label={project.caseStudy.label}
+            tone={tone}
+          />
+        ))}
+      </ul>
+      <ArrowLink to="/work" tone={tone} className="mt-8">
+        Read the full case studies
+      </ArrowLink>
+    </>
+  );
+}
+
+/* ---------- Page order. Sections without real content are left out. ---------- */
+
+const sections = [
+  {
+    id: "story",
+    title: "How we started",
+    show: Boolean(founded) || whyWeStarted.length > 0 || milestones.length > 0,
+    Content: Story,
+  },
+  {
+    id: "mission",
+    title: "Mission and vision",
+    show: true,
+    Content: MissionVision,
+  },
+  {
+    id: "values",
+    title: "Our core values",
+    intro: "Four principles that guide how we work with you.",
+    show: values.length > 0,
+    Content: Values,
+  },
+  {
+    id: "process",
+    title: "How we work",
+    intro: "Six steps take your project from first idea to ongoing support.",
+    show: processSteps.length > 0,
+    Content: Process,
+  },
+  {
+    id: "impact",
+    title: "Our impact",
+    show: stats.length > 0,
+    Content: Stats,
+  },
+  {
+    id: "team",
+    title: "Meet the team",
+    show: team.length > 0,
+    Content: () => <TeamSection members={team} />,
+  },
+  {
+    id: "tech",
+    title: "Technology we work with",
+    intro:
+      "We choose the stack for each project based on your requirements and the systems you already use.",
+    show: techStack.length > 0,
+    Content: TechStack,
+  },
+  {
+    id: "projects",
+    title: "Selected projects",
+    intro: "Apps and platforms we have built for clients and for ourselves.",
+    show: projects.length > 0,
+    Content: Projects,
+  },
+  {
+    id: "testimonials",
+    title: "What our clients say",
+    show: approvedTestimonials.length > 0,
+    Content: () => <TestimonialCards items={approvedTestimonials} />,
+  },
+].filter(({ show }) => show);
+
+export default function AboutPage() {
+  return (
+    <main className="w-full" style={{ fontFamily: "var(--font-sans)" }}>
+      <SEO
+        title="Our Story | ZeGenX Solutions"
+        description="Learn how ZeGenX works: our mission, values, process and technology, plus selected apps and platforms we have designed and built."
+        path="/our-story"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Our Story", path: "/our-story" },
+        ]}
+      />
+
+      <PageHero titleId="our-story-title">
+        <h1
+          id="our-story-title"
+          className="text-white"
+          style={{
+            fontFamily: "var(--font-garamond)",
+            fontSize: "clamp(48px, 8vw, 88px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Our Story
+        </h1>
+        <p className="mt-5 max-w-2xl text-balance text-2xl leading-snug text-white sm:text-3xl">
+          We build software around the way your business works.
+        </p>
+        <p
+          className={`mt-5 text-base leading-7 text-white/85 sm:text-lg ${MEASURE}`}
+        >
+          ZeGenX designs and builds websites, apps and business software. We
+          work with you from the first conversation to launch and support.
+        </p>
+
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <PrimaryButton to="/contact" tone="dark">
+            Schedule a call
+          </PrimaryButton>
+          <Link
+            to="/work"
+            className={`${BUTTON} border border-white/60 text-white hover:bg-white hover:text-[#23004F] focus-visible:outline-white`}
+          >
+            View our work
+          </Link>
+        </div>
+      </PageHero>
+
+      {sections.map(({ id, title, intro, Content }, index) => (
+        <PageSection
+          key={id}
+          id={id}
+          title={title}
+          intro={intro}
+          tone={toneAt(index)}
+        >
+          <Content tone={toneAt(index)} />
+        </PageSection>
+      ))}
+
+      <ClosingCta
+        title="Have a project in mind?"
+        text="Tell us what you want to build and we will talk through the next steps."
+        button="Schedule a call"
+        tone={toneAt(sections.length)}
+      />
+    </main>
   );
 }

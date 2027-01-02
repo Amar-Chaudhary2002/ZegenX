@@ -5,8 +5,8 @@ export default function IndustryPage() {
   return (
     <>
       <SEO
-        title="Technology & Digital Solutions Industry | ZeGenX"
-        description="Explore how ZeGenX uses technology, digital solutions, innovation, data-driven thinking, and customer-first design to help businesses adapt and grow."
+        title="Industries We Serve | ZeGenX Solutions"
+        description="See how ZeGenX can help healthcare, education, retail, logistics, real estate and manufacturing businesses with websites, apps and custom software."
         path="/industry"
         breadcrumbs={[
           {
