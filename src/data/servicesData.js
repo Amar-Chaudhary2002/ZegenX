@@ -9,14 +9,14 @@ import {
   Workflow,
 } from "lucide-react";
 
-import aiImage from "../assets/AI-Development-Services.webp";
-import appImage from "../assets/custom-app-development.webp";
-import designImage from "../assets/design-services.webp";
-import erpImage from "../assets/ERP.webp";
-import lmsImage from "../assets/lms-web.webp";
-import marketingImage from "../assets/digital-marketing.webp";
-import testingImage from "../assets/Automated-testing.webp";
-import webImage from "../assets/web-development.webp";
+import aiImage from "../assets/AI-Development-Services.webp?responsive";
+import appImage from "../assets/custom-app-development.webp?responsive";
+import designImage from "../assets/design-services.webp?responsive";
+import erpImage from "../assets/ERP.webp?responsive";
+import lmsImage from "../assets/lms-web.webp?responsive";
+import marketingImage from "../assets/digital-marketing.webp?responsive";
+import testingImage from "../assets/Automated-testing.webp?responsive";
+import webImage from "../assets/web-development.webp?responsive";
 
 // ============================================================
 // SERVICES

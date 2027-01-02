@@ -1,248 +1,125 @@
-import buildingImg from "../assets/Building.webp";
-import generatedArticles from "./generatedArticles.json";
+import buildingImg from "../assets/Building.webp?responsive";
+// Posts published from the dashboard, from generatedArticles.json
+import generatedArticles from "virtual:generated-articles";
 // import scalableProductImg from "../assets/Scalable-Product.webp";
 // import brandingImg from "../assets/Branding.webp";
 // import cloudSolutionsImg from "../assets/Cloud-Solutions.webp";
 // import cybersecurityImg from "../assets/cybersecurit.webp";
-import seoHeroImg from "../assets/SEO-blog-img.webp";
-import customtemplate from "../assets/custom-vs-templet.webp";
-import developmentseo from "../assets/development-seo.webp";
-import websitesforbusinessgrowth from "../assets/business-growth.webp";
-import howmuchabussinesscost from "../assets/how-much-does-a-business-website-cost-in-india.webp";
-import needofprofessionalwebsite from "../assets/why-a-professional-website-matters-for-brand-trust-and-business-growth.webp";
-import aiautomationneeds from "../assets/need-ai-automation-for-business.webp";
-import mobilefriendlywebsite from "../assets/why-every-business-needs-a-mobile-friendly-website.webp";
-import websitespeedanduserexperience from "../assets/website-speed.webp";
-import appdevelopmentcostinindia from "../assets/how-much-does-app-development-cost-in-india.webp";
-import mobileappdevelopment from "../assets/mobile-app-development-for-business-growth.webp";
-import completeappdevelopment from "../assets/complete-app-development-roadmap.webp";
-import customisedVsreadymadeapp from "../assets/custom-mobile-app-development-vs-ready-made-apps.webp";
-import erpSoftwareDevelopment from "../assets/erp-software-development.webp";
-import customERPSoftwareDEvelopment from "../assets/custom-erp-software-development.webp";
-import improveBusinessandProductivity from "../assets/how-erp-software-can-improve-business-operations-and-productivity.webp";
-import aisearchOptimization from "../assets/ai-search-optimization-in-2026.webp";
-import aiautomation from "../assets/02-a--automation-2026.webp";
-import websiteCost from "../assets/custom-website-cost-india.webp";
-import socialLeadGeneration from "../assets/social-media-lead-generation.webp";
-import customSoftwareVsOFFself from "../assets/custom-vs-off-the-shelf-software-2026.webp";
-import aiAutomationforBusinessesinIndia from "../assets/ai-automation-business-workflow.webp";
-import crmGrowthDashboardIllustration from "../assets/crm-growth-dashboard-illustration.webp";
-import cloudcomputingIndianBusinessesContent from "../assets/cloud-computing_-smarter-growth-for-indian-businesses.webp";
-import cybersecurityBusinessPriority2026Content from "../assets/cybersecurity-a-business-priority.webp";
-import smarterBusinessProcessDigitization from "../assets/smarter-business-process-digitization.webp";
-import apiintegrationBusinessesContent from "../assets/api-integration-for-businesses.webp";
-import aisearchvisibilityin2026 from "../assets/ai-search-visibility-in-2026.webp";
-import manualtaskstosmartworkflows from "../assets/from-manual-tasks-to-smart-workflows.webp";
-import websiteAccessibility2026content from "../assets/accessible-web-design-hero-banner.webp";
-import choosingRightcrm2026Content from "../assets/choosing-the-right-crm-for-growth.webp";
-import aiAutomationindiaContent from "../assets/ai-automation-for-indian-businesses.webp";
-import customMobileAppDevelopmentcontent from "../assets/custom-mobile-app-development.webp";
-import automationboostsBusinessgrowth from "../assets/automation-boosts-business-growth.webp";
-import apiIntegrationForbusinesses from "../assets/api integration-for-businesses.webp";
-import crmsoftwareforIndianBusinesses from "../assets/crm-software-for-indian-businesses.webp";
-import cloudbasedbusinessSoftwareSolutions from "../assets/cloud-based-business-software-solutions.webp";
-import aiautomationSmarterBusinessGrowth from "../assets/ai-automation-smarter-business-growth.webp";
-import customWebApplicationsworldwide from "../assets/custom-web-applications-worldwide.webp";
-import headlesscmsflexiblescalablefutureready from "../assets/headless-cms-flexible-scalable-future-ready.webp";
-import apisecurityforsaferbusiness from "../assets/api-security-for-safer-business.webp";
-import crmintegrationsmarterSalesconnections from "../assets/crm-integration_-smarter-sales-connections.webp";
-import dashboardtobetterDecisions from "../assets/from-dashboard-to-better-decisions.webp";
-import beyondchatbotsaiworkflowautomation from "../assets/beyond-chatbots-ai-workflow-automation.webp";
-import fromfirstclicktoloyalcustomer from "../assets/from-first-click-to-loyal-customer.webp";
-import aiworkflowautomation from "../assets/ai_workflow_automation.webp";
-import websiteconversionoptimization from "../assets/website_conversion_optimization.webp";
-import cloudMigrationPlanningImg from "../assets/cloud_migration.webp";
-import MobileappDevelopment from "../assets/mobile-app-development.webp";
-import erpImplementationChecklistcontent from "../assets/erp_implementation.webp";
-import seoFriendlyWebsiteStructureImg from "../assets/seo_friendly_website_structure.webp";
-import customSoftwaredevelopmentScaleContent from "../assets/how_custom_software_development_helps_businesses_scale_faster.webp";
-import saasProductDevelopmentcontent from "../assets/saas_product_development__from_business_idea_to_successful_launch.webp";
-import progressiveWebAppsVsNativecontent from "../assets/progressive_web_apps_vs_native_apps__which_is_right_for_your_business.webp";
-import enterpriseApplicationDevelopmentcontent from "../assets/enterprise_application_development__a_complete_business_guide.webp";
-import aiChatbotsCustomerSupportcontent from "../assets/how_ai_chatbots_are_transforming_customer_support.webp";
-import generativeAIBusinesscontent from "../assets/generative_ai_for_business__practical_applications_and_opportunities.webp";
-import aiAgentsBusinessAutomationcontent from "../assets/ai_agents_for_business_automation__use_cases_and_benefits.webp";
-import scalableEcommerceWebsitecontent from "../assets/how_to_build_a_scalable_e_commerce_website_for_global_customers.webp";
-import headlessCMSModernBusinesscontent from "../assets/headless_cms_explained__benefits_for_modern_business_websites.webp";
-import websiteAccessibilitycontent from "../assets/website_accessibility__how_to_make_your_website_more_inclusive.webp";
-import uiUxDesignCustomerEngagementcontent from "../assets/ui_ux_design_principles_that_improve_customer_engagement.webp";
-import websiteSecurityBestPracticescontent from "../assets/how_to_improve_website_security__essential_practices_for_businesses.webp";
-import crmIntegrationSalesMarketingSupportcontent from "../assets/crm_integration__connecting_sales__marketing_and_customer_support.webp";
-import erpIntegrationBusinessOperationscontent from "../assets/erp_integration__how_connected_systems_improve_business_operations.webp";
-import learningManagementSystemDevelopmentcontent from "../assets/learning_management_system_development__features_every_organization_needs.webp";
-import businessIntelligenceSolutionscontent from "../assets/business_intelligence_solutions__turning_business_data_into_better_decisions.webp";
-import digitalTransformationStrategycontent from "../assets/digital_transformation_strategy__a_roadmap_for_modern_businesses.webp";
-import technicalSEOAuditcontent from "../assets/technical_seo_audit__how_to_identify_and_fix_website_issues.webp";
-import internationalSEOcontent from "../assets/international_seo__how_to_optimize_your_website_for_multiple_countries.webp";
-import conversionRateOptimizationcontent from "../assets/conversion_rate_optimization_strategies_for_growing_online_businesses.webp";
-import websiteSpeedRevenueMetriccontent from "../assets/why-website-speed-is-a-revenue-metric-not-just-a-technical-score.webp";
-import customSoftwareVsReadyMadecontent from "../assets/custom-software-vs-ready-made-software-how-indian-businesses-should-decide.webp";
-import aiAutomationCustomerSupportStartcontent from "../assets/ai-automation-in-customer-support-where-should-a-business-start.webp";
-import apiIntegrationConnectedBusinessesContent from "../assets/why-api-integration-is-becoming-essential-for-connected-businesses.webp";
-import mobileAppVsMobileWebsitecontent from "../assets/mobile-app-vs-mobile-website-what-does-your-business-actually-need.webp";
-import erpSoftwareDepartmentVisibilitycontent from "../assets/how-much-does-a-business-website-cost-in-india.webp";
-import chooseWebApplicationTechnologyStackcontent from "../assets/how-to-choose-the-right-technology-stack-for-a-new-web-application.webp";
-import ecommerceCheckoutOptimisationcontent from "../assets/ecommerce-checkout-optimisation-small-friction-lost-orders.webp";
-import localVsNationalSEOIndiacontent from "../assets/how-local-and-national-seo-differ-for-indian-service-businesses.webp";
-import cybersecurityBasicsGrowingBusinesscontent from "../assets/cybersecurity-basics-every-growing-business-website-should-follow.webp";
-import uiUxDesignReduceDropOffcontent from "../assets/how-ui-ux-design-can-reduce-drop-off-in-business-applications.webp";
-import websiteMaintenancePlancontent from "../assets/what-should-be-included-in-a-website-maintenance-plan.webp";
-import dataDashboardsFasterDecisionscontent from "../assets/how-data-dashboards-help-managers-make-faster-decisions.webp";
-import headlessCMSContentHeavyBusinessescontent from "../assets/why-headless-cms-architecture-may-suit-content-heavy-businesses.webp";
-import softwareProjectPlanningcontent from "../assets/how-to-plan-a-software-project-before-writing-the-first-line-of-code.webp";
-import digitalMarketingMetricscontent from "../assets/digital-marketing-metrics-that-matter-more-than-likes.webp";
-import contentClustersTopicalAuthoritycontent from "../assets/how-content-clusters-build-topical-authority-for-a-service-website.webp";
-import b2bSocialMediaMarketingcontent from "../assets/social-media-marketing-for-b2b-companies-a-useful-content-framework.webp";
-import websiteLeadQualitycontent from "../assets/how-to-improve-lead-quality-from-a-business-website.webp";
-import predictiveAnalyticsInventorycontent from "../assets/how-predictive-analytics-can-support-better-inventory-planning.webp";
-import customerPortalDevelopmentcontent from "../assets/building-a-customer-portal-that-reduces-repetitive-support-requests.webp";
-import accessibilityWebsiteDesignBriefcontent from "../assets/why-accessibility-should-be-part-of-every-website-design-brief.webp";
-import whatsappBusinessLeadManagementcontent from "../assets/how-whatsapp-business-can-fit-into-a-responsible-lead-management-process.webp";
-import websiteContentAuditcontent from "../assets/a-website-content-audit-what-to-keep-improve-merge-or-remove.webp";
-import hrmsSoftwareDevelopmentcontent from "../assets/how-an-hrms-can-simplify-employee-records-and-routine-hr-work.webp";
-import choosingAppDevelopmentApproachcontent from "../assets/choosing_between_native_cross_platform_and_progressive_web_apps.webp";
-import conversionRateOptimisationInsightscontent from "../assets/how_conversion_rate_optimisation_turns_website_insights_into_action.webp";
-import websiteLaunchChecklistcontent from "../assets/the_role_of_branding_in_building_trust_for_technology_companies.webp";
-import saasContinuousUserFeedbackcontent from "../assets/why_saas_product_teams_need_continuous_user_feedback.webp";
-import documentManagementInformationControlcontent from "../assets/how_document_management_software_improves_information_control.webp";
-import highConvertingLandingPagecontent from "../assets/what_makes_a_high_converting_landing_page_for_a_digital_campaign.webp";
-import websiteAnalyticsCustomerNeedscontent from "../assets/how_website_analytics_can_reveal_what_your_customers_need.webp";
-import manualDataEntryAutomationcontent from "../assets/the_hidden_cost_of_manual_data_entry_in_growing_companies.webp";
-import aiSearchOptimisationcontent from "../assets/how_to_prepare_your_business_website_for_ai_powered_search_experiences.webp";
-import softwareQualityAssuranceReleasecontent from "../assets/why_quality_assurance_is_critical_before_a_software_release.webp";
-import multiVendorMarketplaceScalingcontent from "../assets/how_to_build_a_multi_vendor_marketplace_that_can_scale.webp";
-import emailMarketingCustomerLifecyclecontent from "../assets/how_email_marketing_can_support_the_full_customer_lifecycle.webp";
-import internalLinkingServiceWebsitescontent from "../assets/why_internal_linking_matters_for_service_based_websites.webp";
-import businessWebsiteCostIndiacontent from "../assets/how_to_estimate_the_cost_of_a_business_website_in_india.webp";
-import aiMarketingTeamscontent from "../assets/how_ai_can_help_marketing_teams_work_smarter_without_losing_their_voice.webp";
-import websitePrivacyDataProcesscontent from "../assets/why_every_business_needs_a_clear_website_privacy_and_data_process.webp";
-import customerTestimonialsWebsiteProofcontent from "../assets/how_to_turn_customer_reviews_into_credible_website_proof.webp";
-import businessDigitisationWorkflowscontent from "../assets/a_step_by_step_approach_to_digitising_paper_based_business_workflows.webp";
-import digitalTechnologyPartnerGrowthcontent from "../assets/how_to_select_a_digital_technology_partner_for_long_term_growth.webp";
-
-
-
-
-
-
-import {
-  webDevContent,
-  seoContent,
-  templateVsCustomContent,
-  customWebsiteDevelopmentContent,
-  websiteDevelopmentSeoContent,
-  businessWebsiteCostContent,
-  professionalWebsiteBrandTrustContent,
-  aiAutomationForBusinessContent,
-  mobileFriendlyWebsiteContent,
-  websiteSpeedUserExperienceContent,
-  appDevelopmentCostIndiaContent,
-  mobileAppDevelopmentBusinessGrowthContent,
-  completeAppDevelopmentProcessContent,
-  customVsReadyMadeAppContent,
-  erpSoftwareDevelopmentIndiaContent,
-  customErpSoftwareDevelopmentContent,
-  erpBusinessOperationsProductivityContent,
-  aiSearchOptimization2026Content,
-  aiAutomationSmallBusiness2026Content,
-  customBusinessWebsiteCostIndia2026Content,
-  socialMediaStrategyRealLeads2026Content,
-  customVsOffTheShelfSoftware2026Content,
-  aiAutomationBusinessesIndiaContent,
-  growingBusinessCrm2026Content,
-  cloudComputingIndianBusinessesContent,
-  cyberSecurityBusinessPriority2026Content,
-  businessProcessDigitizationContent,
-  apiIntegrationBusinessesContent,
-  aiSearchVisibilityIndia2026Content,
-  manualTasksSmartWorkflowsContent,
-  websiteAccessibility2026Content,
-  choosingRightCRM2026Content,
-  aiAutomationIndiaContent,
-  customMobileAppDevelopmentContent1,
-  businessProcessAutomationIndiaContent,
-  apiIntegrationbusinessesContent,
-  crmSoftwareBusinessesContent,
-  cloudBasedBusinessSoftwareContent,
-  aiAutomationBusinessGrowthContent,
-  customWebApplicationDevelopmentContent,
-  headlessCMSGrowingBusinessContent,
-  apiSecurityBusinessApplicationsContent,
-  crmIntegrationSalesHandoffsContent,
-  businessIntelligenceReportsContent,
-  aiWorkflowAutomationIndianBusinessesContent,
-  websiteConversionOptimizationContent,
-  beyondChatbotAIWorkflowAutomationContent,
-  websiteUXBusinessGrowthContent,
-  mobileAppDevelopmentStartupsContent,
-  cloudMigrationPlanningChecklistContent,
-  erpImplementationChecklistContent,
-  seoFriendlyWebsiteStructureContent,
-  customSoftwareDevelopmentScaleContent,
-  saasProductDevelopmentContent,
-  progressiveWebAppsVsNativeContent,
-  enterpriseApplicationDevelopmentContent,
-  aiChatbotsCustomerSupportContent,
-  generativeAIBusinessContent,
-  aiAgentsBusinessAutomationContent,
-  scalableEcommerceWebsiteContent,
-  headlessCMSModernBusinessContent,
-  websiteAccessibilityContent,
-  uiUxDesignCustomerEngagementContent,
-  websiteSecurityBestPracticesContent,
-  crmIntegrationSalesMarketingSupportContent,
-  erpIntegrationBusinessOperationsContent,
-  learningManagementSystemDevelopmentContent,
-  businessIntelligenceSolutionsContent,
-  digitalTransformationStrategyContent,
-  technicalSEOAuditContent,
-  internationalSEOContent,
-  conversionRateOptimizationContent,
-  websiteSpeedRevenueMetricContent,
-  customSoftwareVsReadyMadeContent,
-  aiAutomationCustomerSupportStartContent,
-  mobileAppVsMobileWebsiteContent,
-  erpSoftwareDepartmentVisibilityContent,
-  chooseWebApplicationTechnologyStackContent,
-  ecommerceCheckoutOptimisationContent,
-  localVsNationalSEOIndiaContent,
-  cybersecurityBasicsGrowingBusinessContent,
-  uiUxDesignReduceDropOffContent,
-  websiteMaintenancePlanContent,
-  dataDashboardsFasterDecisionsContent,
-  headlessCMSContentHeavyBusinessesContent,
-  softwareProjectPlanningContent,
-  digitalMarketingMetricsContent,
-  contentClustersTopicalAuthorityContent,
-  b2bSocialMediaMarketingContent,
-  websiteLeadQualityContent,
-  predictiveAnalyticsInventoryContent,
-  customerPortalDevelopmentContent,
-  accessibilityWebsiteDesignBriefContent,
-  whatsappBusinessLeadManagementContent,
-  websiteContentAuditContent,
-  hrmsSoftwareDevelopmentContent,
-  choosingAppDevelopmentApproachContent,
-  conversionRateOptimisationInsightsContent,
-  brandingTechnologyCompaniesContent,
-  saasContinuousUserFeedbackContent,
-  documentManagementInformationControlContent,
-  highConvertingLandingPageContent,
-  websiteAnalyticsCustomerNeedsContent,
-  manualDataEntryAutomationContent,
-  aiSearchOptimisationContent,
-  softwareQualityAssuranceReleaseContent,
-  multiVendorMarketplaceScalingContent,
-  emailMarketingCustomerLifecycleContent,
-  internalLinkingServiceWebsitesContent,
-  businessWebsiteCostIndiaContent,
-  aiMarketingTeamsContent,
-  websitePrivacyDataProcessContent,
-  customerTestimonialsWebsiteProofContent,
-  businessDigitisationWorkflowsContent,
-  digitalTechnologyPartnerGrowthContent,
-
-} from "./articleContent";
+import seoHeroImg from "../assets/SEO-blog-img.webp?responsive";
+import customtemplate from "../assets/custom-vs-templet.webp?responsive";
+import developmentseo from "../assets/development-seo.webp?responsive";
+import websitesforbusinessgrowth from "../assets/business-growth.webp?responsive";
+import howmuchabussinesscost from "../assets/how-much-does-a-business-website-cost-in-india.webp?responsive";
+import needofprofessionalwebsite from "../assets/why-a-professional-website-matters-for-brand-trust-and-business-growth.webp?responsive";
+import aiautomationneeds from "../assets/need-ai-automation-for-business.webp?responsive";
+import mobilefriendlywebsite from "../assets/why-every-business-needs-a-mobile-friendly-website.webp?responsive";
+import websitespeedanduserexperience from "../assets/website-speed.webp?responsive";
+import appdevelopmentcostinindia from "../assets/how-much-does-app-development-cost-in-india.webp?responsive";
+import mobileappdevelopment from "../assets/mobile-app-development-for-business-growth.webp?responsive";
+import completeappdevelopment from "../assets/complete-app-development-roadmap.webp?responsive";
+import customisedVsreadymadeapp from "../assets/custom-mobile-app-development-vs-ready-made-apps.webp?responsive";
+import erpSoftwareDevelopment from "../assets/erp-software-development.webp?responsive";
+import customERPSoftwareDEvelopment from "../assets/custom-erp-software-development.webp?responsive";
+import improveBusinessandProductivity from "../assets/how-erp-software-can-improve-business-operations-and-productivity.webp?responsive";
+import aisearchOptimization from "../assets/ai-search-optimization-in-2026.webp?responsive";
+import aiautomation from "../assets/02-a--automation-2026.webp?responsive";
+import websiteCost from "../assets/custom-website-cost-india.webp?responsive";
+import socialLeadGeneration from "../assets/social-media-lead-generation.webp?responsive";
+import customSoftwareVsOFFself from "../assets/custom-vs-off-the-shelf-software-2026.webp?responsive";
+import aiAutomationforBusinessesinIndia from "../assets/ai-automation-business-workflow.webp?responsive";
+import crmGrowthDashboardIllustration from "../assets/crm-growth-dashboard-illustration.webp?responsive";
+import cloudcomputingIndianBusinessesContent from "../assets/cloud-computing_-smarter-growth-for-indian-businesses.webp?responsive";
+import cybersecurityBusinessPriority2026Content from "../assets/cybersecurity-a-business-priority.webp?responsive";
+import smarterBusinessProcessDigitization from "../assets/smarter-business-process-digitization.webp?responsive";
+import apiintegrationBusinessesContent from "../assets/api-integration-for-businesses.webp?responsive";
+import aisearchvisibilityin2026 from "../assets/ai-search-visibility-in-2026.webp?responsive";
+import manualtaskstosmartworkflows from "../assets/from-manual-tasks-to-smart-workflows.webp?responsive";
+import websiteAccessibility2026content from "../assets/accessible-web-design-hero-banner.webp?responsive";
+import choosingRightcrm2026Content from "../assets/choosing-the-right-crm-for-growth.webp?responsive";
+import aiAutomationindiaContent from "../assets/ai-automation-for-indian-businesses.webp?responsive";
+import customMobileAppDevelopmentcontent from "../assets/custom-mobile-app-development.webp?responsive";
+import automationboostsBusinessgrowth from "../assets/automation-boosts-business-growth.webp?responsive";
+import apiIntegrationForbusinesses from "../assets/api integration-for-businesses.webp?responsive";
+import crmsoftwareforIndianBusinesses from "../assets/crm-software-for-indian-businesses.webp?responsive";
+import cloudbasedbusinessSoftwareSolutions from "../assets/cloud-based-business-software-solutions.webp?responsive";
+import aiautomationSmarterBusinessGrowth from "../assets/ai-automation-smarter-business-growth.webp?responsive";
+import customWebApplicationsworldwide from "../assets/custom-web-applications-worldwide.webp?responsive";
+import headlesscmsflexiblescalablefutureready from "../assets/headless-cms-flexible-scalable-future-ready.webp?responsive";
+import apisecurityforsaferbusiness from "../assets/api-security-for-safer-business.webp?responsive";
+import crmintegrationsmarterSalesconnections from "../assets/crm-integration_-smarter-sales-connections.webp?responsive";
+import dashboardtobetterDecisions from "../assets/from-dashboard-to-better-decisions.webp?responsive";
+import beyondchatbotsaiworkflowautomation from "../assets/beyond-chatbots-ai-workflow-automation.webp?responsive";
+import fromfirstclicktoloyalcustomer from "../assets/from-first-click-to-loyal-customer.webp?responsive";
+import aiworkflowautomation from "../assets/ai_workflow_automation.webp?responsive";
+import websiteconversionoptimization from "../assets/website_conversion_optimization.webp?responsive";
+import cloudMigrationPlanningImg from "../assets/cloud_migration.webp?responsive";
+import MobileappDevelopment from "../assets/mobile-app-development.webp?responsive";
+import erpImplementationChecklistcontent from "../assets/erp_implementation.webp?responsive";
+import seoFriendlyWebsiteStructureImg from "../assets/seo_friendly_website_structure.webp?responsive";
+import customSoftwaredevelopmentScaleContent from "../assets/how_custom_software_development_helps_businesses_scale_faster.webp?responsive";
+import saasProductDevelopmentcontent from "../assets/saas_product_development__from_business_idea_to_successful_launch.webp?responsive";
+import progressiveWebAppsVsNativecontent from "../assets/progressive_web_apps_vs_native_apps__which_is_right_for_your_business.webp?responsive";
+import enterpriseApplicationDevelopmentcontent from "../assets/enterprise_application_development__a_complete_business_guide.webp?responsive";
+import aiChatbotsCustomerSupportcontent from "../assets/how_ai_chatbots_are_transforming_customer_support.webp?responsive";
+import generativeAIBusinesscontent from "../assets/generative_ai_for_business__practical_applications_and_opportunities.webp?responsive";
+import aiAgentsBusinessAutomationcontent from "../assets/ai_agents_for_business_automation__use_cases_and_benefits.webp?responsive";
+import scalableEcommerceWebsitecontent from "../assets/how_to_build_a_scalable_e_commerce_website_for_global_customers.webp?responsive";
+import headlessCMSModernBusinesscontent from "../assets/headless_cms_explained__benefits_for_modern_business_websites.webp?responsive";
+import websiteAccessibilitycontent from "../assets/website_accessibility__how_to_make_your_website_more_inclusive.webp?responsive";
+import uiUxDesignCustomerEngagementcontent from "../assets/ui_ux_design_principles_that_improve_customer_engagement.webp?responsive";
+import websiteSecurityBestPracticescontent from "../assets/how_to_improve_website_security__essential_practices_for_businesses.webp?responsive";
+import crmIntegrationSalesMarketingSupportcontent from "../assets/crm_integration__connecting_sales__marketing_and_customer_support.webp?responsive";
+import erpIntegrationBusinessOperationscontent from "../assets/erp_integration__how_connected_systems_improve_business_operations.webp?responsive";
+import learningManagementSystemDevelopmentcontent from "../assets/learning_management_system_development__features_every_organization_needs.webp?responsive";
+import businessIntelligenceSolutionscontent from "../assets/business_intelligence_solutions__turning_business_data_into_better_decisions.webp?responsive";
+import digitalTransformationStrategycontent from "../assets/digital_transformation_strategy__a_roadmap_for_modern_businesses.webp?responsive";
+import technicalSEOAuditcontent from "../assets/technical_seo_audit__how_to_identify_and_fix_website_issues.webp?responsive";
+import internationalSEOcontent from "../assets/international_seo__how_to_optimize_your_website_for_multiple_countries.webp?responsive";
+import conversionRateOptimizationcontent from "../assets/conversion_rate_optimization_strategies_for_growing_online_businesses.webp?responsive";
+import websiteSpeedRevenueMetriccontent from "../assets/why-website-speed-is-a-revenue-metric-not-just-a-technical-score.webp?responsive";
+import customSoftwareVsReadyMadecontent from "../assets/custom-software-vs-ready-made-software-how-indian-businesses-should-decide.webp?responsive";
+import aiAutomationCustomerSupportStartcontent from "../assets/ai-automation-in-customer-support-where-should-a-business-start.webp?responsive";
+import apiIntegrationConnectedBusinessesContent from "../assets/why-api-integration-is-becoming-essential-for-connected-businesses.webp?responsive";
+import mobileAppVsMobileWebsitecontent from "../assets/mobile-app-vs-mobile-website-what-does-your-business-actually-need.webp?responsive";
+import erpSoftwareDepartmentVisibilitycontent from "../assets/how-much-does-a-business-website-cost-in-india.webp?responsive";
+import chooseWebApplicationTechnologyStackcontent from "../assets/how-to-choose-the-right-technology-stack-for-a-new-web-application.webp?responsive";
+import ecommerceCheckoutOptimisationcontent from "../assets/ecommerce-checkout-optimisation-small-friction-lost-orders.webp?responsive";
+import localVsNationalSEOIndiacontent from "../assets/how-local-and-national-seo-differ-for-indian-service-businesses.webp?responsive";
+import cybersecurityBasicsGrowingBusinesscontent from "../assets/cybersecurity-basics-every-growing-business-website-should-follow.webp?responsive";
+import uiUxDesignReduceDropOffcontent from "../assets/how-ui-ux-design-can-reduce-drop-off-in-business-applications.webp?responsive";
+import websiteMaintenancePlancontent from "../assets/what-should-be-included-in-a-website-maintenance-plan.webp?responsive";
+import dataDashboardsFasterDecisionscontent from "../assets/how-data-dashboards-help-managers-make-faster-decisions.webp?responsive";
+import headlessCMSContentHeavyBusinessescontent from "../assets/why-headless-cms-architecture-may-suit-content-heavy-businesses.webp?responsive";
+import softwareProjectPlanningcontent from "../assets/how-to-plan-a-software-project-before-writing-the-first-line-of-code.webp?responsive";
+import digitalMarketingMetricscontent from "../assets/digital-marketing-metrics-that-matter-more-than-likes.webp?responsive";
+import contentClustersTopicalAuthoritycontent from "../assets/how-content-clusters-build-topical-authority-for-a-service-website.webp?responsive";
+import b2bSocialMediaMarketingcontent from "../assets/social-media-marketing-for-b2b-companies-a-useful-content-framework.webp?responsive";
+import websiteLeadQualitycontent from "../assets/how-to-improve-lead-quality-from-a-business-website.webp?responsive";
+import predictiveAnalyticsInventorycontent from "../assets/how-predictive-analytics-can-support-better-inventory-planning.webp?responsive";
+import customerPortalDevelopmentcontent from "../assets/building-a-customer-portal-that-reduces-repetitive-support-requests.webp?responsive";
+import accessibilityWebsiteDesignBriefcontent from "../assets/why-accessibility-should-be-part-of-every-website-design-brief.webp?responsive";
+import whatsappBusinessLeadManagementcontent from "../assets/how-whatsapp-business-can-fit-into-a-responsible-lead-management-process.webp?responsive";
+import websiteContentAuditcontent from "../assets/a-website-content-audit-what-to-keep-improve-merge-or-remove.webp?responsive";
+import hrmsSoftwareDevelopmentcontent from "../assets/how-an-hrms-can-simplify-employee-records-and-routine-hr-work.webp?responsive";
+import choosingAppDevelopmentApproachcontent from "../assets/choosing_between_native_cross_platform_and_progressive_web_apps.webp?responsive";
+import conversionRateOptimisationInsightscontent from "../assets/how_conversion_rate_optimisation_turns_website_insights_into_action.webp?responsive";
+import websiteLaunchChecklistcontent from "../assets/the_role_of_branding_in_building_trust_for_technology_companies.webp?responsive";
+import saasContinuousUserFeedbackcontent from "../assets/why_saas_product_teams_need_continuous_user_feedback.webp?responsive";
+import documentManagementInformationControlcontent from "../assets/how_document_management_software_improves_information_control.webp?responsive";
+import highConvertingLandingPagecontent from "../assets/what_makes_a_high_converting_landing_page_for_a_digital_campaign.webp?responsive";
+import websiteAnalyticsCustomerNeedscontent from "../assets/how_website_analytics_can_reveal_what_your_customers_need.webp?responsive";
+import manualDataEntryAutomationcontent from "../assets/the_hidden_cost_of_manual_data_entry_in_growing_companies.webp?responsive";
+import aiSearchOptimisationcontent from "../assets/how_to_prepare_your_business_website_for_ai_powered_search_experiences.webp?responsive";
+import softwareQualityAssuranceReleasecontent from "../assets/why_quality_assurance_is_critical_before_a_software_release.webp?responsive";
+import multiVendorMarketplaceScalingcontent from "../assets/how_to_build_a_multi_vendor_marketplace_that_can_scale.webp?responsive";
+import emailMarketingCustomerLifecyclecontent from "../assets/how_email_marketing_can_support_the_full_customer_lifecycle.webp?responsive";
+import internalLinkingServiceWebsitescontent from "../assets/why_internal_linking_matters_for_service_based_websites.webp?responsive";
+import businessWebsiteCostIndiacontent from "../assets/how_to_estimate_the_cost_of_a_business_website_in_india.webp?responsive";
+import aiMarketingTeamscontent from "../assets/how_ai_can_help_marketing_teams_work_smarter_without_losing_their_voice.webp?responsive";
+import websitePrivacyDataProcesscontent from "../assets/why_every_business_needs_a_clear_website_privacy_and_data_process.webp?responsive";
+import customerTestimonialsWebsiteProofcontent from "../assets/how_to_turn_customer_reviews_into_credible_website_proof.webp?responsive";
+import businessDigitisationWorkflowscontent from "../assets/a_step_by_step_approach_to_digitising_paper_based_business_workflows.webp?responsive";
+import digitalTechnologyPartnerGrowthcontent from "../assets/how_to_select_a_digital_technology_partner_for_long_term_growth.webp?responsive";
 
 // ========================= Blogs Articles with Meta description and tags============================================
 export const articles = [
@@ -275,7 +152,8 @@ export const articles = [
     featured: true,
     indexable: true,
 
-    content: webDevContent,
+    loadContent: () =>
+      import("./articleContent/web-development-2026-what-makes-a-website-successful.js"),
   },
 
   {
@@ -301,7 +179,8 @@ export const articles = [
       "SEO strategy helping businesses increase organic search visibility",
     featured: false,
     indexable: true,
-    content: seoContent,
+    loadContent: () =>
+      import("./articleContent/why-your-business-needs-seo.js"),
   },
 
   /// this part to need content properly ----------------------------------------------
@@ -467,7 +346,8 @@ export const articles = [
     featured: false,
     indexable: true,
 
-    content: templateVsCustomContent,
+    loadContent: () =>
+      import("./articleContent/template-website-or-custom-website.js"),
   },
 
   //-- How Website Development Affects SEO:---
@@ -490,7 +370,8 @@ export const articles = [
     imgAlt: "How website development affects SEO - template vs custom website",
     featured: false,
     indexable: true,
-    content: websiteDevelopmentSeoContent,
+    loadContent: () =>
+      import("./articleContent/how-website-development-affects-seo.js"),
   },
 
   // =========================custom-website-development-for-business-growth =======================================
@@ -513,7 +394,8 @@ export const articles = [
     imgAlt: "Custom website development for business growth",
     featured: false,
     indexable: true,
-    content: customWebsiteDevelopmentContent,
+    loadContent: () =>
+      import("./articleContent/custom-website-development-for-business-growth.js"),
   },
   // ============================How Much Does a Business Website Cost in India? ============================================
 
@@ -536,7 +418,8 @@ export const articles = [
     imgAlt: "Business website development cost in India",
     featured: false,
     indexable: true,
-    content: businessWebsiteCostContent,
+    loadContent: () =>
+      import("./articleContent/business-website-cost-in-india.js"),
   },
 
   // ============================Why a Professional Website Matters for Brand Trust and Business Growth===============================
@@ -561,7 +444,8 @@ export const articles = [
     imgAlt: "Professional website for brand trust and business growth",
     featured: false,
     indexable: true,
-    content: professionalWebsiteBrandTrustContent,
+    loadContent: () =>
+      import("./articleContent/why-a-professional-website-matters-for-brand-trust-and-business-growth.js"),
   },
 
   // ====================================aiAutomationForBusinessContent==========================================================
@@ -586,7 +470,8 @@ export const articles = [
     imgAlt: "AI automation for business and workflow automation",
     featured: false,
     indexable: true,
-    content: aiAutomationForBusinessContent,
+    loadContent: () =>
+      import("./articleContent/ai-automation-for-business.js"),
   },
 
   //---------------------------------Every Business Needs a Mobile-Friendly Website-----------------------------------------------
@@ -610,7 +495,8 @@ export const articles = [
     imgAlt: "Mobile-friendly website and responsive web design for businesses",
     featured: false,
     indexable: true,
-    content: mobileFriendlyWebsiteContent,
+    loadContent: () =>
+      import("./articleContent/why-every-business-needs-a-mobile-friendly-website.js"),
   },
   //---------------------------------Website speed and user experience-----------------------------------------------
   {
@@ -634,7 +520,8 @@ export const articles = [
       "Website speed optimization and user experience for business websites",
     featured: false,
     indexable: true,
-    content: websiteSpeedUserExperienceContent,
+    loadContent: () =>
+      import("./articleContent/website-speed-and-user-experience.js"),
   },
   // =======================================App Development Cost in India========================================================
 
@@ -658,7 +545,8 @@ export const articles = [
     imgAlt: "Mobile app development cost in India for businesses",
     featured: false,
     indexable: true,
-    content: appDevelopmentCostIndiaContent,
+    loadContent: () =>
+      import("./articleContent/app-development-cost-in-india.js"),
   },
 
   // ====================================== Why Your Business Needs an App ======================================================
@@ -682,7 +570,8 @@ export const articles = [
     imgAlt: "Mobile app development for business growth",
     featured: false,
     indexable: true,
-    content: mobileAppDevelopmentBusinessGrowthContent,
+    loadContent: () =>
+      import("./articleContent/mobile-app-development-for-business-growth.js"),
   },
   // ============================================ The Complete App Development Process===========================================================
   {
@@ -704,7 +593,8 @@ export const articles = [
     imgAlt: "Complete mobile app development process from idea to launch",
     featured: false,
     indexable: true,
-    content: completeAppDevelopmentProcessContent,
+    loadContent: () =>
+      import("./articleContent/complete-app-development-process.js"),
   },
 
   // =======================================Custom Mobile App Development vs Ready-Made Apps ===============================================
@@ -727,7 +617,8 @@ export const articles = [
     imgAlt: "Custom mobile app development vs ready-made applications",
     featured: false,
     indexable: true,
-    content: customVsReadyMadeAppContent,
+    loadContent: () =>
+      import("./articleContent/custom-mobile-app-development-vs-ready-made-apps.js"),
   },
   // ===========================================ERP Software Development=====================================================================
   {
@@ -749,7 +640,8 @@ export const articles = [
     imgAlt: "ERP software development for businesses in India",
     featured: false,
     indexable: true,
-    content: erpSoftwareDevelopmentIndiaContent,
+    loadContent: () =>
+      import("./articleContent/erp-software-development-complete-guide-india.js"),
   },
 
   // ===================================================Custom ERP Software Development========================================================
@@ -773,7 +665,8 @@ export const articles = [
     imgAlt: "Custom ERP software development for business operations",
     featured: false,
     indexable: true,
-    content: customErpSoftwareDevelopmentContent,
+    loadContent: () =>
+      import("./articleContent/custom-erp-software-development.js"),
   },
 
   // ==============================ERP Software Can Improve Business Operations and Productivity========================================
@@ -796,7 +689,8 @@ export const articles = [
     imgAlt: "ERP software improving business operations and productivity",
     featured: false,
     indexable: true,
-    content: erpBusinessOperationsProductivityContent,
+    loadContent: () =>
+      import("./articleContent/how-erp-software-improves-business-operations-productivity.js"),
   },
 
   // ----------------------------------------------------------- ---------------------------------------------------------
@@ -820,7 +714,8 @@ export const articles = [
     imgAlt: "AI Search Optimization in 2026 for business visibility",
     featured: false,
     indexable: true,
-    content: aiSearchOptimization2026Content,
+    loadContent: () =>
+      import("./articleContent/ai-search-optimization-2026.js"),
   },
   // ========================================================================================================================================
   {
@@ -843,7 +738,8 @@ export const articles = [
     imgAlt: "AI automation for small and mid-sized businesses",
     featured: false,
     indexable: true,
-    content: aiAutomationSmallBusiness2026Content,
+    loadContent: () =>
+      import("./articleContent/ai-automation-small-mid-sized-businesses-2026.js"),
   },
   // =======================================================================================================================================
   {
@@ -865,7 +761,8 @@ export const articles = [
     imgAlt: "Custom business website development cost in India in 2026",
     featured: false,
     indexable: true,
-    content: customBusinessWebsiteCostIndia2026Content,
+    loadContent: () =>
+      import("./articleContent/how-much-custom-business-website-cost-india-2026.js"),
   },
 
   // ================================= ----------------------------------=====================================================
@@ -889,7 +786,8 @@ export const articles = [
     imgAlt: "Social media strategy for generating real business leads in 2026",
     featured: false,
     indexable: true,
-    content: socialMediaStrategyRealLeads2026Content,
+    loadContent: () =>
+      import("./articleContent/social-media-strategy-real-leads-2026.js"),
   },
 
   // ================================= ---------------------------------- =====================================================
@@ -913,7 +811,8 @@ export const articles = [
     imgAlt: "Custom software vs off-the-shelf software for businesses in 2026",
     featured: false,
     indexable: true,
-    content: customVsOffTheShelfSoftware2026Content,
+    loadContent: () =>
+      import("./articleContent/custom-software-vs-off-the-shelf-software-2026.js"),
   },
   // ========================================================================================================================
 
@@ -936,7 +835,8 @@ export const articles = [
     imgAlt: "AI automation for businesses in India",
     featured: false,
     indexable: true,
-    content: aiAutomationBusinessesIndiaContent,
+    loadContent: () =>
+      import("./articleContent/ai-automation-businesses-india.js"),
   },
   // ==================================================================================================================================
 
@@ -958,7 +858,8 @@ export const articles = [
     imgAlt: "CRM system for growing businesses in 2026",
     featured: false,
     indexable: true,
-    content: growingBusinessCrm2026Content,
+    loadContent: () =>
+      import("./articleContent/why-growing-business-needs-crm-system-2026.js"),
   },
 
   // =======================================-----------------------------------================================================
@@ -983,7 +884,8 @@ export const articles = [
     imgAlt: "Cloud computing solutions for Indian businesses",
     featured: false,
     indexable: true,
-    content: cloudComputingIndianBusinessesContent,
+    loadContent: () =>
+      import("./articleContent/cloud-computing-indian-businesses-reduce-costs-scale-faster.js"),
   },
   // =========================---==========================================
 
@@ -1006,7 +908,8 @@ export const articles = [
     imgAlt: "Cybersecurity protection for businesses in 2026",
     featured: false,
     indexable: true,
-    content: cyberSecurityBusinessPriority2026Content,
+    loadContent: () =>
+      import("./articleContent/why-cybersecurity-business-priority-2026.js"),
   },
   // ==============================================-------------------------=============================================
 
@@ -1031,7 +934,8 @@ export const articles = [
     "Business process digitization and connected digital systems for Indian companies",
   featured: false,
   indexable: true,
-  content: businessProcessDigitizationContent,
+  loadContent: () =>
+    import("./articleContent/business-process-digitization-indian-companies.js"),
 },
 // ===============================-------------------------========================================================
 
@@ -1051,7 +955,8 @@ export const articles = [
   imgAlt: "API integration connecting business software and digital systems",
   featured: false,
   indexable: true,
-  content: apiIntegrationBusinessesContent,
+  loadContent: () =>
+    import("./articleContent/api-integration-for-businesses.js"),
 },
 // =================================================-------------------------==========================================================
 {
@@ -1070,7 +975,8 @@ export const articles = [
   imgAlt: "AI search visibility and search engine optimization for Indian businesses",
   featured: false,
   indexable: true,
-  content: aiSearchVisibilityIndia2026Content,
+  loadContent: () =>
+    import("./articleContent/improve-visibility-ai-search-india-2026.js"),
 },
 // =============================----------------------------------=================================================================
 {
@@ -1089,7 +995,8 @@ export const articles = [
   imgAlt: "AI automation and connected smart workflows for business operations",
   featured: false,
   indexable: true,
-  content: manualTasksSmartWorkflowsContent,
+  loadContent: () =>
+    import("./articleContent/manual-tasks-to-smart-workflows-ai-automation.js"),
 },
 // ====================================================--------------------=============================================================
 
@@ -1109,7 +1016,8 @@ export const articles = [
   imgAlt: "Inclusive website design and accessible digital experiences for businesses",
   featured: false,
   indexable: true,
-  content: websiteAccessibility2026Content,
+  loadContent: () =>
+    import("./articleContent/website-accessibility-inclusive-design-2026.js"),
 },
 // =========================================----------------==============================================
 
@@ -1133,7 +1041,8 @@ export const articles = [
     "Business team organising customer relationships and digital workflows",
   featured: false,
   indexable: true,
-  content: choosingRightCRM2026Content,
+  loadContent: () =>
+    import("./articleContent/choosing-the-right-crm-for-a-growing-business-2026.js"),
 },
 // ===========================-============================-----------============================================
 {
@@ -1155,7 +1064,8 @@ export const articles = [
     "AI automation and connected digital workflows for growing businesses",
   featured: false,
   indexable: true,
-  content: aiAutomationIndiaContent,
+  loadContent: () =>
+    import("./articleContent/ai-automation-for-businesses-in-india.js"),
 },
 // ======================================------------======================================================================
 
@@ -1181,7 +1091,8 @@ export const articles = [
     "Custom mobile app development for business growth in India",
   featured: false,
   indexable: true,
-  content: customMobileAppDevelopmentContent1,
+  loadContent: () =>
+    import("./articleContent/custom-mobile-app-development-for-business-growth.js"),
 },
 // =========================-------------------------------==================================================
 
@@ -1208,11 +1119,10 @@ export const articles = [
     "Business process automation helping Indian companies streamline workflows",
   featured: false,
   indexable: true,
-  content: businessProcessAutomationIndiaContent,
+  loadContent: () =>
+    import("./articleContent/business-process-automation-india.js"),
 },
 // ==================================apiIntegrationBusinessesContent======================================
-
-
 
 {
   slug: "api-integration-for-businesses",
@@ -1235,11 +1145,10 @@ export const articles = [
     "API integration connecting business software and workflows",
   featured: false,
   indexable: true,
-  content: apiIntegrationbusinessesContent,
+  loadContent: () =>
+    import("./articleContent/api-integration-for-businesses-2.js"),
 },
 // ========================================-=================================================
-
-
 
 // Add this object inside your existing articles array.
 {
@@ -1262,7 +1171,8 @@ export const articles = [
     "CRM software dashboard for lead management, sales follow-ups and customer relationships",
   featured: false,
   indexable: true,
-  content: crmSoftwareBusinessesContent,
+  loadContent: () =>
+    import("./articleContent/how-crm-software-helps-businesses.js"),
 },
 
 // ================================cloudBasedBusinessSoftwareContent=================================================
@@ -1290,7 +1200,8 @@ export const articles = [
     "Cloud-based business software connecting business applications, data and workflows",
   featured: false,
   indexable: true,
-  content: cloudBasedBusinessSoftwareContent,
+  loadContent: () =>
+    import("./articleContent/cloud-based-business-software-guide.js"),
 },
 // ====================================aiAutomationBusinessGrowthContent==============================================
 
@@ -1317,7 +1228,8 @@ export const articles = [
     "AI automation helping businesses streamline workflows and improve productivity",
   featured: false,
   indexable: true,
-  content: aiAutomationBusinessGrowthContent,
+  loadContent: () =>
+    import("./articleContent/ai-automation-for-business-growth.js"),
 },
 // =================================customWebApplicationDevelopmentContent========================================
 
@@ -1342,7 +1254,8 @@ export const articles = [
     "Custom web application development for scalable business operations",
   featured: false,
   indexable: true,
-  content: customWebApplicationDevelopmentContent,
+  loadContent: () =>
+    import("./articleContent/custom-web-application-development-business.js"),
 },
 // ==============================================headlessCMSGrowingBusinessContent========================================
 
@@ -1369,7 +1282,8 @@ export const articles = [
     "Headless CMS architecture connecting structured content to websites and applications through APIs",
   featured: false,
   indexable: true,
-  content: headlessCMSGrowingBusinessContent,
+  loadContent: () =>
+    import("./articleContent/headless-cms-for-growing-business.js"),
 },
 // ==========================================apiSecurityBusinessapplicationsContent============================
 
@@ -1395,7 +1309,8 @@ export const articles = [
     "API security and access control for connected business applications",
   featured: false,
   indexable: true,
-  content: apiSecurityBusinessApplicationsContent,
+  loadContent: () =>
+    import("./articleContent/api-security-business-applications.js"),
 },
 
 // =====================================crmIntegrationSalesHandoffsContent===============================================
@@ -1422,12 +1337,11 @@ export const articles = [
     "CRM integration connecting website leads, sales tools, and customer records",
   featured: false,
   indexable: true,
-  content: crmIntegrationSalesHandoffsContent,
+  loadContent: () =>
+    import("./articleContent/crm-integration-improve-sales-handoffs.js"),
 },
 
 // ============================================businessIntelligenceReportsContent=============================================
-
-
 
 // Add this object inside your existing articles array.
 {
@@ -1450,7 +1364,8 @@ export const articles = [
     "Business intelligence dashboard showing data visualization and performance metrics",
   featured: false,
   indexable: true,
-  content: businessIntelligenceReportsContent,
+  loadContent: () =>
+    import("./articleContent/business-intelligence-reports-better-decisions.js"),
 },
 
 // =======================================aiWorkflowAutomationIndianBusinessesContent===================================================
@@ -1475,7 +1390,8 @@ export const articles = [
     "AI workflow automation connecting business processes and improving operational efficiency",
   featured: false,
   indexable: true,
-  content: aiWorkflowAutomationIndianBusinessesContent,
+  loadContent: () =>
+    import("./articleContent/ai-workflow-automation-indian-businesses.js"),
 },
 
 // ============================================websiteConversionOptimizationContent======================================
@@ -1500,7 +1416,8 @@ export const articles = [
     "Business website designed to improve user experience and generate enquiries",
   featured: false,
   indexable: true,
-  content: websiteConversionOptimizationContent,
+  loadContent: () =>
+    import("./articleContent/website-conversion-optimization-enquiries.js"),
 },
 
 // ===========================================beyondChatbotAIWorkflowAutomationContent==================================================
@@ -1526,7 +1443,8 @@ export const articles = [
     "AI workflow automation connecting business applications and streamlining repetitive tasks",
   featured: false,
   indexable: true,
-  content: beyondChatbotAIWorkflowAutomationContent,
+  loadContent: () =>
+    import("./articleContent/beyond-chatbot-ai-workflow-automation.js"),
 },
 // ===========================================websiteUXBusinessGrowthContent====================================================
 
@@ -1550,7 +1468,8 @@ export const articles = [
     "Website UX design focused on customer journeys, mobile usability, and business growth",
   featured: false,
   indexable: true,
-  content: websiteUXBusinessGrowthContent,
+  loadContent: () =>
+    import("./articleContent/website-ux-business-growth.js"),
 },
 // ==================================================================================================
 
@@ -1574,7 +1493,8 @@ export const articles = [
     "Mobile app development process for startups from idea validation to launch",
   featured: false,
   indexable: true,
-  content: mobileAppDevelopmentStartupsContent,
+  loadContent: () =>
+    import("./articleContent/mobile-app-development-for-startups.js"),
 },
 // ======================================================================================================
 
@@ -1598,7 +1518,8 @@ export const articles = [
     "Cloud migration planning for business infrastructure, security, costs, and workloads",
   featured: false,
   indexable: true,
-  content: cloudMigrationPlanningChecklistContent,
+  loadContent: () =>
+    import("./articleContent/cloud-migration-planning-checklist.js"),
 },
 
 //     ===========================================erpImplementationChecklistContent=========================================== 
@@ -1623,7 +1544,8 @@ export const articles = [
     "ERP implementation planning for business processes, data, integrations, and team readiness",
   featured: false,
   indexable: true,
-  content: erpImplementationChecklistContent,
+  loadContent: () =>
+    import("./articleContent/erp-implementation-checklist-business.js"),
 },
 
 // ================================================seoFriendlyWebsiteStructureContent=========================================
@@ -1649,7 +1571,8 @@ export const articles = [
     "SEO-friendly website structure showing organised pages, navigation, and internal links",
   featured: false,
   indexable: true,
-  content: seoFriendlyWebsiteStructureContent,
+  loadContent: () =>
+    import("./articleContent/seo-friendly-website-structure-guide.js"),
 },
 // ============================================================================
 
@@ -1673,7 +1596,8 @@ export const articles = [
     "Custom software development supporting business workflows, integrations, and digital growth",
   featured: false,
   indexable: true,
-  content: customSoftwareDevelopmentScaleContent,
+  loadContent: () =>
+    import("./articleContent/how-custom-software-development-helps-businesses-scale-faster.js"),
 },
 // ============================saasProductDevelopmentContent====================================
 
@@ -1693,7 +1617,8 @@ export const articles = [
   imgAlt: "SaaS product development process from business idea to successful software launch",
   featured: false,
   indexable: true,
-  content: saasProductDevelopmentContent,
+  loadContent: () =>
+    import("./articleContent/saas-product-development-from-business-idea-to-successful-launch.js"),
 },
 
 // ======================progressiveWebAppsVsNativeContent=================================
@@ -1714,7 +1639,8 @@ export const articles = [
   imgAlt: "Progressive web apps and native mobile applications for business",
   featured: false,
   indexable: true,
-  content: progressiveWebAppsVsNativeContent,
+  loadContent: () =>
+    import("./articleContent/progressive-web-apps-vs-native-apps-which-is-right-for-your-business.js"),
 },
 
 // ===================enterpriseApplicationDevelopmentContent=========================
@@ -1736,7 +1662,8 @@ export const articles = [
   imgAlt: "Enterprise application development and integrated business software solutions",
   featured: false,
   indexable: true,
-  content: enterpriseApplicationDevelopmentContent,
+  loadContent: () =>
+    import("./articleContent/enterprise-application-development-a-complete-business-guide.js"),
 },
 
 // ========================aiChatbotsCustomerSupportContent=============================
@@ -1757,7 +1684,8 @@ export const articles = [
   imgAlt: "AI chatbot technology transforming digital customer support",
   featured: false,
   indexable: true,
-  content: aiChatbotsCustomerSupportContent,
+  loadContent: () =>
+    import("./articleContent/how-ai-chatbots-are-transforming-customer-support.js"),
 },
 // =======================generativeAIBusinessContent======================================
 
@@ -1777,7 +1705,8 @@ export const articles = [
   imgAlt: "Generative AI applications and opportunities for modern businesses",
   featured: false,
   indexable: true,
-  content: generativeAIBusinessContent,
+  loadContent: () =>
+    import("./articleContent/generative-ai-for-business-practical-applications-and-opportunities.js"),
 },
 
 // =======================aiAgentsBusinessAutomationContent======================================
@@ -1798,7 +1727,8 @@ export const articles = [
   imgAlt: "AI agents supporting business automation and digital workflows",
   featured: false,
   indexable: true,
-  content: aiAgentsBusinessAutomationContent,
+  loadContent: () =>
+    import("./articleContent/ai-agents-for-business-automation-use-cases-and-benefits.js"),
 },
 // ====================scalableEcommerceWebsiteContent==========================
 
@@ -1822,7 +1752,8 @@ export const articles = [
     "Scalable e-commerce website development for global customers",
   featured: false,
   indexable: true,
-  content: scalableEcommerceWebsiteContent,
+  loadContent: () =>
+    import("./articleContent/how-to-build-a-scalable-e-commerce-website-for-global-customers.js"),
 },
 // ====================headlessCMSModernBusinessContent==========================
 
@@ -1846,7 +1777,8 @@ export const articles = [
     "Headless CMS development for modern business websites and digital experiences",
   featured: false,
   indexable: true,
-  content: headlessCMSModernBusinessContent,
+  loadContent: () =>
+    import("./articleContent/headless-cms-explained-benefits-for-modern-business-websites.js"),
 },
 // =====================websiteAccessibilityContent========================
 
@@ -1870,7 +1802,8 @@ export const articles = [
     "Website accessibility and inclusive web development for modern businesses",
   featured: false,
   indexable: true,
-  content: websiteAccessibilityContent,
+  loadContent: () =>
+    import("./articleContent/website-accessibility-how-to-make-your-website-more-inclusive.js"),
 },
 // ===============================uiUxDesignCustomerEngagementContent====================================
 {
@@ -1893,7 +1826,8 @@ export const articles = [
     "UI/UX design principles for intuitive websites and better customer engagement",
   featured: false,
   indexable: true,
-  content: uiUxDesignCustomerEngagementContent,
+  loadContent: () =>
+    import("./articleContent/ui-ux-design-principles-that-improve-customer-engagement.js"),
 },
 // ======================================websiteSecurityBestPracticesContent================================================
 
@@ -1918,7 +1852,8 @@ export const articles = [
     "Website security best practices for protecting business websites and digital information",
   featured: false,
   indexable: true,
-  content: websiteSecurityBestPracticesContent,
+  loadContent: () =>
+    import("./articleContent/how-to-improve-website-security-essential-practices-for-businesses.js"),
 },
 // ================================================crmIntegrationSalesMarketingSupportContent================================================
 
@@ -1942,7 +1877,8 @@ export const articles = [
     "CRM integration connecting sales, marketing, and customer support systems",
   featured: false,
   indexable: true,
-  content: crmIntegrationSalesMarketingSupportContent,
+  loadContent: () =>
+    import("./articleContent/crm-integration-connecting-sales-marketing-and-customer-support.js"),
 },
 // =================================erpIntegrationBusinessOperationsContent================================  
 {
@@ -1965,7 +1901,8 @@ export const articles = [
     "ERP integration connecting finance, inventory, procurement, sales, and business operations",
   featured: false,
   indexable: true,
-  content: erpIntegrationBusinessOperationsContent,
+  loadContent: () =>
+    import("./articleContent/erp-integration-how-connected-systems-improve-business-operations.js"),
 },
 // =================================learningManagementSystemDevelopmentContent================================  
 {
@@ -1984,7 +1921,8 @@ export const articles = [
   imgAlt: "Learning management system development and online training platform",
   featured: false,
   indexable: true,
-  content: learningManagementSystemDevelopmentContent,
+  loadContent: () =>
+    import("./articleContent/learning-management-system-development-features-every-organization-needs.js"),
 },
 // ====================================businessIntelligenceSolutionsContent=====================================
 {
@@ -2003,7 +1941,8 @@ export const articles = [
   imgAlt: "Business intelligence dashboards displaying business data and performance insights",
   featured: false,
   indexable: true,
-  content: businessIntelligenceSolutionsContent,
+  loadContent: () =>
+    import("./articleContent/business-intelligence-solutions-turning-business-data-into-better-decisions.js"),
 },
 // =========================================digitalTransformationStrategyContent====================================
 {
@@ -2022,7 +1961,8 @@ export const articles = [
   imgAlt: "Digital transformation strategy connecting business processes, people, data, and technology",
   featured: false,
   indexable: true,
-  content: digitalTransformationStrategyContent,
+  loadContent: () =>
+    import("./articleContent/digital-transformation-strategy-a-roadmap-for-modern-businesses.js"),
 },
 // =========================================technicalSEOAuditContent=====================================================
 {
@@ -2041,7 +1981,8 @@ export const articles = [
   imgAlt: "Technical SEO audit and website performance analysis",
   featured: false,
   indexable: true,
-  content: technicalSEOAuditContent,
+  loadContent: () =>
+    import("./articleContent/technical-seo-audit-how-to-identify-and-fix-website-issues.js"),
 },
 // ============================================internationalSEOContent=================================================
 {
@@ -2060,7 +2001,8 @@ export const articles = [
   imgAlt: "International SEO strategy for reaching customers in multiple countries",
   featured: false,
   indexable: true,
-  content: internationalSEOContent,
+  loadContent: () =>
+    import("./articleContent/international-seo-how-to-optimize-your-website-for-multiple-countries.js"),
 },
 // =====================================conversionRateOptimizationContent========================================
 {
@@ -2079,7 +2021,8 @@ export const articles = [
   imgAlt: "Conversion rate optimization strategies for improving website performance",
   featured: false,
   indexable: true,
-  content: conversionRateOptimizationContent,
+  loadContent: () =>
+    import("./articleContent/conversion-rate-optimization-strategies-for-growing-online-businesses.js"),
 },
 // ====================================websiteSpeedRevenueMetricContent========================================
 {
@@ -2098,7 +2041,8 @@ export const articles = [
   imgAlt: "Website speed optimization and performance monitoring for business growth",
   featured: false,
   indexable: true,
-  content: websiteSpeedRevenueMetricContent,
+  loadContent: () =>
+    import("./articleContent/why-website-speed-is-a-revenue-metric-not-just-a-technical-score.js"),
 },
 // =====================================customSoftwareVsReadyMadeContent=========================================
 {
@@ -2117,7 +2061,8 @@ export const articles = [
   imgAlt: "Custom software development and ready-made software solutions for Indian businesses",
   featured: false,
   indexable: true,
-  content: customSoftwareVsReadyMadeContent,
+  loadContent: () =>
+    import("./articleContent/custom-software-vs-ready-made-software-how-indian-businesses-should-decide.js"),
 },
 // ====================================aiAutomationCustomerSupportStartContent=========================================
 {
@@ -2136,7 +2081,8 @@ export const articles = [
   imgAlt: "AI automation for customer support and customer service workflows",
   featured: false,
   indexable: true,
-  content: aiAutomationCustomerSupportStartContent,
+  loadContent: () =>
+    import("./articleContent/ai-automation-in-customer-support-where-should-a-business-start.js"),
 },
 // ==================================apiIntegrationConnectedBusinessesContent========================================
 {
@@ -2155,7 +2101,8 @@ export const articles = [
   imgAlt: "API integration connecting business software systems and workflows",
   featured: false,
   indexable: true,
-  content: apiIntegrationConnectedBusinessesContent,
+  // The text is ready in articleContent/ but was never connected, so the page
+  // says "Full article coming soon." Add loadContent here to publish it.
 },
 // ===============================mobileAppVsMobileWebsiteContent==========================
 {
@@ -2174,7 +2121,8 @@ export const articles = [
   imgAlt: "Mobile application and responsive mobile website comparison for businesses",
   featured: false,
   indexable: true,
-  content: mobileAppVsMobileWebsiteContent,
+  loadContent: () =>
+    import("./articleContent/mobile-app-vs-mobile-website-what-does-your-business-actually-need.js"),
 },
 // ======================================erpSoftwareDepartmentVisibilityContent====================================
 {
@@ -2193,7 +2141,8 @@ export const articles = [
   imgAlt: "ERP software connecting finance, inventory, orders and business operations",
   featured: false,
   indexable: true,
-  content: erpSoftwareDepartmentVisibilityContent,
+  loadContent: () =>
+    import("./articleContent/how-erp-software-connects-departments-and-improves-business-visibility.js"),
 },
 // =========================================chooseWebApplicationTechnologyStackContent================================
 {
@@ -2212,7 +2161,8 @@ export const articles = [
   imgAlt: "Technology stack planning for a new web application",
   featured: false,
   indexable: true,
-  content:chooseWebApplicationTechnologyStackContent,
+  loadContent: () =>
+    import("./articleContent/how-to-choose-the-right-technology-stack-for-a-new-web-application.js"),
 },
 // ==================================================ecommerceCheckoutOptimisationContent=====================================
 {
@@ -2231,7 +2181,8 @@ export const articles = [
   imgAlt: "E-commerce checkout optimisation and online shopping experience",
   featured: false,
   indexable: true,
-  content: ecommerceCheckoutOptimisationContent,
+  loadContent: () =>
+    import("./articleContent/ecommerce-checkout-optimisation-small-friction-lost-orders.js"),
 },
 // ============================================localVsNationalSEOIndiaContent==============================================
 {
@@ -2250,7 +2201,8 @@ export const articles = [
   imgAlt: "Local and national SEO strategy for Indian service businesses",
   featured: false,
   indexable: true,
-  content: localVsNationalSEOIndiaContent,
+  loadContent: () =>
+    import("./articleContent/how-local-and-national-seo-differ-for-indian-service-businesses.js"),
 },
 // =====================================cybersecurityBasicsGrowingBusinessContent========================
 {
@@ -2269,7 +2221,8 @@ export const articles = [
   imgAlt: "Website cybersecurity practices for growing businesses",
   featured: false,
   indexable: true,
-  content: cybersecurityBasicsGrowingBusinessContent,
+  loadContent: () =>
+    import("./articleContent/cybersecurity-basics-every-growing-business-website-should-follow.js"),
 },
 // ===========================================uiUxDesignReduceDropOffContent======================================
 {
@@ -2288,7 +2241,8 @@ export const articles = [
   imgAlt: "UI/UX design improving usability in business applications",
   featured: false,
   indexable: true,
-  content: uiUxDesignReduceDropOffContent,
+  loadContent: () =>
+    import("./articleContent/how-ui-ux-design-can-reduce-drop-off-in-business-applications.js"),
 },
 // ===========================================websiteMaintenancePlanContent======================================
 {
@@ -2307,7 +2261,8 @@ export const articles = [
   imgAlt: "Website maintenance planning, monitoring and ongoing support",
   featured: false,
   indexable: true,
-  content: websiteMaintenancePlanContent,
+  loadContent: () =>
+    import("./articleContent/what-should-be-included-in-a-website-maintenance-plan.js"),
 },
 // ====================================dataDashboardsFasterDecisionsContent========================================
 {
@@ -2326,7 +2281,8 @@ export const articles = [
   imgAlt: "Business intelligence dashboard displaying information for management decisions",
   featured: false,
   indexable: true,
-  content: dataDashboardsFasterDecisionsContent,
+  loadContent: () =>
+    import("./articleContent/how-data-dashboards-help-managers-make-faster-decisions.js"),
 },
 // ==================================headlessCMSContentHeavyBusinessesContent======================================
 {
@@ -2345,7 +2301,8 @@ export const articles = [
   imgAlt: "Headless CMS architecture supporting content across multiple digital channels",
   featured: false,
   indexable: true,
-  content: headlessCMSContentHeavyBusinessesContent,
+  loadContent: () =>
+    import("./articleContent/why-headless-cms-architecture-may-suit-content-heavy-businesses.js"),
 },
 // ===============================softwareProjectPlanningContent=================================
 {
@@ -2364,7 +2321,8 @@ export const articles = [
   imgAlt: "Planning and discussing software project requirements before development",
   featured: false,
   indexable: true,
-  content: softwareProjectPlanningContent,
+  loadContent: () =>
+    import("./articleContent/how-to-plan-a-software-project-before-writing-the-first-line-of-code.js"),
 },
 // =====================================digitalMarketingMetricsContent======================================
 {
@@ -2383,7 +2341,8 @@ export const articles = [
   imgAlt: "Digital marketing performance metrics and campaign analytics dashboard",
   featured: false,
   indexable: true,
-  content: digitalMarketingMetricsContent,
+  loadContent: () =>
+    import("./articleContent/digital-marketing-metrics-that-matter-more-than-likes.js"),
 },
 // ==================================================================================
 {
@@ -2402,7 +2361,8 @@ export const articles = [
   imgAlt: "Content cluster structure showing a central pillar topic connected to supporting website articles",
   featured: false,
   indexable: true,
-  content: contentClustersTopicalAuthorityContent,
+  loadContent: () =>
+    import("./articleContent/how-content-clusters-build-topical-authority-for-a-service-website.js"),
 },
 // ====================================b2bSocialMediaMarketingContent======================================
 {
@@ -2421,7 +2381,8 @@ export const articles = [
   imgAlt: "B2B social media marketing content planning and strategy",
   featured: false,
   indexable: true,
-  content: b2bSocialMediaMarketingContent,
+  loadContent: () =>
+    import("./articleContent/social-media-marketing-for-b2b-companies-a-useful-content-framework.js"),
 },
 // ========================================websiteLeadQualityContent==============================================
 {
@@ -2440,7 +2401,8 @@ export const articles = [
   imgAlt: "Business website lead generation and qualified enquiry analytics",
   featured: false,
   indexable: true,
-  content: websiteLeadQualityContent,
+  loadContent: () =>
+    import("./articleContent/how-to-improve-lead-quality-from-a-business-website.js"),
 },
 // ============================predictiveAnalyticsInventoryContent===================================
 {
@@ -2459,7 +2421,8 @@ export const articles = [
   imgAlt: "Predictive analytics dashboard displaying inventory and demand planning data",
   featured: false,
   indexable: true,
-  content: predictiveAnalyticsInventoryContent,
+  loadContent: () =>
+    import("./articleContent/how-predictive-analytics-can-support-better-inventory-planning.js"),
 },
 // ==========================================customerPortalDevelopmentContent=======================================
 {
@@ -2478,7 +2441,8 @@ export const articles = [
   imgAlt: "Customer portal interface displaying account information and self-service options",
   featured: false,
   indexable: true,
-  content: customerPortalDevelopmentContent,
+  loadContent: () =>
+    import("./articleContent/building-a-customer-portal-that-reduces-repetitive-support-requests.js"),
 },
 // ================================accessibilityWebsiteDesignBriefContent=======================
 {
@@ -2497,7 +2461,8 @@ export const articles = [
   imgAlt: "Accessible website design displayed on a desktop and mobile screen",
   featured: false,
   indexable: true,
-  content: accessibilityWebsiteDesignBriefContent,
+  loadContent: () =>
+    import("./articleContent/why-accessibility-should-be-part-of-every-website-design-brief.js"),
 },
 // ====================================whatsappBusinessLeadManagementContent========================
 {
@@ -2516,7 +2481,8 @@ export const articles = [
   imgAlt: "WhatsApp Business messaging interface used for organised customer communication",
   featured: false,
   indexable: true,
-  content: whatsappBusinessLeadManagementContent,
+  loadContent: () =>
+    import("./articleContent/how-whatsapp-business-can-fit-into-a-responsible-lead-management-process.js"),
 },
 // ========================================websiteContentAuditContent================================================
 {
@@ -2535,7 +2501,8 @@ export const articles = [
   imgAlt: "Website content audit dashboard showing website pages and performance data",
   featured: false,
   indexable: true,
-  content: websiteContentAuditContent,
+  loadContent: () =>
+    import("./articleContent/a-website-content-audit-what-to-keep-improve-merge-or-remove.js"),
 },
 // ==================================hrmsSoftwareDevelopmentContent==============================================
 {
@@ -2554,7 +2521,8 @@ export const articles = [
   imgAlt: "Human resource management system dashboard displaying employee records and HR information",
   featured: false,
   indexable: true,
-  content: hrmsSoftwareDevelopmentContent,
+  loadContent: () =>
+    import("./articleContent/how-an-hrms-can-simplify-employee-records-and-routine-hr-work.js"),
 },
 // ===================================choosingAppDevelopmentApproachContent========================================
 {
@@ -2573,7 +2541,8 @@ export const articles = [
   imgAlt: "Choosing between native, cross-platform and progressive web app development",
   featured: false,
   indexable: true,
-  content: choosingAppDevelopmentApproachContent,
+  loadContent: () =>
+    import("./articleContent/choosing-between-native-cross-platform-and-progressive-web-apps.js"),
 },
 
 // ====================================conversionRateOptimisationInsightsContent========================================
@@ -2593,7 +2562,8 @@ export const articles = [
   imgAlt: "Conversion rate optimisation using website insights and performance analysis",
   featured: false,
   indexable: true,
-  content: conversionRateOptimisationInsightsContent,
+  loadContent: () =>
+    import("./articleContent/how-conversion-rate-optimisation-turns-website-insights-into-action.js"),
 }, 
 // ==============================================brandingTechnologyCompaniesContent========================================
 {
@@ -2612,7 +2582,8 @@ export const articles = [
   imgAlt: "Brand identity and visual branding for technology companies",
   featured: false,
   indexable: true,
-  content: brandingTechnologyCompaniesContent,
+  loadContent: () =>
+    import("./articleContent/the-role-of-branding-in-building-trust-for-technology-companies.js"),
 },
 // =====================================saasContinuousUserFeedbackContent=====================================
 {
@@ -2631,7 +2602,8 @@ export const articles = [
   imgAlt: "SaaS product team reviewing user feedback and product analytics",
   featured: false,
   indexable: true,
-  content: saasContinuousUserFeedbackContent,
+  loadContent: () =>
+    import("./articleContent/why-saas-product-teams-need-continuous-user-feedback.js"),
 },
 // ================================documentManagementInformationControlContent===================
 {
@@ -2650,7 +2622,8 @@ export const articles = [
   imgAlt: "Business document management system for organising and controlling digital files",
   featured: false,
   indexable: true,
-  content: documentManagementInformationControlContent,
+  loadContent: () =>
+    import("./articleContent/how-document-management-software-improves-information-control.js"),
 },
 // ===============================highConvertingLandingPageContent=====================================
 {
@@ -2669,7 +2642,8 @@ export const articles = [
   imgAlt: "High-converting digital campaign landing page displayed on a desktop and mobile screen",
   featured: false,
   indexable: true,
-  content: highConvertingLandingPageContent,
+  loadContent: () =>
+    import("./articleContent/what-makes-a-high-converting-landing-page-for-a-digital-campaign.js"),
 },
 // ======================================websiteAnalyticsCustomerNeedsContent============================================
 {
@@ -2688,7 +2662,8 @@ export const articles = [
   imgAlt: "Website analytics dashboard showing visitor behaviour and customer insights",
   featured: false,
   indexable: true,
-  content: websiteAnalyticsCustomerNeedsContent,
+  loadContent: () =>
+    import("./articleContent/how-website-analytics-can-reveal-what-your-customers-need.js"),
 },
 // =======================================manualDataEntryAutomationContent========================================
 {
@@ -2707,7 +2682,8 @@ export const articles = [
   imgAlt: "Business team managing manual data entry and automated digital workflows",
   featured: false,
   indexable: true,
-  content: manualDataEntryAutomationContent,
+  loadContent: () =>
+    import("./articleContent/the-hidden-cost-of-manual-data-entry-in-growing-companies.js"),
 },
 // ====================================aiSearchOptimisationContent==============================================
 {
@@ -2726,7 +2702,8 @@ export const articles = [
   imgAlt: "Business website prepared for AI-powered search experiences and online discovery",
   featured: false,
   indexable: true,
-  content: aiSearchOptimisationContent,
+  loadContent: () =>
+    import("./articleContent/how-to-prepare-your-business-website-for-ai-powered-search-experiences.js"),
 },
 // =====================================softwareQualityAssuranceReleaseContent===================================
 {
@@ -2745,7 +2722,8 @@ export const articles = [
   imgAlt: "Software quality assurance team testing an application before release",
   featured: false,
   indexable: true,
-  content: softwareQualityAssuranceReleaseContent,
+  loadContent: () =>
+    import("./articleContent/why-quality-assurance-is-critical-before-a-software-release.js"),
 },
 // ===========================================multiVendorMarketplaceScalingContent=============================================
 {
@@ -2764,7 +2742,8 @@ export const articles = [
   imgAlt: "Multi-vendor online marketplace platform connecting buyers and sellers",
   featured: false,
   indexable: true,
-  content: multiVendorMarketplaceScalingContent,
+  loadContent: () =>
+    import("./articleContent/how-to-build-a-multi-vendor-marketplace-that-can-scale.js"),
 },
 // =======================================emailMarketingCustomerLifecycleContent==============================================
 {
@@ -2783,7 +2762,8 @@ export const articles = [
   imgAlt: "Email marketing campaign supporting customers through different lifecycle stages",
   featured: false,
   indexable: true,
-  content: emailMarketingCustomerLifecycleContent,
+  loadContent: () =>
+    import("./articleContent/how-email-marketing-can-support-the-full-customer-lifecycle.js"),
 },
 // =======================================internalLinkingServiceWebsitesContent============================================
 {
@@ -2802,7 +2782,8 @@ export const articles = [
   imgAlt: "Website structure showing internal links between service pages and supporting articles",
   featured: false,
   indexable: true,
-  content: internalLinkingServiceWebsitesContent,
+  loadContent: () =>
+    import("./articleContent/why-internal-linking-matters-for-service-based-websites.js"),
 },
 // ========================================businessWebsiteCostIndiaContent================================================
 {
@@ -2821,7 +2802,8 @@ export const articles = [
   imgAlt: "Business website development planning with project scope and budget estimates",
   featured: false,
   indexable: true,
-  content: businessWebsiteCostIndiaContent,
+  loadContent: () =>
+    import("./articleContent/how-to-estimate-the-cost-of-a-business-website-in-india.js"),
 },
 // =====================================aiMarketingTeamsContent=======================================
 {
@@ -2840,7 +2822,8 @@ export const articles = [
   imgAlt: "Digital marketing team using AI tools for research, content creation and marketing analysis",
   featured: false,
   indexable: true,
-  content: aiMarketingTeamsContent,
+  loadContent: () =>
+    import("./articleContent/how-ai-can-help-marketing-teams-work-smarter-without-losing-their-voice.js"),
 },
 // =====================================websitePrivacyDataProcessContent=========================================
 {
@@ -2859,7 +2842,8 @@ export const articles = [
   imgAlt: "Website data privacy and protection practices represented through a secure digital interface",
   featured: false,
   indexable: true,
-  content: websitePrivacyDataProcessContent,
+  loadContent: () =>
+    import("./articleContent/why-every-business-needs-a-clear-website-privacy-and-data-process.js"),
 },
 // ============================websitePrivacyDataProcessContent=====================================
 {
@@ -2878,7 +2862,8 @@ export const articles = [
   imgAlt: "Customer testimonials and authentic business reviews displayed on a professional website",
   featured: false,
   indexable: true,
-  content: customerTestimonialsWebsiteProofContent,
+  loadContent: () =>
+    import("./articleContent/how-to-turn-customer-reviews-into-credible-website-proof.js"),
 },
 // ==============================businessDigitisationWorkflowsContent===================================
 {
@@ -2897,7 +2882,8 @@ export const articles = [
   imgAlt: "Business team using digital forms and automated workflows to replace paper-based processes",
   featured: false,
   indexable: true,
-  content: businessDigitisationWorkflowsContent,
+  loadContent: () =>
+    import("./articleContent/a-step-by-step-approach-to-digitising-paper-based-business-workflows.js"),
 },
 // ===============================================================================
 {
@@ -2916,7 +2902,8 @@ export const articles = [
   imgAlt: "Business professionals evaluating a digital technology partnership for long-term growth",
   featured: false,
   indexable: true,
-  content: digitalTechnologyPartnerGrowthContent,
+  loadContent: () =>
+    import("./articleContent/how-to-select-a-digital-technology-partner-for-long-term-growth.js"),
 },
   ...generatedArticles,
 ];

@@ -1,21 +1,21 @@
-import vnk from "../assets/vnk.webp";
-import flowrich from "../assets/flowrich.webp";
-import taviar from "../assets/taviar.webp";
-import qrchats from "../assets/qrchats.webp";
-import redeemfly from "../assets/redeemfly.webp";
-import vnkScreen1 from "../assets/case-study/1-VNK.webp";
-import vnkScreen2 from "../assets/case-study/2-VNK.webp";
-import vnkScreen3 from "../assets/case-study/3-VNK.webp";
-import vnkScreen4 from "../assets/case-study/4-VNK.webp";
-import vnkScreen5 from "../assets/case-study/5-VNK.webp";
-import redeemflyScreen1 from "../assets/case-study/1-Redeemfly.webp";
-import redeemflyScreen2 from "../assets/case-study/2-Redeemfly.webp";
-import redeemflyScreen3 from "../assets/case-study/3-Redeemfly.webp";
-import redeemflyScreen4 from "../assets/case-study/4-Redeemfly.webp";
-import vahanSetuScreen1 from "../assets/case-study/1-vahan-setu.webp";
-import vahanSetuScreen2 from "../assets/case-study/2-vahan-setu.webp";
-import vahanSetuScreen3 from "../assets/case-study/3-vahan-setu.webp";
-import vahanSetuScreen4 from "../assets/case-study/4-vahan-setu.webp";
+import vnk from "../assets/vnk.webp?responsive=96;192;288;480;720";
+import flowrich from "../assets/flowrich.webp?responsive=96;192;288;480;720";
+import taviar from "../assets/taviar.webp?responsive=96;192;288;480;720";
+import qrchats from "../assets/qrchats.webp?responsive=96;192;288;480;720";
+import redeemfly from "../assets/redeemfly.webp?responsive=96;192;288;480;720";
+import vnkScreen1 from "../assets/case-study/1-VNK.webp?responsive";
+import vnkScreen2 from "../assets/case-study/2-VNK.webp?responsive";
+import vnkScreen3 from "../assets/case-study/3-VNK.webp?responsive";
+import vnkScreen4 from "../assets/case-study/4-VNK.webp?responsive";
+import vnkScreen5 from "../assets/case-study/5-VNK.webp?responsive";
+import redeemflyScreen1 from "../assets/case-study/1-Redeemfly.webp?responsive";
+import redeemflyScreen2 from "../assets/case-study/2-Redeemfly.webp?responsive";
+import redeemflyScreen3 from "../assets/case-study/3-Redeemfly.webp?responsive";
+import redeemflyScreen4 from "../assets/case-study/4-Redeemfly.webp?responsive";
+import vahanSetuScreen1 from "../assets/case-study/1-vahan-setu.webp?responsive";
+import vahanSetuScreen2 from "../assets/case-study/2-vahan-setu.webp?responsive";
+import vahanSetuScreen3 from "../assets/case-study/3-vahan-setu.webp?responsive";
+import vahanSetuScreen4 from "../assets/case-study/4-vahan-setu.webp?responsive";
 
 // ============================================================
 // CLIENTS, CASE STUDIES, TESTIMONIALS AND TEAM
@@ -37,7 +37,7 @@ import vahanSetuScreen4 from "../assets/case-study/4-vahan-setu.webp";
 //     result: "The outcome the client has confirmed",
 //     screenshot: importedImage, // optional, one wide image
 //     screenshots: [             // optional, several images, first 3 shown first
-//       { src: importedImage, alt: "What it shows", width: 1080, height: 2400 },
+//       { src: importedImage, alt: "What it shows" },
 //     ],
 //     url: "https://...",        // optional live link
 //     summary: { problem, solution, result }, // short text for the Our Story
@@ -90,32 +90,22 @@ export const clients = [
         {
           src: vnkScreen1,
           alt: "VNK app home screen with All, Men, Women and Kids categories, a product banner and best sellers",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vnkScreen2,
           alt: "VNK cart screen showing a selected product, its price and quantity, and a Proceed to Pay button",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vnkScreen4,
           alt: "VNK All Products page with a search bar, filter button and product cards with Add to Cart buttons",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vnkScreen3,
           alt: "VNK product panel open over the All Products page, with the price and an Add button",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vnkScreen5,
           alt: "VNK home screen showing women's wellness products with prices and Add to Cart buttons",
-          width: 1080,
-          height: 2400,
         },
       ],
     },
@@ -154,26 +144,18 @@ export const clients = [
         {
           src: redeemflyScreen1,
           alt: "RedeemFly Redeem screen listing Movies & TV, Music and Google One codes with their coin prices",
-          width: 1080,
-          height: 2400,
         },
         {
           src: redeemflyScreen2,
           alt: "RedeemFly Redeem Coins screen showing the coin balance, reward categories and game codes",
-          width: 1080,
-          height: 2400,
         },
         {
           src: redeemflyScreen3,
           alt: "RedeemFly games hub listing Fruit Slice, Tic-Tac-Toe and Balloon Pop",
-          width: 1080,
-          height: 2400,
         },
         {
           src: redeemflyScreen4,
           alt: "RedeemFly home screen showing the coin balance and ways to earn: Spin Wheel, Daily Quiz, Daily Bonus and Referrals",
-          width: 1080,
-          height: 2400,
         },
       ],
     },
@@ -315,26 +297,18 @@ const otherProjects = [
         {
           src: vahanSetuScreen1,
           alt: "Vahan Setu fleet dashboard showing active vehicles and document compliance status",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vahanSetuScreen2,
           alt: "Vahan Setu vehicle list with truck, trailer and tanker filters, private details blurred",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vahanSetuScreen3,
           alt: "Vahan Setu Financials and Log Book screen with an income and expense overview, private details blurred",
-          width: 1080,
-          height: 2400,
         },
         {
           src: vahanSetuScreen4,
           alt: "Vahan Setu admin menu with Vehicles, Expenses, Taxes, Documents, Tanker Reports and Audit Logs",
-          width: 1080,
-          height: 2400,
         },
       ],
     },

@@ -1,21 +1,29 @@
+import { imageProps } from "../utils/image";
+
 /**
  * ImageFit — shows the WHOLE image (never cropped) inside any frame, and fills
  * leftover space with a blurred copy of the same image, so banners with
  * different aspect ratios all look clean.
  *
  * Size the frame from outside with `className` (e.g. "aspect-[16/10] w-full").
- * Use `imgClassName` for hover effects on the sharp image.
+ * Use `imgClassName` for hover effects on the sharp image, and `sizes` for the
+ * width the frame has on screen, so the browser picks the right copy.
  */
 export default function ImageFit({
   src,
   alt = "",
-  width = 1800,
-  height = 950,
+  sizes,
   priority = false,
   className = "",
   imgClassName = "",
 }) {
-  const loading = priority ? "eager" : "lazy";
+  const image = {
+    loading: priority ? "eager" : "lazy",
+    width: 1800,
+    height: 950,
+    sizes,
+    ...imageProps(src),
+  };
 
   return (
     <div
@@ -24,12 +32,9 @@ export default function ImageFit({
     >
       {/* Blurred backdrop: fills empty space, hidden from screen readers */}
       <img
-        src={src}
+        {...image}
         alt=""
         aria-hidden="true"
-        width={width}
-        height={height}
-        loading={loading}
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-70"
         style={{ filter: "blur(24px)", transform: "scale(1.15)" }}
@@ -37,11 +42,8 @@ export default function ImageFit({
 
       {/* Sharp image: always fully visible */}
       <img
-        src={src}
+        {...image}
         alt={alt}
-        width={width}
-        height={height}
-        loading={loading}
         fetchPriority={priority ? "high" : undefined}
         decoding="async"
         className={`relative z-[1] h-full w-full object-contain object-center ${imgClassName}`}

@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, Suspense, use, useState } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { articles } from "../data/articles";
+import { imageUrl } from "../utils/image";
 import { linkifyBlocks } from "../utils/linkify";
 import SEO from "../components/SEO";
 import ImageFit from "../components/ImageFit";
@@ -317,6 +318,7 @@ function Block({ block }) {
             <ImageFit
               src={block.src}
               alt={block.alt || ""}
+              sizes="(min-width: 860px) 768px, calc(100vw - 40px)"
               className="w-full aspect-16/10"
             />
           </div>
@@ -398,6 +400,32 @@ function Block({ block }) {
 
 /* ---------------- Page ---------------- */
 
+// Each article's text is its own file, loaded once when the article is opened.
+const contentRequests = new Map();
+
+function getContent({ slug, loadContent }) {
+  if (!contentRequests.has(slug)) {
+    contentRequests.set(
+      slug,
+      // Adds service deep links (first match per service) to the content.
+      loadContent().then((module) => linkifyBlocks(module.default)),
+    );
+  }
+  return contentRequests.get(slug);
+}
+
+function ArticleBody({ article }) {
+  const blocks = use(getContent(article));
+
+  return (
+    <div>
+      {blocks.map((block, i) => (
+        <Block key={`${block.type || "block"}-${i}`} block={block} />
+      ))}
+    </div>
+  );
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams();
 
@@ -408,19 +436,16 @@ export default function BlogPostPage() {
     return <Navigate to="/insights" replace />;
   }
 
+  // Start loading the text now, while the top of the page renders.
+  if (article.loadContent) getContent(article);
+
   // An article is indexable only when it has actual content and
   // has not been explicitly marked `indexable: false`.
-  const hasArticleContent =
-    Array.isArray(article.content) && article.content.length > 0;
+  const hasArticleContent = Boolean(article.loadContent);
 
   const isIndexable = article.indexable !== false && hasArticleContent;
 
   const shouldNoindex = !isIndexable;
-
-  // Adds service deep links (first match per service) to the content.
-  const contentBlocks = hasArticleContent
-    ? linkifyBlocks(article.content)
-    : null;
 
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 
@@ -436,7 +461,7 @@ export default function BlogPostPage() {
 
         description: articleDescription,
 
-        image: article.img,
+        image: imageUrl(article.img),
 
         ...(article.datePublished
           ? { datePublished: article.datePublished }
@@ -559,6 +584,7 @@ export default function BlogPostPage() {
               <ImageFit
                 src={article.img}
                 alt={article.imgAlt ?? `Featured image for ${article.title}`}
+                sizes="(min-width: 1010px) 896px, calc(100vw - 40px)"
                 priority
                 className="w-full aspect-16/10 sm:aspect-2/1"
               />
@@ -571,12 +597,11 @@ export default function BlogPostPage() {
 
       <div className="w-full px-5 sm:px-8 md:px-14 pb-20 sm:pb-24">
         <div className="max-w-3xl mx-auto">
-          {contentBlocks ? (
-            <div>
-              {contentBlocks.map((block, i) => (
-                <Block key={`${block.type || "block"}-${i}`} block={block} />
-              ))}
-            </div>
+          {hasArticleContent ? (
+            // The space keeps the footer off screen until the text is here.
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <ArticleBody key={article.slug} article={article} />
+            </Suspense>
           ) : (
             <div className="rounded-2xl border border-[#12224a]/10 bg-white/60 p-6 sm:p-8">
               <p
@@ -628,8 +653,7 @@ export default function BlogPostPage() {
                     <ImageFit
                       src={a.img}
                       alt={a.imgAlt ?? `Featured image for ${a.title}`}
-                      width={800}
-                      height={500}
+                      sizes="(min-width: 860px) 245px, (min-width: 640px) 31vw, calc(100vw - 40px)"
                       className="w-full aspect-16/10"
                       imgClassName="transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />

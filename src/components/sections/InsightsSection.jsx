@@ -8,6 +8,11 @@ const BODY_PX = "16px";
 const BTN_PX = "15px";
 const VISIBLE_COUNT = 3;
 
+// Width of the card images on screen
+const RECENT_SIZES = "(min-width: 1024px) 17vw, calc(100vw - 40px)";
+const GRID_SIZES =
+  "(min-width: 1280px) 24vw, (min-width: 1024px) 31vw, (min-width: 640px) 47vw, calc(100vw - 40px)";
+
 const INK = "#12224a";
 const INK_MUTED = "#5c6a86";
 const GOLD = "#e7b24c";
@@ -78,6 +83,7 @@ function ArticleCard({ article, index, isNew, horizontal = false }) {
           <ImageFit
             src={article.img}
             alt={article.imgAlt ?? `Illustration for ${article.title}`}
+            sizes={horizontal ? RECENT_SIZES : GRID_SIZES}
             className="zx-img-frame w-full"
             imgClassName="zx-card-img"
           />
@@ -408,6 +414,7 @@ export default function InsightsSection() {
                 <ImageFit
                   src={featured.img}
                   alt={featured.imgAlt || `Featured article: ${featured.title}`}
+                  sizes="(min-width: 1024px) 56vw, calc(100vw - 40px)"
                   priority
                   className="zx-img-frame zx-featured-frame w-full"
                   imgClassName="zx-featured-img"

@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 
 // Scrolls the window to the top on every route change and after a refresh.
 // A URL with a #hash goes to that section instead.
+// PageOutlet renders this beside the page, so the page is there when it runs.
 // useLayoutEffect runs synchronously before the browser paints,
 // so there is no visible "jump" — the new page simply renders at the top.
 export default function ScrollToTop() {

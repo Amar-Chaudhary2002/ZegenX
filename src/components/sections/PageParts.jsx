@@ -3,7 +3,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-import aboutBg from "../../assets/about-bg.webp";
+// Lower quality cannot be seen here: the picture is under a 90% dark layer.
+import aboutBg from "../../assets/about-bg.webp?responsive=800;1200;1600;2000;2560&quality=60";
+import { imageProps } from "../../utils/image";
 import {
   BUTTON,
   CONTAINER,
@@ -26,7 +28,9 @@ export function PageHero({ titleId, compact = false, children }) {
       aria-labelledby={titleId}
     >
       <img
-        src={aboutBg}
+        {...imageProps(aboutBg)}
+        // The picture is cropped to cover the hero, so it is wider than a phone.
+        sizes="max(100vw, 1200px)"
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
         decoding="async"
@@ -166,10 +170,9 @@ export function ProjectCard({ project, label, tone, image, wide = false }) {
           }`}
         >
           <img
-            src={picture.src}
+            {...imageProps(picture.src)}
+            sizes="192px"
             alt={picture.alt}
-            width={picture.width}
-            height={picture.height}
             loading="lazy"
             decoding="async"
             className={`h-auto w-48 self-start rounded-t-xl border border-black/10 ${

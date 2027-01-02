@@ -1,5 +1,6 @@
 import { clients } from "../../data/clientProof";
 import { headlineScreens } from "../../data/homeShowcase";
+import { imageProps } from "../../utils/image";
 import { PrimaryButton, SecondaryButton } from "./PageParts";
 import { CONTAINER, GUTTER, HEADING_STYLE, MEASURE } from "./pageStyles";
 
@@ -13,11 +14,16 @@ const LOGO_FIT = {
     tile: "bg-[#E5E9EA]",
     image: "h-full w-full object-contain scale-120",
   },
-  QRChats: { tile: "bg-white", image: "h-24 w-24 object-contain" },
+  QRChats: {
+    tile: "bg-white",
+    image: "h-24 w-24 object-contain",
+    sizes: "96px",
+  },
   // The clip hides a thin green line at the edge of the file.
   RedeemFly: {
     tile: "bg-white",
     image: "h-24 w-24 object-contain [clip-path:inset(2px_round_12px)]",
+    sizes: "96px",
   },
 };
 
@@ -41,7 +47,8 @@ function LogoRow() {
               className={`flex h-30 items-center justify-center overflow-hidden rounded-2xl border border-[#23004F]/10 ${fit.tile}`}
             >
               <img
-                src={logo}
+                {...imageProps(logo)}
+                sizes={fit.sizes ?? "240px"}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -66,10 +73,9 @@ function PhoneRow() {
           <figure>
             <div className="rounded-xl bg-[#14082B] p-1 pt-2.5 shadow-[0_14px_28px_-14px_rgba(35,0,79,0.6)] sm:rounded-[1.1rem] sm:p-1.5 sm:pt-3.5">
               <img
-                src={src}
+                {...imageProps(src)}
+                sizes="132px"
                 alt={alt}
-                width="540"
-                height="850"
                 loading="lazy"
                 decoding="async"
                 className="h-auto w-full rounded-lg sm:rounded-xl"

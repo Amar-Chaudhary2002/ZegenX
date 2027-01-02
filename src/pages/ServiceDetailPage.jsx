@@ -19,6 +19,7 @@ import { caseStudies } from "../data/clientProof";
 import { techStack } from "../data/delivery";
 import { headlineScreens } from "../data/homeShowcase";
 import servicesData from "../data/servicesData";
+import { imageProps } from "../utils/image";
 
 /* ---------- Section content. Each one receives its service and tone. ---------- */
 
@@ -117,7 +118,7 @@ function Projects({ service, tone }) {
               key={project.name}
               project={project}
               label={project.caseStudy.label}
-              image={screen && { ...screen, width: 540, height: 850 }}
+              image={screen}
               wide={projects.length === 1}
               tone={tone}
             />
@@ -311,7 +312,8 @@ export default function ServiceDetailPage() {
           </div>
 
           <img
-            src={image.src}
+            {...imageProps(image.src)}
+            sizes="(min-width: 1024px) min(45vw, 612px), calc(100vw - 40px)"
             alt={image.alt}
             fetchPriority="high"
             className="aspect-3/2 w-full rounded-2xl object-cover"

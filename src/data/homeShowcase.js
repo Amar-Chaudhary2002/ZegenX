@@ -4,9 +4,9 @@
 // figures and contact details. Keep it that way when adding more. Every file is
 // 540 x 850 and ends at a gap in the layout, so no card or line is cut through.
 
-import redeemflyGames from "../assets/home/redeemfly-games.webp";
-import vahanSetuMenu from "../assets/home/vahan-setu-menu.webp";
-import vnkHome from "../assets/home/vnk-home.webp";
+import redeemflyGames from "../assets/home/redeemfly-games.webp?responsive";
+import vahanSetuMenu from "../assets/home/vahan-setu-menu.webp?responsive";
+import vnkHome from "../assets/home/vnk-home.webp?responsive";
 
 export const headlineScreens = [
   {

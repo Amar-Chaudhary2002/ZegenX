@@ -64,27 +64,16 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- ============================================================
-         PERFORMANCE — FONT CONNECTIONS
+         PERFORMANCE — LOGO FONT, USED IN THE NAVBAR ON EVERY PAGE
          ============================================================ -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- EB Garamond -->
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap"
-      media="print"
-      onload="this.media = 'all'"
+      rel="preload"
+      href="/src/assets/fonts/jedira-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&display=swap"
-      />
-    </noscript>
 
     <!-- ============================================================
          STRUCTURED DATA — ORGANIZATION + WEBSITE
@@ -282,12 +271,8 @@
          GOOGLE ANALYTICS — GA4
          ============================================================ -->
 
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-P7VSNY5EV9"
-    ></script>
-
+    <!-- Google tag (gtag.js). It loads shortly after the page, or as soon as
+         the visitor does something, so it does not slow the page down. -->
     <script>
       window.dataLayer = window.dataLayer || [];
 
@@ -298,6 +283,28 @@
       gtag("js", new Date());
 
       gtag("config", "G-P7VSNY5EV9");
+
+      (() => {
+        const events = ["pointerdown", "keydown", "scroll"];
+
+        const loadAnalytics = () => {
+          events.forEach((name) => removeEventListener(name, loadAnalytics));
+          clearTimeout(timer);
+
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=G-P7VSNY5EV9";
+          document.head.append(script);
+        };
+
+        let timer;
+        events.forEach((name) =>
+          addEventListener(name, loadAnalytics, { once: true, passive: true }),
+        );
+        addEventListener("load", () => {
+          timer = setTimeout(loadAnalytics, 3000);
+        });
+      })();
     </script>
   </body>
 </html>

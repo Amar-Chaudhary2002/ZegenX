@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -6,22 +7,23 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import Home from "./pages/Home";
-import WorkPage from "./pages/WorkPage";
-import IndustryPage from "./pages/IndustryPage";
-import InsightsPage from "./pages/InsightsPage";
-import BlogPostPage from "./pages/BlogPostPage";
-import TermsPage from "./pages/TermsPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
-import ServicesPage from "./pages/ServicesPage";
-import ServiceDetailPage from "./pages/ServiceDetailPage";
-
-import ContactPage from "./components/sections/ContactPage";
-import AboutPage from "./components/sections/AboutPage";
 
 import SEO from "./components/SEO";
-import ScrollToTop from "./components/ScrollToTop";
 import Layout from "./components/layout/Layout";
+import PageOutlet from "./components/layout/PageOutlet";
+
+// Each page's code loads when the page is opened.
+const Home = lazy(() => import("./pages/Home"));
+const WorkPage = lazy(() => import("./pages/WorkPage"));
+const IndustryPage = lazy(() => import("./pages/IndustryPage"));
+const InsightsPage = lazy(() => import("./pages/InsightsPage"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
+const TermsPage = lazy(() => import("./pages/TermsPage"));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
+const ContactPage = lazy(() => import("./components/sections/ContactPage"));
+const AboutPage = lazy(() => import("./components/sections/AboutPage"));
 
 // Unknown URLs get a noindex "not found" page.
 function NotFoundPage() {
@@ -56,8 +58,6 @@ function NotFoundPage() {
 function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-
       <Routes>
         {/* Shared Navbar + Footer */}
         <Route element={<Layout />}>
@@ -88,9 +88,11 @@ function App() {
         </Route>
 
         {/* Legal pages */}
-        <Route path="/terms-and-conditions" element={<TermsPage />} />
+        <Route element={<PageOutlet />}>
+          <Route path="/terms-and-conditions" element={<TermsPage />} />
 
-        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

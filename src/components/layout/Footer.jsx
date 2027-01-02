@@ -4,12 +4,13 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { COMPANY } from "../../data/companyInfo";
 import servicesData from "../../data/servicesData";
 
-import zegenxLogo from "../../assets/logo.webp";
-import whatsappIcon from "../../assets/whatsaap.webp";
-import instagramIcon from "../../assets/instagram.webp";
-import facebookIcon from "../../assets/facebook.webp";
-import linkedinIcon from "../../assets/linkedin.webp";
+import zegenxLogo from "../../assets/logo.webp?responsive=48;96;144;192";
+import whatsappIcon from "../../assets/whatsaap.webp?responsive";
+import instagramIcon from "../../assets/instagram.webp?responsive=24;48;72";
+import facebookIcon from "../../assets/facebook.webp?responsive=24;48;72";
+import linkedinIcon from "../../assets/linkedin.webp?responsive=24;48;72";
 
+import { imageProps } from "../../utils/image";
 import { BUTTON } from "../sections/pageStyles";
 
 // ============================================================
@@ -130,8 +131,11 @@ export default function Footer() {
               aria-label="ZeGenX home"
             >
               <img
-                src={zegenxLogo}
+                {...imageProps(zegenxLogo)}
+                sizes="48px"
                 alt="ZeGenX"
+                loading="lazy"
+                decoding="async"
                 className="h-9 sm:h-10 md:h-12 w-auto select-none shrink-0"
                 draggable={false}
               />
@@ -168,7 +172,8 @@ export default function Footer() {
                   >
                     {social.icon ? (
                       <img
-                        src={social.icon}
+                        {...imageProps(social.icon)}
+                        sizes="20px"
                         alt=""
                         className={`h-5 w-5 object-contain ${social.iconClass ?? ""}`}
                         loading="lazy"

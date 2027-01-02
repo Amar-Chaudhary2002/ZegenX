@@ -307,6 +307,8 @@ export default function Navbar() {
             <img
               src={zegenxLogo}
               alt="ZeGenX"
+              width="192"
+              height="192"
               className="h-9 sm:h-10 lg:h-11 w-auto rounded-lg select-none transition-transform duration-300 ease-out group-hover:scale-105"
               draggable={false}
             />

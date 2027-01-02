@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { imageProps } from "../../utils/image";
 import { clients, caseStudies } from "../../data/clientProof";
 
 const SCREENSHOTS_SHOWN = 3;
@@ -148,16 +149,15 @@ function Screenshots({ name, screenshots }) {
         aria-label={`${name} screenshots`}
         className={`flex snap-x snap-mandatory gap-3 overflow-x-auto rounded-xl [scrollbar-width:none] motion-safe:scroll-smooth sm:gap-4 [&::-webkit-scrollbar]:hidden ${FOCUS_RING}`}
       >
-        {screenshots.map(({ src, alt, width, height }) => (
+        {screenshots.map(({ src, alt }) => (
           <li
-            key={src}
+            key={src.src}
             className="w-[calc((100%-1.5rem)/3)] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)]"
           >
             <img
-              src={src}
+              {...imageProps(src)}
+              sizes="(min-width: 1024px) 215px, 30vw"
               alt={alt}
-              width={width}
-              height={height}
               loading="lazy"
               decoding="async"
               className="h-auto w-full rounded-lg border border-black/10 sm:rounded-xl"
@@ -283,7 +283,8 @@ function CaseStudy({ client, flipped }) {
             <Screenshots name={client.name} screenshots={screenshots} />
           ) : (
             <img
-              src={screenshot}
+              {...imageProps(screenshot)}
+              sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)"
               alt={`${client.name} project screenshot`}
               loading="lazy"
               decoding="async"
@@ -350,7 +351,8 @@ export default function ClientWorkSection() {
                 className="flex flex-col items-center gap-4 rounded-2xl border border-[#23004F]/10 bg-white p-5"
               >
                 <img
-                  src={client.logo}
+                  {...imageProps(client.logo)}
+                  sizes="240px"
                   alt=""
                   loading="lazy"
                   decoding="async"
